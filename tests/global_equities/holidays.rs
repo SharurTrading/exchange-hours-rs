@@ -2958,7 +2958,7 @@ mod sgx_securities {
         );
         assert_eq!(calendar.is_open(sgt((2027, 1, 1), (10, 0, 0))), Ok(false));
         // The next weekday remains outside the audited window.
-        let outside = sgt((2028, 1, 4), (10, 0, 0));
+        let outside = sgt((2028, 1, 3), (10, 0, 0));
         assert!(matches!(
             calendar.is_open(outside).map_err(|error| error.kind()),
             Err(CalendarQueryErrorKind::OutsideCoveredRange { .. })

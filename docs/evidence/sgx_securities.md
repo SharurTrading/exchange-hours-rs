@@ -461,6 +461,12 @@ publication supports auditing the rest of 2027 with the same half-day clock
 and the gazetted closures in the table below
 ([#401](https://github.com/SharurTrading/exchange-hours-rs/issues/401)).
 
+**Forward-date confirmation.** The confirm-by dates were 2026-12-31 UTC for
+New Year's Day and 2027-02-04 UTC for the ten added arrangements, ahead of
+the first added half day on February 5. The independent live check on
+2026-12-10 UTC reproduced the SGX-ST content digest and confirmed the
+gazetted dates against both MOM pages. The regular monthly watch continues.
+
 **Tier.** The rows key at T2 because the artifact behind every row is the
 operator's own machine channel read as bytes (LAW-PRIMARY-SOURCES), which
 carries both the designation sentence and the half-day schedule. The closure
@@ -546,7 +552,8 @@ complete half-day structure rather than a scalar early close, because a
 scalar clip on the envelope's final close would drag the order-entry-only
 Pre-Close into `is_open`: the restated midday order-entry slice
 (12:00-12:04) only ever marks order acceptance where the sheet prints
-Pre-Close order entry, and the closing routine runs to the printed 12:16.
+Pre-Close order entry. The closing routine ends at 12:06, and Trade at Close
+then runs to the printed 12:16 end of trading.
 
 ### Documents
 

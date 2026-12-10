@@ -6,6 +6,8 @@
 
 ### Added
 
+- Extend the SGX Securities holiday calendar through December 2027, including
+  the exchange's three half-day sessions ([#401](https://github.com/SharurTrading/exchange-hours-rs/issues/401)).
 - Add a README demo from Sharur showing market sessions and upcoming exchange holidays.
 
 ## [2.0.0] - 2026-11-27

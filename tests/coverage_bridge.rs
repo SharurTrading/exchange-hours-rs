@@ -601,7 +601,7 @@ fn above_the_last_window_still_refuses_everywhere() {
     // classification refuses with it — as `NoHolidayCoverage`/`OutsideCoveredRange`,
     // never as a bridged residual.
     for (name, probe) in [
-        ("sgx_securities", (2027, 6, 15)),
+        ("sgx_securities", (2028, 6, 15)),
         ("nse_india", (2027, 6, 15)),
         ("cfe", (2028, 6, 15)),
         ("tadawul", (2029, 6, 13)),

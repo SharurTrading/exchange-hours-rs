@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: MIT-0
 
-//! SGX-ST securities-market holidays for 2014-2019, 2020-01-01 and 2025-01-01..2027-01-01.
+//! SGX-ST securities-market holidays for 2014-2019, 2020-01-01 and 2025-2027.
 //! See [evidence](../../../../../docs/evidence/sgx_securities.md).
 
 use super::EvidenceTier::{T1, T2};
@@ -31,7 +31,7 @@ pub(crate) static TABLE: &HolidayTable = holidays! {
     coverage: [
         (2014, 1, 1) ..= (2019, 12, 31),
         (2020, 1, 1) ..= (2020, 1, 1),
-        (2025, 1, 1) ..= (2027, 1, 1),
+        (2025, 1, 1) ..= (2027, 12, 31),
     ],
     rows: [
         // 2014-01-01 - T1 - SGX-CAL-2014 - New Year's Day, `Closed`.
@@ -304,5 +304,25 @@ pub(crate) static TABLE: &HolidayTable = holidays! {
         (2026, 12, 31, ReplacementBlocks(&HALF_DAY_BLOCKS), T2, "SGX-ST-SCHED"),
         // 2027-01-01 - T2 - SGX-ST-SCHED-2026-11-27 - New Year's Day.
         (2027, 1, 1, Closed, T2, "SGX-ST-SCHED-2026-11-27"),
+        // 2027-02-05 - T2 - SGX-ST-SCHED-2026-12-10 - Chinese New Year's Eve.
+        (2027, 2, 5, ReplacementBlocks(&HALF_DAY_BLOCKS), T2, "SGX-ST-SCHED-2026-12-10"),
+        // 2027-02-08 - T2 - SGX-ST-SCHED-2026-12-10 - Chinese New Year substitute holiday.
+        (2027, 2, 8, Closed, T2, "SGX-ST-SCHED-2026-12-10"),
+        // 2027-03-10 - T2 - SGX-ST-SCHED-2026-12-10 - Hari Raya Puasa.
+        (2027, 3, 10, Closed, T2, "SGX-ST-SCHED-2026-12-10"),
+        // 2027-03-26 - T2 - SGX-ST-SCHED-2026-12-10 - Good Friday.
+        (2027, 3, 26, Closed, T2, "SGX-ST-SCHED-2026-12-10"),
+        // 2027-05-17 - T2 - SGX-ST-SCHED-2026-12-10 - Hari Raya Haji.
+        (2027, 5, 17, Closed, T2, "SGX-ST-SCHED-2026-12-10"),
+        // 2027-05-20 - T2 - SGX-ST-SCHED-2026-12-10 - Vesak Day.
+        (2027, 5, 20, Closed, T2, "SGX-ST-SCHED-2026-12-10"),
+        // 2027-08-09 - T2 - SGX-ST-SCHED-2026-12-10 - National Day.
+        (2027, 8, 9, Closed, T2, "SGX-ST-SCHED-2026-12-10"),
+        // 2027-10-28 - T2 - SGX-ST-SCHED-2026-12-10 - Deepavali.
+        (2027, 10, 28, Closed, T2, "SGX-ST-SCHED-2026-12-10"),
+        // 2027-12-24 - T2 - SGX-ST-SCHED-2026-12-10 - Christmas Eve.
+        (2027, 12, 24, ReplacementBlocks(&HALF_DAY_BLOCKS), T2, "SGX-ST-SCHED-2026-12-10"),
+        // 2027-12-31 - T2 - SGX-ST-SCHED-2026-12-10 - New Year's Eve.
+        (2027, 12, 31, ReplacementBlocks(&HALF_DAY_BLOCKS), T2, "SGX-ST-SCHED-2026-12-10"),
     ],
 };

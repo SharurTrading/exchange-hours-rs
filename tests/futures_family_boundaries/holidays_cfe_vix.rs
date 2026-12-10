@@ -377,16 +377,61 @@ fn a_shortened_day_keeps_its_trade_date_and_the_evening_takes_the_next() {
 }
 
 #[test]
-fn the_thanksgiving_and_christmas_half_days_close_at_1215_central() {
-    for cell in [(2025, 11, 28), (2025, 12, 24), (2026, 12, 24)] {
+fn the_christmas_half_days_close_at_1215_central() {
+    for cell in [(2025, 12, 24), (2026, 12, 24)] {
         assert_early_close(cell, 12 * 60 + 15, "half day");
     }
 }
 
 #[test]
 fn both_thanksgiving_legs_belong_to_friday() {
+    assert_thanksgiving_trade_date(2018, 23, "CBOE-SU-2018-THANKSGIVING");
+    assert_thanksgiving_trade_date(2019, 29, "CBOE-SU-2019-THANKSGIVING");
+    assert_thanksgiving_trade_date(2020, 27, "CBOE-SU-2020-THANKSGIVING");
+    assert_thanksgiving_trade_date(2021, 26, "CBOE-SU-2021-THANKSGIVING");
+    assert_thanksgiving_trade_date(2022, 25, "CBOE-SU-2022-THANKSGIVING");
+    assert_thanksgiving_trade_date(2023, 24, "CBOE-SU-2023-THANKSGIVING");
+    assert_thanksgiving_trade_date(2024, 29, "CBOE-SU-2024-THANKSGIVING");
+    assert_thanksgiving_trade_date(2025, 28, "CBOE-SU-2025-THANKSGIVING");
     assert_thanksgiving_trade_date(2026, 27, "CBOE-SU-2026-THANKSGIVING");
     assert_thanksgiving_trade_date(2027, 26, "CBOE-HOURS-USFUT-2027");
+}
+
+#[test]
+fn memorial_day_eth_belongs_to_tuesday() {
+    let calendar = cfe();
+    for (year, monday) in [(2023, 29), (2024, 27), (2025, 26)] {
+        let sunday = (year, 5, monday - 1);
+        let holiday = (year, 5, monday);
+        let tuesday = (year, 5, monday + 1);
+        let trade_date = date_of(tuesday);
+        assert!(
+            calendar
+                .is_closed_trade_date(date_of(holiday), SessionKind::Both)
+                .unwrap()
+        );
+        for (open, close) in [
+            (ct(sunday, (17, 0, 0)), ct(holiday, (10, 30, 0))),
+            (ct(holiday, (17, 0, 0)), ct(tuesday, (8, 30, 0))),
+            (ct(tuesday, (8, 30, 0)), ct(tuesday, (15, 0, 0))),
+            (ct(tuesday, (15, 0, 0)), ct(tuesday, (16, 0, 0))),
+        ] {
+            assert_eq!(calendar.trade_date(open).unwrap(), Some(trade_date));
+            assert_eq!(calendar.session_bounds(open).unwrap(), Some((open, close)));
+        }
+        assert!(
+            calendar
+                .is_order_entry_only(ct(sunday, (16, 0, 6)))
+                .unwrap()
+        );
+        assert!(
+            calendar
+                .is_order_entry_only(ct(holiday, (16, 45, 6)))
+                .unwrap()
+        );
+        assert!(!calendar.is_open(ct(holiday, (10, 30, 0))).unwrap());
+        assert!(!calendar.is_open(ct(tuesday, (16, 0, 0))).unwrap());
+    }
 }
 
 fn assert_thanksgiving_trade_date(year: i16, friday_day: i8, source: &str) {
@@ -440,8 +485,8 @@ fn assert_thanksgiving_trade_date(year: i16, friday_day: i8, source: &str) {
     for close in [first_close, final_close] {
         assert!(!calendar.is_open(close).unwrap());
     }
-    for date in [wednesday, thursday] {
-        let queue_open = ct(date, (16, 45, 6));
+    for (date, offset) in [(wednesday, 6), (thursday, if year <= 2020 { 0 } else { 6 })] {
+        let queue_open = ct(date, (16, 45, offset));
         assert!(
             !calendar
                 .is_accepting_orders(queue_open - SignedDuration::from_nanos(1))
@@ -462,14 +507,7 @@ fn assert_thanksgiving_trade_date(year: i16, friday_day: i8, source: &str) {
 /// rather than on a count.
 #[test]
 fn every_2025_early_close_matches_the_notice_that_states_it() {
-    for cell in [
-        (2025, 1, 20),
-        (2025, 2, 17),
-        (2025, 5, 26),
-        (2025, 6, 19),
-        (2025, 9, 1),
-        (2025, 11, 27),
-    ] {
+    for cell in [(2025, 1, 20), (2025, 2, 17), (2025, 6, 19), (2025, 9, 1)] {
         assert_early_close(cell, 10 * 60 + 30, "2025 Monday/Thursday holiday");
     }
     // Independence Day 2025 fell on a Friday, so the half day is the Thursday
@@ -522,53 +560,43 @@ fn every_pre_2025_floating_holiday_stops_the_overnight_leg_at_1030_central() {
         (2018, 5, 28),
         (2018, 7, 4),
         (2018, 9, 3),
-        (2018, 11, 22),
         (2019, 1, 21),
         (2019, 2, 18),
         (2019, 5, 27),
         (2019, 7, 4),
         (2019, 9, 2),
-        (2019, 11, 28),
         (2020, 1, 20),
         (2020, 2, 17),
         (2020, 5, 25),
         (2020, 7, 3),
         (2020, 9, 7),
-        (2020, 11, 26),
         (2021, 1, 18),
         (2021, 2, 15),
         (2021, 5, 31),
         (2021, 7, 5),
         (2021, 9, 6),
-        (2021, 11, 25),
         (2022, 1, 17),
         (2022, 2, 21),
         (2022, 5, 30),
         (2022, 6, 20),
         (2022, 7, 4),
         (2022, 9, 5),
-        (2022, 11, 24),
         (2023, 1, 16),
         (2023, 2, 20),
-        (2023, 5, 29),
         (2023, 6, 19),
         (2023, 7, 4),
         (2023, 9, 4),
-        (2023, 11, 23),
         (2024, 1, 15),
         (2024, 2, 19),
-        (2024, 5, 27),
         (2024, 6, 19),
         (2024, 7, 4),
         (2024, 9, 2),
-        (2024, 11, 28),
     ] {
         assert_early_close(cell, 10 * 60 + 30, "pre-2025 Monday/Thursday holiday");
     }
 }
 
-/// The pre-2025 half days: the Thanksgiving Fridays, the December eves and the
-/// Independence Day eves the notices state at 12:15 CT. 2017-11-24 and
+/// The pre-2025 half days: the December eves and the Independence Day eves the notices state at 12:15 CT. 2017-11-24 and
 /// 2015-11-27 are absent from this list on purpose: their charts print the
 /// Friday leg beginning 5:00 p.m. CT on the holiday, so they ship
 /// `LateOpenAndEarlyClose` rows and are asserted in
@@ -577,19 +605,12 @@ fn every_pre_2025_floating_holiday_stops_the_overnight_leg_at_1030_central() {
 fn every_pre_2025_half_day_closes_at_1215_central() {
     for cell in [
         (2015, 12, 24),
-        (2018, 11, 23),
         (2018, 12, 24),
         (2019, 7, 3),
-        (2019, 11, 29),
         (2019, 12, 24),
-        (2020, 11, 27),
         (2020, 12, 24),
-        (2021, 11, 26),
-        (2022, 11, 25),
         (2023, 7, 3),
-        (2023, 11, 24),
         (2024, 7, 3),
-        (2024, 11, 29),
         (2024, 12, 24),
     ] {
         assert_early_close(cell, 12 * 60 + 15, "pre-2025 half day");
@@ -1690,9 +1711,9 @@ fn the_window_ships_only_sourced_holiday_kinds() {
             replacements,
             unsourced
         ),
-        (42, 66, 21, 3, 1, 13, 2, 9, 0),
+        (53, 55, 13, 3, 1, 13, 2, 20, 0),
         "closures, 10:30/12:15/08:30/08:15 CT early closes, 17:00 late opens, combined \
-         half-day rows, nine replacements and zero withheld dates (2017-07-03 is \
+         half-day rows, twenty replacements and zero withheld dates (2017-07-03 is \
          CFEIC17-022's own 12:15 row since 2026-10-10 UTC), across the three windows"
     );
 }

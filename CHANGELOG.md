@@ -22,6 +22,7 @@
   launch. It matches 21:00–03:55 New York time on evenings preceding a
   business day and belongs to the following trade date
   ([#396](https://github.com/SharurTrading/exchange-hours-rs/issues/396)).
+- Assign both CFE and VIX Thanksgiving trading intervals from 2018 through 2025 to the published Friday trade date and the 2023–2025 Memorial Day intervals to Tuesday.
 
 ## [2.0.0] - 2026-11-27
 

@@ -8,6 +8,11 @@
 
 - Add a README demo from Sharur showing market sessions and upcoming exchange holidays.
 
+### Fixed
+
+- Preserve Nasdaq extended matching until 17:00 ET on 15 historical abbreviated
+  trading dates where Nasdaq published the full close schedule.
+
 ## [2.0.0] - 2026-11-27
 
 ### Changed

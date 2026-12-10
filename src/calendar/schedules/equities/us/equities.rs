@@ -6,7 +6,7 @@ use crate::calendar::time_zones::America;
 
 use super::StaticHoursProfile;
 use crate::calendar::SessionRule;
-use crate::calendar::rule::MON_FRI;
+use crate::calendar::rule::{MON_FRI, SUN_PLUS_MON_THU};
 
 /// Reg NMS regular-hours rule set: 09:30–16:00 ET, Monday–Friday.
 ///
@@ -31,24 +31,27 @@ pub(crate) static US_EQUITY_EXTENDED: &[SessionRule] = &[
     },
 ];
 
-// Nasdaq, MEMX and MIAX Pearl publish the same 04:00–20:00 shape.
-// See docs/evidence/nasdaq.md, docs/evidence/memx_eq.md and
-// docs/evidence/miax_pearl_eq.md.
-pub(crate) static NASDAQ_PROFILE: StaticHoursProfile = equity_profile(US_EQUITY_EXTENDED);
-pub(crate) static MEMX_EQ_PROFILE: StaticHoursProfile = equity_profile(US_EQUITY_EXTENDED);
-pub(crate) static MIAX_PEARL_EQ_PROFILE: StaticHoursProfile = equity_profile(US_EQUITY_EXTENDED);
-
-// Nasdaq's pre-2013-03-18 grid: 07:00–20:00 ET, sourced to the floor by the
-// operator's own SEC filings and archived Trading Hours page.
-// See docs/evidence/nasdaq.md.
+// Evidence: docs/evidence/nasdaq.md
+static NASDAQ_EXTENDED: &[SessionRule] = &[
+    US_EQUITY_EXTENDED[0],
+    US_EQUITY_EXTENDED[1],
+    SessionRule {
+        days: SUN_PLUS_MON_THU,
+        open_ssm: 21 * 3600,
+        close_ssm: 3 * 3600 + 55 * 60,
+    },
+];
+pub(crate) static NASDAQ_PROFILE: StaticHoursProfile = equity_profile(NASDAQ_EXTENDED);
+pub(super) static NASDAQ_PROFILE_PRE_2026_12_06: StaticHoursProfile =
+    equity_profile(US_EQUITY_EXTENDED);
 pub(super) static NASDAQ_PROFILE_PRE_2013_03_18: StaticHoursProfile =
     equity_profile(EXTENDED_0700_2000);
 
-// Nasdaq BX, renamed Nasdaq Texas by the operator. This is not the unrelated
-// NYSE Texas venue, whose profile lives in `nyse.rs`. The stable public
-// identity here remains `nasdaq_bx`. The venue publishes 07:00–19:00 ET system
-// hours around the 09:30–16:00 core session.
-// See docs/evidence/nasdaq_bx.md.
+// Evidence: docs/evidence/memx_eq.md and docs/evidence/miax_pearl_eq.md
+pub(crate) static MEMX_EQ_PROFILE: StaticHoursProfile = equity_profile(US_EQUITY_EXTENDED);
+pub(crate) static MIAX_PEARL_EQ_PROFILE: StaticHoursProfile = equity_profile(US_EQUITY_EXTENDED);
+
+// Evidence: docs/evidence/nasdaq_bx.md
 static NASDAQ_BX_EXTENDED: &[SessionRule] = &[
     SessionRule {
         days: MON_FRI,

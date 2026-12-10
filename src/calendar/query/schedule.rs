@@ -630,15 +630,15 @@ impl<'a, G: SourceGate> QueryContext<'a, G> {
         let hit = |open: Timestamp, close: Timestamp| {
             (open <= instant && instant < close).then_some((open, close))
         };
-        if let Some(found) = find_occurrence(self, day, set, false, hit)? {
+        if let Some(found) = find_occurrence(self, day, set, false, Some(instant), hit)? {
             return Ok(Some(found));
         }
         // A day that cannot host a wrapping occurrence cannot refuse a
         // lookback query at a coverage edge (#257). A known occurrence may
         // still extend from before the support floor into an in-range query.
         if let Ok(yesterday) = day.yesterday()
-            && self.wrapped_occurrence_possible(yesterday, set)
-            && let Some(found) = find_occurrence(self, yesterday, set, true, hit)?
+            && self.wrapped_occurrence_possible_for(yesterday, set, Some(instant))
+            && let Some(found) = find_occurrence(self, yesterday, set, true, Some(instant), hit)?
         {
             return Ok(Some(found));
         }
@@ -652,7 +652,7 @@ impl<'a, G: SourceGate> QueryContext<'a, G> {
             if mk_local_open(self.tz, next, 0).is_none_or(|midnight| midnight > instant) {
                 break;
             }
-            if let Some(found) = find_occurrence(self, next, set, false, hit)? {
+            if let Some(found) = find_occurrence(self, next, set, false, Some(instant), hit)? {
                 return Ok(Some(found));
             }
             opening_day = next;
@@ -684,6 +684,15 @@ impl<'a, G: SourceGate> QueryContext<'a, G> {
     /// (LAW-INVARIANT). The profile selection reads the same static timeline
     /// every query and every coverage walk reads.
     pub(super) fn wrapped_occurrence_possible(self, day: Date, set: RuleSet) -> bool {
+        self.wrapped_occurrence_possible_for(day, set, None)
+    }
+
+    fn wrapped_occurrence_possible_for(
+        self,
+        day: Date,
+        set: RuleSet,
+        containing: Option<Timestamp>,
+    ) -> bool {
         let block_reach_last = day
             .checked_add(jiff::SignedDuration::from_hours(
                 24 * (i64::from(-ExceptionBlock::MIN_DAY_OFFSET)),
@@ -695,7 +704,14 @@ impl<'a, G: SourceGate> QueryContext<'a, G> {
         }
         let weekday = usize::from(day.weekday().to_monday_zero_offset().cast_unsigned());
         let selected = self.profile_for_open_day(day);
-        rules(selected, set).any(|rule| rule.days[weekday] && rule.wraps_to_next_day())
+        rules(selected, set).any(|rule| {
+            rule.days[weekday]
+                && rule.wraps_to_next_day()
+                && containing.is_none_or(|instant| {
+                    raw_rule_bounds(self.tz(), day, rule)
+                        .is_some_and(|(open, close)| open <= instant && instant < close)
+                })
+        })
     }
 
     /// Whether the effective arrangement can delay a wrapping occurrence's
@@ -760,6 +776,7 @@ pub(super) fn find_occurrence<G: SourceGate, T>(
     open_day: Date,
     set: RuleSet,
     wrapped_only: bool,
+    containing: Option<Timestamp>,
     mut probe: impl FnMut(Timestamp, Timestamp) -> Option<T>,
 ) -> Result<Option<T>, G::Error> {
     // The date-level gate sits ahead of the profile selection, not inside it:
@@ -795,7 +812,12 @@ pub(super) fn find_occurrence<G: SourceGate, T>(
     for rule in rules(selected, set)
         .filter(|rule| rule.days[weekday] && (!wrapped_only || rule.wraps_to_next_day()))
     {
-        if let Some(bounds) = resolve_rule_bounds(context, open_day, set, rule)? {
+        // Normal rules only shrink under scalar overlays. Check their raw
+        // bounds before any trade-date lookup can refuse an unrelated date.
+        if let Some(raw_bounds) = raw_rule_bounds(context.tz(), open_day, rule)
+            && containing.is_none_or(|instant| raw_bounds.0 <= instant && instant < raw_bounds.1)
+            && let Some(bounds) = apply_rule_layers(context, open_day, set, rule, raw_bounds)?
+        {
             // A block this occurrence meets takes its place: the plan's "a
             // replaced trade date serves only its own blocks" applies to a
             // neighbouring trade date's occurrence too, so the normal scan
@@ -898,24 +920,34 @@ pub(super) fn resolve_rule_bounds<G: SourceGate>(
     set: RuleSet,
     rule: &SessionRule,
 ) -> Result<Option<crate::calendar::exchange_calendar::SessionWindow>, G::Error> {
+    let Some(bounds) = raw_rule_bounds(context.tz(), open_day, rule) else {
+        return Ok(None);
+    };
+    apply_rule_layers(context, open_day, set, rule, bounds)
+}
+
+fn raw_rule_bounds(
+    tz: &TimeZone,
+    open_day: Date,
+    rule: &SessionRule,
+) -> Option<crate::calendar::exchange_calendar::SessionWindow> {
     let close_day = if rule.wraps_to_next_day() {
-        open_day.tomorrow().ok()
+        open_day.tomorrow().ok()?
     } else {
-        Some(open_day)
+        open_day
     };
-    let Some(close_day) = close_day else {
-        return Ok(None);
-    };
-    let tz = context.tz();
-    let (Some(raw_open), Some(raw_close)) = (
-        mk_local_open(tz, open_day, rule.open_ssm),
-        mk_local_close(tz, close_day, rule.close_ssm),
-    ) else {
-        return Ok(None);
-    };
-    if raw_open >= raw_close {
-        return Ok(None);
-    }
+    let open = mk_local_open(tz, open_day, rule.open_ssm)?;
+    let close = mk_local_close(tz, close_day, rule.close_ssm)?;
+    (open < close).then_some((open, close))
+}
+
+fn apply_rule_layers<G: SourceGate>(
+    context: &QueryContext<'_, G>,
+    open_day: Date,
+    set: RuleSet,
+    rule: &SessionRule,
+    (raw_open, raw_close): crate::calendar::exchange_calendar::SessionWindow,
+) -> Result<Option<crate::calendar::exchange_calendar::SessionWindow>, G::Error> {
     if !context.has_overlay() {
         return Ok(Some((raw_open, raw_close)));
     }

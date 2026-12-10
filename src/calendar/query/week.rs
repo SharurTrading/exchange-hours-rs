@@ -70,6 +70,7 @@ pub(in crate::calendar) fn normal_week_open_seconds_containing<G: SourceGate>(
             open_day,
             RuleSet::Sessions(SessionKind::Both),
             false,
+            None,
             |resolved_open, resolved_close| {
                 let local_open = tz.to_datetime(resolved_open);
                 let local_close = tz.to_datetime(resolved_close);

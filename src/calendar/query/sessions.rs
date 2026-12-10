@@ -24,6 +24,7 @@ fn merge_occurrences_on_day<G: SourceGate>(
         day,
         RuleSet::Sessions(kind),
         false,
+        None,
         |open, close| {
             if open <= bounds.1 && close >= bounds.0 {
                 bounds.0 = bounds.0.min(open);
@@ -173,6 +174,7 @@ fn next_occurrence_after_on_day<G: SourceGate>(
         day,
         RuleSet::Sessions(kind),
         wrapped_only,
+        None,
         |open, close| {
             if open > instant {
                 match coalesce_same_kind(context, (open, close), kind) {
@@ -292,6 +294,7 @@ fn previous_occurrence_before_on_day<G: SourceGate>(
         day,
         RuleSet::Sessions(kind),
         false,
+        None,
         |open, close| {
             if close <= instant {
                 match coalesce_same_kind(context, (open, close), kind) {

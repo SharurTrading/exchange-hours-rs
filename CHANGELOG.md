@@ -8,6 +8,12 @@
 
 - Add a README demo from Sharur showing market sessions and upcoming exchange holidays.
 
+### Fixed
+
+- Add the 19:25–19:40 São Paulo time B3 cash-market session on nine
+  November and December 2026 stock-option exercise dates
+  ([#419](https://github.com/SharurTrading/exchange-hours-rs/issues/419)).
+
 ## [2.0.0] - 2026-11-27
 
 ### Changed

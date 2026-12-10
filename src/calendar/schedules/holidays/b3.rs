@@ -36,9 +36,17 @@
 //! [`docs/evidence/b3.md`](../../../../../docs/evidence/b3.md).
 
 use super::EvidenceTier::T1;
-use super::HolidayKind::Closed;
+use super::HolidayKind::{Closed, ReplacementBlocks};
 use super::fences::late_open;
 use super::{HolidayTable, holidays};
+use crate::calendar::exceptions::ExceptionBlock;
+
+static OPTION_EXERCISE_2026: [ExceptionBlock; 4] = [
+    ExceptionBlock::order_entry(0, 9 * 3_600 + 45 * 60, 10 * 3_600),
+    ExceptionBlock::regular(0, 10 * 3_600, 17 * 3_600 + 55 * 60),
+    ExceptionBlock::extended(0, 17 * 3_600 + 55 * 60, 18 * 3_600),
+    ExceptionBlock::extended(0, 19 * 3_600 + 25 * 60, 19 * 3_600 + 40 * 60),
+];
 
 /// B3's built-in holiday rows and the windows they were audited over.
 ///
@@ -616,14 +624,32 @@ pub(crate) static TABLE: &HolidayTable = holidays! {
         (2026, 10, 12, Closed, T1, "B3-NEWS-CAL-2026"),
         // 2026-11-02 - T1 - B3-NEWS-CAL-2026 - Finados.
         (2026, 11, 2, Closed, T1, "B3-NEWS-CAL-2026"),
+        // 2026-11-06 - T1 - B3-OC-055-2026-VNC - cash after-market.
+        (2026, 11, 6, ReplacementBlocks(&OPTION_EXERCISE_2026), T1, "B3-OC-055-2026-VNC"),
+        // 2026-11-13 - T1 - B3-OC-055-2026-VNC - cash after-market.
+        (2026, 11, 13, ReplacementBlocks(&OPTION_EXERCISE_2026), T1, "B3-OC-055-2026-VNC"),
+        // 2026-11-19 - T1 - B3-OC-055-2026-VNC - cash after-market.
+        (2026, 11, 19, ReplacementBlocks(&OPTION_EXERCISE_2026), T1, "B3-OC-055-2026-VNC"),
         // 2026-11-20 - T1 - B3-NEWS-CAL-2026 - Dia Nacional de Zumbi e
         // Consciência Negra.
         (2026, 11, 20, Closed, T1, "B3-NEWS-CAL-2026"),
+        // 2026-11-27 - T1 - B3-OC-055-2026-VNC - cash after-market.
+        (2026, 11, 27, ReplacementBlocks(&OPTION_EXERCISE_2026), T1, "B3-OC-055-2026-VNC"),
+        // 2026-12-04 - T1 - B3-OC-055-2026-VNC - cash after-market.
+        (2026, 12, 4, ReplacementBlocks(&OPTION_EXERCISE_2026), T1, "B3-OC-055-2026-VNC"),
+        // 2026-12-11 - T1 - B3-OC-055-2026-VNC - cash after-market.
+        (2026, 12, 11, ReplacementBlocks(&OPTION_EXERCISE_2026), T1, "B3-OC-055-2026-VNC"),
+        // 2026-12-18 - T1 - B3-OC-055-2026-VNC - cash after-market.
+        (2026, 12, 18, ReplacementBlocks(&OPTION_EXERCISE_2026), T1, "B3-OC-055-2026-VNC"),
+        // 2026-12-23 - T1 - B3-OC-055-2026-VNC - cash after-market.
+        (2026, 12, 23, ReplacementBlocks(&OPTION_EXERCISE_2026), T1, "B3-OC-055-2026-VNC"),
         // 2026-12-24 - T1 - B3-NEWS-CAL-2026 - Véspera de Natal: the article
         // states `Não haverá sessão de negociação`.
         (2026, 12, 24, Closed, T1, "B3-NEWS-CAL-2026"),
         // 2026-12-25 - T1 - B3-NEWS-CAL-2026 - Natal.
         (2026, 12, 25, Closed, T1, "B3-NEWS-CAL-2026"),
+        // 2026-12-30 - T1 - B3-OC-055-2026-VNC - cash after-market.
+        (2026, 12, 30, ReplacementBlocks(&OPTION_EXERCISE_2026), T1, "B3-OC-055-2026-VNC"),
         // 2026-12-31 - T1 - B3-NEWS-CAL-2026 - Véspera de Ano Novo: the
         // article states no trading session on B3.
         (2026, 12, 31, Closed, T1, "B3-NEWS-CAL-2026"),

@@ -72,7 +72,7 @@ disallowed_macros = "deny"
 [dependencies]
 # Compile the built-in zones into the binary without host lookup or wall time.
 jiff = { version = "=1.0.3", default-features = false, features = ["static", "tz-fat", "perf-inline"] }
-serde = { version = "1.0.229", features = ["derive"] }
+serde = { version = "1.0.230", features = ["derive"] }
 
 [build-dependencies]
 # jiff-static obtains its embedded IANA data from this package. Pin it even
@@ -86,7 +86,7 @@ criterion = { version = "0.8.2", default-features = false, features = ["cargo_be
 # the research store's bytes. Never linked into the library, so
 # LAW-DETERMINISM is untouched.
 sha2 = "0.11.0"
-serde_json = "1.0.151"
+serde_json = "1.0.157"
 serde_test = "1.0.177"
 
 [[bench]]

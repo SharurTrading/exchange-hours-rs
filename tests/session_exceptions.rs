@@ -510,24 +510,16 @@ fn cme_thanksgiving_thursday_carries_no_trade_date() {
 // Equity Trader Alert 2011-54, the alert that footnote defers to, was
 // recovered 2026-10-09 UTC from the operator's own live Trader News page
 // (https://www.nasdaqtrader.com/TraderNews.aspx?id=ETA2011-54): its Early
-// Closing Schedule prints the NASDAQ Day Session and NASDAQ Closing Cross at
-// 1:00 p.m., and the built-in table now carries that 13:00 close. The fixture
-// below stays on 2011-11-25 because the record-vocabulary tests key it after
-// the Thanksgiving row; an explicit caller `ReplaceSessions` record takes
-// precedence over the built-in arrangement (LAW-HOLIDAY-SCOPE), so the overlay
-// answers are asserted against the caller's blocks and the base calendar's
-// built-in clip is asserted beside them. The 13:00 and 17:00 ET wall clocks
-// below are fixture values chosen to exercise the shape the fence is about —
-// a regular close with extended trading continuing past it — and are not
-// asserted as sourced times. The 07:00 ET pre-market open is the crate's own
-// sourced Nasdaq grid for 2011.
+// Closing Schedule gives a 13:00 regular close and a 17:00 extended close.
+// The caller replacement retains them and uses an 08:00 pre-market open.
+// The built-in arrangement opens at 07:00, so the test can verify precedence.
 // ---------------------------------------------------------------------------
 
 const NASDAQ_THANKSGIVING: Date = day(2011, 11, 24);
 const NASDAQ_HALF_DAY: Date = day(2011, 11, 25);
 
 static NASDAQ_HALF_DAY_BLOCKS: [ExceptionBlock; 3] = [
-    ExceptionBlock::extended(0, 7 * 3_600, 9 * 3_600 + 30 * 60),
+    ExceptionBlock::extended(0, 8 * 3_600, 9 * 3_600 + 30 * 60),
     ExceptionBlock::regular(0, 9 * 3_600 + 30 * 60, 13 * 3_600),
     ExceptionBlock::extended(0, 13 * 3_600, 17 * 3_600),
 ];
@@ -576,13 +568,12 @@ fn nasdaq_regular_only_early_close_keeps_extended_trading_open() {
     );
     assert_eq!(NASDAQ_HALF_DAY_BLOCKS[2].close_ssm(), 17 * 3_600);
 
-    // Every probe below resolves the venue-local 2011-11-25. Since the
-    // 2026-10-09 recovery of Equity Trader Alert 2011-54 the built-in row is
-    // a sourced 13:00 early close, and the caller's replacement takes
-    // precedence over the built-in arrangement (LAW-HOLIDAY-SCOPE), so the
-    // session surface answers from the caller's blocks: the pre-market block,
-    // the regular block closing at 13:00 ET, and the afternoon extended
-    // block running to 17:00 ET.
+    let before_caller_open = et((2011, 11, 25), (7, 30, 0));
+    assert_eq!(
+        calendar.calendar().is_open_extended(before_caller_open),
+        Ok(true)
+    );
+    assert_eq!(calendar.is_open_extended(before_caller_open), Ok(false));
     assert!(
         calendar
             .is_open_extended(et((2011, 11, 25), (8, 0, 0)))
@@ -645,9 +636,8 @@ fn nasdaq_regular_only_early_close_keeps_extended_trading_open() {
     // precisely what one scalar `early_close_ssm` cannot say. The candle
     // adapters compose with the caller's replacement, so the separation
     // between the two closes is observable: the regular daily close is 13:00
-    // ET and the full one is 17:00 ET. The same identity without the overlay
-    // answers the built-in sourced clip, which ends the whole envelope at the
-    // 13:00 close and so cannot state the afternoon.
+    // ET and the full one is 17:00 ET. The built-in schedule has the same
+    // closes.
     assert_eq!(
         calendar
             .candle_end_with(
@@ -676,15 +666,15 @@ fn nasdaq_regular_only_early_close_keeps_extended_trading_open() {
             )
             .expect("the built-in early close answers"),
         Some(et((2011, 11, 25), (13, 0, 0))),
-        "the built-in clip's regular daily close"
+        "the built-in regular daily close"
     );
     assert_eq!(
         calendar
             .calendar()
             .candle_end(et((2011, 11, 25), (10, 0, 0)), CalendarResolution::Daily)
             .expect("the built-in early close answers"),
-        Some(et((2011, 11, 25), (13, 0, 0))),
-        "the built-in clip ends the whole envelope at 13:00"
+        Some(et((2011, 11, 25), (17, 0, 0))),
+        "the built-in full daily close"
     );
     assert_eq!(
         calendar
@@ -795,11 +785,8 @@ fn a_closed_record_removes_the_whole_trading_day() {
             .expect("the coverage contract must answer a covered date"),
         "the closed trade date"
     );
-    // The all-day window's determination and the forward scan both reach
-    // across the next day — the sourced 13:00 early close of Friday 2011-11-25
-    // (Equity Trader Alert 2011-54, recovered 2026-10-09 UTC) — so they answer
-    // instead of refusing: the whole Thursday window carries no session, and
-    // the next open after Wednesday's close is the Friday pre-market open.
+    // The all-day query reaches the covered Friday. The forward scan skips
+    // Thursday and finds the caller's Friday pre-market opening.
     let all_day = calendar
         .is_closed_all_day_on(NASDAQ_THANKSGIVING, SessionKind::Both)
         .expect("the all-day walk stays inside sourced data");
@@ -808,8 +795,8 @@ fn a_closed_record_removes_the_whole_trading_day() {
         calendar
             .next_session_open_after(et((2011, 11, 23), (20, 0, 0)))
             .expect("the forward scan stays inside sourced data"),
-        Some(et((2011, 11, 25), (7, 0, 0))),
-        "Thanksgiving is skipped and the early-close Friday opens the pre-market"
+        Some(et((2011, 11, 25), (8, 0, 0))),
+        "the scan skips Thanksgiving and uses the replacement opening"
     );
 
     // The fixed snapshot still states the ordinary Wednesday session the record

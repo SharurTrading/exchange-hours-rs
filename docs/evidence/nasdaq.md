@@ -14,6 +14,9 @@ Nasdaq Stock Market matching is sourced to the 2010-01-01 floor. The cited revis
 ## Revision rows
 
 - 2013-03-18 — T1 — Nasdaq Equity Trader Alert 2013-21 — pre-market open moves from 07:00 to 04:00 ET; the operator's own SR-NASDAQ-2013-033 filing (34-69151) marks Rule 4120(b)(4)(B)'s in-force "[7:00] 4:00 a.m." text and states "NASDAQ will implement this proposal on March 18, 2013", so the effective day is stated twice at T1.
+
+## Dated selectors
+
 - 2026-12-06 — T1 — NQ-NIGHT-ETA2026-72 — the first Night Session opens at 21:00 New York time (2026-12-07 02:00 UTC). The policy is keyed to that exact instant.
 
 ## December 2026 Night Session

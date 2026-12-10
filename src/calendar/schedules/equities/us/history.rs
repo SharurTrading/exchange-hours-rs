@@ -27,6 +27,7 @@ static NASDAQ_REVISIONS: &[Revision] = revisions![
 ];
 
 // 2026-12-06 — T1 — NQ-NIGHT-ETA2026-72 — 21:00 EST launch (02:00 UTC on 12-07).
+// Dated boundary 2026-12-06: docs/evidence/nasdaq.md
 const NASDAQ_NIGHT_LAUNCH_UNIX_SECONDS: i64 = 1_796_608_800;
 
 pub(crate) fn nasdaq_profile_at(as_of: SelectionInstant<'_>) -> &'static StaticHoursProfile {

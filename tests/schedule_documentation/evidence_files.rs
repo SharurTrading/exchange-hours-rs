@@ -3335,7 +3335,13 @@ fn the_dated_boundary_fence_reads_every_shipped_instant_constant() {
         .iter()
         .map(|b| b.day.as_str())
         .collect::<Vec<_>>();
-    for day in ["2021-06-28", "2011-02-28", "2019-09-13", "2019-09-14"] {
+    for day in [
+        "2021-06-28",
+        "2011-02-28",
+        "2019-09-13",
+        "2019-09-14",
+        "2026-12-06",
+    ] {
         assert!(
             days.contains(&day),
             "the instant-constant boundary {day} must be declared beside its constant"
@@ -3343,7 +3349,7 @@ fn the_dated_boundary_fence_reads_every_shipped_instant_constant() {
     }
     assert_eq!(
         boundaries.len(),
-        4,
+        5,
         "the fence reads every declared dated boundary the crate ships; found {}. \
          A drop means a declaration was removed, not that a boundary was",
         boundaries.len()

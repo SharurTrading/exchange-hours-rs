@@ -16,7 +16,7 @@ use crate::calendar::rule::{SessionKind, SessionRule};
 use crate::calendar::schedules::HoursProfile;
 use crate::calendar::schedules::holidays::{Holiday, HolidayKind, HolidayTable};
 use crate::calendar::time_zones::ZoneSelection;
-use crate::calendar::{CalendarResolution, CalendarSource};
+use crate::calendar::{CalendarResolution, CalendarSource, Exchange};
 
 use super::gate::{FixedSnapshot, Identified, SourceGate};
 use super::{candles, identity, replacement};
@@ -630,15 +630,25 @@ impl<'a, G: SourceGate> QueryContext<'a, G> {
         let hit = |open: Timestamp, close: Timestamp| {
             (open <= instant && instant < close).then_some((open, close))
         };
-        if let Some(found) = find_occurrence(self, day, set, false, Some(instant), hit)? {
+        // Nasdaq's current withheld dates are abbreviated trade dates. They
+        // can change their own overnight leg, which follows the next trade
+        // date and has a fixed opening time, but cannot extend the reach of a
+        // neighboring day's recurring rule. Other venues can withhold an
+        // entire reopen whose placement needs the conservative scan.
+        let containing = matches!(
+            self.identity(),
+            Some(CalendarSource::Exchange(Exchange::Nasdaq))
+        )
+        .then_some(instant);
+        if let Some(found) = find_occurrence(self, day, set, false, containing, hit)? {
             return Ok(Some(found));
         }
         // A day that cannot host a wrapping occurrence cannot refuse a
         // lookback query at a coverage edge (#257). A known occurrence may
         // still extend from before the support floor into an in-range query.
         if let Ok(yesterday) = day.yesterday()
-            && self.wrapped_occurrence_possible_for(yesterday, set, Some(instant))
-            && let Some(found) = find_occurrence(self, yesterday, set, true, Some(instant), hit)?
+            && self.wrapped_occurrence_possible_for(yesterday, set, containing)
+            && let Some(found) = find_occurrence(self, yesterday, set, true, containing, hit)?
         {
             return Ok(Some(found));
         }
@@ -652,7 +662,7 @@ impl<'a, G: SourceGate> QueryContext<'a, G> {
             if mk_local_open(self.tz, next, 0).is_none_or(|midnight| midnight > instant) {
                 break;
             }
-            if let Some(found) = find_occurrence(self, next, set, false, Some(instant), hit)? {
+            if let Some(found) = find_occurrence(self, next, set, false, containing, hit)? {
                 return Ok(Some(found));
             }
             opening_day = next;
@@ -701,6 +711,15 @@ impl<'a, G: SourceGate> QueryContext<'a, G> {
             .is_none_or(|last| self.replacement_blocks_may_reach(day, last));
         if block_reach_last {
             return true;
+        }
+        // A Nasdaq closure suppresses the previous evening's matching leg,
+        // even if that evening's own trade date has an incomplete schedule.
+        if containing.is_some()
+            && day
+                .tomorrow()
+                .is_ok_and(|next| self.is_builtin_closed(next))
+        {
+            return false;
         }
         let weekday = usize::from(day.weekday().to_monday_zero_offset().cast_unsigned());
         let selected = self.profile_for_open_day(day);

@@ -279,6 +279,7 @@ fn nasdaq_night_session_obeys_the_next_trade_dates_holiday_status() {
             .is_open_extended(et((2027, 1, 18), (21, 0, 0)))
             .unwrap()
     );
+    assert_eq!(calendar.is_open(et((2026, 12, 25), (3, 0, 0))), Ok(false));
     // A 13:00 core close alone cannot establish a complete Christmas Eve schedule.
     assert_refused_variant(
         &calendar.is_open(et((2026, 12, 23), (21, 0, 0))),

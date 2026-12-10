@@ -405,7 +405,6 @@ fn conditional_future_revisions_remain_unencoded_pending_confirmation() {
         .expect("pending confirmations must end before the next guide section");
 
     for revision in [
-        "**Nasdaq — 2026-12-06:**",
         "**Cboe EDGX — 2026-12-06:**",
         "**FINRA TRFs — 2026-12-06:**",
         "**NYSE Arca — target 2026-12-06:**",

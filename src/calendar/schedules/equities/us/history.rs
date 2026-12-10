@@ -9,25 +9,31 @@ use super::equities::{
     MEMX_EQ_PROFILE, MEMX_EQ_PROFILE_2020_10_05, MEMX_EQ_PROFILE_PRE_2025_05_19,
     MIAX_PEARL_EQ_PROFILE, MIAX_PEARL_EQ_PROFILE_PRE_2025_02_20, NASDAQ_BX_PROFILE,
     NASDAQ_BX_PROFILE_PRE_2011_04_18, NASDAQ_PROFILE, NASDAQ_PROFILE_PRE_2013_03_18,
-    NASDAQ_PSX_PROFILE, NASDAQ_PSX_PROFILE_AT_LAUNCH,
+    NASDAQ_PROFILE_PRE_2026_12_06, NASDAQ_PSX_PROFILE, NASDAQ_PSX_PROFILE_AT_LAUNCH,
 };
 use crate::calendar::schedules::CLOSED_NEW_YORK;
 use crate::calendar::schedules::timeline::{Revision, local_date, revisions, select_revision};
 
-// 2013-03-18 — T1 — Nasdaq Equity Trader Alert 2013-21 and SEC SR-NASDAQ-2013-033
-//   (34-69151) — the pre-market open moves from 07:00 to 04:00 ET; the filing
-//   marks Rule 4120(b)(4)(B)'s in-force "[7:00] 4:00 a.m." text and states
-//   "NASDAQ will implement this proposal on March 18, 2013".
 // Evidence: docs/evidence/nasdaq.md
-static NASDAQ_REVISIONS: &[Revision] = revisions![(
-    2013,
-    3,
-    18,
-    &NASDAQ_PROFILE,
-    "Nasdaq Equity Trader Alert 2013-21"
-),];
+static NASDAQ_REVISIONS: &[Revision] = revisions![
+    // 2013-03-18 — T1 — Nasdaq Equity Trader Alert 2013-21 — 04:00 ET pre-market.
+    (
+        2013,
+        3,
+        18,
+        &NASDAQ_PROFILE_PRE_2026_12_06,
+        "Nasdaq Equity Trader Alert 2013-21"
+    ),
+];
+
+// 2026-12-06 — T1 — NQ-NIGHT-ETA2026-72 — 21:00 EST launch (02:00 UTC on 12-07).
+// Dated boundary 2026-12-06: docs/evidence/nasdaq.md
+const NASDAQ_NIGHT_LAUNCH_UNIX_SECONDS: i64 = 1_796_608_800;
 
 pub(crate) fn nasdaq_profile_at(as_of: SelectionInstant<'_>) -> &'static StaticHoursProfile {
+    if as_of.instant.as_second() >= NASDAQ_NIGHT_LAUNCH_UNIX_SECONDS {
+        return &NASDAQ_PROFILE;
+    }
     select_revision(
         local_date(as_of, America::New_York),
         &NASDAQ_PROFILE_PRE_2013_03_18,

@@ -18,6 +18,10 @@
 - Preserve the TSX Christmas Eve 2026 Last Sale Trading session through 13:30 Toronto time.
 - Resolve the December 2026 Euronext half-days for four cash markets and CAC 40 and AEX index futures.
 - Include the published 07:30–08:00 order-entry call for Euronext CAC 40 and AEX index futures from the October 19, 2026 timetable.
+- Model the Nasdaq Stock Market Night Session from its December 6, 2026
+  launch. It matches 21:00–03:55 New York time on evenings preceding a
+  business day and belongs to the following trade date
+  ([#396](https://github.com/SharurTrading/exchange-hours-rs/issues/396)).
 
 ## [2.0.0] - 2026-11-27
 

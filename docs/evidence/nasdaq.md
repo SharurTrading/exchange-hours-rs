@@ -9,11 +9,48 @@
 
 ## Ledger basis (moved from docs/schedules/verification.md on 2026-09-12 UTC)
 
-Nasdaq Stock Market normal week, sourced to the 2010-01-01 floor; date-aware lookups retain the sourced 2013 07:00→04:00 early-open change, and the 07:00 grid below it is the operator's own floor-era statement record (see the Normal week section). The announced Night Session is monitored but unencoded pending Equity Data Plan readiness and a later Nasdaq filing, so current and future snapshots remain 04:00–20:00. **Systems in scope (2026-09-02):** the Nasdaq equities matching system (System Hours 04:00–20:00) is the envelope; The Nasdaq Options Market is `nasdaq_nom` and the FINRA/Nasdaq TRF is `finra_trf_carteret`. ACT, Weblink ACT 2.0, ACES (08:00–18:30, interior), the Nasdaq Testing Facility and index dissemination are excluded classes; Nasdaq Fixed Income and Nasdaq Futures belong to neither this SRO nor cash equity. No discrepancy.
+Nasdaq Stock Market matching is sourced to the 2010-01-01 floor. The cited revisions cover the 2013 pre-market extension and the 2026 Night Session launch. The scope is cash equities. ACT and ACES reporting or administrative functions, testing, and index dissemination are excluded. The Nasdaq Options Market and FINRA/Nasdaq TRF have separate identities.
 
 ## Revision rows
 
 - 2013-03-18 — T1 — Nasdaq Equity Trader Alert 2013-21 — pre-market open moves from 07:00 to 04:00 ET; the operator's own SR-NASDAQ-2013-033 filing (34-69151) marks Rule 4120(b)(4)(B)'s in-force "[7:00] 4:00 a.m." text and states "NASDAQ will implement this proposal on March 18, 2013", so the effective day is stated twice at T1.
+
+## Dated selectors
+
+- 2026-12-06 — T1 — NQ-NIGHT-ETA2026-72 — the first Night Session opens at 21:00 New York time (2026-12-07 02:00 UTC). The policy is keyed to that exact instant.
+
+## December 2026 Night Session
+
+Nasdaq's readiness filing SR-NASDAQ-2026-108 (SEC release 34-107074)
+states the readiness requirement and the December 6 operative date. It
+conditions implementation on the December 5 final readiness decision.
+Nasdaq’s December 4 production reminder (ETA2026-77) gives
+the Sunday 21:00 launch, and its 23/5 hub confirms the expansion took effect
+on December 6. Together they discharge the condition on the earlier
+SR-NASDAQ-2025-109 approval and the planned date tracked in
+[#396](https://github.com/SharurTrading/exchange-hours-rs/issues/396).
+
+Nasdaq Equity 1 §1(a)(19) describes a nominal 21:00–04:00 Night Session on
+evenings that precede a business day. Equity Trader Alert 2026-72 specifies
+the production matching close and cancellation of remaining orders at 03:55,
+with re-entry in a subsequent session. The retained member FAQ
+(`NQ-NIGHT-GTH-FAQS`) gives the 04:00 pre-market boundary. The live
+[December issuer FAQ](https://www.nasdaq.com/docs/nasdaq-global-trading-hours-faqs-for-issuers)
+(pp. 1–3 and 6) corroborates the five-minute transition. The 20:35
+connectivity event in ETA2026-72 carries no order-entry
+phase. The regular phase remains 09:30–16:00 and post-market ends at 20:00.
+The 20:00–21:00 gap between consecutive weekday sessions is maintenance.
+All times are local to New York.
+
+The Sunday-through-Thursday Night Session wraps to the following trade date,
+consistent with the CTA/CQ and UTP trade-date definitions. Full weekday
+closures therefore suppress the evening opening on the preceding civil day.
+Trading can reopen at 21:00 on a Monday-through-Thursday holiday if the next
+day is a business day. The abbreviated dates still withheld in #418 carry
+their refusal through the overnight opening assigned to that trade date.
+
+The primary rollout captures are retained under
+`normal-weeks/nasdaq-night-session-2026-12-10/` in the research store.
 
 ## Normal week
 
@@ -111,7 +148,7 @@ statement).
 
 **Abbreviated trading and phase evidence.** The legacy scalar rows carry the 13:00 ET close printed on historical sheets. Nasdaq's standing calendar directs readers to its dated alerts for complete operating times. Equity Trader Alert 2026-69 separates the Nasdaq day session from the Nasdaq extended session on 2026-11-27, with 13:00 and 17:00 ET closes respectively. The 04:00 ET pre-market and 09:30 ET regular open use the unchanged normal-week grid. The Nasdaq Texas, PSX, options and reporting-service rows have separate scopes.
 
-For 2026-12-24 and 2027-11-26, the calendars specify the 13:00 ET regular close and the complete extended session remains unpublished. These two dates use `Unsourced` until exact-date phase terms can be confirmed in [#418](https://github.com/SharurTrading/exchange-hours-rs/issues/418). That issue also tracks verification of older scalar rows against date-specific alerts. The monitored Night Session is governed by [#396](https://github.com/SharurTrading/exchange-hours-rs/issues/396).
+For 2026-12-24 and 2027-11-26, the calendars specify the 13:00 ET regular close and the complete extended session remains unpublished. These two dates use `Unsourced` until exact-date phase terms can be confirmed in [#418](https://github.com/SharurTrading/exchange-hours-rs/issues/418). That issue also tracks verification of older scalar rows against date-specific alerts. The overnight portion follows the same trade-date coverage verdict.
 
 **The four former withholdings closed 2026-10-09 UTC on the operator's own Equity Trader Alerts.** LAW-NO-FABRICATED-DATES kept each date out of the table until an operator artifact stated it, and the retrievals that day supplied one per date:
 
@@ -461,7 +498,12 @@ The PDF uses filled orange circles for exchange holidays and an outlined orange 
 | `NQ-NW-2013-13998` | no rows keyed (the conforming filing to "the 4 a.m. Filing"; rule 4120(c)(7)(B) "7 a.m." to "4:00 a.m."; Normal-week bounded-search record) | <https://www.federalregister.gov/documents/full_text/text/2013/06/13/2013-13998.txt> | retrieved 2026-09-30 | T1 | `db82e74989cc1950a094ef217b751b3f1cd0a0d4b5735cbeabfa612f20f06e90` |
 | `NASDAQ-SYS-2010-A` | no rows keyed (the 2010 systems-hours inventory; Normal-week bounded-search record) | <https://web.archive.org/web/20100101193510id_/http://nasdaqtrader.com/content/TechnicalSupport/nasdaq_sys_hours.pdf> | Wayback `id_` replay of capture `20100101193510`, retrieved 2026-09-30 04:52 UTC | T1 | `57a5d35d99f03690814c2c74157fc5a2b2417b964e03cd3a1adae2803f4d8c81` |
 | `NASDAQ-SYS-2010-B` | no rows keyed (the December 2010 edition, doc code Q10-0079; Normal-week bounded-search record) | <https://web.archive.org/web/20101230180554id_/http://ftp.nasdaqtrader.com/content/TechnicalSupport/nasdaq_sys_hours.pdf> | Wayback `id_` replay of capture `20101230180554`, retrieved 2026-09-30 04:52 UTC | T1 | `062e5fda19370bdf65abc22f2de32147df8b68566c4888355fcfa10cd5d80799` |
-| `NQ-NIGHT-ETA2026-64` | no rows keyed (the Expanded 23/5 production statement: system hours extended effective 2026-12-06; the encoding work-up is tracked as the crate's follow-up) | <https://www.nasdaqtrader.com/TraderNews.aspx?id=ETA2026-64> | retrieved 2026-11-14 07:12 UTC | T1 | `4ad899e0b4b13627027ccc7cada889abb23c66baca9933bda15ca67324668714` |
+| `NQ-NIGHT-ETA2026-64` | no rows keyed (October production announcement for the December 6 expansion) | <https://www.nasdaqtrader.com/TraderNews.aspx?id=ETA2026-64> | retrieved 2026-11-14 07:12 UTC | T1 | `4ad899e0b4b13627027ccc7cada889abb23c66baca9933bda15ca67324668714` |
+| `NQ-NIGHT-ETA2026-72` | 2026-12-06 (production matching and connectivity hours) | <https://www.nasdaqtrader.com/TraderNews.aspx?id=ETA2026-72> | retrieved 2026-12-10 | T1 | `15424724b39448af17d380e0697045684f2781af716aa66269ae3b8fcded9cb3` |
+| `NQ-NIGHT-ETA2026-77` | 2026-12-06 (production launch reminder) | <https://www.nasdaqtrader.com/TraderNews.aspx?id=ETA2026-77> | retrieved 2026-12-10 | T1 | `d3f70f575501b633469426ff81cd36d2ceccc96eba145575cbed4a88907c6de0` |
+| `NQ-NIGHT-SEC-34-107074` | 2026-12-06 (readiness filing and operative date) | <https://www.sec.gov/files/rules/sro/nasdaq/2026/34-107074.pdf> | retrieved 2026-12-10 | T1 | `3f036f54661423c2923757f04dcc7b33fedb611e63d0d032fc433a72177e406e` |
+| `NQ-NIGHT-FR-2026-24965` | 2026-12-06 (Federal Register publication of the operative filing) | <https://www.govinfo.gov/content/pkg/FR-2026-12-09/pdf/2026-24965.pdf> | retrieved 2026-12-10 | T1 | `c80e2d3af2225f815240e28b33ae6be15b5da7f8a6b9f0790f31a0fae058c98d` |
+| `NQ-NIGHT-HUB-2026-12-10` | 2026-12-06 (operator’s post-launch confirmation) | <https://www.nasdaq.com/23-5-trading> | retrieved 2026-12-10 | T1 | `f2f3b776fbafe94fe727211c1331b40414780aaf80eb65acc1db903aa9b59f17` |
 | `NQ-NIGHT-ETA2026-66` | no rows keyed (Global Trading Hours pre-production availability; the 3:55 a.m. test end is expressly revisable) | <https://www.nasdaqtrader.com/TraderNews.aspx?id=ETA2026-66> | retrieved 2026-11-14 07:12 UTC | T1 | `1f8486e5d014a9b6986c65bb690e55f194d41b5cc400bb8428e6b7c141892175` |
 | `NQ-NIGHT-UTP2026-33` | no rows keyed (the UTP SIP Extended Trading Hours schedule, effective 2026-12-06) | <https://www.nasdaqtrader.com/TraderNews.aspx?id=UTP2026-33> | retrieved 2026-11-14 07:12 UTC | T1 | `e744283cf6e21d220b9c6ef0dad33edbbbe0ad8de9e4417259d1033e2c17c797` |
 | `NQ-NIGHT-ETA2026-39` | no rows keyed (the FINRA/Nasdaq TRF and WorkX hours alignment, effective 2026-12-06) | <https://www.nasdaqtrader.com/TraderNews.aspx?id=ETA2026-39> | retrieved 2026-11-14 07:12 UTC | T1 | `4b61ede2a57af6ca7687cce395ba716a45dba2f5da22155496953657a82d344f` |
@@ -539,83 +581,14 @@ as each source is re-verified.
   start-time filing `2011-7109`, which corroborates `nasdaq_bx`'s keyed row,
   and six Nasdaq LLC filings that state no session hour) are indexed in the
   store under `holidays/raw/nyse-nasdaq/nasdaq/normal-week/INDEX.md`.
-- **Watch item, not a gap.** The announced Night Session is monitored and
-  unencoded. Nasdaq Equity Trader Alert 2026-46 announces **2026-12-06** as the
-  date, but Nasdaq Equity 1 conditions commencement on Equity Data Plan
-  readiness and a later Nasdaq readiness filing, so that day is conditional and
-  not an unconditional effective day (LAW-NO-FABRICATED-DATES). A conditional
-  future date stays in the watch list and out of runtime selectors, so it keys
-  no revision row and current and future snapshots stay 04:00–20:00 until the
-  readiness filing confirms it. The watch entry is
-  [`Pending effective-date confirmations`](../schedules/updating.md#pending-effective-date-confirmations)
-  in `updating.md`; `nasdaq_unconfirmed_night_session_is_not_encoded` in
-  `tests/venue_sessions/nasdaq.rs` fences the non-encoding.
-  **Sweep update, 2026-11-14 (UTC):** the evidence base advanced without
-  discharging that recorded condition. ETA2026-64 (2026-10-30,
-  `NQ-NIGHT-ETA2026-64`) restates the production extension unconditionally in
-  its own sentence — "system hours will be extended to 9:00 p.m. ET Sunday
-  through 8:00 p.m. ET Friday, with a daily one-hour pause from 8:00 p.m. to
-  9:00 p.m. ET Monday through Thursday (excluding holidays), effective December
-  6, 2026" — and names the "Global Trading Session (9:00 p.m. to 9:30 a.m. ET)";
-  ETA2026-66 (`NQ-NIGHT-ETA2026-66`) witnesses pre-production from 2026-11-01
-  with the 3:55 a.m. test end expressly "subject to revision"; UTP2026-33
-  (`NQ-NIGHT-UTP2026-33`) states the UTP SIP transmission schedule will support
-  Extended Trading Hours on the same day; ETA2026-39 (`NQ-NIGHT-ETA2026-39`)
-  dates the FINRA/Nasdaq TRF and WorkX alignment. All four artifacts are banked
-  under `normal-weeks/nasdaq-night-session-2026-11-14/` in the research store.
-  **Work-up determination, 2026-11-15 UTC** (evidence wave banked under
-  `normal-weeks/nasdaq-night-session-2026-11-15/`, INDEX.md there carries the
-  full chain): the recorded condition's closer is now a **named instrument** —
-  Nasdaq Equity 1 §1(a)(19) requires, before the Night Session commences, that
-  the Equity Data Plans establish an equivalent consolidated-data mechanism
-  and notify the Exchange they are prepared, and that Nasdaq **file a "Night
-  Session Proposed Rule Change" under Section 19(b)** confirming compliance
-  and the Plans' readiness; the SEC approval order for SR-NASDAQ-2025-109
-  (Release 34-105199, 2026-04-10) states the gate in one sentence: "The
-  proposed rule change must be filed with the Commission and approved, or
-  otherwise become effective pursuant to Section 19(b) of the Exchange Act,
-  before Nasdaq can commence trading in the Night Session." **That filing is
-  not witnessed on any public channel as of 2026-11-15**: the Federal Register
-  API search for the phrase (through 2026-11-13) returns only the original
-  filing notice, the Amendments-2/3-and-order publication and seven ancillary
-  recitals; Nasdaq's own filing list (through SR-NASDAQ-2026-098) carries no
-  confirming change, and SR-NASDAQ-2026-064 itself calls the 23/5 rules
-  "previously approved but not yet operative"; Release 34-106061 (2026-08-07)
-  records the Equity Data Plans as "not established readiness", "by December
-  6, 2026, or a later date soon thereafter". December 6 therefore **stays
-  conditional** (LAW-NO-FABRICATED-DATES) and nothing encodes until the
-  confirming filing is witnessed on FR or listingcenter; the rule's own
-  18-month deadline for it runs to 2027-10-10. The topology questions the old
-  note left open are settled at T1 for the moment it discharges: the Night
-  Session is a **tradable matching session** (Equity 4 Rule 4120(b)(1)(B)(v)
-  "will trade thereafter throughout the Night Session"; "All NMS Stocks would
-  be eligible to trade", 34-105199; a distinct matching instance) on
-  21:00–04:00 ET Sunday–Thursday with all outstanding orders cancelled at
-  20:00 and again just prior to 04:00; System Hours become Sunday 21:00 →
-  Friday 20:00 with the 20:00–21:00 Mon–Thu pause; executions 21:00–midnight
-  carry the next calendar day's trade date (CTA/CQ and UTP approval orders
-  34-105779/34-105780; the operator hub and FAQs), so the Sunday open belongs
-  to Monday's trade date; holiday closures take effect from 20:00 the prior
-  calendar day with a 21:00 holiday-evening reopen unless the closure is a
-  Friday, in which case the reopen is Sunday 21:00; early-close days resume
-  21:00 the same day unless the early-closing day is a Friday, in which case
-  the resume is likewise Sunday 21:00. The maintainer's "tradable overnight" reading is
-  confirmed — every restriction found (limit orders only, no unpriced or peg
-  orders, LOP, member-only direct access) is an order-type or access
-  restriction; none demotes the session to order entry. The work-up is
-  tracked as [#396](https://github.com/SharurTrading/exchange-hours-rs/issues/396);
-  the fence above still holds.
-- **System coverage (2026-09-02).** No discrepancy. ACT, Weblink ACT 2.0, ACES,
-  the Nasdaq Testing Facility and index dissemination are excluded classes;
-  Nasdaq Fixed Income and Nasdaq Futures belong to neither this SRO nor cash
-  equity. Dormant identity, so the residual items above are recorded here rather
-  than opened as issues (LAW-FOLLOW-UPS-ARE-ISSUES).
+- **Monitoring (2026-12-10 UTC).** Check the monthly operator review for
+  a revised overnight cut-off, alongside the outstanding abbreviated-day
+  schedules in #418.
 
 ## Module narrative (moved from src/calendar/schedules/equities/us/equities.rs on 2026-09-12 UTC)
 
-Nasdaq, MEMX, and MIAX Pearl publish the 04:00–20:00 shape. Sources: Nasdaq
-Equity Rules Equity 2 § 8; MEMX market-hours notice; MIAX Pearl Equities
-alert 2024-11-13 and its trading-hours page.
+Nasdaq used a 04:00–20:00 grid between the 2013 and 2026 revisions. MEMX
+and MIAX Pearl have separate operator notices and evidence files.
 
 Nasdaq operated 07:00–20:00 ET before moving its pre-market open to 04:00
 effective 2013-03-18; the pre-2013 grid is sourced to the floor by the

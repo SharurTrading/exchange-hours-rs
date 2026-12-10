@@ -614,6 +614,62 @@ fn b3_closures_per_year_match_the_operators_printed_calendars() {
 /// and the 2022-2024 São Paulo-holiday rows state `Haverá negociação nos
 /// mercados de renda variável`.
 #[test]
+fn b3_cash_after_market_follows_the_stock_option_exercise_dates() {
+    let calendar = calendar_for(Exchange::B3);
+    for date in [
+        (2026, 11, 6),
+        (2026, 11, 13),
+        (2026, 11, 19),
+        (2026, 11, 27),
+        (2026, 12, 4),
+        (2026, 12, 11),
+        (2026, 12, 18),
+        (2026, 12, 23),
+        (2026, 12, 30),
+    ] {
+        let open = sao_paulo(date, (19, 25, 0));
+        let close = sao_paulo(date, (19, 40, 0));
+        assert_eq!(
+            calendar.is_accepting_orders(sao_paulo(date, (9, 45, 0))),
+            Ok(true)
+        );
+        assert_eq!(calendar.is_open(sao_paulo(date, (9, 45, 0))), Ok(false));
+        assert_eq!(
+            calendar.is_open_regular(sao_paulo(date, (10, 0, 0))),
+            Ok(true)
+        );
+        assert_eq!(
+            calendar.is_open_extended(sao_paulo(date, (17, 55, 0))),
+            Ok(true)
+        );
+        assert_eq!(
+            calendar.is_accepting_orders(sao_paulo(date, (18, 25, 0))),
+            Ok(false)
+        );
+        assert_eq!(calendar.is_open(sao_paulo(date, (19, 24, 59))), Ok(false));
+        assert_eq!(calendar.session_bounds(open), Ok(Some((open, close))));
+        assert_eq!(calendar.is_open_extended(open), Ok(true));
+        assert_eq!(calendar.is_open(close), Ok(false));
+        assert_eq!(
+            calendar.is_accepting_orders(sao_paulo(date, (19, 45, 0))),
+            Ok(false)
+        );
+    }
+    assert_eq!(
+        calendar.is_open(sao_paulo((2026, 12, 16), (19, 25, 0))),
+        Ok(false)
+    );
+    assert_eq!(
+        calendar.is_open(sao_paulo((2026, 12, 24), (19, 25, 0))),
+        Ok(false)
+    );
+    assert_eq!(
+        calendar.is_open(sao_paulo((2026, 12, 25), (19, 25, 0))),
+        Ok(false)
+    );
+}
+
+#[test]
 fn b3_weekend_legs_and_sao_paulo_holidays_are_audited_normal() {
     let calendar = calendar_for(Exchange::B3);
     // Weekend legs: some printed by the operator (2019-04-21, 2019-09-07,
@@ -848,7 +904,7 @@ fn b3_window_ordinary_weekdays_and_coverage_endpoints() {
 }
 
 #[test]
-fn b3_window_counts_closures_late_opens_and_the_2027_replacement() {
+fn b3_window_counts_closures_late_opens_and_replacements() {
     let calendar = calendar_for(Exchange::B3);
     let coverage = calendar
         .holiday_coverage()
@@ -862,9 +918,7 @@ fn b3_window_counts_closures_late_opens_and_the_2027_replacement() {
             None => {}
             Some(HolidayKind::Closed) => closed += 1,
             Some(HolidayKind::LateOpen { open_ssm }) if open_ssm == 13 * 3_600 => late_opens += 1,
-            Some(HolidayKind::ReplacementBlocks(_)) if date == day(2027, 2, 10) => {
-                replacements += 1;
-            }
+            Some(HolidayKind::ReplacementBlocks(_)) => replacements += 1,
             Some(other) => {
                 panic!("{date} ships a kind B3's calendars do not state: {other:?}")
             }
@@ -873,8 +927,8 @@ fn b3_window_counts_closures_late_opens_and_the_2027_replacement() {
     }
     assert_eq!(
         (closed, late_opens, replacements),
-        (220, 16, 1),
-        "closures and Ash Wednesday arrangements, B3 2011–2027"
+        (220, 16, 10),
+        "closure, late-open and replacement counts, B3 2011–2027"
     );
     // Every late open is the year's Ash Wednesday: one per calendar year of
     // the audited windows, so a duplicated or shifted row breaks this.

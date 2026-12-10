@@ -8,6 +8,10 @@
 
 - Add a README demo from Sharur showing market sessions and upcoming exchange holidays.
 
+### Fixed
+
+- Assign both CFE and VIX Thanksgiving trading intervals from 2018 through 2025 to the published Friday trade date and the 2023–2025 Memorial Day intervals to Tuesday.
+
 ## [2.0.0] - 2026-11-27
 
 ### Changed

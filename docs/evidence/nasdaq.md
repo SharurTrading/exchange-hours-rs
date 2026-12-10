@@ -32,10 +32,12 @@ SR-NASDAQ-2025-109 approval and the planned date tracked in
 
 Nasdaq Equity 1 §1(a)(19) describes a nominal 21:00–04:00 Night Session on
 evenings that precede a business day. Equity Trader Alert 2026-72 specifies
-the production matching close at 03:55 and cancellation of remaining orders.
-The [December issuer FAQ](https://www.nasdaq.com/docs/nasdaq-global-trading-hours-faqs-for-issuers)
-(pp. 1–3 and 6) confirms this close, followed by five minutes without
-order acceptance and the existing 04:00 pre-market open. The 20:35 connectivity event in ETA2026-72 carries no order-entry
+the production matching close and cancellation of remaining orders at 03:55,
+with re-entry in a subsequent session. The retained member FAQ
+(`NQ-NIGHT-GTH-FAQS`) gives the 04:00 pre-market boundary. The live
+[December issuer FAQ](https://www.nasdaq.com/docs/nasdaq-global-trading-hours-faqs-for-issuers)
+(pp. 1–3 and 6) corroborates the five-minute transition. The 20:35
+connectivity event in ETA2026-72 carries no order-entry
 phase. The regular phase remains 09:30–16:00 and post-market ends at 20:00.
 The 20:00–21:00 gap between consecutive weekday sessions is maintenance.
 All times are local to New York.
@@ -496,7 +498,7 @@ The PDF uses filled orange circles for exchange holidays and an outlined orange 
 | `NQ-NW-2013-13998` | no rows keyed (the conforming filing to "the 4 a.m. Filing"; rule 4120(c)(7)(B) "7 a.m." to "4:00 a.m."; Normal-week bounded-search record) | <https://www.federalregister.gov/documents/full_text/text/2013/06/13/2013-13998.txt> | retrieved 2026-09-30 | T1 | `db82e74989cc1950a094ef217b751b3f1cd0a0d4b5735cbeabfa612f20f06e90` |
 | `NASDAQ-SYS-2010-A` | no rows keyed (the 2010 systems-hours inventory; Normal-week bounded-search record) | <https://web.archive.org/web/20100101193510id_/http://nasdaqtrader.com/content/TechnicalSupport/nasdaq_sys_hours.pdf> | Wayback `id_` replay of capture `20100101193510`, retrieved 2026-09-30 04:52 UTC | T1 | `57a5d35d99f03690814c2c74157fc5a2b2417b964e03cd3a1adae2803f4d8c81` |
 | `NASDAQ-SYS-2010-B` | no rows keyed (the December 2010 edition, doc code Q10-0079; Normal-week bounded-search record) | <https://web.archive.org/web/20101230180554id_/http://ftp.nasdaqtrader.com/content/TechnicalSupport/nasdaq_sys_hours.pdf> | Wayback `id_` replay of capture `20101230180554`, retrieved 2026-09-30 04:52 UTC | T1 | `062e5fda19370bdf65abc22f2de32147df8b68566c4888355fcfa10cd5d80799` |
-| `NQ-NIGHT-ETA2026-64` | no rows keyed (the Expanded 23/5 production statement: system hours extended effective 2026-12-06; the encoding work-up is tracked as the crate's follow-up) | <https://www.nasdaqtrader.com/TraderNews.aspx?id=ETA2026-64> | retrieved 2026-11-14 07:12 UTC | T1 | `4ad899e0b4b13627027ccc7cada889abb23c66baca9933bda15ca67324668714` |
+| `NQ-NIGHT-ETA2026-64` | no rows keyed (October production announcement for the December 6 expansion) | <https://www.nasdaqtrader.com/TraderNews.aspx?id=ETA2026-64> | retrieved 2026-11-14 07:12 UTC | T1 | `4ad899e0b4b13627027ccc7cada889abb23c66baca9933bda15ca67324668714` |
 | `NQ-NIGHT-ETA2026-72` | 2026-12-06 (production matching and connectivity hours) | <https://www.nasdaqtrader.com/TraderNews.aspx?id=ETA2026-72> | retrieved 2026-12-10 | T1 | `15424724b39448af17d380e0697045684f2781af716aa66269ae3b8fcded9cb3` |
 | `NQ-NIGHT-ETA2026-77` | 2026-12-06 (production launch reminder) | <https://www.nasdaqtrader.com/TraderNews.aspx?id=ETA2026-77> | retrieved 2026-12-10 | T1 | `d3f70f575501b633469426ff81cd36d2ceccc96eba145575cbed4a88907c6de0` |
 | `NQ-NIGHT-SEC-34-107074` | 2026-12-06 (readiness filing and operative date) | <https://www.sec.gov/files/rules/sro/nasdaq/2026/34-107074.pdf> | retrieved 2026-12-10 | T1 | `3f036f54661423c2923757f04dcc7b33fedb611e63d0d032fc433a72177e406e` |

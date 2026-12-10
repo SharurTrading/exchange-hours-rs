@@ -351,7 +351,7 @@ The table carries the same ids and digests as [`cfe.md`](cfe.md#documents): the 
 | `CBOE-HOURS-USFUT-2026` | 2025-01-01 .. 2026-12-31 | <https://www.cboe.com/about/hours/us-futures> | retrieved 2026-09-12 04:55 UTC | T1 | `b1b38ba66a870c06b9169eed58329407cc0ea23903a44d96e5284f7bf97e7759` |
 | `CBOE-HOURS-USFUT-2027` | 2027-01-01 .. 2027-12-31 | <https://www.cboe.com/about/hours/us-futures> | retrieved 2026-11-03 01:57 UTC | T1 | `abd00372eea9aec0b442713fd4bcd4a300c3ca414f165ceceaacfba84494c9c4` |
 
-**Interpretive steps, 2025:** the key reads the 2025 rows exactly as `cfe.md` does. The seven Monday or Thursday holidays whose regular cell is empty are early closes of the leg that opened at 17:00 CT the previous evening; 2025-01-01, 2025-04-18 and 2025-07-04 print no session and no trade date of their own and are closures; and 2025-01-09 is the `ReplacementBlocks` mourning day. `cfe.md` carries the quotations and the reasoning, and `tests/futures_family_boundaries/holidays_cfe_vix.rs` fences each date.
+**Interpretive steps, 2025.** The key and CFE venue share the same table. MLK Day, Presidents' Day, Juneteenth and Labor Day still use 10:30 CT scalar rows pending the next-business-day review in [#420](https://github.com/SharurTrading/exchange-hours-rs/issues/420). The sourced Memorial Day and Thanksgiving intervals belong to replacement sessions on Tuesday, May 27 and Friday, November 28. The January 9 mourning day also uses replacement blocks. The New Year's Day, Good Friday and Independence Day notices give their holidays no separate trade date or matching interval. [CFE evidence](cfe.md) records the derivation, and the public tests fence the shipped rows.
 
 ### 2026
 

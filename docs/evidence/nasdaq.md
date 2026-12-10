@@ -19,8 +19,9 @@ Nasdaq Stock Market matching is sourced to the 2010-01-01 floor. The cited revis
 ## December 2026 Night Session
 
 Nasdaq's readiness filing SR-NASDAQ-2026-108 (SEC release 34-107074)
-states the readiness requirement and the December 6 operative date. The notice also records the conditions for removing the
-implementation gate and the expected final readiness vote. Nasdaq's December 4 production reminder (ETA2026-77) gives
+states the readiness requirement and the December 6 operative date. It
+conditions implementation on the December 5 final readiness decision.
+Nasdaq’s December 4 production reminder (ETA2026-77) gives
 the Sunday 21:00 launch, and its 23/5 hub confirms the expansion took effect
 on December 6. Together they discharge the condition on the earlier
 SR-NASDAQ-2025-109 approval and the planned date tracked in
@@ -29,9 +30,9 @@ SR-NASDAQ-2025-109 approval and the planned date tracked in
 Nasdaq Equity 1 §1(a)(19) describes a nominal 21:00–04:00 Night Session on
 evenings that precede a business day. Equity Trader Alert 2026-72 specifies
 the production matching close at 03:55 and cancellation of remaining orders.
-The [December issuer FAQ](https://www.nasdaq.com/docs/nasdaq-global-trading-hours-faqs-for-issuers) (pp. 1–3 and 6) confirms this close, followed by
-five minutes without order acceptance and the existing 04:00 pre-market
-open. The 20:35 connectivity event in ETA2026-72 carries no order-entry
+The [December issuer FAQ](https://www.nasdaq.com/docs/nasdaq-global-trading-hours-faqs-for-issuers)
+(pp. 1–3 and 6) confirms this close, followed by five minutes without
+order acceptance and the existing 04:00 pre-market open. The 20:35 connectivity event in ETA2026-72 carries no order-entry
 phase. The regular phase remains 09:30–16:00 and post-market ends at 20:00.
 The 20:00–21:00 gap between consecutive weekday sessions is maintenance.
 All times are local to New York.
@@ -45,7 +46,6 @@ their refusal through the overnight opening assigned to that trade date.
 
 The primary rollout captures are retained under
 `normal-weeks/nasdaq-night-session-2026-12-10/` in the research store.
-
 
 ## Normal week
 

@@ -122,9 +122,8 @@ fn b3_selects_current_short_and_northern_winter_long_grids() {
         5 * (28_500 + 300)
     );
 
-    // Outside the audited window the identity still refuses rather than
-    // answering: 2027 has no audited B3 holiday coverage yet.
-    let unaudited = local(&tz, (2027, 8, 18), (12, 0, 0));
+    // 2028 lies beyond the audited holiday calendar.
+    let unaudited = local(&tz, (2028, 8, 18), (12, 0, 0));
     assert!(
         calendar
             .normal_week_open_seconds_containing(unaudited)
@@ -132,7 +131,7 @@ fn b3_selects_current_short_and_northern_winter_long_grids() {
                 error.kind(),
                 CalendarQueryErrorKind::OutsideCoveredRange { .. }
             )),
-        "2027 is outside the audited window"
+        "2028 is outside the audited window"
     );
     assert!(
         calendar.is_open(unaudited).is_err(),

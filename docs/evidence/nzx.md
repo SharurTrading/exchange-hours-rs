@@ -70,7 +70,7 @@ as each source is re-verified.
 
 ## Holidays
 
-**Coverage:** 2010-01-01..2027-01-04 (inclusive trade dates, one unbroken span since the former mid-year capture gap closed; recorded below). Tier: T1 throughout.
+**Coverage:** 2010-01-01..2028-01-04 (inclusive trade dates, one unbroken span since the former mid-year capture gap closed; recorded below). Tier: T1 throughout.
 
 NZX prints no consolidated year sheets for most of the window. The operator's
 own `Market Holidays & Trading Hours` statements are keyed to the page that
@@ -555,7 +555,25 @@ without rows are audited normal.
 | Trade date | Kind | Instant as printed | Document | Tier | Derived from |
 |---|---|---|---|---|---|
 | 2027-01-01 | closed | `New Year's Day` — `Friday, 1 January 2027` — `Closed` | `NZX-TH-2026-02-03` | T1 | NZX event date printed verbatim |
-| 2027-01-04 | closed | `Day after New Year's Day` — `Monday, 4 January 2027` — `Closed` | `NZX-TH-2026-02-03` | T1 | NZX event date printed verbatim; the operator's published horizon |
+| 2027-01-04 | closed | `Day after New Year's Day` — `Monday, 4 January 2027` — `Closed` | `NZX-TH-2026-02-03` | T1 | NZX event date printed verbatim, corroborated by the December 2026 memorandum |
+| 2027-02-08 | closed | Waitangi Day observed on Monday | `NZX-MEMO-484808` | T1 | Closure on the memorandum's printed date. |
+| 2027-03-26 | closed | Good Friday | `NZX-MEMO-484808` | T1 | Closure on the memorandum's printed date. |
+| 2027-03-29 | closed | Easter Monday | `NZX-MEMO-484808` | T1 | Closure on the memorandum's printed date. |
+| 2027-04-26 | closed | ANZAC Day observed on Monday | `NZX-MEMO-484808` | T1 | Closure on the memorandum's printed date. |
+| 2027-06-07 | closed | King's Birthday | `NZX-MEMO-484808` | T1 | Closure on the memorandum's printed date. |
+| 2027-06-25 | closed | Matariki | `NZX-MEMO-484808` | T1 | Closure on the memorandum's printed date. |
+| 2027-10-25 | closed | Labour Day | `NZX-MEMO-484808` | T1 | Closure on the memorandum's printed date. |
+| 2027-12-24 | replacement blocks | Business day prior to Christmas Day | `NZX-MEMO-484808` | T1 | Abbreviated trading, with phase times from `NZX-TH-2026-12-10`. |
+| 2027-12-27 | closed | Christmas Day observed on Monday | `NZX-MEMO-484808` | T1 | Closure on the memorandum's printed date. |
+| 2027-12-28 | closed | Boxing Day observed on Tuesday | `NZX-MEMO-484808` | T1 | Closure on the memorandum's printed date. |
+| 2027-12-31 | replacement blocks | Business day prior to New Year's Day | `NZX-MEMO-484808` | T1 | Abbreviated trading, with phase times from `NZX-TH-2026-12-10`. |
+
+### 2028
+
+| Trade date | Kind | Market announcement | Document | Tier | Derivation |
+|---|---|---|---|---|---|
+| 2028-01-03 | closed | New Year's Day observed on Monday | `NZX-MEMO-484808` | T1 | Closure on the memorandum's printed date. |
+| 2028-01-04 | closed | Day after New Year's Day observed on Tuesday | `NZX-MEMO-484808` | T1 | Closure on the memorandum's printed date. |
 
 **Interpretive step — the abbreviated-trading days are replacement days, not
 scalar early closes.** The operator's own abbreviated column keeps a tradeable
@@ -576,18 +594,13 @@ excluded exactly as on a full day. The block instants are the sheets' own
 phase boundaries; only the ±30 second uncross envelope is the operator's
 randomisation statement already carried by the normal-week profile.
 
-**No 2027 rows past the horizon.** Waitangi Day 2027 (6 February) and every
-later 2027 date are outside the operator's published table, so the window
-ends at 2027-01-04 and the inventory records the forward gap. Dates inside
-the windows with no row are audited normal: each operator page names every
-holiday it observes in its span, and every printed date ships. Re-checked
-2026-09-29 UTC: the live trading-hours page was read again and answered
-byte-identical bytes (same sha256 `92071cd2…` as `NZX-TH-LIVE-2026-09-28`),
-so the operator's table still ends at 2027-01-04, and web search finds no 2027
-holiday-arrangement notice on the operator's channels. **Closing condition:**
-the operator republishing its trading-hours table with later dates, at which
-point the window extends to the table's own end. Re-checked monthly per
-LAW-WATCH.
+**Current publication horizon.** NZX Product Operations memorandum 484808,
+dated December 1, 2026, confirms the prior December 2026 and January 2027 rows.
+Its two-page table adds the rest of the 2027 exceptions and ends at the January
+4, 2028 observed closure. It refers readers to NZX's standing abbreviated
+trading hours, whose Main Board column still gives 08:30 pre-open, 10:00–12:45
+Normal Trading and 12:45–13:00 Pre-Close. Later 2028 dates are beyond the
+memorandum's scope.
 
 ### Documents
 
@@ -623,6 +636,8 @@ LAW-WATCH.
 | `NZX-TH-2025-01-23` | 2025-01-01 .. 2026-01-02 | <https://web.archive.org/web/20250123031559id_/https://www.nzx.com/investing/nzx-trading-hours> | Wayback `id_` replay of capture `20250123031559`, retrieved 2026-09-28 01:19 UTC | T1 | `982f231b435dddba2473692163a2bcb60f47f89c1005a41d1745eb520c6e715a` |
 | `NZX-TH-2026-02-03` | 2025-01-01 .. 2027-01-04 | <https://web.archive.org/web/20260203200136id_/https://new.nzx.com/investing/nzx-trading-hours> | Wayback `id_` replay of capture `20260203200136`, retrieved 2026-09-28 01:19 UTC | T1 | `0aa0508dadd8c30aeb914bd09f6e7db96afe84533a18350e4145f7b5b8dd6215` |
 | `NZX-TH-LIVE-2026-09-28` | 2025-01-01 .. 2027-01-04 | <https://www.nzx.com/learning/help-reference/trading-hours> | retrieved 2026-09-28 01:10 UTC | T1 | `92071cd2c1186012fe977fc59af5f4b27de50a435a11b3298a078aa715391146` |
+| `NZX-MEMO-484808` | 2026-12-24 .. 2028-01-04 | <https://api.nzx.com/public/announcement/484808/attachment/482895/484808-482895.pdf> | retrieved 2026-12-10 22:55 UTC | T1 | `81a91263d96550d1691c3470524c4b68c4cca99e8419b52a10ca5b0df530ecea` |
+| `NZX-TH-2026-12-10` | Main Board abbreviated-session timetable | <https://new.nzx.com/services/nzx-trading/hours-boards> | retrieved 2026-12-10 22:57 UTC | T1 | `65f8153a1e0313115a710b77dbee9f3bab990423ff353aa39d3dd8ee582f5bdb` |
 
 `NZX-TH-LIVE-2026-09-28` is no row's document: it is the horizon evidence, and
 its table is cell-for-cell identical to `NZX-TH-2026-02-03`'s over the rows

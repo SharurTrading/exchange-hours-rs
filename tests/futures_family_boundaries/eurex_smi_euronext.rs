@@ -491,8 +491,8 @@ fn the_euronext_2012_and_2013_releases_classify_closures_and_withhold_eve_hours(
 }
 
 /// The family's holiday rows on the answerable side of the horizon: the
-/// Christmas closure answers, the two announced-but-unstated half days refuse
-/// as `Unsourced`, and the table's window is the operator's published one.
+/// 2026 Christmas closure and half-days answer through the product timetable.
+/// The still-unspecified 2027 half-days refuse as `Unsourced`.
 #[test]
 fn the_euronext_table_classifies_its_answerable_dates_and_withholds_the_unstated_eves() {
     let calendar = calendar_for_market_hours_key(MarketHoursKey::EuronextIndexFutures);
@@ -521,15 +521,23 @@ fn the_euronext_table_classifies_its_answerable_dates_and_withholds_the_unstated
             .expect("the coverage contract must answer a covered date")
     );
 
-    // The 2026 and 2027 half days are announced with unstated instants: the
-    // table withholds them and the classification refuses typed instead of
-    // claiming an ordinary or shortened day.
-    for eve in [
-        day(2026, 12, 24),
-        day(2026, 12, 31),
-        day(2027, 12, 24),
-        day(2027, 12, 31),
-    ] {
+    for civil_day in [24, 31] {
+        let date = (2026, 12, civil_day);
+        assert_eq!(
+            calendar
+                .holiday_on(day(2026, 12, civil_day))
+                .map(Holiday::kind),
+            Some(HolidayKind::EarlyClose {
+                close_ssm: 14 * 3_600
+            })
+        );
+        assert_eq!(calendar.is_open(paris(date, (8, 0, 0))), Ok(true));
+        assert_eq!(calendar.is_open(paris(date, (13, 59, 59))), Ok(true));
+        assert_eq!(calendar.is_open(paris(date, (14, 0, 0))), Ok(false));
+    }
+
+    // The 2027 calendar announces its eves while deferring product hours.
+    for eve in [day(2027, 12, 24), day(2027, 12, 31)] {
         assert_eq!(
             calendar.holiday_on(eve).map(Holiday::kind),
             Some(HolidayKind::Unsourced),

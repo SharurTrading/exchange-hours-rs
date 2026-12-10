@@ -1,57 +1,26 @@
 // SPDX-License-Identifier: MIT-0
 
-//! B3 cash-equity holiday rows, 2011-2026.
-//!
-//! Keyed by the venue-local trade date in `America/Sao_Paulo`. B3 cash
-//! equities trade Monday-Friday, so every listed holiday lands on its own
-//! trade date; holidays that fell on weekends print no session change and
-//! ship no row — 01 January, 21 April, 07 September, 12 October, 02 November,
-//! 15 November, 20 November and the year-end days, in the years they fell on
-//! a Saturday or Sunday — and 2022-2024 Aniversário de São Paulo and
-//! 2024-07-09 after the operator's own calendars stopped closing the market
-//! on São Paulo holidays.
-//!
-//! The whole block is **T1**: the operator's own yearly calendar articles,
-//! market-calendar pages and hours notices, read from the Internet Archive's
-//! verbatim replays of the operator's pages where the live site no longer
-//! serves them (LAW-PUBLIC-SOURCES). The pre-2025 rows key to the
-//! announcement articles (`Não haverá negociação nos mercados da Bolsa …` /
-//! `Não haverá negociação nos segmentos de renda variável … nas seguintes
-//! datas`), the operator's own market-calendar pages (`Dias em que não haverá
-//! negociação na Bolsa …`, with the per-day equities statements the 2019-2024
-//! pages print as `Não haverá negociação nos mercados de renda variável …`),
-//! and the Ash Wednesday hours notices (`Das 13h … fase de negociação`). From
-//! 2015-12-21 the normal week is the recurring New York-referenced selector,
-//! so each Ash Wednesday sits on whichever grid is in force and only the open
-//! moves: every one of them is a **late open** at 13:00, never an early close
-//! or a closure. The 12:45-13:00 order-collection window the notices print is
-//! not an executable phase and is recorded as a residual in the evidence
-//! file.
-//!
-//! **2010 is an unaudited span, not a claim.** No operator artifact stating
-//! the 2010 holiday arrangement was found at the 2026-09-29 retrieval, so the
-//! backfill window starts at 2011-01-01 and dates inside 2010 get no answer
-//! rather than an audited-normal verdict. The gap and its closing condition
-//! are recorded in
-//! [`docs/evidence/b3.md`](../../../../../docs/evidence/b3.md).
+//! B3 cash-equity holiday rows, 2011–2024 and 2025–2027.
+//! See [evidence](../../../../../docs/evidence/b3.md).
 
 use super::EvidenceTier::T1;
-use super::HolidayKind::Closed;
+use super::HolidayKind::{Closed, ReplacementBlocks};
 use super::fences::late_open;
 use super::{HolidayTable, holidays};
 
-/// B3's built-in holiday rows and the windows they were audited over.
-///
-/// Every pre-2025 row is one line of the operator's yearly calendar
-/// announcement, market-calendar page or hours notice named in its citation;
-/// the 2025-2026 rows are the operator's 2025 Ofício Circular 149/2024-PRE
-/// and 2026 calendar article. A date inside a window with no row is audited
-/// normal.
+use crate::calendar::exceptions::ExceptionBlock;
+
+static ASH_WEDNESDAY_2027_BLOCKS: [ExceptionBlock; 3] = [
+    ExceptionBlock::order_entry(0, 12 * 3_600 + 45 * 60, 13 * 3_600),
+    ExceptionBlock::regular(0, 13 * 3_600, 17 * 3_600 + 55 * 60),
+    ExceptionBlock::extended(0, 17 * 3_600 + 55 * 60, 18 * 3_600),
+];
+
 // Evidence: docs/evidence/b3.md
 pub(crate) static TABLE: &HolidayTable = holidays! {
     coverage: [
         (2011, 1, 1) ..= (2024, 12, 31),
-        (2025, 1, 1) ..= (2026, 12, 31),
+        (2025, 1, 1) ..= (2027, 12, 31),
     ],
     rows: [
         // 2011-01-25 - T1 - B3-NEWS-CAL-2011 - Aniversário de São Paulo
@@ -627,5 +596,31 @@ pub(crate) static TABLE: &HolidayTable = holidays! {
         // 2026-12-31 - T1 - B3-NEWS-CAL-2026 - Véspera de Ano Novo: the
         // article states no trading session on B3.
         (2026, 12, 31, Closed, T1, "B3-NEWS-CAL-2026"),
+        // 2027-01-01 - T1 - B3-CAL-057-2026-VNC - New Year's Day.
+        (2027, 1, 1, Closed, T1, "B3-CAL-057-2026-VNC"),
+        // 2027-02-08 - T1 - B3-CAL-057-2026-VNC - Carnival Monday.
+        (2027, 2, 8, Closed, T1, "B3-CAL-057-2026-VNC"),
+        // 2027-02-09 - T1 - B3-CAL-057-2026-VNC - Carnival Tuesday.
+        (2027, 2, 9, Closed, T1, "B3-CAL-057-2026-VNC"),
+        // 2027-02-10 - T1 - B3-CAL-057-2026-VNC - Ash Wednesday.
+        (2027, 2, 10, ReplacementBlocks(&ASH_WEDNESDAY_2027_BLOCKS), T1, "B3-CAL-057-2026-VNC"),
+        // 2027-03-26 - T1 - B3-CAL-057-2026-VNC - Good Friday.
+        (2027, 3, 26, Closed, T1, "B3-CAL-057-2026-VNC"),
+        // 2027-04-21 - T1 - B3-CAL-057-2026-VNC - Tiradentes.
+        (2027, 4, 21, Closed, T1, "B3-CAL-057-2026-VNC"),
+        // 2027-05-27 - T1 - B3-CAL-057-2026-VNC - Corpus Christi.
+        (2027, 5, 27, Closed, T1, "B3-CAL-057-2026-VNC"),
+        // 2027-09-07 - T1 - B3-CAL-057-2026-VNC - Independence Day.
+        (2027, 9, 7, Closed, T1, "B3-CAL-057-2026-VNC"),
+        // 2027-10-12 - T1 - B3-CAL-057-2026-VNC - Our Lady of Aparecida.
+        (2027, 10, 12, Closed, T1, "B3-CAL-057-2026-VNC"),
+        // 2027-11-02 - T1 - B3-CAL-057-2026-VNC - All Souls' Day.
+        (2027, 11, 2, Closed, T1, "B3-CAL-057-2026-VNC"),
+        // 2027-11-15 - T1 - B3-CAL-057-2026-VNC - Proclamation of the Republic.
+        (2027, 11, 15, Closed, T1, "B3-CAL-057-2026-VNC"),
+        // 2027-12-24 - T1 - B3-CAL-057-2026-VNC - Christmas Eve.
+        (2027, 12, 24, Closed, T1, "B3-CAL-057-2026-VNC"),
+        // 2027-12-31 - T1 - B3-CAL-057-2026-VNC - New Year's Eve.
+        (2027, 12, 31, Closed, T1, "B3-CAL-057-2026-VNC"),
     ],
 };

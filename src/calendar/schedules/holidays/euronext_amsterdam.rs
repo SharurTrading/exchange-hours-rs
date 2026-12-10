@@ -1,16 +1,11 @@
 // SPDX-License-Identifier: MIT-0
 
-//! Euronext Amsterdam cash-equity holidays, 2010-2027. The 2027 rows are the
-//! Amsterdam column of the operator's 06 November 2026 holiday-calendar
-//! notice: `Closed` on 1 January, Good Friday 26 March and Easter Monday 29
-//! March, `*Half Trading Day` on both December eves with the hours deferred
-//! to the end-of-year appendix (`Unsourced`), and `Full Trading Day` on every
-//! other printed row.
-//!
-//! Evidence: `docs/evidence/euronext_amsterdam.md`.
+//! Euronext Amsterdam cash holidays, 2010–2027.
+//! See [evidence](../../../../../docs/evidence/euronext_amsterdam.md).
 
 use super::EvidenceTier::T1;
-use super::HolidayKind::{Closed, Unsourced};
+use super::HolidayKind::{Closed, ReplacementBlocks, Unsourced};
+use super::euronext_half_days::CENTRAL;
 use super::fences::early_close;
 use super::{HolidayTable, holidays};
 
@@ -229,12 +224,12 @@ pub(crate) static TABLE: &HolidayTable = holidays! {
         (2026, 4, 6, Closed, T1, "EURONEXT-IF-2026"),
         // 2026-05-01 - T1 - EURONEXT-IF-2026 - Amsterdam cash calendar.
         (2026, 5, 1, Closed, T1, "EURONEXT-IF-2026"),
-        // 2026-12-24 - T1 - EURONEXT-IF-2026 - Amsterdam cash calendar.
-        (2026, 12, 24, Unsourced, T1, "EURONEXT-IF-2026"),
+        // 2026-12-24 - T1 - EURONEXT-CASH-YEAR-END-2026 - principal-share half day.
+        (2026, 12, 24, ReplacementBlocks(&CENTRAL), T1, "EURONEXT-CASH-YEAR-END-2026"),
         // 2026-12-25 - T1 - EURONEXT-IF-2026 - Amsterdam cash calendar.
         (2026, 12, 25, Closed, T1, "EURONEXT-IF-2026"),
-        // 2026-12-31 - T1 - EURONEXT-IF-2026 - Amsterdam cash calendar.
-        (2026, 12, 31, Unsourced, T1, "EURONEXT-IF-2026"),
+        // 2026-12-31 - T1 - EURONEXT-CASH-YEAR-END-2026 - principal-share half day.
+        (2026, 12, 31, ReplacementBlocks(&CENTRAL), T1, "EURONEXT-CASH-YEAR-END-2026"),
         // 2027-01-01 - T1 - EURONEXT-IF-2027 - Amsterdam cash calendar.
         (2027, 1, 1, Closed, T1, "EURONEXT-IF-2027"),
         // 2027-03-26 - T1 - EURONEXT-IF-2027 - Amsterdam cash calendar.

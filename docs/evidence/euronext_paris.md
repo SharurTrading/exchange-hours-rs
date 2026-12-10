@@ -90,17 +90,7 @@ witnessed by the 2025-01-02 page capture that links it by name) and the 2025 XLS
 continuous trading `09:00 Random - 13:55`, closing uncross `14:00 Random` and TAL
 `14:00 - 14:05` for the Paris equity segments (the 2025 edition's TAL cell reads
 `14:00 - 14:05 Continuous TAL Random`), so the day's availability envelope ends at CET
-14:05:00 and each year's eves ship as an `EarlyClose` at 50 700 seconds. For 2026 the
-appendix is announced but unpublished, so 2026-12-24 and 2026-12-31 ship as `Unsourced`
-with the closing condition "the 2026 end-of-year appendix to the Euronext Instructions
-4-01/4-03". Nothing is inferred from the earlier appendices; the operator's own precedent is
-not evidence of 2026. Re-checked 2026-09-29 UTC: the fresh live read's 2026 calendar rows
-still print `**Half Trading Day` for both December eves, the "will be announced in an end of
-year appendix" sentence stands, and the only appendix the page links is the 2025 edition
-(`/media/14656/download`, "2025 end of year - appendix to Euronext Instructions 4-01 4-03
-Trading Manuals"); the earlier "2026 end of year Trading hours: To be announced" phrasing no
-longer appears on the page, which announces the same withholding in different words. Fresh
-read saved under `holidays/raw/equities/euronext_paris/forward-2027/`. Re-checked again 2026-10-09 (UTC): the live page still links only the 2025 edition (`/media/14656/download`); no 2026 end-of-year appendix has published, so the two rows stand.
+14:05:00 and each year's eves ship as an `EarlyClose` at 50 700 seconds.
 
 **2027 is published (06 November 2026).** The operator's notice "2027 Holiday Calendar for
 Euronext's Cash and Derivatives markets" (`EURONEXT-IF-2027`, Date block `06 November 2026`,
@@ -330,9 +320,9 @@ exists.
 | 2026-04-03 | closed | `Friday 3 April 2026 (Good Friday)` — Paris `Closed` | `EURONEXT-IF-2026` | T1 | the INFO-FLASH Paris cell, printed identically on the live page; trade date is the same civil day |
 | 2026-04-06 | closed | `Monday 6 April 2026 (Easter Monday)` — Paris `Closed` | `EURONEXT-IF-2026` | T1 | the INFO-FLASH Paris cell, printed identically on the live page; trade date is the same civil day |
 | 2026-05-01 | closed | `Friday 1 May 2026 (Labour Day)` — Paris `Closed` | `EURONEXT-IF-2026` | T1 | the INFO-FLASH Paris cell, printed identically on the live page; trade date is the same civil day |
-| 2026-12-24 | unsourced | `Thursday 24 December 2026` — Paris `**Half Trading Day`, hours "To be announced" | `EURONEXT-IF-2026` | T1 | the half day is announced by the operator but its instants are unpublished; no status claimed for the hours |
+| 2026-12-24 | replacement blocks | 07:30 pre-opening, 09:00–13:55 continuous, 14:00 nominal uncross and Trade-at-Last through 14:05 CET | `EURONEXT-CASH-YEAR-END-2026` | T1 | The 2026 workbook's principal continuous equity groups use the published nominal phases. Per-security uncross randomization follows the existing venue convention. |
 | 2026-12-25 | closed | `Friday 25 December 2026 (Christmas)` — Paris `Closed` | `EURONEXT-IF-2026` | T1 | the INFO-FLASH Paris cell, printed identically on the live page; trade date is the same civil day |
-| 2026-12-31 | unsourced | `Thursday 31 December 2026` — Paris `**Half Trading Day`, hours "To be announced" | `EURONEXT-IF-2026` | T1 | the half day is announced by the operator but its instants are unpublished; no status claimed for the hours |
+| 2026-12-31 | replacement blocks | 07:30 pre-opening, 09:00–13:55 continuous, 14:00 nominal uncross and Trade-at-Last through 14:05 CET | `EURONEXT-CASH-YEAR-END-2026` | T1 | The 2026 workbook's principal continuous equity groups use the published nominal phases. Per-security uncross randomization follows the existing venue convention. |
 
 ### 2027
 
@@ -348,6 +338,7 @@ exists.
 
 | Document | Window | Replay or service URL | Capture or retrieval, UTC | Tier | sha256 |
 |---|---|---|---|---|---|
+| `EURONEXT-CASH-YEAR-END-2026` | 2026-12-24 and 2026-12-31 | <https://www.euronext.com/media/16687/download> | retrieved 2026-12-10 22:56 UTC | T1 | `7a30e02d54915a79bd9192c60d4bde7beda92a8bdde7c95562d7434491377b2a` |
 | `EURONEXT-PR-2010` | 2010-01-01 .. 2010-12-31 (the 2010 holiday calendar and early closing dates) | <https://web.archive.org/web/20181111124554id_/https://www.euronext.com/sites/www.euronext.com/files/press_release_14_oct_2009.pdf> | Wayback `id_` replay of capture `20181111124554`, retrieved 2026-09-29 UTC | T1 | `736892c0c3712b1f0e530dbcae188464f26d24647a306d96c09cf01fb8ef4547` |
 | `EURONEXT-EOY-2010` | 2010-12-24 and 2010-12-31 | <https://web.archive.org/web/20181111124543id_/https://www.euronext.com/sites/www.euronext.com/files/european_cash_markets_trading_hours_for_24th_and_31st_december_2010.pdf> | Wayback `id_` replay of capture `20181111124543`, retrieved 2026-09-29 UTC | T1 | `e34ca550ca0db30fedae627928e7974a634c57c04e53cff5d74b2c74a1fb61bc` |
 | `EURONEXT-CCBD-2010` | no rows keyed (the 2010 Calendar of Cash Business Days, notice PAR_20091015_05039_EUR; the Normal-week bounded-search record) | <https://web.archive.org/web/20181111124550id_/https://www.euronext.com/sites/www.euronext.com/files/calendar_of_cash_business_days_15_oct_2009.pdf> | Wayback `id_` replay of capture `20181111124550`, retrieved 2026-09-30 03:35 UTC | T1 | `0cc923a604d6e263348d77b88953dce05cd885f91bbd692dbf7933b9a83229cb` |

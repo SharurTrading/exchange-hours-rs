@@ -8,6 +8,14 @@
 
 - Add a README demo from Sharur showing market sessions and upcoming exchange holidays.
 
+- Extend NZX Main Board holiday coverage through January 4, 2028.
+- Extend B3 cash-equity holiday coverage through 2027, with the published Ash Wednesday phases.
+
+### Fixed
+
+- Preserve the TSX Christmas Eve 2026 Last Sale Trading session through 13:30 Toronto time.
+- Resolve the December 2026 Euronext half-days for four cash markets and CAC 40 and AEX index futures.
+
 ## [2.0.0] - 2026-11-27
 
 ### Changed

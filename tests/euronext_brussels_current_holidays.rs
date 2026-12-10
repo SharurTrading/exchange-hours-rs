@@ -77,7 +77,7 @@ fn brussels_normal_phases_and_dst_remain_the_named_profile() {
 #[test]
 fn brussels_unpublished_half_days_and_pre_window_classification_remain_typed() {
     let calendar = ExchangeCalendar::new(Exchange::EuronextBrussels);
-    for day in ["2026-12-24", "2026-12-31"] {
+    for day in ["2027-12-24", "2027-12-31"] {
         assert_eq!(
             calendar
                 .holiday_on(date(day))

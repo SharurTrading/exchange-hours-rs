@@ -84,15 +84,15 @@ fn amsterdam_does_not_inherit_dublin_substitute_half_days() {
 }
 
 #[test]
-fn announced_2026_half_days_remain_typed_gaps() {
+fn announced_2027_half_days_remain_typed_gaps() {
     let calendar = calendar_for_exchange(Exchange::EuronextAmsterdam);
     for day in [24, 31] {
-        let date = date_opt(2026, 12, day).unwrap();
+        let date = date_opt(2027, 12, day).unwrap();
         assert_eq!(
             calendar.holiday_on(date).unwrap().kind(),
             HolidayKind::Unsourced
         );
-        let noon = local_opt(&AMSTERDAM, (2026, 12, day), (12, 0, 0)).unwrap();
+        let noon = local_opt(&AMSTERDAM, (2027, 12, day), (12, 0, 0)).unwrap();
         assert!(matches!(
             calendar.is_open(noon).map_err(|error| error.kind()),
             Err(CalendarQueryErrorKind::UnresolvedGap { .. })

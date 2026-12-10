@@ -4,7 +4,7 @@
 //! shipped with the 2025-2027 wave: `b3` (2025-2026 extended back to 2011,
 //! the 2010 span unaudited), `tadawul` (2021-2029-04-26, the earlier span
 //! unaudited) and `borsa_istanbul` (2012-03-02..2027-01-03), the APAC venues `nzx` (2010-2024 backfilled beside the
-//! operator's 2025-2027-01-04 rolling horizon; the 2016 mid-year span closed
+//! operator's rolling horizon through 2028-01-04; the 2016 mid-year span closed
 //! on 2026-10-03 UTC by the operator's own dairy-derivatives holiday
 //! memorandum of 20 November 2015), `asx` (2010-2024 backfilled
 //! from each year's own operator
@@ -17,7 +17,7 @@
 //! recovered them), `euronext_paris` (2010-2026 across the operator's
 //! four calendar generations — the per-year press releases and notices, the
 //! 2014-2015 cash-markets pages, the per-year page and the per-market table;
-//! only the 2026 half-day eves are announced and unstated) and `tsx`
+//! the 2027 half-day eves await their phase schedule) and `tsx`
 //! (2010-2014 from the operator's own per-holiday news releases beside
 //! 2017-2026 across the calendar page's archived states, with the three
 //! release-era capture gaps closed as data and the 2011-2012 gap closed
@@ -567,6 +567,23 @@ const B3_CLOSURES_PER_YEAR: &[B3YearClosures<'_>] = &[
         ],
         "B3 2026",
     ),
+    (
+        &[
+            (2027, 1, 1),
+            (2027, 2, 8),
+            (2027, 2, 9),
+            (2027, 3, 26),
+            (2027, 4, 21),
+            (2027, 5, 27),
+            (2027, 9, 7),
+            (2027, 10, 12),
+            (2027, 11, 2),
+            (2027, 11, 15),
+            (2027, 12, 24),
+            (2027, 12, 31),
+        ],
+        "B3 2027",
+    ),
 ];
 
 #[test]
@@ -746,6 +763,23 @@ fn b3_ash_wednesday_opens_late_at_1300_sao_paulo() {
 }
 
 #[test]
+fn b3_2027_ash_wednesday_retains_opening_and_closing_calls() {
+    let calendar = calendar_for(Exchange::B3);
+    let at = |hour, minute, second| sao_paulo((2027, 2, 10), (hour, minute, second));
+    assert_eq!(calendar.is_accepting_orders(at(12, 44, 59)), Ok(false));
+    assert_eq!(calendar.is_order_entry_only(at(12, 45, 0)), Ok(true));
+    assert_eq!(calendar.is_open_regular(at(13, 0, 0)), Ok(true));
+    assert_eq!(calendar.is_open_regular(at(17, 54, 59)), Ok(true));
+    assert_eq!(calendar.is_open_regular(at(17, 55, 0)), Ok(false));
+    assert_eq!(calendar.is_open_extended(at(17, 55, 0)), Ok(true));
+    assert_eq!(calendar.is_open(at(18, 0, 0)), Ok(false));
+    for date in [(2027, 1, 25), (2027, 7, 9)] {
+        assert!(calendar.holiday_on(day(date.0, date.1, date.2)).is_none());
+        assert_eq!(calendar.is_open(sao_paulo(date, (11, 0, 0))), Ok(true));
+    }
+}
+
+#[test]
 fn b3_window_ordinary_weekdays_and_coverage_endpoints() {
     let calendar = calendar_for(Exchange::B3);
     // An ordinary weekday inside the window: June is US daylight time, so the
@@ -776,7 +810,7 @@ fn b3_window_ordinary_weekdays_and_coverage_endpoints() {
         .holiday_coverage()
         .expect("B3 ships a built-in table");
     assert_eq!(coverage.first(), day(2011, 1, 1));
-    assert_eq!(coverage.last(), day(2026, 12, 31));
+    assert_eq!(coverage.last(), day(2027, 12, 31));
     assert_eq!(
         calendar.holiday_on(coverage.first().yesterday().expect("representable")),
         None,
@@ -799,12 +833,11 @@ fn b3_window_ordinary_weekdays_and_coverage_endpoints() {
         ),
         "the 2010 classification refuses: no audited window brackets the date"
     );
-    // 2027-01-05 is inside 2027 but outside the audited window: the identity
-    // refuses the date rather than claiming a normal Monday.
-    let outside = sao_paulo((2027, 1, 5), (11, 0, 0));
+    // January 5, 2028 is beyond the audited holiday window.
+    let outside = sao_paulo((2028, 1, 5), (11, 0, 0));
     assert!(matches!(
         calendar.is_open(outside).map_err(|error| error.kind()),
-        Err(CalendarQueryErrorKind::OutsideCoveredRange { date, .. }) if date == day(2027, 1, 5)
+        Err(CalendarQueryErrorKind::OutsideCoveredRange { date, .. }) if date == day(2028, 1, 5)
     ));
     // Pre-floor refusal.
     let ancient = sao_paulo((2009, 12, 31), (11, 0, 0));
@@ -815,19 +848,23 @@ fn b3_window_ordinary_weekdays_and_coverage_endpoints() {
 }
 
 #[test]
-fn b3_window_ships_only_closures_and_one_late_open_shape() {
+fn b3_window_counts_closures_late_opens_and_the_2027_replacement() {
     let calendar = calendar_for(Exchange::B3);
     let coverage = calendar
         .holiday_coverage()
         .expect("B3 ships a built-in table");
     let mut closed = 0_usize;
     let mut late_opens = 0_usize;
+    let mut replacements = 0_usize;
     let mut date = coverage.first();
     while date <= coverage.last() {
         match calendar.holiday_on(date).map(Holiday::kind) {
             None => {}
             Some(HolidayKind::Closed) => closed += 1,
             Some(HolidayKind::LateOpen { open_ssm }) if open_ssm == 13 * 3_600 => late_opens += 1,
+            Some(HolidayKind::ReplacementBlocks(_)) if date == day(2027, 2, 10) => {
+                replacements += 1;
+            }
             Some(other) => {
                 panic!("{date} ships a kind B3's calendars do not state: {other:?}")
             }
@@ -835,9 +872,9 @@ fn b3_window_ships_only_closures_and_one_late_open_shape() {
         date = date.tomorrow().expect("the window stays representable");
     }
     assert_eq!(
-        (closed, late_opens),
-        (208, 16),
-        "closures and late opens, B3 2011-2026"
+        (closed, late_opens, replacements),
+        (220, 16, 1),
+        "closures and Ash Wednesday arrangements, B3 2011–2027"
     );
     // Every late open is the year's Ash Wednesday: one per calendar year of
     // the audited windows, so a duplicated or shifted row breaks this.
@@ -2113,16 +2150,16 @@ mod nzx {
         let calendar = nzx();
         let coverage = calendar.holiday_coverage().expect("nzx ships a table");
         assert_eq!(coverage.first(), day(2010, 1, 1));
-        assert_eq!(coverage.last(), day(2027, 1, 4));
+        assert_eq!(coverage.last(), day(2028, 1, 4));
         // The one audited window runs unbroken from the floor to the
-        // operator's 2027-01-04 horizon: the former 2016-04-26..2016-12-22
+        // operator's 2028-01-04 horizon: the former 2016-04-26..2016-12-22
         // capture gap closed on 2026-10-03 UTC when the series' 2015/2016
         // edition surfaced on the operator's derivatives site, so the span's
         // two closures answer and the ordinary days between them answer as
         // audited normal.
         assert_eq!(
             coverage.windows(),
-            vec![(day(2010, 1, 1), day(2027, 1, 4))],
+            vec![(day(2010, 1, 1), day(2028, 1, 4))],
             "the one audited window runs unbroken from the floor to the horizon"
         );
         assert_eq!(
@@ -2180,18 +2217,17 @@ mod nzx {
                 .map_err(|error| error.kind()),
             Err(CalendarQueryErrorKind::BeforeSupportFloor { .. })
         ));
-        // Past the operator's horizon: 2027-01-05 is a Tuesday NZX has not
-        // published, so the identity refuses rather than claiming normal.
+        // January 5, 2028 is the first weekday beyond the memorandum.
         assert!(matches!(
             calendar
-                .is_open(akl((2027, 1, 5), (11, 0, 0)))
+                .is_open(akl((2028, 1, 5), (11, 0, 0)))
                 .map_err(|error| error.kind()),
             Err(CalendarQueryErrorKind::OutsideCoveredRange { .. })
         ));
-        // 2027-01-04 itself is the horizon day and is a printed closure.
+        // The last published date is a printed closure.
         assert!(
             !calendar
-                .is_open(akl((2027, 1, 4), (11, 0, 0)))
+                .is_open(akl((2028, 1, 4), (11, 0, 0)))
                 .expect("covered")
         );
         // Detaching the table restores the pure normal week everywhere.
@@ -2199,9 +2235,40 @@ mod nzx {
         assert!(
             calendar
                 .without_holidays()
-                .is_open(akl((2027, 1, 5), (11, 0, 0)))
+                .is_open(akl((2028, 1, 5), (11, 0, 0)))
                 .expect("a detached snapshot claims no coverage")
         );
+    }
+
+    #[test]
+    fn the_market_holidays_memorandum_extends_coverage_into_2028() {
+        let calendar = nzx();
+        for date in [
+            (2027, 2, 8),
+            (2027, 3, 26),
+            (2027, 3, 29),
+            (2027, 4, 26),
+            (2027, 6, 7),
+            (2027, 6, 25),
+            (2027, 10, 25),
+            (2027, 12, 27),
+            (2027, 12, 28),
+            (2028, 1, 3),
+            (2028, 1, 4),
+        ] {
+            assert_closure(calendar, date, "nzx");
+        }
+        for date in [(2027, 12, 24), (2027, 12, 31)] {
+            assert_eq!(calendar.is_open_regular(akl(date, (12, 44, 59))), Ok(true));
+            assert_eq!(calendar.is_open(akl(date, (12, 45, 0))), Ok(false));
+            assert_eq!(
+                calendar.is_accepting_orders(akl(date, (12, 45, 0))),
+                Ok(true)
+            );
+            assert_eq!(calendar.is_open(akl(date, (13, 0, 0))), Ok(true));
+            assert_eq!(calendar.is_open(akl(date, (13, 0, 30))), Ok(false));
+        }
+        assert_eq!(calendar.is_open(akl((2027, 6, 9), (11, 0, 0))), Ok(true));
     }
 
     #[test]
@@ -2209,9 +2276,8 @@ mod nzx {
         let rows = rows_per_year(nzx());
         assert_eq!(
             rows.len(),
-            216,
-            "155 pre-2025 closures + 33 pre-2025 abbreviated days + 24 closures \
-             and 4 abbreviated days across 2025-2027"
+            229,
+            "155 closures and 33 abbreviated days before 2025, then 35 closures and six abbreviated days"
         );
         // 2010-2024, read off the operator's own pages per year.
         assert_eq!(tally(&rows, 2010), (10, 0, 3), "2010");
@@ -2254,11 +2320,8 @@ mod nzx {
             (11, 0, 2),
             "2026: eleven closures, two abbreviated days"
         );
-        assert_eq!(
-            tally(&rows, 2027),
-            (2, 0, 0),
-            "2027: the two New Year closures only"
-        );
+        assert_eq!(tally(&rows, 2027), (11, 0, 2), "2027 memorandum");
+        assert_eq!(tally(&rows, 2028), (2, 0, 0), "2028 January closures");
         // The abbreviated days carry no scalar instant and sit only on the
         // sheet's own dates: flipping one to an early close, or moving a
         // closure to a neighbour date, breaks the tallies above or the shapes
@@ -2275,7 +2338,7 @@ mod nzx {
                             // dates: 24|31 December except where the sheets
                             // printed 22/23/29/30.
                             | (2010 | 2012 | 2013 | 2014 | 2015 | 2018 | 2019
-                                | 2020 | 2021 | 2024 | 2025 | 2026, 12, 24 | 31)
+                                | 2020 | 2021 | 2024 | 2025 | 2026 | 2027, 12, 24 | 31)
                             | (2011 | 2016 | 2022, 12, 23 | 30)
                             | (2017 | 2023, 12, 22 | 29)
                     ),
@@ -3973,28 +4036,38 @@ mod euronext_paris {
     }
 
     #[test]
-    fn the_unpublished_eve_hours_still_refuse_their_own_trade_dates() {
-        let calendar = paris();
-        for eve in [day(2026, 12, 24), day(2026, 12, 31)] {
-            assert_eq!(
-                calendar.holiday_on(eve).map(Holiday::kind),
-                Some(HolidayKind::Unsourced)
-            );
-            assert_eq!(
-                calendar
-                    .is_closed_trade_date(eve, SessionKind::Both)
-                    .map_err(|error| error.kind()),
-                Err(CalendarQueryErrorKind::UnresolvedGap {
-                    source: calendar.source(),
-                    date: eve,
-                }),
-            );
+    fn the_2026_appendix_keeps_cash_opening_auction_and_trade_at_last_phases() {
+        for exchange in [
+            Exchange::EuronextParis,
+            Exchange::EuronextAmsterdam,
+            Exchange::EuronextBrussels,
+            Exchange::EuronextLisbon,
+        ] {
+            let calendar = calendar_for_exchange(exchange);
+            for civil_day in [24, 31] {
+                let date = (2026, 12, civil_day);
+                // The workbook publishes one CET grid. Lisbon's local times
+                // are one hour earlier, so the absolute instants agree.
+                let at = |hour, minute, second| paris_time(date, (hour, minute, second));
+                assert!(
+                    matches!(
+                        calendar
+                            .holiday_on(day(2026, 12, civil_day))
+                            .map(Holiday::kind),
+                        Some(HolidayKind::ReplacementBlocks(_))
+                    ),
+                    "{exchange:?} {date:?}"
+                );
+                assert_eq!(calendar.is_accepting_orders(at(7, 29, 59)), Ok(false));
+                assert_eq!(calendar.is_order_entry_only(at(7, 30, 0)), Ok(true));
+                assert_eq!(calendar.is_open_regular(at(9, 0, 0)), Ok(true));
+                assert_eq!(calendar.is_open_regular(at(13, 54, 59)), Ok(true));
+                assert_eq!(calendar.is_open_regular(at(13, 55, 0)), Ok(false));
+                assert_eq!(calendar.is_open(at(13, 55, 0)), Ok(true));
+                assert_eq!(calendar.is_open(at(14, 4, 59)), Ok(true));
+                assert_eq!(calendar.is_open(at(14, 5, 0)), Ok(false));
+            }
         }
-        // 2024-12-31 now ships the appendix's printed 14:05 close.
-        assert_eq!(
-            calendar.holiday_on(day(2024, 12, 31)).map(Holiday::kind),
-            Some(HolidayKind::EarlyClose { close_ssm: 50_700 })
-        );
     }
 
     #[test]
@@ -4033,18 +4106,10 @@ mod euronext_paris {
     }
 
     #[test]
-    fn the_2026_and_2027_half_days_are_announced_but_unstated() {
+    fn the_2027_half_days_are_announced_but_unstated() {
         let calendar = paris();
-        // The 2026 and 2027 tables print `**Half Trading Day` / `*Half
-        // Trading Day` for their December eves, but the hours live in the
-        // end-of-year appendix, which is announced and unpublished — so the
-        // rows claim nothing.
-        for date in [
-            (2026, 12, 24),
-            (2026, 12, 31),
-            (2027, 12, 24),
-            (2027, 12, 31),
-        ] {
+        // The 2027 table announces the eves and defers the hours to its appendix.
+        for date in [(2027, 12, 24), (2027, 12, 31)] {
             assert_eq!(
                 calendar
                     .holiday_on(day(date.0, date.1, date.2))
@@ -4187,7 +4252,7 @@ mod euronext_paris {
     #[test]
     fn every_shipped_row_matches_the_sheets_per_year() {
         let rows = rows_per_year(paris());
-        assert_eq!(rows.len(), 113, "86 closures, 23 half days, four gaps");
+        assert_eq!(rows.len(), 113, "86 closures, 25 half days, two gaps");
         let expected: [(i16, (usize, usize, usize, usize)); 18] = [
             (2010, (3, 2, 0, 0)),
             (2011, (3, 2, 0, 0)),
@@ -4205,7 +4270,7 @@ mod euronext_paris {
             (2023, (5, 0, 0, 0)),
             (2024, (6, 2, 0, 0)),
             (2025, (6, 2, 0, 0)),
-            (2026, (5, 0, 0, 2)),
+            (2026, (5, 0, 2, 0)),
             (2027, (3, 0, 0, 2)),
         ];
         for (year, tally) in expected {
@@ -4214,7 +4279,7 @@ mod euronext_paris {
         // The half days are exactly the eves the operator's own words give an
         // instant — the appendix-grid 14:05 eves of 2010 and 2024-2025, the
         // page-stated 14:05 eves of 2014-2021, the printed 17:35 eves of
-        // 2011 and the 14:00 eves of 2012-2013 — and the gaps are the 2026
+        // 2011 and the 14:00 eves of 2012-2013 — and the gaps are the 2027
         // eves whose appendix instants are announced and unstated.
         for (date, kind, instant) in &rows {
             if kind == "early close" {
@@ -4233,7 +4298,7 @@ mod euronext_paris {
                 );
             } else if kind == "unsourced" {
                 assert!(
-                    matches!(date, (2026 | 2027, 12, 24 | 31)),
+                    matches!(date, (2027, 12, 24 | 31)),
                     "the gaps are exactly the announced-but-unstated eves: {date:?}"
                 );
             } else {
@@ -4469,7 +4534,7 @@ mod tsx {
         // The calendar's footnote: `* Closing at 1:00 PM (TSX/TSXV) and 1:30
         // (ALPHA/ALPHA X/DRK)`. This identity's scope is the TSX/TSXV close;
         // the 1:30 book-system half is outside it.
-        for date in [(2025, 12, 24), (2026, 12, 24)] {
+        for date in [(2024, 12, 24), (2025, 12, 24)] {
             assert_eq!(
                 calendar
                     .holiday_on(day(date.0, date.1, date.2))
@@ -4504,6 +4569,38 @@ mod tsx {
                 "tsx {date:?} trades the morning"
             );
         }
+    }
+
+    #[test]
+    fn the_2026_christmas_eve_has_a_separate_last_sale_session() {
+        let calendar = tsx();
+        let date = (2026, 12, 24);
+        assert!(matches!(
+            calendar.holiday_on(day(2026, 12, 24)).map(Holiday::kind),
+            Some(HolidayKind::ReplacementBlocks(_))
+        ));
+        assert_eq!(
+            calendar.is_order_entry_only(toronto(date, (7, 0, 0))),
+            Ok(true)
+        );
+        assert_eq!(
+            calendar.is_open_regular(toronto(date, (9, 30, 0))),
+            Ok(true)
+        );
+        assert_eq!(calendar.is_open(toronto(date, (12, 59, 59))), Ok(true));
+        assert_eq!(calendar.is_open(toronto(date, (13, 0, 0))), Ok(false));
+        assert_eq!(
+            calendar.is_accepting_orders(toronto(date, (13, 5, 0))),
+            Ok(false)
+        );
+        assert_eq!(calendar.is_open(toronto(date, (13, 9, 59))), Ok(false));
+        assert_eq!(calendar.is_open(toronto(date, (13, 10, 0))), Ok(true));
+        assert_eq!(
+            calendar.is_open_regular(toronto(date, (13, 10, 0))),
+            Ok(false)
+        );
+        assert_eq!(calendar.is_open(toronto(date, (13, 29, 59))), Ok(true));
+        assert_eq!(calendar.is_open(toronto(date, (13, 30, 0))), Ok(false));
     }
 
     #[test]
@@ -4775,15 +4872,15 @@ mod tsx {
             (2023, (10, 0, 0, 0)),
             (2024, (10, 1, 0, 0)),
             (2025, (10, 1, 0, 0)),
-            (2026, (10, 1, 0, 0)),
+            (2026, (10, 0, 1, 0)),
             (2027, (10, 1, 0, 0)),
         ];
         for (year, tally) in expected {
             assert_eq!(census(&rows, year), tally, "{year} census");
         }
         // The early closes are exactly the printed Christmas Eve half days of
-        // 2010, 2012, 2013, 2014, 2015, 2018-2021, 2024, 2025, 2026 and 2027 — no
-        // other kind states an instant.
+        // 2010, 2012–2015, 2018–2021, 2024, 2025 and 2027. The 2026 day
+        // has its own replacement blocks.
         for (date, kind, instant) in &rows {
             if kind == "early close" {
                 assert!(
@@ -4800,7 +4897,6 @@ mod tsx {
                                 | 2021
                                 | 2024
                                 | 2025
-                                | 2026
                                 | 2027,
                             12,
                             24
@@ -4820,9 +4916,8 @@ mod tsx {
         );
         assert_eq!(
             census(&rows, 2026),
-            (10, 1, 0, 0),
-            "2026: ten closures (the Boxing Day substitute included) and the \
-             printed Christmas Eve close"
+            (10, 0, 1, 0),
+            "2026: ten closures and the Christmas Eve replacement"
         );
     }
 }

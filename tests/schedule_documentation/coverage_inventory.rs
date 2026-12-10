@@ -856,8 +856,8 @@ fn date_level_incompleteness() -> &'static [(&'static str, usize)] {
         // clock, so every cross-family dispute retired and the single
         // remaining withheld date is the family's own 2023-01-16 marker.
         ("cbot", 1),
-        ("euronext_paris", 4),
-        ("euronext_amsterdam", 4),
+        ("euronext_paris", 2),
+        ("euronext_amsterdam", 2),
         ("bme", 2),
         ("nasdaq", 2),
         // 0 since the 2026-10-14 UTC wave-2 build: the incompleteness is the

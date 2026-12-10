@@ -60,7 +60,7 @@ as each source is re-verified.
 
 ## Holidays
 
-**Coverage:** 2014-01-01..2019-12-31, 2020-01-01..2020-01-01, 2025-01-01..2027-01-01 (inclusive trade dates; the spans between the windows are the capture gaps recorded below). Tiers: T1 for the 2014 to 2020 rows, T2 for the 2025 to 2027 rows.
+**Coverage:** 2014-01-01..2019-12-31, 2020-01-01..2020-01-01, 2025-01-01..2027-12-31 (inclusive trade dates). Tiers: T1 for the 2014 to 2020 rows, T2 for the 2025 to 2027 rows. The earlier capture gaps are recorded below.
 
 **The 2014-2020 rows come from the operator's own securities
 `Trading Hours & Calendar` page** (`sgx.com/wps/portal/sgxweb/home/trading/
@@ -452,16 +452,20 @@ three load-bearing statements in the operator's own words:
    be half-day trading in 2025 & 2026.` with the six dates printed in the
    page's own table.
 
-**Why the window ends at 2027-01-01.** The earlier sweeps through
-2026-11-18 UTC treated the entire SGX page as scoped to 2025 and 2026. The
-2026-11-27 UTC raw CMS recheck resolves the two statements separately. The
-unqualified MOM designation is a standalone paragraph under Singapore Public
-Holidays on the securities trading page. The following paragraph limits the
-specified eve half days to 2025 and 2026. MOM prints Friday, 1 January 2027,
-as New Year's Day. That date immediately follows the previous audited end, so
-only the single confirmed closure extends the window. Later dates still lack
-an audited securities schedule. Reconfirm the closure by 2026-12-31 UTC
+**2027 publication.** The raw SGX-ST content API retrieved on 2026-12-10 UTC
+retains the unqualified MOM designation and replaces the previous 2025 and
+2026 half-day scope with 2026 and 2027. Its table names February 5 and
+December 24 and 31, 2027. The earlier release had independently established
+January 1, 2027 from the designation and the gazetted list. The current
+publication supports auditing the rest of 2027 with the same half-day clock
+and the gazetted closures in the table below
 ([#401](https://github.com/SharurTrading/exchange-hours-rs/issues/401)).
+
+**Forward-date confirmation.** The confirm-by dates were 2026-12-31 UTC for
+New Year's Day and 2027-02-04 UTC for the ten added arrangements, ahead of
+the first added half day on February 5. The independent live check on
+2026-12-10 UTC reproduced the SGX-ST content digest and confirmed the
+gazetted dates against both MOM pages. The regular monthly watch continues.
 
 **Tier.** The rows key at T2 because the artifact behind every row is the
 operator's own machine channel read as bytes (LAW-PRIMARY-SOURCES), which
@@ -525,6 +529,20 @@ the derivation from the saved bytes.
 | Trade date | Kind | Source statement | Document | Tier | Derived from |
 |---|---|---|---|---|---|
 | 2027-01-01 | closed | `SGX follows the Singapore holiday calendar` | `SGX-ST-SCHED-2026-11-27` | T2 | `SGX-MOM-CAL-2027` lists `1 January 2027, Friday` as `New Year's Day`. |
+| 2027-02-05 | replacement blocks | `5 Feb 2027`, `Eve of Chinese New Year` | `SGX-ST-SCHED-2026-12-10` | T2 | SGX-ST half-day timetable, final close 12:16 SGT. |
+| 2027-02-08 | closed | `SGX follows the Singapore holiday calendar` | `SGX-ST-SCHED-2026-12-10` | T2 | `SGX-MOM-GAZETTED-2027` designates Monday, February 8 as a public holiday. |
+| 2027-03-10 | closed | `SGX follows the Singapore holiday calendar` | `SGX-ST-SCHED-2026-12-10` | T2 | `SGX-MOM-GAZETTED-2027` lists Hari Raya Puasa. |
+| 2027-03-26 | closed | `SGX follows the Singapore holiday calendar` | `SGX-ST-SCHED-2026-12-10` | T2 | `SGX-MOM-GAZETTED-2027` lists Good Friday. |
+| 2027-05-17 | closed | `SGX follows the Singapore holiday calendar` | `SGX-ST-SCHED-2026-12-10` | T2 | `SGX-MOM-GAZETTED-2027` lists Hari Raya Haji. |
+| 2027-05-20 | closed | `SGX follows the Singapore holiday calendar` | `SGX-ST-SCHED-2026-12-10` | T2 | `SGX-MOM-GAZETTED-2027` lists Vesak Day. |
+| 2027-08-09 | closed | `SGX follows the Singapore holiday calendar` | `SGX-ST-SCHED-2026-12-10` | T2 | `SGX-MOM-GAZETTED-2027` lists National Day. |
+| 2027-10-28 | closed | `SGX follows the Singapore holiday calendar` | `SGX-ST-SCHED-2026-12-10` | T2 | `SGX-MOM-GAZETTED-2027` lists Deepavali. |
+| 2027-12-24 | replacement blocks | `24 Dec 2027`, `Eve of Christmas` | `SGX-ST-SCHED-2026-12-10` | T2 | SGX-ST half-day timetable, final close 12:16 SGT. |
+| 2027-12-31 | replacement blocks | `31 Dec 2027`, `Eve of New Year` | `SGX-ST-SCHED-2026-12-10` | T2 | SGX-ST half-day timetable, final close 12:16 SGT. |
+
+February 6 and 7, May 1, and December 25 fall on the ordinary closed
+weekend grid. MOM only adds a weekday for the Sunday Chinese New Year
+holiday, so the table has one dated substitute closure, February 8.
 
 **The half-day rows state the sheet exactly.** Every matching phase the
 operator prints on a half day — the morning session to 12:00, the closing
@@ -534,7 +552,8 @@ complete half-day structure rather than a scalar early close, because a
 scalar clip on the envelope's final close would drag the order-entry-only
 Pre-Close into `is_open`: the restated midday order-entry slice
 (12:00-12:04) only ever marks order acceptance where the sheet prints
-Pre-Close order entry, and the closing routine runs to the printed 12:16.
+Pre-Close order entry. The closing routine ends at 12:06, and Trade at Close
+then runs to the printed 12:16 end of trading.
 
 ### Documents
 
@@ -549,6 +568,8 @@ Pre-Close order entry, and the closing routine runs to the printed 12:16.
 | `SGX-MOM-CAL-2025-2026` | 2025-01-01 .. 2026-12-31 | <https://www.mom.gov.sg/employment-practices/public-holidays> | retrieved 2026-09-28 01:48 UTC | T1 | `a4f175a7d33222b91f1c8c2f84e6d1e75f0c0b15e265addb478b73e3e65dcf3d` |
 | `SGX-ST-SCHED-2026-11-27` | 2027-01-01 | <https://api2.sgx.com/content-api?queryId=dd24dd8e5b3ef52e535a662e01b58d76471f335e%3Apage&variables=%7B%22path%22%3A%22%2Fstock-exchange%2Ftrading%22%2C%22lang%22%3A%22EN%22%7D> | retrieved 2026-11-27 04:47 UTC | T2 | `debd651570b4932ef6ac8bed871d535cb3b2fc8260f69668359fbcf8a32d77ac` |
 | `SGX-MOM-CAL-2027` | 2027-01-01 | <https://www.mom.gov.sg/employment-practices/public-holidays> | retrieved 2026-11-27 04:47 UTC | T1 | `e64567484c5d6f70620a34de75a11ebfb2deaa823f0d12cca40ec3c0ddec082a` |
+| `SGX-ST-SCHED-2026-12-10` | 2027-01-01 .. 2027-12-31 | <https://api2.sgx.com/content-api?queryId=dd24dd8e5b3ef52e535a662e01b58d76471f335e%3Apage&variables=%7B%22path%22%3A%22%2Fstock-exchange%2Ftrading%22%2C%22lang%22%3A%22EN%22%7D> | retrieved 2026-12-10 22:55 UTC | T2 | `34b647041d7ab5a42b1b29e2404e1b2101d1401d3c719c0af96fe20ee4e37f4e` |
+| `SGX-MOM-GAZETTED-2027` | 2027-01-01 .. 2027-12-31 | <https://www.mom.gov.sg/newsroom/press-releases/2026/0618-public-holidays-for-2027> | retrieved 2026-12-10 22:55 UTC | T1 | `e896b5b7d2b17827a1230074ae8fe4e2612c17ca469fca4bc339fd5b17927dcc` |
 | `SGX-TH-2009-05-14` | no rows keyed (the pre-floor securities Trading Hours page; Normal-week corroboration) | <https://web.archive.org/web/20090514003555id_/http://www.sgx.com:80/wps/wcm/connect/mp_en/site/trading_on_sgx/securities_market/securities_trading_and_settlement/Trading+Hours?> | Wayback `id_` replay of capture `20090514003555`, retrieved 2026-09-30 04:47 UTC | T1 | `0dd72053814bf349b1177d300027cd4bfae160cc4fd75c22afa824d5f7099bf1` |
 
 `SGX-ST-SCHED` is the document id the 2025-2026 rows cite; `SGX-MOM-CAL-
@@ -618,11 +639,6 @@ shells and key nothing.
   scoped to closures. **Closing condition:** a 2014-2016 artifact printing
   the operator's half-day treatment (a sheet edition with the legend, or a
   participant notice).
-- **The 2027 annual schedule is outstanding.** The operator's standing
-  designation and the gazetted list together establish January 1. Coverage
-  after that date stays open under [#401](https://github.com/SharurTrading/exchange-hours-rs/issues/401)
-  pending an SGX-ST publication auditing the remaining closures, half days and
-  intervening trading dates.
 - **the 2019 Trade-at-Close half-day question** — no surviving artifact
   prints the half-day grid as it stood after the 2019-06-03 Trade-at-Close
   launch, so the 2019-12-24 and 2019-12-31 rows hold the last printed grid

@@ -2788,6 +2788,46 @@ mod sgx_securities {
     }
 
     #[test]
+    fn the_2027_schedule_distinguishes_closures_half_days_and_ordinary_days() {
+        let calendar = sgx();
+        let closed_dates = [
+            (2027, 1, 1),
+            (2027, 2, 8),
+            (2027, 3, 10),
+            (2027, 3, 26),
+            (2027, 5, 17),
+            (2027, 5, 20),
+            (2027, 8, 9),
+            (2027, 10, 28),
+        ];
+        for date in closed_dates {
+            assert_closure(calendar, date, "sgx_securities");
+        }
+        for date in [(2027, 2, 5), (2027, 12, 24), (2027, 12, 31)] {
+            assert!(matches!(
+                calendar
+                    .holiday_on(day(date.0, date.1, date.2))
+                    .map(Holiday::kind),
+                Some(HolidayKind::ReplacementBlocks(_))
+            ));
+            assert_eq!(calendar.is_open(sgt(date, (12, 2, 0))), Ok(false));
+            assert_eq!(
+                calendar.is_accepting_orders(sgt(date, (12, 2, 0))),
+                Ok(true)
+            );
+            assert_eq!(
+                calendar.is_open(before(&SINGAPORE, date, (12, 16, 0))),
+                Ok(true)
+            );
+            assert_eq!(calendar.is_open(sgt(date, (12, 16, 0))), Ok(false));
+        }
+        for date in [(2027, 5, 3), (2027, 12, 27)] {
+            assert!(calendar.holiday_on(day(date.0, date.1, date.2)).is_none());
+            assert_eq!(calendar.is_open(sgt(date, (14, 0, 0))), Ok(true));
+        }
+    }
+
+    #[test]
     fn the_half_days_restate_the_operators_printed_grid() {
         let calendar = sgx();
         let d = day(2026, 2, 16);
@@ -2942,7 +2982,7 @@ mod sgx_securities {
         let calendar = sgx();
         let coverage = calendar.holiday_coverage().expect("sgx ships a table");
         assert_eq!(coverage.first(), day(2014, 1, 1));
-        assert_eq!(coverage.last(), day(2027, 1, 1));
+        assert_eq!(coverage.last(), day(2027, 12, 31));
         assert!(matches!(
             calendar
                 .is_open(sgt((2009, 12, 31), (10, 0, 0)))
@@ -2981,7 +3021,7 @@ mod sgx_securities {
         );
         assert_eq!(calendar.is_open(sgt((2027, 1, 1), (10, 0, 0))), Ok(false));
         // The next weekday remains outside the audited window.
-        let outside = sgt((2027, 1, 4), (10, 0, 0));
+        let outside = sgt((2028, 1, 3), (10, 0, 0));
         assert!(matches!(
             calendar.is_open(outside).map_err(|error| error.kind()),
             Err(CalendarQueryErrorKind::OutsideCoveredRange { .. })
@@ -3000,9 +3040,8 @@ mod sgx_securities {
         let rows = rows_per_year(sgx());
         assert_eq!(
             rows.len(),
-            96,
-            "63 pre-2025 closures + 7 pre-2025 half-day grids + 19 closures and \
-             six printed half-day grids across 2025-2026 + New Year's Day 2027"
+            106,
+            "63 pre-2025 closures and seven half days, then 27 closures and nine half days"
         );
         // 2014-2020, read off the operator's own sheets per year.
         assert_eq!(tally(&rows, 2014), (9, 0, 0), "2014");
@@ -3038,27 +3077,26 @@ mod sgx_securities {
             (10, 0, 3),
             "2026: ten closures (three Sunday substitutions), three half days"
         );
-        assert_eq!(tally(&rows, 2027), (1, 0, 0), "2027: New Year's Day");
-        // The half days are exactly the operator's printed dates: the seven
-        // pre-2025 `#` markers and the six 2025-2026 sheet dates, and no row
-        // anywhere in the window states a scalar instant.
+        assert_eq!(
+            tally(&rows, 2027),
+            (8, 0, 3),
+            "2027: eight closures, three half days"
+        );
+        // The half days are the seven pre-2025 # markers and the nine
+        // 2025-2027 sheet dates. All use replacement blocks.
         for (date, kind, instant) in &rows {
             assert_eq!(*instant, None, "{date:?}");
             if kind == "replacement" {
-                // The 24|31 December arms mix the two eras (2018 and 2019 are
-                // the operator's pre-2025 `#` markers; 2025 and 2026 the
-                // current sheet's printed dates); 2018-02-15, 2019-02-04,
-                // 2017-01-27, 2025-01-28 and 2026-02-16 are the remaining
-                // Chinese New Year eves.
                 assert!(
                     matches!(
                         date,
                         (2017, 1, 27)
                             | (2018, 2, 15)
-                            | (2018 | 2019 | 2025 | 2026, 12, 24 | 31)
+                            | (2018 | 2019 | 2025 | 2026 | 2027, 12, 24 | 31)
                             | (2019, 2, 4)
                             | (2025, 1, 28)
                             | (2026, 2, 16)
+                            | (2027, 2, 5)
                     ),
                     "the half days are exactly the sheets' own: {date:?}"
                 );

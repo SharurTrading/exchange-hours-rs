@@ -4588,7 +4588,12 @@ mod tsx {
             Ok(true)
         );
         assert_eq!(calendar.is_open(toronto(date, (12, 59, 59))), Ok(true));
-        assert_eq!(calendar.is_open(toronto(date, (13, 0, 0))), Ok(false));
+        assert_eq!(
+            calendar.is_open_regular(toronto(date, (13, 0, 0))),
+            Ok(false)
+        );
+        assert_eq!(calendar.is_open(toronto(date, (13, 0, 0))), Ok(true));
+        assert_eq!(calendar.is_open(toronto(date, (13, 4, 59))), Ok(true));
         assert_eq!(
             calendar.is_accepting_orders(toronto(date, (13, 5, 0))),
             Ok(false)

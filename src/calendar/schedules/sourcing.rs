@@ -439,13 +439,9 @@ const fn for_market_hours_key(key: MarketHoursKey) -> DeclaredSourcing {
         // post-trading) and the 2010-07-05 amendment dates the extension to
         // 22:00, so nothing is carried.
         MarketHoursKey::EurexSmi => DeclaredSourcing::carried_below(horizon!(2010, 1, 1)),
-        // The family's 08:00-22:00 grid is witnessed only by the two banked
-        // contract pages retrieved 2026-10-11; no banked artifact dates any
-        // earlier state, so every date below the retrieval refuses as carried
-        // (the Amsterdam normal-week floor gap #332 records) instead of
-        // serving an inferred history.
+        // The 2026-10-19 product timetable is the earliest full-phase witness (#332).
         MarketHoursKey::EuronextIndexFutures => {
-            DeclaredSourcing::carried_below(horizon!(2026, 10, 11))
+            DeclaredSourcing::carried_below(horizon!(2026, 10, 19))
         }
         MarketHoursKey::SgxEquityIndexJapan => {
             DeclaredSourcing::carried_below(horizon!(2010, 1, 1))

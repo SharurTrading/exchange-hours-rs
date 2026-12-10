@@ -43,7 +43,8 @@ pub(crate) use eurex_smi::{
     EUREX_SMI_ORDER_ENTRY_CURRENT, EUREX_SMI_REGULAR_CURRENT, eurex_smi_profile_at,
 };
 pub(crate) use euronext_index_futures::{
-    EURONEXT_INDEX_FUTURES_REGULAR, euronext_index_futures_profile_at,
+    EURONEXT_INDEX_FUTURES_ORDER_ENTRY, EURONEXT_INDEX_FUTURES_REGULAR,
+    euronext_index_futures_profile_at,
 };
 pub(crate) use europe::EUREX_CURRENT_ORDER_ENTRY;
 pub(crate) use europe::{

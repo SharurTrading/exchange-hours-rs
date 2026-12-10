@@ -89,7 +89,7 @@ later artifact and the discharge is recorded beside it. This identity's scope is
 Stock Exchange cash-equity market, whose close is the printed 1:00 PM TSX/TSXV instant; the
 1:30 half belongs to the ALPHA/ALPHA X/DRK book systems, which are separate trading venues
 outside this row. Notice 2026-058 supplies the full TSX/TSXV session for December 24, 2026,
-including a later last-sale interval. No other date in any audited list carries an early close, late open or
+including the conditional closing-auction envelope and a later last-sale interval. No other date in any audited list carries an early close, late open or
 half-day marking, and the 2022 and 2023 lists print no Christmas Eve line (24 December fell
 on a weekend both years).
 
@@ -401,7 +401,7 @@ July-to-December precedent).
 | 2026-08-03 | closed | `Civic Holiday - Monday, August 3, 2026` | `TSX-CAL-2026-09-28` | T1 | the operator's own printed date; trade date is the same civil day |
 | 2026-09-07 | closed | `Labour Day - Monday, September 7, 2026` | `TSX-CAL-2026-09-28` | T1 | the operator's own printed date; trade date is the same civil day |
 | 2026-10-12 | closed | `Thanksgiving Day - Monday, October 12, 2026` | `TSX-CAL-2026-09-28` | T1 | the operator's own printed date; trade date is the same civil day |
-| 2026-12-24 | replacement blocks | TSX/TSXV: order entry at 07:00, main trading 09:30–13:00, Last Sale Trading 13:10–13:30 Toronto time | `TSX-2026-058` | T1 | 13:00 is the post-open market close. The timetable then gives CCP determination and a cancellation-only state before Last Sale Trading begins. |
+| 2026-12-24 | replacement blocks | TSX/TSXV: order entry at 07:00, main trading 09:30–13:00, conditional closing auction 13:00–13:05, Last Sale Trading 13:10–13:30 Toronto time | `TSX-2026-058` | T1 | The closing-price determination begins at 13:00 and can trigger an execution in the same way as the normal-week Price Movement Extension. The notice puts the next, cancellation-only state at 13:05, which bounds the holiday auction envelope. |
 | 2026-12-25 | closed | `Christmas Day - Friday, December 25, 2026` | `TSX-CAL-2026-09-28` | T1 | the operator's own printed date; trade date is the same civil day |
 | 2026-12-28 | closed | `In Lieu of Boxing Day - Monday, December 28, 2026` | `TSX-CAL-2026-09-28` | T1 | the operator's own in-lieu print (Boxing Day falls on the Saturday); trade date is the same civil day |
 

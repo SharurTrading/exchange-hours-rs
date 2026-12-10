@@ -638,7 +638,7 @@ eurex_smi | order-en | MoTuWeThFr---- | 22:00:00-22:30:00
 euronext_index_futures | tz Europe/Paris | week_open_seconds 252000
 euronext_index_futures | regular  | MoTuWeThFr---- | 08:00:00-22:00:00
 euronext_index_futures | extended | (none)
-euronext_index_futures | order-en | (none)
+euronext_index_futures | order-en | MoTuWeThFr---- | 07:30:00-08:00:00
 sgx_equity_index_japan | tz Asia/Singapore | week_open_seconds 388500
 sgx_equity_index_japan | regular  | MoTuWeThFr---- | 07:30:00-14:55:00
 sgx_equity_index_japan | regular  | MoTuWeThFr---- | 15:10:00-05:15:00 +1d

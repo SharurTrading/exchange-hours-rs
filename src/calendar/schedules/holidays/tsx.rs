@@ -9,9 +9,10 @@ use super::fences::early_close;
 use super::{HolidayTable, holidays};
 use crate::calendar::exceptions::ExceptionBlock;
 
-static CHRISTMAS_EVE_2026_BLOCKS: [ExceptionBlock; 3] = [
+static CHRISTMAS_EVE_2026_BLOCKS: [ExceptionBlock; 4] = [
     ExceptionBlock::order_entry(0, 7 * 3_600, 9 * 3_600 + 30 * 60),
     ExceptionBlock::regular(0, 9 * 3_600 + 30 * 60, 13 * 3_600),
+    ExceptionBlock::extended(0, 13 * 3_600, 13 * 3_600 + 5 * 60),
     ExceptionBlock::extended(0, 13 * 3_600 + 10 * 60, 13 * 3_600 + 30 * 60),
 ];
 

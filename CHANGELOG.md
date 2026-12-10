@@ -15,6 +15,7 @@
 
 - Preserve the TSX Christmas Eve 2026 Last Sale Trading session through 13:30 Toronto time.
 - Resolve the December 2026 Euronext half-days for four cash markets and CAC 40 and AEX index futures.
+- Include the published 07:30–08:00 order-entry call for Euronext CAC 40 and AEX index futures from the October 19, 2026 timetable.
 
 ## [2.0.0] - 2026-11-27
 

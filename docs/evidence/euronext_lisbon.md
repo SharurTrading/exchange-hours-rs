@@ -72,16 +72,12 @@ not a same-timezone inference or another market’s dates.
 | 2026-12-25 | closed | Lisbon `Closed` | `EURONEXT-CASH-CALENDAR-CURRENT-2026-10-12` | T1 | own named market column; no clock conversion |
 | 2026-12-31 | replacement blocks | 06:30 pre-opening, 08:00–12:55 continuous, 13:00 nominal uncross and Trade-at-Last through 13:05 local | `EURONEXT-CASH-YEAR-END-2026` | T1 | The 2026 workbook's principal continuous equity groups use the published nominal phases. Per-security uncross randomization follows the existing venue convention. |
 
-The page says the exact half-day hours will be announced in an end-of-year
-appendix to the trading manuals. Neither December 24 nor December 31 therefore
-certifies an ordinary session or a guessed early close. This audited window is
-2026-01-01 through 2027-12-31: seven 2026 rows (five `Closed` and two
-`Unsourced`) and five 2027 rows (three `Closed` and two `Unsourced`) below.
-Dates without a Lisbon exception in this window retain the existing named
-normal profile. No historical holiday window, normal-week cutover
-or minute-level half-day claim is introduced. The normal-profile horizon and the
-earlier normal-week baseline gap above remain unchanged; older holiday calendars and the
-unpublished half-day appendix would close the corresponding residual gaps.
+The audited window is 2026-01-01 through 2027-12-31. Its 2026 rows comprise
+five closures and two replacement sessions keyed to the end-of-year workbook.
+Its 2027 rows comprise three closures and two announced half-days with hours
+pending the 2027 appendix. Dates without a Lisbon exception use the named
+normal profile. Earlier holiday calendars and the 2027 appendix would close
+the corresponding gaps tracked in #332.
 
 ### 2027
 

@@ -18,23 +18,23 @@ use crate::calendar::exceptions::ExceptionBlock;
 static MOURNING_2025_01_09_BLOCKS: [ExceptionBlock; 1] =
     [ExceptionBlock::extended(-1, 17 * 3_600, 8 * 3_600 + 30 * 60)];
 
-// Evidence: docs/evidence/cfe_vix.md, Thanksgiving notices for 2018–2020.
-static THANKSGIVING_2018_2020_FRIDAY_BLOCKS: [ExceptionBlock; 5] =
-    thanksgiving_friday_blocks(16 * 3_600 + 45 * 60);
+// Evidence: docs/evidence/cfe.md, docs/evidence/cfe_vix.md
+static THANKSGIVING_2018_2020_FRIDAY_BLOCKS: [ExceptionBlock; 5] = [
+    ExceptionBlock::order_entry(-2, 16 * 3_600 + 45 * 60 + 6, 17 * 3_600),
+    ExceptionBlock::extended(-2, 17 * 3_600, 10 * 3_600 + 30 * 60),
+    ExceptionBlock::order_entry(-1, 16 * 3_600 + 45 * 60, 17 * 3_600),
+    ExceptionBlock::extended(-1, 17 * 3_600, 8 * 3_600 + 30 * 60),
+    ExceptionBlock::regular(0, 8 * 3_600 + 30 * 60, 12 * 3_600 + 15 * 60),
+];
 
 // Evidence: docs/evidence/cfe.md, docs/evidence/cfe_vix.md
-static THANKSGIVING_FRIDAY_BLOCKS: [ExceptionBlock; 5] =
-    thanksgiving_friday_blocks(16 * 3_600 + 45 * 60 + 6);
-
-const fn thanksgiving_friday_blocks(thursday_queue_ssm: u32) -> [ExceptionBlock; 5] {
-    [
-        ExceptionBlock::order_entry(-2, 16 * 3_600 + 45 * 60 + 6, 17 * 3_600),
-        ExceptionBlock::extended(-2, 17 * 3_600, 10 * 3_600 + 30 * 60),
-        ExceptionBlock::order_entry(-1, thursday_queue_ssm, 17 * 3_600),
-        ExceptionBlock::extended(-1, 17 * 3_600, 8 * 3_600 + 30 * 60),
-        ExceptionBlock::regular(0, 8 * 3_600 + 30 * 60, 12 * 3_600 + 15 * 60),
-    ]
-}
+static THANKSGIVING_FRIDAY_BLOCKS: [ExceptionBlock; 5] = [
+    ExceptionBlock::order_entry(-2, 16 * 3_600 + 45 * 60 + 6, 17 * 3_600),
+    ExceptionBlock::extended(-2, 17 * 3_600, 10 * 3_600 + 30 * 60),
+    ExceptionBlock::order_entry(-1, 16 * 3_600 + 45 * 60 + 6, 17 * 3_600),
+    ExceptionBlock::extended(-1, 17 * 3_600, 8 * 3_600 + 30 * 60),
+    ExceptionBlock::regular(0, 8 * 3_600 + 30 * 60, 12 * 3_600 + 15 * 60),
+];
 
 // Evidence: docs/evidence/cfe.md, Rule 1202 and the 2027 annual schedule.
 static MONDAY_HOLIDAY_TUESDAY_BLOCKS: [ExceptionBlock; 6] = [

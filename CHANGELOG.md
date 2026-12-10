@@ -4,6 +4,10 @@
 
 ## [Unreleased]
 
+### Added
+
+- Add a README demo from Sharur showing market sessions and upcoming exchange holidays.
+
 ## [2.0.0] - 2026-11-27
 
 ### Changed

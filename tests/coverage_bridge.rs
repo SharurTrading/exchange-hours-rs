@@ -175,8 +175,8 @@ type BelowFirstSpan = (&'static str, (i16, i8, i8), (i16, i8, i8), (i16, i8, i8)
 const BELOW_FIRST_SPANS: &[BelowFirstSpan] = &[
     // (wire name, span first, span last, first window's first day)
     ("sgx_securities", (2010, 1, 1), (2013, 12, 31), (2014, 1, 1)),
-    ("cfe", (2010, 1, 1), (2014, 12, 23), (2014, 12, 24)),
-    ("cfe_vix", (2010, 1, 1), (2014, 12, 23), (2014, 12, 24)),
+    ("cfe", (2010, 1, 1), (2011, 11, 22), (2011, 11, 23)),
+    ("cfe_vix", (2010, 1, 1), (2011, 11, 22), (2011, 11, 23)),
     ("sse", (2010, 1, 1), (2010, 12, 31), (2011, 1, 1)),
     ("b3", (2010, 1, 1), (2010, 12, 31), (2011, 1, 1)),
     ("tadawul", (2010, 1, 1), (2020, 12, 31), (2021, 1, 1)),
@@ -312,8 +312,8 @@ fn bridged_dates_answer_their_session_questions_from_the_sourced_normal_week() {
 /// date-aware answer against the detached normal week.
 const BELOW_FIRST_PROBES: &[(&str, (i16, i8, i8))] = &[
     ("sgx_securities", (2011, 6, 15)),
-    ("cfe", (2012, 6, 13)),
-    ("cfe_vix", (2012, 6, 13)),
+    ("cfe", (2011, 6, 15)),
+    ("cfe_vix", (2011, 6, 15)),
     ("sse", (2010, 6, 16)),
     ("b3", (2010, 6, 16)),
     ("tadawul", (2015, 6, 10)),
@@ -463,8 +463,8 @@ fn a_below_first_date_holiday_classification_refuses_with_the_baseline() {
     );
     // The same refusal shape on every remaining span, dates of each.
     for (name, probe) in [
-        ("cfe", (2012, 6, 13)),
-        ("cfe_vix", (2012, 6, 13)),
+        ("cfe", (2011, 6, 15)),
+        ("cfe_vix", (2011, 6, 15)),
         ("sse", (2010, 6, 16)),
         ("b3", (2010, 6, 16)),
         ("tadawul", (2015, 6, 10)),

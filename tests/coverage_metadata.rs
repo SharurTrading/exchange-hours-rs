@@ -309,21 +309,16 @@ fn cfe_2025_holiday_rows_report_covered() {
         assert_eq!(coverage.coverage_on(day), DateCoverage::Covered);
         assert_eq!(gap_reason_on(coverage, day), None);
         assert!(coverage.is_complete_on(day));
-        // 2017-04-10, the third window's own first day, reaches back to
-        // 2017-04-09 for its wrapped Sunday-evening leg; since the 2026-10-07
-        // bridged-residual ruling (#296) that leg's opening day answers its
-        // session facts, and so does 2014-12-23, the leg the first window's
-        // own first days derive through — so the first complete span opens on
-        // the first window's own first day.
+        // The operator explicitly identifies November 23, 2011 as a normal session.
         assert_eq!(
             coverage.complete_ranges().next().map(DateRange::first),
-            Some(date(2014, 12, 24))
+            Some(date(2011, 11, 23))
         );
         assert!(
             coverage
                 .holiday_contract()
                 .coverage()
-                .is_some_and(|windows| windows.first() == date(2014, 12, 24)
+                .is_some_and(|windows| windows.first() == date(2011, 11, 23)
                     && windows.last() == date(2027, 12, 31)),
             "cfe must audit from the earliest surviving operator artifact through the \
              published 2027 schedule"

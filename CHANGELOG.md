@@ -8,6 +8,9 @@
 
 ### Added
 
+- Backfill published CFE and VIX futures holidays from 2011 through 2014,
+  including Thanksgiving 2013 matching and order entry on the November 29
+  trade date (#420).
 - Extend the SGX Securities holiday calendar through December 2027, including
   the exchange's three half-day sessions ([#401](https://github.com/SharurTrading/exchange-hours-rs/issues/401)).
 - Add a README demo from Sharur showing market sessions and upcoming exchange holidays.
@@ -21,6 +24,8 @@
 
 ### Fixed
 
+- Add the published 16:15 CT CFE order-entry phase before the 2014 Christmas
+  and 2015 New Year reopenings (#420).
 - Correct CFE and VIX holiday trade dates and order-entry phases using the
   recovered 2015–2017 Cboe circulars, including Presidents’ Day 2015 and
   Martin Luther King Jr. Day 2016. Add the published Good Friday 2016 and

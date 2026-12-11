@@ -63,7 +63,7 @@ Interpretation, each step from the operator's own words:
 
 ## Holidays
 
-**Coverage:** 2024-02-21..2026-10-30 (inclusive trade dates; the operator's
+**Coverage:** 2024-02-21..2027-01-26 (inclusive trade dates; the operator's
 own holiday page's dated sections, all times Eastern). Tier: T1 throughout.
 
 The current page prints the FX group on five dated sections — three reopen
@@ -87,6 +87,13 @@ statements and two no-reopen statements:
 | Trade date | Kind | Instant as printed | Document | Tier | Derived from |
 |---|---|---|---|---|---|
 | 2026-01-01 | closed | `Forex: open at 17:05` | `OANDA-UK-HOLIDAYS` | T1 | New Year's Day, the same derivation; the page's 2025-12-31 section states `Forex: close at 16:59`, the no-reopen at the normal daily close instant that needs no row of its own |
+| 2026-12-25 | closed | `FX: Closed` | `OANDA-UK-HOLIDAYS-CURRENT-2026-12-11` | T1 | Christmas Day has no session. |
+
+### 2027
+
+| Trade date | Kind | Instant as printed | Document | Tier | Derived from |
+|---|---|---|---|---|---|
+| 2027-01-01 | closed | `FX: Closed` | `OANDA-UK-HOLIDAYS-CURRENT-2026-12-11` | T1 | New Year’s Day has no session. |
 
 The raw quotations, in the page's own layout:
 
@@ -106,6 +113,19 @@ the five stated rows establish the page's FX voice, and its silence
 elsewhere — US holidays, Thanksgiving and all APAC/European holidays
 included — is the operator's no-change on a page titled "the changes in
 trading hours for upcoming holidays".
+
+#### Forward FX audit through January 26, 2027
+
+The December 11 UTC capture of the UK publication (`OANDA-UK-HOLIDAYS-CURRENT-2026-12-11`) extends the
+ex-TRY FX book. Its Thanksgiving, Christmas/New Year and
+January sections show two FX closures, on Friday 2026-12-25 and Friday
+2027-01-01. The source lists “FX: Early close at 16:59” on 2026-12-24
+and 2026-12-31. On those eves, the existing 16:59 ET close needs no row.
+The other newly published sections, including US Thanksgiving and January
+18, name other products. The final published section is January 26,
+Australia Day. Dates beyond it still refuse holiday-aware queries (#332).
+The next ordinary opening is after the weekend. Confirm the year-end
+changes against the UK holiday page by December 23, 2026 (LAW-WATCH).
 
 ## Dated selectors
 
@@ -158,7 +178,7 @@ The spans, and what each rests on:
 - <https://www.oanda.com/uk-en/trading/holiday-trading-hours> — the
   operator's UK holiday page, captured 2026-10-10 22:44 UTC.
 
-### Documents
+## Documents
 
 | Document | Window | Replay or service URL | Capture or retrieval, UTC | Tier | sha256 |
 |---|---|---|---|---|---|
@@ -166,6 +186,7 @@ The spans, and what each rests on:
 | `OANDA-UK-HOURS-PDF` | current | <https://www.oanda.com/uk-en/trading/hours-of-operation/> | rendered 2026-10-10 (maintainer-saved page-to-PDF) | T1 | `d8a853cd621313feec96eb1ee0f45b81b7674dea2e0e6cb50b175e78347153d7` |
 | `OANDA-UK-HOURS-HTML` | current | <https://www.oanda.com/uk-en/trading/hours-of-operation/> | captured 2026-10-10 22:36 | T1 | `60f6143dd5d678b1a34a9937aa938d2884380a33bf3542a4c72f8f03fa3607b7` |
 | `OANDA-UK-HOLIDAYS` | 2025-01-01 .. 2026-10-30 | <https://www.oanda.com/uk-en/trading/holiday-trading-hours> | captured 2026-10-10 22:44 | T1 | `c7137ce3da4cc19d0431955feedc10fb6b9731214ad3cfc7966160e72f8559da` |
+| `OANDA-UK-HOLIDAYS-CURRENT-2026-12-11` | 2026-11-25 .. 2027-01-26 | <https://www.oanda.com/uk-en/trading/holiday-trading-hours/> | retrieved 2026-12-11 00:16 UTC | T1 | `a1cf4f368d970d19abad4221fe3d628298111cd1a43e46644245bd58264ccd10` |
 | `OANDA-UK-HOURS-2024-WAYBACK` | 2024-02-21 | <https://web.archive.org/web/20240221005503id_/https://www.oanda.com/uk-en/trading/hours-of-operation/> | Wayback `id_` replay of capture `20240221005503`, retrieved 2026-10-10 UTC | T1 | `aab9b3032c1d53e6155009fce6a5156983c2d21a2f0bd768f1860f465b8b6a63` |
 | `OANDA-UK-HOURS-2022-WAYBACK` | 2022-05-18 | <https://web.archive.org/web/20220518092953id_/https://www.oanda.com/uk-en/trading/hours-of-operation/> | Wayback `id_` replay of capture `20220518092953`, retrieved 2026-10-10 UTC | T1 | `8dd71db7accc2a40faeb531f0c5c29db0eb289c9ef45a69bc14b75148257cbea` |
 | `OANDA-UK-HOURS-2021-WAYBACK` | 2021-03-03 | <https://web.archive.org/web/20210303210448id_/https://www.oanda.com/uk-en/trading/hours-of-operation/> | Wayback `id_` replay of capture `20210303210448`, retrieved 2026-10-10 UTC; prints no Forex table | T1 | `ec5987239f2c79dd29fcfc40abe5a0d58c6e4ed446fa7dea653f1791b186cbed` |
@@ -215,10 +236,10 @@ Store paths (research store, wave-1 capture):
   2021-03-03 capture prints no Forex table, so the 2021-12-08 capture is the
   book's first complete witness; earlier complete FX evidence remains absent
   (see the 2026-10-11 audit below).
-- **The audited holiday window remains 2024-02-21..2026-10-30.**
-  Dating the normal-week changeover does not extend the holiday audit.
-  Earlier dates still lack that audit, while 2026-10-31 onward is
-  unpublished. Earlier broker holiday coverage remains tracked under #332.
+- **The October 2026 audit covered 2024-02-21..2026-10-30.**
+  The normal-week changeover did not extend that holiday audit. The
+  December 2026 publication extends it as stated in the forward FX audit
+  above. Earlier broker holiday coverage remains tracked under #332.
 - The page's overall note — "these times are subject to change during
   daylight saving time and certain public holidays. There may be occasions
   within market hours when trading may be halted" — states in-market halts
@@ -469,7 +490,8 @@ derivation used for 2025 supplies one new `Closed` row on 2024-12-25; the
 17:05 reopen is normal. The two 16:59 closes are normal boundaries and add
 no rows. The page identifies its content as changes for holidays, so the
 remaining dates from 2024-02-21 through year end are audited normal FX.
-Four FX closure rows now ship across 2024-02-21..2026-10-30.
+The October audit brought the FX total to four closure rows across
+2024-02-21..2026-10-30.
 
 The replay also prints a 2024-01-01 FX reopening at 17:00. That earlier
 minute value is preserved in research, but the normal week's historical

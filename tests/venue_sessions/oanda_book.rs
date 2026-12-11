@@ -117,7 +117,13 @@ fn oanda_fx_trade_date_is_the_closing_day_and_sunday_opens_the_week() {
 #[test]
 fn oanda_fx_holiday_rows_close_their_trade_dates() {
     let calendar = calendar_for_market_hours_key(MarketHoursKey::OandaFx);
-    for day in [(2025, 1, 1), (2025, 12, 25), (2026, 1, 1)] {
+    for day in [
+        (2025, 1, 1),
+        (2025, 12, 25),
+        (2026, 1, 1),
+        (2026, 12, 25),
+        (2027, 1, 1),
+    ] {
         let date = date_opt(day.0, day.1, day.2).expect("valid date");
         assert!(
             calendar
@@ -152,15 +158,15 @@ fn oanda_fx_refuses_dates_outside_its_sourced_and_audited_spans() {
         calendar,
         et((2021, 11, 15), (12, 0, 0)),
     );
-    // Beyond the audited holiday window (2026-10-30) the table has no answer.
+    // Beyond the audited holiday window (2027-01-26) the table has no answer.
     assert_refused(
         calendar.is_closed_trade_date(
-            date_opt(2026, 12, 25).expect("valid date"),
+            date_opt(2027, 1, 27).expect("valid date"),
             SessionKind::Both,
         ),
         DateCoverage::OutsideCoveredRange,
         calendar,
-        et((2026, 12, 25), (12, 0, 0)),
+        et((2027, 1, 27), (12, 0, 0)),
     );
 }
 

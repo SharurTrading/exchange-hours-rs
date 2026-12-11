@@ -104,7 +104,8 @@ labels and typed coverage behavior. Unaudited history remains unaudited;
 the existing sourced-intersection bridge may answer session questions while
 holiday classification refuses. No capture date becomes an exchange
 cutover. Current source or implementation defects still block release.
-OANDA's native current holiday audit ends at trade date 2026-10-30;
+The OANDA UK FX and TRY holiday audit extends through 2027-01-26. The
+other OANDA books retain their 2026-10-30 horizon;
 unpublished later dates and insufficiently specified future exceptions
 remain typed refusals, never inferred ordinary trading. Extending an
 operator publication requires source review before claiming the added dates.

@@ -40,7 +40,7 @@ dormant identity owes its current schedule rather than a worked-up history
   adapter, oanda-rs#30; the platform map, SharurPlatform#1046) can admit the
   OANDA namespace as one `Exchange`.
 - The venue holiday table mirrors `oanda_fx` verbatim — same rows, same
-  window 2024-02-21..2026-10-30, same tiers and document ids — which
+  window 2024-02-21..2027-01-26, same tiers and document ids — which
   `holidays/routing.rs` states as `Some(super::oanda_fx::TABLE)`.
 
 ## Dated selectors

@@ -13,7 +13,7 @@ Cash-market envelope; the pre-2025 staggered opening preserves both the earliest
 
 ## Revision rows
 
-- 2025-06-23 — T1 — ASX SR15 notice 0473.25.05 — Service Release 15: a single Opening Single Price Auction, which ASX's timetable prints at 09:59:00–09:59:45 with Normal Trading nominally from 09:59:45, replaces the five staggered symbol-group opens, and Post Close 16:11:00–16:21:30 is added. `ASX_PROFILE_CURRENT` separates the matching windows at 09:59:00–09:59:15 and 09:59:45–10:00:00. Regular starts at 10:00:00.
+- 2025-06-23 — T1 — ASX SR15 notice 0473.25.05 — Service Release 15: a single Opening Single Price Auction, which ASX's timetable prints at 09:59:00–09:59:45 with Normal Trading nominally from 09:59:45, replaces the five staggered symbol-group opens, and Post Close 16:11:00–16:21:30 is added. `ASX_PROFILE_CURRENT` serves the auction matching window at 09:59:00–09:59:15 and Regular from 09:59:45, the earliest continuous matching.
 
 ## Normal week
 
@@ -57,10 +57,16 @@ envelope.
 From 2025-06-23, Pre-open accepts orders at 07:00–09:59. The opening
 uncross can match from 09:59 to 09:59:15, after which the market is in its
 levelling interval until the first possible continuous transition at
-09:59:45. The crate reports that 15-second transition as Extended and
-Regular from 10:00 through 16:00. The Pre-CSPA queue runs 16:00–16:10, the
+09:59:45. The manual calls that randomized transition OPEN and states that OPEN
+executes continuous matching. The venue envelope begins Regular at 09:59:45
+and continues through 16:00. The Pre-CSPA queue runs 16:00–16:10, the
 closing matching envelope 16:10–16:10:30, and Post Close 16:11–16:21:30.
-The remaining gap and Adjust states permit no new matching order.
+ASX says randomized state changes can occur at any time during their
+published windows. Until a security transitions, the preceding queue can
+still exist. The calendar uses the earliest possible matching edge for
+the venue phase. After the uncross, the OSPA and CSPA states themselves
+permit cancellations only. The fixed buffering and administrative gaps
+permit no new matching order.
 
 ## Sources
 
@@ -391,10 +397,10 @@ identical to `ASX-CAL-2025`'s, and corroborates it.
 | 2025-04-21 | closed | `Easter Monday` — `Monday 21 April` — `CLOSED` | `ASX-CAL-2025` | T1 | ASX event date printed verbatim |
 | 2025-04-25 | closed | `ANZAC Day` — `Friday 25 April` — `CLOSED` | `ASX-CAL-2025` | T1 | ASX event date printed verbatim |
 | 2025-06-09 | closed | `King's Birthday` — `Monday 9 June` — `CLOSED` | `ASX-CAL-2025` | T1 | ASX event date printed verbatim |
-| 2025-12-24 | replacement blocks | 07:00–09:59 queue; 09:59–09:59:15 and 09:59:45–10:00 extended; 10:00–14:00 regular; 14:00–14:10 queue; 14:10–14:10:30 and 14:11–14:21:30 extended | `ASX-TRADE-XMAS-2025` | T1 | Equity Securities column and auction randomization footnotes |
+| 2025-12-24 | replacement blocks | 07:00–09:59 queue; 09:59–09:59:15 extended; 09:59:45–14:00 regular; 14:00–14:10 queue; 14:10–14:10:30 and 14:11–14:21:30 extended | `ASX-TRADE-XMAS-2025` | T1 | Equity Securities column and auction randomization footnotes |
 | 2025-12-25 | closed | `Christmas Day` — `Thursday 25 December` — `CLOSED` | `ASX-CAL-2025` | T1 | ASX event date printed verbatim |
 | 2025-12-26 | closed | `Boxing Day` — `Friday 26 December` — `CLOSED` | `ASX-CAL-2025` | T1 | ASX event date printed verbatim |
-| 2025-12-31 | replacement blocks | 07:00–09:59 queue; 09:59–09:59:15 and 09:59:45–10:00 extended; 10:00–14:00 regular; 14:00–14:10 queue; 14:10–14:10:30 and 14:11–14:21:30 extended | `ASX-TRADE-XMAS-2025` | T1 | Equity Securities column and auction randomization footnotes |
+| 2025-12-31 | replacement blocks | 07:00–09:59 queue; 09:59–09:59:15 extended; 09:59:45–14:00 regular; 14:00–14:10 queue; 14:10–14:10:30 and 14:11–14:21:30 extended | `ASX-TRADE-XMAS-2025` | T1 | Equity Securities column and auction randomization footnotes |
 
 The 2018, 2020, 2021 and 2024 attachments print a 14:00 Pre-CSPA,
 14:10:30 ±30 seconds for CSPA and 14:12 Adjust, with the separate
@@ -413,9 +419,9 @@ operator's Appendix 4013 places each auction at the transition into its
 session state. Footnotes 1 and 3 of the holiday timetable put the opening
 uncross in the 15-second window starting at 09:59 and continuous trading
 in the 15-second transition starting at 09:59:45. The replacement serves
-those two possible matching windows as Extended, with the known
-09:59:15–09:59:45 levelling gap between them. Regular starts at 10:00,
-the latest possible transition to continuous matching.
+the possible uncross interval as Extended and starts Regular at the
+earliest possible continuous matching. The known 09:59:15–09:59:45
+levelling gap separates those intervals.
 
 The attachment gives 14:00 for the beginning of order entry before the
 closing auction and 14:10 for the nominal CSPA start, with a 30-second
@@ -446,10 +452,10 @@ The captured bytes are under `holidays/raw/asx-year-end-2026-11-27/`.
 | 2026-04-06 | closed | `Easter Monday` — `Monday 6 April` — `CLOSED` | `ASX-CAL-LIVE` | T1 | ASX event date printed verbatim |
 | 2026-04-25 | closed | `ANZAC Day` — `Saturday 25 April` — `CLOSED`, no substitute footnote | `ASX-CAL-LIVE` | T1 | the sheet prints the Saturday closure and states no substitution; the row restates a closure the Mon-Fri normal week already makes, so it changes no answer — recorded so the transcription matches the sheet line for line |
 | 2026-06-08 | closed | `King's Birthday` — `Monday 8 June` — `CLOSED` | `ASX-CAL-LIVE` | T1 | ASX event date printed verbatim |
-| 2026-12-24 | replacement blocks | Order entry 07:00–09:59; Extended 09:59–09:59:15 and 09:59:45–10:00; Regular 10:00–14:00; order entry 14:00–14:10; Extended 14:10–14:10:30 and 14:11–14:21:30 | `ASX-TRADE-XMAS-2026` | T1 | Equity Securities column, Christmas Eve |
+| 2026-12-24 | replacement blocks | Order entry 07:00–09:59; Extended 09:59–09:59:15; Regular 09:59:45–14:00; order entry 14:00–14:10; Extended 14:10–14:10:30 and 14:11–14:21:30 | `ASX-TRADE-XMAS-2026` | T1 | Equity Securities column, Christmas Eve |
 | 2026-12-25 | closed | `Christmas Day` — `Friday 25 December` — `CLOSED` | `ASX-CAL-LIVE` | T1 | ASX event date printed verbatim |
 | 2026-12-28 | closed | `Boxing Day` — `Monday 28 December` — `CLOSED` | `ASX-CAL-LIVE` | T1 | the sheet's own date for the Saturday 26 December holiday |
-| 2026-12-31 | replacement blocks | Order entry 07:00–09:59; Extended 09:59–09:59:15 and 09:59:45–10:00; Regular 10:00–14:00; order entry 14:00–14:10; Extended 14:10–14:10:30 and 14:11–14:21:30 | `ASX-TRADE-XMAS-2026` | T1 | Equity Securities column, New Year’s Eve |
+| 2026-12-31 | replacement blocks | Order entry 07:00–09:59; Extended 09:59–09:59:15; Regular 09:59:45–14:00; order entry 14:00–14:10; Extended 14:10–14:10:30 and 14:11–14:21:30 | `ASX-TRADE-XMAS-2026` | T1 | Equity Securities column, New Year’s Eve |
 
 ### 2027
 

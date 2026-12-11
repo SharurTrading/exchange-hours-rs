@@ -92,7 +92,7 @@ fn asx_sr15_distinguishes_queues_uncrossing_and_buffering() {
     assert!(!h.is_open(local(&SYDNEY, date, (7, 0, 0))));
     assert!(h.is_open_extended(local(&SYDNEY, date, (9, 59, 0))));
     assert!(!h.is_accepting_orders(local(&SYDNEY, date, (9, 59, 15))));
-    assert!(h.is_open_extended(local(&SYDNEY, date, (9, 59, 45))));
+    assert!(h.is_open_regular(local(&SYDNEY, date, (9, 59, 45))));
     assert!(h.is_open_regular(local(&SYDNEY, date, (10, 0, 0))));
     assert!(h.is_order_entry_only(local(&SYDNEY, date, (16, 0, 0))));
     assert!(h.is_open_extended(local(&SYDNEY, date, (16, 10, 29))));

@@ -9,9 +9,15 @@ use crate::calendar::SessionRule;
 use crate::calendar::rule::MON_FRI;
 
 // Evidence: docs/evidence/asx.md.
-static ASX_REGULAR: &[SessionRule] = &[SessionRule {
+static ASX_REGULAR_PRE_2025_06_23: &[SessionRule] = &[SessionRule {
     days: MON_FRI,
     open_ssm: 10 * 3_600,
+    close_ssm: 16 * 3_600,
+}];
+
+static ASX_REGULAR_CURRENT: &[SessionRule] = &[SessionRule {
+    days: MON_FRI,
+    open_ssm: 9 * 3_600 + 59 * 60 + 45,
     close_ssm: 16 * 3_600,
 }];
 
@@ -20,11 +26,6 @@ static ASX_EXTENDED_CURRENT: &[SessionRule] = &[
         days: MON_FRI,
         open_ssm: 9 * 3_600 + 59 * 60,
         close_ssm: 9 * 3_600 + 59 * 60 + 15,
-    },
-    SessionRule {
-        days: MON_FRI,
-        open_ssm: 9 * 3_600 + 59 * 60 + 45,
-        close_ssm: 10 * 3_600,
     },
     SessionRule {
         days: MON_FRI,
@@ -77,7 +78,7 @@ static ASX_ORDER_ENTRY_PRE_2025_06_23: &[SessionRule] = &[
 
 pub(crate) static ASX_PROFILE_CURRENT: StaticHoursProfile = StaticHoursProfile {
     tz: Australia::Sydney,
-    regular: ASX_REGULAR,
+    regular: ASX_REGULAR_CURRENT,
     extended: ASX_EXTENDED_CURRENT,
     order_entry: ASX_ORDER_ENTRY_CURRENT,
     has_daily_close: true,
@@ -86,7 +87,7 @@ pub(crate) static ASX_PROFILE_CURRENT: StaticHoursProfile = StaticHoursProfile {
 
 pub(crate) static ASX_PROFILE_PRE_2025_06_23: StaticHoursProfile = StaticHoursProfile {
     tz: Australia::Sydney,
-    regular: ASX_REGULAR,
+    regular: ASX_REGULAR_PRE_2025_06_23,
     extended: ASX_EXTENDED_PRE_2025_06_23,
     order_entry: ASX_ORDER_ENTRY_PRE_2025_06_23,
     has_daily_close: true,

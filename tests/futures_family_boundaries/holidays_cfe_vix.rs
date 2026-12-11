@@ -11,10 +11,9 @@
 //! on the 2014-06-22 grid the next business day's session begins 15:30 CT the
 //! previous afternoon, but every pre-migration holiday chart and notice prints
 //! the day-after column as beginning 5:00 p.m. on the holiday, so the day after
-//! each Mon-Thu holiday ships a `LateOpen` row (a `LateOpenAndEarlyClose` where
-//! the day after is itself a half day). The 2015 windows test that shape
-//! directly, and the 2017-2018 companions are asserted beside the rows they
-//! accompany.
+//! a scalar adjustment uses `LateOpen` for the day after a Mon-Thu holiday.
+//! The independently sourced pre-migration Thanksgiving dates and 2017
+//! Memorial Day use complete replacement blocks on the next business day.
 //!
 //! The 2025 rows are not copies of the 2026 shapes and the suite says so: Good
 //! Friday 2025-04-18 is a closure where 2026-04-03 is an early close, and

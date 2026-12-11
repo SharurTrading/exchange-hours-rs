@@ -3627,6 +3627,39 @@ mod lse {
     }
 
     #[test]
+    fn the_2015_half_days_include_closing_price_publication_and_crossing() {
+        let calendar = lse();
+        for date in [(2015, 12, 24), (2015, 12, 31)] {
+            let trade_date = day(date.0, date.1, date.2);
+            let holiday = calendar.holiday_on(trade_date).unwrap();
+            assert!(matches!(holiday.kind(), HolidayKind::ReplacementBlocks(_)));
+            assert_eq!(holiday.document_id(), "LSE-MIT-PARAMETERS-2015-07");
+
+            for time in [(7, 49, 59), (12, 40, 0)] {
+                assert!(!calendar.is_accepting_orders(london(date, time)).unwrap());
+            }
+            for time in [(7, 50, 0), (12, 30, 0), (12, 35, 30)] {
+                let instant = london(date, time);
+                assert!(calendar.is_order_entry_only(instant).unwrap());
+                assert!(!calendar.is_open(instant).unwrap());
+                assert_eq!(calendar.trade_date(instant).unwrap(), Some(trade_date));
+            }
+            for time in [
+                (8, 0, 0),
+                (12, 35, 0),
+                (12, 35, 29),
+                (12, 35, 31),
+                (12, 39, 59),
+            ] {
+                assert!(calendar.is_open_extended(london(date, time)).unwrap());
+            }
+            for time in [(8, 0, 30), (12, 0, 0), (12, 29, 59)] {
+                assert!(calendar.is_open_regular(london(date, time)).unwrap());
+            }
+        }
+    }
+
+    #[test]
     fn the_published_future_half_days_include_the_closing_call_and_crossing() {
         let calendar = lse();
         for date in [
@@ -3771,7 +3804,7 @@ mod lse {
         assert_eq!(
             rows.len(),
             195,
-            "157 closures, 32 scalar half days, six replacements and no withheld dates"
+            "157 closures, 30 scalar half days, eight replacements and no withheld dates"
         );
         let expected: [(i16, (usize, usize, usize, usize)); 20] = [
             (2010, (8, 2, 0, 0)),
@@ -3779,7 +3812,7 @@ mod lse {
             (2012, (9, 2, 0, 0)),
             (2013, (8, 2, 0, 0)),
             (2014, (8, 2, 0, 0)),
-            (2015, (8, 2, 0, 0)),
+            (2015, (8, 0, 2, 0)),
             (2016, (8, 2, 0, 0)),
             (2017, (8, 2, 0, 0)),
             (2018, (8, 2, 0, 0)),

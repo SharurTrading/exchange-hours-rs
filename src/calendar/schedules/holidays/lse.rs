@@ -24,6 +24,18 @@ static SETS_HALF_DAY_BLOCKS: [ExceptionBlock; 6] = [
 ];
 
 // Evidence: docs/evidence/lse.md
+#[rustfmt::skip]
+static SETS_HALF_DAY_2015_BLOCKS: [ExceptionBlock; 7] = [
+    SETS_HALF_DAY_BLOCKS[0],
+    SETS_HALF_DAY_BLOCKS[1],
+    SETS_HALF_DAY_BLOCKS[2],
+    SETS_HALF_DAY_BLOCKS[3],
+    SETS_HALF_DAY_BLOCKS[4],
+    ExceptionBlock::order_entry(0, 12 * 3_600 + 35 * 60 + 30, 12 * 3_600 + 35 * 60 + 31),
+    ExceptionBlock::extended(0, 12 * 3_600 + 35 * 60 + 31, 12 * 3_600 + 40 * 60),
+];
+
+// Evidence: docs/evidence/lse.md
 pub(crate) static TABLE: &HolidayTable = holidays! {
     coverage: [(2010, 1, 1) ..= (2029, 1, 1)],
     rows: [
@@ -185,17 +197,15 @@ pub(crate) static TABLE: &HolidayTable = holidays! {
         (2015, 5, 25, Closed, T1, "LSE-LSEGBUSDAYS-2015-01-03"),
         // 2015-08-31 - T1 - LSE-LSEGBUSDAYS-2015-01-03 - Summer Bank holiday.
         (2015, 8, 31, Closed, T1, "LSE-LSEGBUSDAYS-2015-01-03"),
-        // 2015-12-24 - T1 - LSE-LSEGBUSDAYS-2015-01-03 - Christmas Eve:
-        // `Markets closing process commences from 12:30 London time.`
-        (2015, 12, 24, early_close(HALF_DAY_12_30), T1, "LSE-LSEGBUSDAYS-2015-01-03"),
+        // 2015-12-24 - T1 - LSE-MIT-PARAMETERS-2015-07 - Christmas Eve SETS half-day.
+        (2015, 12, 24, ReplacementBlocks(&SETS_HALF_DAY_2015_BLOCKS), T1, "LSE-MIT-PARAMETERS-2015-07"),
         // 2015-12-25 - T1 - LSE-LSEGBUSDAYS-2015-01-03 - Christmas Day.
         (2015, 12, 25, Closed, T1, "LSE-LSEGBUSDAYS-2015-01-03"),
         // 2015-12-28 - T1 - LSE-LSEGBUSDAYS-2015-01-03 - Boxing Day (holiday):
         // the Saturday substitute.
         (2015, 12, 28, Closed, T1, "LSE-LSEGBUSDAYS-2015-01-03"),
-        // 2015-12-31 - T1 - LSE-LSEGBUSDAYS-2015-01-03 - New Year's Eve:
-        // `Markets closing process commences from 12:30 London time.`
-        (2015, 12, 31, early_close(HALF_DAY_12_30), T1, "LSE-LSEGBUSDAYS-2015-01-03"),
+        // 2015-12-31 - T1 - LSE-MIT-PARAMETERS-2015-07 - New Year's Eve SETS half-day.
+        (2015, 12, 31, ReplacementBlocks(&SETS_HALF_DAY_2015_BLOCKS), T1, "LSE-MIT-PARAMETERS-2015-07"),
         // 2016-01-01 - T1 - LSE-LSEGBUSDAYS-2015-12-21 - New Year's Day.
         (2016, 1, 1, Closed, T1, "LSE-LSEGBUSDAYS-2015-12-21"),
         // 2016-03-25 - T1 - LSE-LSEGBUSDAYS-2015-12-21 - Good Friday.

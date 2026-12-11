@@ -123,15 +123,6 @@ next review).
 
 | Trade date | Kind | Instant as printed | Document | Tier | Derived from |
 |---|---|---|---|---|---|
-| `LSE-TIS105-INDEX` | January 2010 edition identification | <https://web.archive.org/web/20100913071303id_/http://www.londonstockexchange.com:80/products-and-services/technical-library/technical-specifications/technical-specifications.htm> | Wayback capture 2010-09-13 07:13:03 UTC, `id_` replay retrieved 2026-12-11 UTC | T1 | `7a3de5e42186bdb3b39da31bb7c3fc102bc25b694716fb623344727e32dcb5ab` |
-| `LSE-TIS105-JAN-2010` | TradElect SETS schedule and new-order eligibility | <https://web.archive.org/web/20101007112905id_/http://www.londonstockexchange.com/products-and-services/technical-library/technical-specifications/mifidoctmarketconfigmatrix.xls> | Wayback capture 2010-10-07 11:29:05 UTC, `id_` replay retrieved 2026-12-11 UTC | T1 | `9d72699d5371c5046fcbf403a0b05e16ee496298a3416914319a72741d3c6c54` |
-| `LSE-MIT201-7.1` | Early Millennium trading phases | <https://web.archive.org/web/20110201193513id_/http://www.londonstockexchange.com/products-and-services/millennium-exchange/millennium-exchange-migration/mit201v71.pdf> | Wayback capture 2011-02-01 19:35:13 UTC, `id_` replay retrieved 2026-12-11 UTC | T1 | `65439b43f4a252d534203b1c71c2ddee0d1fd33d39b42a8470424ff4dd3f3c91` |
-| `LSE-MIT203-7` | Early Millennium order management | <https://web.archive.org/web/20110201193516id_/http://www.londonstockexchange.com/products-and-services/millennium-exchange/millennium-exchange-migration/mit203v7.pdf> | Wayback capture 2011-02-01 19:35:16 UTC, `id_` replay retrieved 2026-12-11 UTC | T1 | `93c62ade7b9654900bd495c12c8cdb4924ed15907c20715dcb587c6f33ea2654` |
-| `LSE-MIT-PARAMETERS-V3` | Millennium launch SETS cycle | <https://web.archive.org/web/20110201193500id_/http://www.londonstockexchange.com/products-and-services/millennium-exchange/millennium-exchange-migration/mitparametersversion3.xls> | Wayback capture 2011-02-01 19:35:00 UTC, `id_` replay retrieved 2026-12-11 UTC | T1 | `4c70fdb9f5cc4aac9e5740213d9e8a52bd7bd5c5a0ced1e4842d30fd067a80c0` |
-| `LSE-MIT-PARAMETERS-2011-06` | Millennium SETS phase corroboration | <https://web.archive.org/web/20110626103604id_/http://www.londonstockexchange.com:80/products-and-services/trading-services/millennium-exchange-business-parameters.xls> | Wayback capture 2011-06-26 10:36:04 UTC, `id_` replay retrieved 2026-12-11 UTC | T1 | `14c3a688cd64dd92a0c201cdcafb2a1a7f88ca48f123ddc0df4fa9316adb0bb0` |
-| `LSE-MIT801-11` | 2015 matching-engine rejection table | <https://web.archive.org/web/20150905112448id_/http://www.londonstockexchange.com/products-and-services/technical-library/millennium-exchange-technical-specifications/mit801160615.xls> | Wayback capture 2015-09-05 11:24:48 UTC, `id_` replay retrieved 2026-12-11 UTC | T1 | `14ef69f466e4385db6e948aae48f990081078b631393f50ad62255f8c553f793` |
-| `LSE-MIT-PARAMETERS-2015-07` | 2015 SETS ordinary and shortened phase template | <https://web.archive.org/web/20150905123552id_/http://www.londonstockexchange.com/products-and-services/technical-library/millennium-exchange-technical-specifications/mitparam010715.xls> | Wayback capture 2015-09-05 12:35:52 UTC, `id_` replay retrieved 2026-12-11 UTC | T1 | `18d31f8eaa2478a6f2965924c4d13474e57db2cdfeaa13256a7f1e57dde62bda` |
-| `LSE-MIT-PARAMETERS-DRAFT-6.8` | Shortened phase corroboration only, draft | <https://web.archive.org/web/20191118054343id_/https://www.londonstockexchange.com/products-and-services/technical-library/millennium-exchange-technical-specifications/draftmifidiimillenniumexchangetradechobusinessparameters68.xls> | Wayback capture 2019-11-18 05:43:43 UTC, `id_` replay retrieved 2026-12-11 UTC | T1 | `81338189142034d98a678eb898b74ce1999fdd484939575c45aab495790e76e2` |
 | 2010-01-01 | closed | `New Year` — `Friday 1 January` | ``LSE-BUSDAYS-2010-01-30`` | T1 | the operator's own printed date; the `*` marks OTC-reporting availability, not trading |
 | 2010-04-02 | closed | `Easter` — `Friday 2 April` | ``LSE-BUSDAYS-2010-01-30`` | T1 | the operator's own printed date |
 | 2010-04-05 | closed | `Easter` — `Monday 5 April` | ``LSE-BUSDAYS-2010-01-30`` | T1 | the operator's own printed date |
@@ -215,10 +206,23 @@ next review).
 | 2015-05-04 | closed | `Early May Bank Holiday` — `NON-trading day & NON-settlement day in EUI` | ``LSE-LSEGBUSDAYS-2015-01-03`` | T1 | the operator's own printed date; corroborated by the 2015-04-05 capture |
 | 2015-05-25 | closed | `Spring Bank Holiday` — `NON-trading day & NON-settlement day in EUI` | ``LSE-LSEGBUSDAYS-2015-01-03`` | T1 | the operator's own printed date; corroborated by the 2015-04-05 capture |
 | 2015-08-31 | closed | `Summer Bank holiday` — `NON-trading day & NON-settlement day in EUI` | ``LSE-LSEGBUSDAYS-2015-01-03`` | T1 | the operator's own printed date; corroborated by the 2015-04-05 capture |
-| 2015-12-24 | early close | `Christmas Eve` — `Markets closing process commences from 12:30 London time. Standard settlement day` | ``LSE-LSEGBUSDAYS-2015-01-03`` | T1 | the printed event date; corroborated by the 2015-04-05 and 2015-12-21 captures and by the operator's own 2015-12-03 announcement (`live001-03122015`: half trading day on 24 and 31 December 2015) |
+| 2015-12-24 | replacement blocks | Christmas Eve SETS half-day | `LSE-MIT-PARAMETERS-2015-07` | T1 | `LSE-NOTICE-2015-12-03` names both dates and applies the workbook's shortened Trading Cycles tab |
 | 2015-12-25 | closed | `Christmas Day` — `NON-trading day & NON-settlement day in EUI` | ``LSE-LSEGBUSDAYS-2015-01-03`` | T1 | the operator's own printed date; corroborated by the 2015-04-05 and 2015-12-21 captures |
 | 2015-12-28 | closed | `Boxing Day (holiday)` — `NON-trading day & NON-settlement day in EUI` | ``LSE-LSEGBUSDAYS-2015-01-03`` | T1 | the operator's own substitute-day print (25 December fell on Friday); corroborated by the 2015-04-05 and 2015-12-21 captures |
-| 2015-12-31 | early close | `New Year's Eve` — `Markets closing process commences from 12:30 London time. Standard settlement day` | ``LSE-LSEGBUSDAYS-2015-01-03`` | T1 | the printed event date; corroborated by the 2015-04-05 and 2015-12-21 captures and by the operator's own 2015-12-03 announcement |
+| 2015-12-31 | replacement blocks | New Year's Eve SETS half-day | `LSE-MIT-PARAMETERS-2015-07` | T1 | `LSE-NOTICE-2015-12-03` names both dates and applies the workbook's shortened Trading Cycles tab |
+
+The December 2015 Service Announcement applies the July production workbook's
+SETS shortened-cycle columns to both dates. Its phases, in London time, are
+order entry 07:50–08:00, opening uncross 08:00–08:00:30, regular trading
+08:00:30–12:30, closing call 12:30–12:35, closing uncross 12:35–12:35:30,
+order entry during Closing Price Publication 12:35:30–12:35:31, and
+Closing Price Crossing 12:35:31–12:40. This applies the deterministic latest
+uncross convention to the workbook's 30-second random window. Orders
+accepted during Closing Price Publication are parked until crossing starts,
+as stated in the operator's [MIT201 issue 12.4+](https://web.archive.org/web/20150905112609id_/http://www.londonstockexchange.com/products-and-services/technical-library/millennium-exchange-technical-specifications/mit201010715.doc)
+(retrieved 2026-12-11 UTC, SHA-256
+`102b939eb742f32ecf405e82db3315f238e53841d79a40cefc423d8c70b71aeb`).
+The workbook labels 12:40 onward Post Close.
 
 ### 2016
 
@@ -454,13 +458,22 @@ orders at 07:50 and ends the executable envelope at 12:40. It excludes the
 post-close state through 13:15. Issue [#421](https://github.com/SharurTrading/exchange-hours-rs/issues/421) tracks the ordinary pre-trading history. The five operator artifacts are saved under
 `holidays/raw/lse-sets-half-days-2026-11-27/` in the research store.
 
-The earlier audited half days retain the scalar 12:30 close from their own
-calendar captures. The production workbook keys only the six future replacements.
+Apart from the two 2015 replacements, the earlier audited half days retain the
+scalar 12:30 close from their own calendar captures.
 
 ### Documents
 
 | Document | Window | Replay or service URL | Capture or retrieval, UTC | Tier | sha256 |
 |---|---|---|---|---|---|
+| `LSE-TIS105-INDEX` | January 2010 edition identification | <https://web.archive.org/web/20100913071303id_/http://www.londonstockexchange.com:80/products-and-services/technical-library/technical-specifications/technical-specifications.htm> | Wayback capture 2010-09-13 07:13:03 UTC, `id_` replay retrieved 2026-12-11 UTC | T1 | `7a3de5e42186bdb3b39da31bb7c3fc102bc25b694716fb623344727e32dcb5ab` |
+| `LSE-TIS105-JAN-2010` | TradElect SETS schedule and new-order eligibility | <https://web.archive.org/web/20101007112905id_/http://www.londonstockexchange.com/products-and-services/technical-library/technical-specifications/mifidoctmarketconfigmatrix.xls> | Wayback capture 2010-10-07 11:29:05 UTC, `id_` replay retrieved 2026-12-11 UTC | T1 | `9d72699d5371c5046fcbf403a0b05e16ee496298a3416914319a72741d3c6c54` |
+| `LSE-MIT201-7.1` | Early Millennium trading phases | <https://web.archive.org/web/20110201193513id_/http://www.londonstockexchange.com/products-and-services/millennium-exchange/millennium-exchange-migration/mit201v71.pdf> | Wayback capture 2011-02-01 19:35:13 UTC, `id_` replay retrieved 2026-12-11 UTC | T1 | `65439b43f4a252d534203b1c71c2ddee0d1fd33d39b42a8470424ff4dd3f3c91` |
+| `LSE-MIT203-7` | Early Millennium order management | <https://web.archive.org/web/20110201193516id_/http://www.londonstockexchange.com/products-and-services/millennium-exchange/millennium-exchange-migration/mit203v7.pdf> | Wayback capture 2011-02-01 19:35:16 UTC, `id_` replay retrieved 2026-12-11 UTC | T1 | `93c62ade7b9654900bd495c12c8cdb4924ed15907c20715dcb587c6f33ea2654` |
+| `LSE-MIT-PARAMETERS-V3` | Millennium launch SETS cycle | <https://web.archive.org/web/20110201193500id_/http://www.londonstockexchange.com/products-and-services/millennium-exchange/millennium-exchange-migration/mitparametersversion3.xls> | Wayback capture 2011-02-01 19:35:00 UTC, `id_` replay retrieved 2026-12-11 UTC | T1 | `4c70fdb9f5cc4aac9e5740213d9e8a52bd7bd5c5a0ced1e4842d30fd067a80c0` |
+| `LSE-MIT-PARAMETERS-2011-06` | Millennium SETS phase corroboration | <https://web.archive.org/web/20110626103604id_/http://www.londonstockexchange.com:80/products-and-services/trading-services/millennium-exchange-business-parameters.xls> | Wayback capture 2011-06-26 10:36:04 UTC, `id_` replay retrieved 2026-12-11 UTC | T1 | `14c3a688cd64dd92a0c201cdcafb2a1a7f88ca48f123ddc0df4fa9316adb0bb0` |
+| `LSE-MIT801-11` | 2015 matching-engine rejection table | <https://web.archive.org/web/20150905112448id_/http://www.londonstockexchange.com/products-and-services/technical-library/millennium-exchange-technical-specifications/mit801160615.xls> | Wayback capture 2015-09-05 11:24:48 UTC, `id_` replay retrieved 2026-12-11 UTC | T1 | `14ef69f466e4385db6e948aae48f990081078b631393f50ad62255f8c553f793` |
+| `LSE-MIT-PARAMETERS-2015-07` | 2015 SETS ordinary and shortened phase template | <https://web.archive.org/web/20150905123552id_/http://www.londonstockexchange.com/products-and-services/technical-library/millennium-exchange-technical-specifications/mitparam010715.xls> | Wayback capture 2015-09-05 12:35:52 UTC, `id_` replay retrieved 2026-12-11 UTC | T1 | `18d31f8eaa2478a6f2965924c4d13474e57db2cdfeaa13256a7f1e57dde62bda` |
+| `LSE-MIT-PARAMETERS-DRAFT-6.8` | Shortened phase corroboration only, draft | <https://web.archive.org/web/20191118054343id_/https://www.londonstockexchange.com/products-and-services/technical-library/millennium-exchange-technical-specifications/draftmifidiimillenniumexchangetradechobusinessparameters68.xls> | Wayback capture 2019-11-18 05:43:43 UTC, `id_` replay retrieved 2026-12-11 UTC | T1 | `81338189142034d98a678eb898b74ce1999fdd484939575c45aab495790e76e2` |
 | `LSE notice N15/20` | 2020-09-21 onward | <https://docs.londonstockexchange.com/resources/lse-notices/2020/09/14/n1520.pdf> | retrieved 2026-11-27 06:37:30 UTC | T1 | `86dc935dec6067c9f36d01df1a91f904eea809e9d42c58ee319c26a549dee180` |
 | `LSE-SETS-L1-2026-11-27` | 2026-12-24 .. 2028-12-29 | <https://www.londonstockexchange.com/content/dam/lse/en_us/documents/technical-library/millennium-exchange-and-tradecho-business-parameters.xlsx> | retrieved 2026-11-27 06:31:11 UTC | T1 | `c6779adfc40993c0f4e882957612c860aa6a35d70e804852eb20c460474952d2` |
 | `LSE-MIT201-15.9` | current phase definitions | <https://www.londonstockexchange.com/content/dam/lse/en_us/documents/technical-library/mit201-guide-to-the-trading-system-issue-15-9.pdf> | retrieved 2026-11-27 06:32:14 UTC | T1 | `84217c4e36553b3a55b9a54eab3bc1fed10b2e8a5c2282dcdbbbef1886e465ab` |
@@ -577,7 +590,10 @@ directory's `INDEX.md`).
   presentation of Closing Price Publication. No production appendix
   from inside 2016–2019 has been recovered. The earlier date rows retain
   the operator calendar's scalar 12:30 boundary pending exact production
-  phase evidence (#421).
+  phase evidence. That scalar retains the normal week's noon call despite
+  N01/16's explicit exclusion. Closing condition for #421: a dated 2016–2019
+  production appendix or equivalent venue data establishing the shortened
+  phase sequence, including Closing Price Publication and Crossing.
 
 - **Interpretive step, randomized uncrosses.** The opening and closing uncrosses are randomized, as was the daily intraday auction while it ran. The deterministic profile holds the auction classification through the latest possible edge (08:00:30, 12:02:30, 16:35:30), so the calendar never reports continuous trading while an auction can still run. This is the crate's conservative-envelope convention, not an operator statement about any individual security.
 - **Holiday coverage, five 2025 dates — closed as data 2026-10-11 UTC.** The public mirror described above closes this former gap; the following paragraph records the earlier searches. 2025-04-18, 2025-04-21, 2025-05-05, 2025-05-26 and 2025-08-25 are inside the audited window with `Unsourced` rows: the operator's rolling business-days table had moved past them before any surviving capture, and no archived or live artifact states them (checked 2026-09-28). The dates are Good Friday, Easter Monday and the three bank-holiday Mondays, so the crate claims nothing about them rather than an unaudited closure. Closing condition: a capture of the business-days API dated inside the 2025-01-02..2025-12-17 gap. Re-checked 2026-10-09 (UTC): the CDX query for the API URL across 2025-03..2025-12 returns exactly one capture, the 2025-12-18 one this file already reads, so no earlier 2025 capture exists to close the gap from the API side. The 2026-10-09 (UTC) Common Crawl sweep closed the second archive: the API has zero captures in the 2025 collections (store `holidays/raw/cc-sweeps-2026-10-09.txt`). A third channel closed negative on 2026-10-10 (UTC): the old `lseg.com` Business days page that tiled 2013-2020 answers **301** from 2021 onward, and its redirect target (`londonstockexchange.com/securities-trading/trading-access/business-days`) has exactly two 200 captures inside 2024-2025 — 2024-05-19 and 2025-08-07 — and both are client-side application shells whose bytes state no holiday and no date; the table loads from a runtime API the archive never captured, so no archived byte of the page lists any 2025 holiday (store `holidays/raw/lse-business-days-2024-2025-negatives/`).

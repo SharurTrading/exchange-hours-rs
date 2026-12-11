@@ -725,35 +725,6 @@ fn every_pre_2025_floating_holiday_stops_the_overnight_leg_at_1030_central() {
     // The 2017-07-04 morning is probed in the withheld-day test instead: its
     // overnight leg opened on the withheld 2017-07-03 and refuses there.
     assert_pre_migration_morning((2017, 9, 4), "2017 Labor Day");
-    // 2018-01-15 and 2018-02-19 precede the 2018-02-25 migration, so they sit
-    // on the pre-migration grid with the 2017 rows.
-    for cell in [(2018, 1, 15), (2018, 2, 19)] {
-        assert_early_close_pre_migration(cell, 10 * 60 + 30, "pre-migration 2018 holiday");
-    }
-    for cell in [(2018, 1, 15), (2018, 2, 19)] {
-        assert_pre_migration_morning(cell, "pre-migration 2018 holiday");
-    }
-    for cell in [
-        (2018, 7, 4),
-        (2018, 9, 3),
-        (2019, 1, 21),
-        (2019, 2, 18),
-        (2019, 7, 4),
-        (2019, 9, 2),
-        (2020, 1, 20),
-        (2020, 2, 17),
-        (2020, 7, 3),
-        (2020, 9, 7),
-        (2021, 1, 18),
-        (2021, 2, 15),
-        (2021, 7, 5),
-        (2021, 9, 6),
-        (2022, 1, 17),
-        (2022, 2, 21),
-        (2022, 6, 20),
-    ] {
-        assert_early_close(cell, 10 * 60 + 30, "pre-2025 Monday/Thursday holiday");
-    }
 }
 
 /// The December and Independence Day eves the notices state at 12:15 CT.
@@ -805,37 +776,91 @@ fn every_pre_2025_closure_is_a_date_its_document_gives_no_session() {
     }
 }
 
-/// The 2021 Good Friday notice stops the overnight leg at 08:30 CT.
 #[test]
-fn good_friday_2021_ends_the_overnight_leg_at_the_regular_open() {
+fn archived_notices_assign_the_holiday_intervals_to_the_next_business_day() {
     let calendar = cfe();
-    let cell = (2021, 4, 2);
-    let cutoff = ct(cell, (8, 30, 0));
-    assert_eq!(
-        calendar.holiday_on(date_of(cell)).map(Holiday::kind),
-        Some(HolidayKind::EarlyClose {
-            close_ssm: 8 * 3_600 + 30 * 60
-        }),
-        "{cell:?}: the notice stops the Thursday-evening leg at the regular open"
-    );
-    assert!(
-        calendar
-            .is_open(cutoff - SignedDuration::from_nanos(1))
-            .expect("the coverage contract must answer a covered date"),
-        "{cell:?} is open one nanosecond before 08:30"
-    );
-    assert!(
-        !calendar
-            .is_open(cutoff)
-            .expect("the coverage contract must answer a covered date"),
-        "{cell:?} is closed at 08:30 (closes are end-exclusive)"
-    );
-    assert!(
-        !calendar
-            .is_open(ct(cell, (12, 0, 0)))
-            .expect("the coverage contract must answer a covered date"),
-        "{cell:?} runs no regular session"
-    );
+    // Previous evening, holiday, reopening evening, trade date, two queue starts, halt hour.
+    #[rustfmt::skip]
+    let cases = [
+        ((2018, 1, 14), (2018, 1, 15), (2018, 1, 15), (2018, 1, 16), (16, 15, 0), (10, 30, 0), 10),
+        ((2018, 2, 18), (2018, 2, 19), (2018, 2, 19), (2018, 2, 20), (16, 15, 0), (10, 30, 0), 10),
+        ((2018, 7, 3), (2018, 7, 4), (2018, 7, 4), (2018, 7, 5), (16, 45, 3), (16, 45, 0), 10),
+        ((2018, 9, 2), (2018, 9, 3), (2018, 9, 3), (2018, 9, 4), (16, 0, 6), (16, 45, 0), 10),
+        ((2019, 1, 20), (2019, 1, 21), (2019, 1, 21), (2019, 1, 22), (16, 0, 6), (16, 45, 0), 10),
+        ((2019, 2, 17), (2019, 2, 18), (2019, 2, 18), (2019, 2, 19), (16, 0, 6), (16, 45, 0), 10),
+        ((2019, 7, 3), (2019, 7, 4), (2019, 7, 4), (2019, 7, 5), (16, 45, 3), (16, 45, 0), 10),
+        ((2019, 9, 1), (2019, 9, 2), (2019, 9, 2), (2019, 9, 3), (16, 0, 6), (16, 45, 0), 10),
+        ((2020, 1, 19), (2020, 1, 20), (2020, 1, 20), (2020, 1, 21), (16, 0, 6), (16, 45, 0), 10),
+        ((2020, 2, 16), (2020, 2, 17), (2020, 2, 17), (2020, 2, 18), (16, 0, 6), (16, 45, 0), 10),
+        ((2020, 7, 2), (2020, 7, 3), (2020, 7, 5), (2020, 7, 6), (16, 45, 6), (16, 0, 0), 10),
+        ((2020, 9, 6), (2020, 9, 7), (2020, 9, 7), (2020, 9, 8), (16, 0, 6), (16, 45, 0), 10),
+        ((2021, 1, 17), (2021, 1, 18), (2021, 1, 18), (2021, 1, 19), (16, 0, 6), (16, 45, 0), 10),
+        ((2021, 2, 14), (2021, 2, 15), (2021, 2, 15), (2021, 2, 16), (16, 0, 6), (16, 45, 0), 10),
+        ((2021, 4, 1), (2021, 4, 2), (2021, 4, 4), (2021, 4, 5), (16, 45, 6), (16, 0, 6), 8),
+        ((2021, 7, 4), (2021, 7, 5), (2021, 7, 5), (2021, 7, 6), (16, 0, 6), (16, 45, 6), 10),
+        ((2021, 9, 5), (2021, 9, 6), (2021, 9, 6), (2021, 9, 7), (16, 0, 6), (16, 45, 6), 10),
+        ((2022, 1, 16), (2022, 1, 17), (2022, 1, 17), (2022, 1, 18), (16, 0, 6), (16, 45, 6), 10),
+        ((2022, 2, 20), (2022, 2, 21), (2022, 2, 21), (2022, 2, 22), (16, 0, 6), (16, 45, 6), 10),
+        ((2022, 6, 19), (2022, 6, 20), (2022, 6, 20), (2022, 6, 21), (16, 0, 6), (16, 45, 6), 10),
+    ];
+    for (prior, holiday, reopen, following, first_queue, second_queue, halt_hour) in cases {
+        let tick = SignedDuration::from_nanos(1);
+        let date = date_of(following);
+        let halt = ct(holiday, (halt_hour, 30, 0));
+        let next_open = ct(reopen, (17, 0, 0));
+
+        assert_eq!(
+            calendar.is_closed_trade_date(date_of(holiday), SessionKind::Both),
+            Ok(true)
+        );
+        assert_eq!(
+            calendar.trade_date(halt - tick),
+            Ok(Some(date)),
+            "{holiday:?}"
+        );
+        assert_eq!(calendar.is_open(halt - tick), Ok(true), "{holiday:?}");
+        assert_eq!(calendar.is_open(halt), Ok(false), "{holiday:?}");
+        assert_eq!(
+            calendar.next_session_open_after(halt),
+            Ok(Some(next_open)),
+            "{holiday:?}"
+        );
+        assert_eq!(
+            calendar.trade_date(next_open),
+            Ok(Some(date)),
+            "{holiday:?}"
+        );
+        for queue in [ct(prior, first_queue), ct(reopen, second_queue)] {
+            assert_eq!(
+                calendar.is_accepting_orders(queue - tick),
+                Ok(queue == halt),
+                "{holiday:?}"
+            );
+            assert_eq!(calendar.is_order_entry_only(queue), Ok(true), "{holiday:?}");
+            assert_eq!(calendar.trade_date(queue), Ok(Some(date)), "{holiday:?}");
+        }
+
+        assert_eq!(
+            calendar.is_open_regular(ct(following, (8, 30, 0))),
+            Ok(true)
+        );
+        if following.0 >= 2022 {
+            assert_eq!(
+                calendar.is_open_extended(ct(following, (15, 0, 0))),
+                Ok(true)
+            );
+        } else if following >= (2018, 2, 25) {
+            assert_eq!(
+                calendar.is_order_entry_only(ct(following, (15, 15, 0))),
+                Ok(true)
+            );
+            assert_eq!(
+                calendar.is_open_extended(ct(following, (15, 30, 0))),
+                Ok(true)
+            );
+        }
+        assert_eq!(calendar.is_open(ct(following, (16, 0, 0))), Ok(false));
+    }
 }
 
 /// The wrap deletions the closures and half days state: an evening leg whose
@@ -869,7 +894,7 @@ fn the_prior_evening_leg_exists_exactly_when_its_trade_date_trades() {
     // at its own afternoon extended close and the next opens Sunday 17:00 CT —
     // and 2017-11-24 is further absent because the pre-migration Friday
     // envelope ended at its own Saturday-morning close.
-    for cell in [(2019, 7, 3), (2022, 11, 24), (2023, 7, 3), (2024, 7, 3)] {
+    for cell in [(2022, 11, 24), (2023, 7, 3), (2024, 7, 3)] {
         assert!(
             calendar
                 .is_open(ct(cell, (17, 30, 0)))
@@ -1306,11 +1331,9 @@ fn the_2016_mlk_and_pre_migration_monday_rows_gain_their_tuesday_columns() {
     );
     // The pre-migration Monday rows already inside the 2017-04-10 window gain
     // their chart's own Tuesday columns as LateOpen rows.
-    for (cell, holiday) in [
-        ((2017, 9, 5), (2017, 9, 4)),
-        ((2018, 1, 16), (2018, 1, 15)),
-        ((2018, 2, 20), (2018, 2, 19)),
-    ] {
+    {
+        let cell = (2017, 9, 5);
+        let holiday = (2017, 9, 4);
         assert_eq!(
             calendar.holiday_on(date_of(cell)).map(Holiday::kind),
             Some(HolidayKind::LateOpen {
@@ -1350,7 +1373,10 @@ fn juneteenth_enters_the_set_in_2022_and_2021_traded_unadjusted() {
         None,
         "C2021061701 states CFE traded Monday 2021-06-21 unadjusted"
     );
-    assert_early_close((2022, 6, 20), 10 * 60 + 30, "first Juneteenth row");
+    assert_eq!(
+        calendar.is_closed_trade_date(day(2022, 6, 20), SessionKind::Both),
+        Ok(true),
+    );
     assert_eq!(
         calendar.holiday_on(day(2023, 6, 19)).map(Holiday::kind),
         Some(HolidayKind::Closed),
@@ -1810,9 +1836,9 @@ fn the_window_ships_only_sourced_holiday_kinds() {
             replacements,
             unsourced
         ),
-        (86, 25, 13, 1, 1, 12, 0, 54, 0),
+        (106, 6, 13, 0, 1, 10, 0, 74, 0),
         "closures, 10:30/12:15/08:30/08:15 CT early closes, 17:00 late opens, combined \
-         half-day rows, 54 replacements and zero withheld dates (2017-07-03 is \
+         half-day rows, 74 replacements and zero withheld dates (2017-07-03 is \
          CFEIC17-022's own 12:15 row since 2026-10-10 UTC), across the four windows"
     );
 }

@@ -4,6 +4,17 @@
 
 ## [Unreleased]
 
+### Added
+
+- Backfill published CFE and VIX futures holidays from 2011 through 2014,
+  including Thanksgiving 2013 matching and order entry on the November 29
+  trade date (#420).
+
+### Fixed
+
+- Add the published 16:15 CT CFE order-entry phase before the 2014 Christmas
+  and 2015 New Year reopenings (#420).
+
 ## [2.0.1] - 2026-12-11
 
 ### Added

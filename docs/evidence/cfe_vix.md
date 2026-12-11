@@ -27,14 +27,14 @@ same eight:
 
 ## Holidays
 
-**Coverage:** 2014-12-24..2015-01-02, 2015-01-18..2015-01-20, 2015-02-15..2016-01-20, 2016-02-14..2016-02-16, 2016-03-24..2016-03-28, 2016-05-29..2016-05-31, 2016-07-03..2016-07-05, 2016-09-04..2016-09-06, 2016-11-24..2016-11-25, 2016-12-23..2016-12-27, 2016-12-30..2027-12-31 (inclusive trade dates). Tier: T1 throughout.
+**Coverage:** 2011-11-23..2011-11-25, 2012-07-03..2012-07-04, 2012-11-21..2012-11-23, 2012-12-24..2012-12-25, 2012-12-31..2013-01-01, 2013-07-03..2013-07-04, 2013-11-27..2013-11-29, 2013-12-23..2013-12-26, 2013-12-30..2014-01-02, 2014-01-20..2014-01-21, 2014-02-17..2014-02-18, 2014-04-17..2014-04-21, 2014-05-26..2014-05-27, 2014-07-03..2014-07-04, 2014-08-31..2014-09-02, 2014-11-26..2014-11-28, 2014-12-24..2015-01-02, 2015-01-18..2015-01-20, 2015-02-15..2016-01-20, 2016-02-14..2016-02-16, 2016-03-24..2016-03-28, 2016-05-29..2016-05-31, 2016-07-03..2016-07-05, 2016-09-04..2016-09-06, 2016-11-24..2016-11-25, 2016-12-23..2016-12-27, 2016-12-30..2027-12-31 (inclusive trade dates). Tier: T1 throughout.
 
 One table serves the `cfe` venue and the `cfe_vix` key: Cboe publishes one holiday schedule for all CFE futures, and VIX futures are the only family the crate routes to the venue, so the venue intersection is that one family's own table.
 
 Four document families key the windows — the rules-page captures, the 2018-2025 per-holiday notices, the Cboe US-futures hours page and CSV twin that key 2026-2027 (`CBOE-HOURS-USFUT-2026` retrieved 2026-09-12, `CBOE-HOURS-USFUT-2027` retrieved 2026-11-03 UTC), and the pre-2017 press releases and information circulars recovered 2026-10-06 UTC; the fuller narrative, the sweep record and every interpretive step are in [`cfe.md`](cfe.md). The key and the venue resolve the same `holidays/cfe.rs` table, so every row, quotation, URL, retrieval date and interpretive step below is also the `cfe` row's. The two files are kept in step by the fence that checks each shipped row against the evidence file the module declares.
 
 **Unaudited spans.** Trade dates below the first window (2010-01-01 through
-2014-12-23) and dates between the windows remain unaudited. Within those
+2011-11-22) and dates between the windows remain unaudited. Within those
 spans, the sourced normal week can answer session questions under #296. The
 holiday layer has no audited verdict, and holiday classification in the
 below-first span returns a typed coverage error. [#420](https://github.com/SharurTrading/exchange-hours-rs/issues/420)
@@ -54,26 +54,108 @@ The 2017 rules-page calendar covers the full year, and the recovered New
 Year's Day, MLK Day and Presidents' Day circulars now supply each omitted
 early-2017 arrangement.
 
+**Earlier circulars, retrieved 2026-12-11 UTC.** The operator CDN supplies
+the original notices for the holiday windows below. The exact files and
+SHA-256 digests are recorded in `holidays/raw/cfe-2011-2014-circulars-2026-12-11/` in the evidence store.
+Dates outside these notices’ audited windows still require operator evidence
+under [#420](https://github.com/SharurTrading/exchange-hours-rs/issues/420).
+
+### 2011
+
+IC11-69 states normal trading on Wednesday, November 23, and the Thanksgiving
+closure and Friday VX close.
+
+| Trade date | Kind | Published Chicago time | Document | Tier | Derived from |
+|---|---|---|---|---|---|
+| 2011-11-24 | closed | CFE closed for Thanksgiving. | `CFE-IC11-69` | T1 | The closure removes the holiday trade date and any session that would lead into it. |
+| 2011-11-25 | early close | VX matching closes at 12:15 CT. | `CFE-IC11-69` | T1 | The VX market closes at the published time. The earlier TAS or other product cutoffs have a separate scope. |
+
+### 2012
+
+IC12-45, IC12-067 and IC12-075 state the Independence Day, Thanksgiving,
+Christmas and New Year arrangements. IC12-067 expressly retains normal
+November 21 hours and IC12-075 expressly retains normal December 31 hours.
+The July notice identifies July 5 as the next regular session in its reporting
+instructions without a full session grid.
+
+| Trade date | Kind | Published Chicago time | Document | Tier | Derived from |
+|---|---|---|---|---|---|
+| 2012-07-03 | early close | VX matching closes at 12:15 CT. | `CFE-IC12-45` | T1 | The VX market closes at the published time. The earlier TAS or other product cutoffs have a separate scope. |
+| 2012-07-04 | closed | CFE closed for Independence Day. | `CFE-IC12-45` | T1 | The closure removes the holiday trade date and any session that would lead into it. |
+| 2012-11-22 | closed | CFE closed for Thanksgiving. | `CFE-IC12-067` | T1 | The closure removes the holiday trade date and any session that would lead into it. |
+| 2012-11-23 | early close | VX matching closes at 12:15 CT. | `CFE-IC12-067` | T1 | The VX market closes at the published time. The earlier TAS or other product cutoffs have a separate scope. |
+| 2012-12-24 | early close | VX matching closes at 12:15 CT. | `CFE-IC12-075` | T1 | The VX market closes at the published time. The earlier TAS or other product cutoffs have a separate scope. |
+| 2012-12-25 | closed | CFE closed for Christmas. | `CFE-IC12-075` | T1 | The closure removes the holiday trade date and any session that would lead into it. |
+
+### 2013
+
+IC13-048 assigns the Wednesday afternoon and Thursday Thanksgiving matching
+to Friday, November 29. Its table’s `November 28, 2103` is a transposed year
+resolved by the notice date, heading, clearing statement and contiguous
+November 27–29 table. IC13-053 gives both year-end phase charts. Its December
+31 submission row prints December 24 after the overnight halt, and a reporting
+paragraph prints January 1, 2013. The dated headings, weekdays and consecutive
+December 30–January 2 rows identify December 31, 2013 and January 1, 2014.
+
+| Trade date | Kind | Published Chicago time | Document | Tier | Derived from |
+|---|---|---|---|---|---|
+| 2013-01-01 | closed | CFE closed for New Year’s Day. | `CFE-IC12-075` | T1 | The closure removes the holiday trade date and any session that would lead into it. |
+| 2013-07-03 | early close | VX matching closes at 12:15 CT. | `CFE-IC13-023` | T1 | The VX market closes at the published time. The earlier TAS or other product cutoffs have a separate scope. |
+| 2013-07-04 | closed | CFE closed for Independence Day. | `CFE-IC13-023` | T1 | The closure removes the holiday trade date and any session that would lead into it. |
+| 2013-11-28 | closed | The holiday is part of the next business day. | `CFE-IC13-048` | T1 | Any matching on the holiday civil date uses the next business day’s replacement blocks. |
+| 2013-11-29 | replacement blocks | Wed 15:29–15:30 order entry, 15:30–16:15 ETH, then order entry through Thu 02:00. Thu 02:00–10:30 ETH, then order entry through Fri 02:00. Fri 02:00–08:30 ETH and 08:30–12:15 RTH. | `CFE-IC13-048` | T1 | The Wednesday and holiday matching legs are part of Friday’s business day. Quotes join queued orders at the 01:15 transition before each morning open. |
+| 2013-12-24 | replacement blocks | Mon 15:29–15:30 order entry and 15:30–16:15 ETH, then order entry through Tue 02:00. Tue 02:00–08:30 ETH and 08:30–12:15 RTH. | `CFE-IC13-053` | T1 | The order-admitting halt and pre-open run consecutively. No 15:30 leg opens for Christmas. |
+| 2013-12-25 | closed | CFE closed for Christmas. | `CFE-IC13-053` | T1 | The closure removes the holiday trade date and any session that would lead into it. |
+| 2013-12-26 | replacement blocks | Thu 01:15–02:00 order entry, 02:00–08:30 ETH and 08:30–15:15 RTH. | `CFE-IC13-053` | T1 | The chart and closure paragraph exclude the prior Wednesday afternoon session. |
+| 2013-12-31 | replacement blocks | Mon 15:29–15:30 order entry and 15:30–16:15 ETH, then order entry through Tue 02:00. Tue 02:00–08:30 ETH and 08:30–15:15 RTH. | `CFE-IC13-053` | T1 | The complete submission chart gives the overnight order-admitting halt. No 15:30 leg opens for New Year’s Day. |
+
 ### 2014
 
-Keyed to the operator's press release of December 16, 2014 (`CBOE, C2 and CFE Trading Schedule For the Christmas and New Year's Holidays`, Wayback `id_` replay of the operator's `ir.cboe.com` news directory, recovered 2026-10-06 UTC); the fuller derivation is in [`cfe.md`](cfe.md).
+IC14-003, IC14-010 and IC14-029 use the pre-June morning grid. IC13-041
+establishes the normal 01:15 CT pre-open and the 02:00 matching start after the
+second extended-hours rollout. The morning reopening after Good Friday uses
+those standing phases and the 02:00 CT reopening explicitly stated in IC14-025.
+The July notice states the VX close and full Friday closure. The Labor Day and
+Thanksgiving circulars use the June grid and assign both matching legs to the
+next business day. IC14-074 and IC14-075 agree with the December 16 issuer
+release on the VX matching hours and supply the 16:15 pre-opens. IC14-074’s
+isolated `December 24, 2015` table cell is resolved by the December 2014 issue
+date, the December 24, 2014 heading and the Wednesday–Friday dates alongside it.
+Conditional early cancellations or submissions and occasional maintenance
+have no fixed interval in these notices. The replacement blocks use the
+published order-acceptance boundaries, combining adjacent intervals when
+permission to submit new orders continues through the transition.
 
-| Trade date | Kind | Instant as printed | Document | Tier | Derived from |
+| Trade date | Kind | Published Chicago time | Document | Tier | Derived from |
 |---|---|---|---|---|---|
-| 2014-12-24 | early close | `12:15 p.m. CT – Early close (VA, VM, VN, VU, VX, VXEM, VXTY)` — `Trading in VX and VXT closed from 12:15 p.m. CT on Wed, 12/24 until 5:00 p.m. CT on Thur, 12/25.` | `CBOE-PR-2014-CHRISTMAS-NEW-YEAR` | T1 | Cboe event date 2014-12-24; the VX row closes 12:15 p.m. CT, so the leg that opened 15:30 CT on 2014-12-23 stops there — and the morning instants refuse naming that out-of-window opening day while the row layer answers |
-| 2014-12-25 | closed | the release's Thursday column prints no CFE holiday-day session — its only cells are the resume leg `5:00 p.m. CT on Thur, 12/25 to 8:30 a.m. CT on Fri, 12/26 – Extended trading hours* (VX & VXT)` and the closure line `Trading in VX and VXT closed from 12:15 p.m. CT on Wed, 12/24 until 5:00 p.m. CT on Thur, 12/25.` | `CBOE-PR-2014-CHRISTMAS-NEW-YEAR` | T1 | Cboe event date 2014-12-25; the closure line states VX closed from Wednesday 12:15 CT until Thursday 17:00 CT, which deletes the whole 12-25 trade date, and the first open is the printed 17:00 CT resume on the holiday itself |
-| 2014-12-26 | late open | `5:00 p.m. CT on Thur, 12/25 to 8:30 a.m. CT on Fri, 12/26 – Extended trading hours*` — `* For business day Friday, 12/26`; the release also prints `No extended trading hours on Wed, 12/24 for business day Fri, 12/26` | `CBOE-PR-2014-CHRISTMAS-NEW-YEAR` | T1 | Cboe trade date named verbatim; the Friday leg begins 5:00 p.m. CT on the holiday, so the day's first open moves from the standing 15:30 CT to 17:00 CT |
-
-**Gaps, 2014:** none in this window. Every date the release modifies ships a row, and the dates between the printed arrangements are audited normal by the release's own regular-hours cells. The release's New Year arrangement keys two rows of trade dates in 2015, recorded under their own year below.
+| 2014-01-01 | closed | CFE closed for New Year’s Day. | `CFE-IC13-053` | T1 | The closure removes the holiday trade date and any session that would lead into it. |
+| 2014-01-02 | replacement blocks | Thu 01:15–02:00 order entry, 02:00–08:30 ETH and 08:30–15:15 RTH. | `CFE-IC13-053` | T1 | The chart and closure paragraph exclude the prior Wednesday afternoon session. |
+| 2014-01-20 | closed | The holiday is part of the next business day. | `CFE-IC14-003` | T1 | Any matching on the holiday civil date uses the next business day’s replacement blocks. |
+| 2014-01-21 | replacement blocks | Mon 01:15–02:00 order entry, 02:00–10:30 ETH, and order entry from 10:30 through Tue 02:00. Tue 02:00–08:30 ETH and 08:30–15:15 RTH. | `CFE-IC14-003` | T1 | The holiday circular assigns Monday to Tuesday and permits orders until the 01:15 pre-open, which continues order admission under IC13-041. |
+| 2014-02-17 | closed | The holiday is part of the next business day. | `CFE-IC14-010` | T1 | Any matching on the holiday civil date uses the next business day’s replacement blocks. |
+| 2014-02-18 | replacement blocks | Mon 01:15–02:00 order entry, 02:00–10:30 ETH, and order entry from 10:30 through Tue 02:00. Tue 02:00–08:30 ETH and 08:30–15:15 RTH. | `CFE-IC14-010` | T1 | The holiday circular assigns Monday to Tuesday and permits orders until the 01:15 pre-open, which continues order admission under IC13-041. |
+| 2014-04-18 | closed | CFE closed for Good Friday. | `CFE-IC14-025` | T1 | The closure removes the holiday trade date and any session that would lead into it. |
+| 2014-04-21 | replacement blocks | Mon 01:15–02:00 order entry, 02:00–08:30 ETH and 08:30–15:15 RTH. | `CFE-IC14-025` | T1 | IC14-025 fixes the 02:00 reopen after the Friday closure. IC13-041 supplies the published morning pre-open and normal matching phases. |
+| 2014-05-26 | closed | The holiday is part of the next business day. | `CFE-IC14-029` | T1 | Any matching on the holiday civil date uses the next business day’s replacement blocks. |
+| 2014-05-27 | replacement blocks | Mon 01:15–02:00 order entry, 02:00–10:30 ETH, and order entry from 10:30 through Tue 02:00. Tue 02:00–08:30 ETH and 08:30–15:15 RTH. | `CFE-IC14-029` | T1 | The holiday circular assigns Monday to Tuesday and permits orders until the 01:15 pre-open, which continues order admission under IC13-041. |
+| 2014-07-03 | early close | VX matching closes at 12:15 CT. | `CFE-IC14-037` | T1 | The VX market closes at the published time. The earlier TAS or other product cutoffs have a separate scope. |
+| 2014-07-04 | closed | CFE closed for Independence Day. | `CFE-IC14-037` | T1 | The closure removes the holiday trade date and any session that would lead into it. |
+| 2014-09-01 | closed | The holiday is part of the next business day. | `CFE-IC14-046` | T1 | Any matching on the holiday civil date uses the next business day’s replacement blocks. |
+| 2014-09-02 | replacement blocks | Sun 16:15–17:00 order entry and Sun 17:00–Mon 10:30 ETH. Mon 10:30–17:00 order entry and Mon 17:00–Tue 08:30 ETH, then Tue 08:30–15:15 RTH. | `CFE-IC14-046` | T1 | The clearing footnote assigns the holiday trading session to Tuesday. The order-admitting halt and pre-open join at 16:15. |
+| 2014-11-27 | closed | The holiday is part of the next business day. | `CFE-IC14-065` | T1 | Any matching on the holiday civil date uses the next business day’s replacement blocks. |
+| 2014-11-28 | replacement blocks | Wed 15:29–15:30 order entry and Wed 15:30–Thu 10:30 ETH. Thu 10:30–17:00 order entry and Thu 17:00–Fri 08:30 ETH, then Fri 08:30–12:15 RTH. | `CFE-IC14-065` | T1 | The house holiday trading session clears Friday. The order-admitting halt and pre-open join at 16:15. |
+| 2014-12-24 | early close | VX matching closes at 12:15 CT. | `CFE-IC14-074` | T1 | The VX market closes at the published time. The earlier TAS or other product cutoffs have a separate scope. |
+| 2014-12-25 | closed | CFE closed for Christmas. | `CFE-IC14-074` | T1 | The closure removes the holiday trade date and any session that would lead into it. |
+| 2014-12-26 | replacement blocks | Thu 16:15–17:00 order entry and Thu 17:00–Fri 08:30 ETH, then Fri 08:30–15:15 RTH. | `CFE-IC14-074` | T1 | The exchange circular supplies the pre-open in addition to the matching times in the issuer release. |
 
 ### 2015
 
-Keyed to the operator's 2015 press releases and the CFE information circulars IC15-011, IC15-023, IC15-028 and IC15-039 the releases name, all recovered 2026-10-06 UTC; the circular is the row's key where both survive, and each pair agrees date-for-instant. The fuller derivation is in [`cfe.md`](cfe.md); the 2014 release's New Year table keys the first two rows.
+Keyed to the operator's 2015 press releases and the CFE information circulars IC15-011, IC15-023, IC15-028 and IC15-039 the releases name, all recovered 2026-10-06 UTC; the circular is the row's key where both survive, and each pair agrees date-for-instant. The fuller derivation is in [`cfe.md`](cfe.md). IC14-075 keys the first two rows.
 
 | Trade date | Kind | Instant as printed | Document | Tier | Derived from |
 |---|---|---|---|---|---|
-| 2015-01-01 | closed | `Closed` (the release's January 1 column) with `Trading in VX and VXT closed from 3:15 p.m. CT on Wed, 12/31 until 5:00 p.m. CT on Thur, 1/1` | `CBOE-PR-2014-CHRISTMAS-NEW-YEAR` | T1 | Cboe event date 2015-01-01; no holiday-day session is printed, the 2014-12-31 evening wrap is deleted by the printed closure, and the 17:00 CT resume on the holiday opens trade date 2015-01-02 |
-| 2015-01-02 | late open | `5:00 p.m. CT on Thur, 1/1 to 8:30 a.m. CT on Fri, 1/2 – Extended trading hours*` — `* For business day Friday, 1/2` | `CBOE-PR-2014-CHRISTMAS-NEW-YEAR` | T1 | Cboe trade date named verbatim; the leg begins 5:00 p.m. CT on the holiday |
+| 2015-01-01 | closed | CFE closed for New Year’s Day. | `CFE-IC14-075` | T1 | The closure removes the holiday trade date and any session that would lead into it. |
+| 2015-01-02 | replacement blocks | Thu 16:15–17:00 order entry and Thu 17:00–Fri 08:30 ETH, then Fri 08:30–15:15 RTH. | `CFE-IC14-075` | T1 | The exchange circular supplies the pre-open in addition to the matching times in the issuer release. |
 | 2015-01-19 | closed | Holiday session is part of the next Business Day | `CFE-IC15-001` | T1 | The clearing footnote assigns the holiday trading session to the following Tuesday. |
 | 2015-01-20 | replacement blocks | Sun 16:15–17:00 order entry and Sun 17:00–Mon 10:30 ETH; Mon 10:30–17:00 order entry, Mon 17:00–Tue 08:30 ETH, Tue 08:30–15:15 RTH (CT) | `CFE-IC15-001` | T1 | The submission table permits orders during the Monday halt and pre-open, and the hours table assigns both matching legs to the Tuesday business day. |
 | 2015-02-16 | closed | Holiday session is part of the next Business Day | `CFE-IC15-004` | T1 | The clearing footnote assigns the holiday trading session to the following Tuesday. |
@@ -335,6 +417,23 @@ The table carries the same ids and digests as [`cfe.md`](cfe.md#documents): the 
 
 | Document | Window | Replay or service URL | Capture or retrieval, UTC | Tier | sha256 |
 |---|---|---|---|---|---|
+| `CFE-IC11-69` | 2011-11-23 .. 2011-11-25 | <https://cdn.cboe.com/resources/regulation/circulars/general/CFE-IC-2011-069.pdf> | retrieved 2026-12-11 UTC | T1 | `49b4dd6b30580eecb2a49d2bb8e87c3d714940b83d1b76f16f35d754b4b45b7b` |
+| `CFE-IC12-45` | 2012-07-03 .. 2012-07-04 | <https://cdn.cboe.com/resources/regulation/circulars/general/CFE-IC-2012-045.pdf> | retrieved 2026-12-11 UTC | T1 | `5404ddba2b00ec298ef301023a8b5b9b6af71aa74ca1f7a3b4281173f858e56f` |
+| `CFE-IC12-067` | 2012-11-21 .. 2012-11-23 | <https://cdn.cboe.com/resources/regulation/circulars/general/CFE-IC-2012-067.pdf> | retrieved 2026-12-11 UTC | T1 | `93cd71de7cdfe75c2efeae2fff215eda14c674c8d1911774b42cbb343a134e40` |
+| `CFE-IC12-075` | 2012-12-24 .. 2013-01-01 | <https://cdn.cboe.com/resources/regulation/circulars/general/CFE-IC-2012-075.pdf> | retrieved 2026-12-11 UTC | T1 | `b92ef7fe2a603514d8bb389fd57aa1c676186a62a9223697fe9c2d485812a150` |
+| `CFE-IC13-023` | 2013-07-03 .. 2013-07-04 | <https://cdn.cboe.com/resources/regulation/circulars/general/CFE-IC-2013-023.pdf> | retrieved 2026-12-11 UTC | T1 | `0616c55a6e87625450400a4bac66d1028c127448c49fad7295fb1cc38712bba3` |
+| `CFE-IC13-041` | 2013-11-03 .. 2014-06-21 | <https://cdn.cboe.com/resources/regulation/circulars/general/CFE-IC-2013-041.pdf> | retrieved 2026-12-11 UTC | T1 | `661e53996a4de3a62d8fc9bfd130e13ddca436232a3888d3a602d96ed90e053f` |
+| `CFE-IC13-048` | 2013-11-27 .. 2013-11-29 | <https://cdn.cboe.com/resources/regulation/circulars/general/CFE-IC-2013-048.pdf> | retrieved 2026-12-11 UTC | T1 | `56be7bc251499b15f71cb08863684ca58d905abc453d522379268bdc0977743b` |
+| `CFE-IC13-053` | 2013-12-23 .. 2014-01-02 | <https://cdn.cboe.com/resources/regulation/circulars/general/CFE-IC-2013-053.pdf> | retrieved 2026-12-11 UTC | T1 | `acc2110789051121068064f2c37d02e1afe7c6749e69f44480f80438d9df1bcc` |
+| `CFE-IC14-003` | 2014-01-20 .. 2014-01-21 | <https://cdn.cboe.com/resources/regulation/circulars/general/CFE-IC-2014-003.pdf> | retrieved 2026-12-11 UTC | T1 | `5c263be16b1636fac049778253fd08f1b6aec37de94e40a1b4fda05ee3e16252` |
+| `CFE-IC14-010` | 2014-02-17 .. 2014-02-18 | <https://cdn.cboe.com/resources/regulation/circulars/general/CFE-IC-2014-010.pdf> | retrieved 2026-12-11 UTC | T1 | `d41359d6f093358eb75183ad3a939ebef78a136c5e708b36b65b0f6b2cb6d8e8` |
+| `CFE-IC14-025` | 2014-04-17 .. 2014-04-21 | <https://cdn.cboe.com/resources/regulation/circulars/general/CFE-IC-2014-025.pdf> | retrieved 2026-12-11 UTC | T1 | `979e9f1d2c01b343590b739ae197b9bd177891e932750043ec95071a9f21e4ef` |
+| `CFE-IC14-029` | 2014-05-26 .. 2014-05-27 | <https://cdn.cboe.com/resources/regulation/circulars/general/CFE-IC-2014-029.pdf> | retrieved 2026-12-11 UTC | T1 | `ead74e81b69d095c907e11166247422ce9bc176072a4568aa41e3b464776465e` |
+| `CFE-IC14-037` | 2014-07-03 .. 2014-07-04 | <https://cdn.cboe.com/resources/regulation/circulars/general/CFE-IC-2014-037.pdf> | retrieved 2026-12-11 UTC | T1 | `47bddcff7a41cbdb92f319ef9ae59c98be9025377cccae48e27bf34a9bc456cf` |
+| `CFE-IC14-046` | 2014-08-31 .. 2014-09-02 | <https://cdn.cboe.com/resources/regulation/circulars/general/CFE-IC-2014-046.pdf> | retrieved 2026-12-11 UTC | T1 | `dc0ccf42a27606355ad9a4875789e5e1da8d9b111ad85deff898da8d52fe21b2` |
+| `CFE-IC14-065` | 2014-11-26 .. 2014-11-28 | <https://cdn.cboe.com/resources/regulation/circulars/general/CFE-IC-2014-065.pdf> | retrieved 2026-12-11 UTC | T1 | `fbc17bf13c04dabd6c20baab5235917b8694e077073d99f1daa4591d8dd86fcb` |
+| `CFE-IC14-074` | 2014-12-23 .. 2014-12-26 | <https://cdn.cboe.com/resources/regulation/circulars/general/CFE-IC-2014-074.pdf> | retrieved 2026-12-11 UTC | T1 | `6dbcf094a6d6375c4d815a5cb06bf362b71cc14d8fa2c0b00aeecfac239a8eb4` |
+| `CFE-IC14-075` | 2014-12-30 .. 2015-01-02 | <https://cdn.cboe.com/resources/regulation/circulars/general/CFE-IC-2014-075.pdf> | retrieved 2026-12-11 UTC | T1 | `a2e26673c7f7f228f5d5762e7e5396539b47733c290217c5b26c5913f69bf5d7` |
 | `CFE-IC15-001` | 2015-01-18 .. 2015-01-20 | <https://cdn.cboe.com/resources/regulation/circulars/general/CFE-IC-2015-001.pdf> | retrieved 2026-12-11 UTC | T1 | `7ef4d014292ad50115f678e8f1b9924a7f44b47e15d09972b6f087c9dced5880` |
 | `CFE-IC15-004` | 2015-02-15 .. 2015-02-17 | <https://cdn.cboe.com/resources/regulation/circulars/general/CFE-IC-2015-004.pdf> | retrieved 2026-12-11 UTC | T1 | `7825077d529dc8876424317f4d2d6a78be38b59a20934e5bcbeddc3b8f24e395` |
 | `CFE-IC16-001` | 2016-01-17 .. 2016-01-19 | <https://cdn.cboe.com/resources/regulation/circulars/general/CFE-IC-2016-001.pdf> | retrieved 2026-12-11 UTC | T1 | `4d3059b00f3740edcef2dab4c9c0ca2eab332afe3c18591a3638c81393fcdcbb` |

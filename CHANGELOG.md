@@ -23,6 +23,9 @@
 
 - Begin LSE SETS order entry at the 07:50 London opening auction call.
 - Apply the published LSE SETS shortened phases to December 24 and 31, 2015.
+- Withhold eight LSE SETS year-end half days from 2016 through 2019 until the
+  full phase timetables are recovered. The operator excluded the ordinary
+  noon auction on those dates (#421).
 - Correct ASX cash order-entry and auction phases and preserve the published shortened sessions for 2018, 2020, 2021, 2024 and 2025 (#422).
 - Close Tadawul on Founding Day, February 22, in 2028 and 2029 under the
   Saudi Exchange's standing holiday schedule.

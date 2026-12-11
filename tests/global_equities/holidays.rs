@@ -3799,12 +3799,36 @@ mod lse {
     }
 
     #[test]
+    fn shortened_days_excluded_from_the_noon_auction_refuse_unknown_phases() {
+        let calendar = lse();
+        for (year, christmas, new_year) in [
+            (2016, 23, 30),
+            (2017, 22, 29),
+            (2018, 24, 31),
+            (2019, 24, 31),
+        ] {
+            for december_day in [christmas, new_year] {
+                let date = (year, 12, december_day);
+                let trade_date = day(year, 12, december_day);
+                assert_eq!(
+                    calendar.holiday_on(trade_date).map(Holiday::kind),
+                    Some(HolidayKind::Unsourced)
+                );
+                assert!(matches!(
+                    calendar.is_open(london(date, (12, 1, 0))).map_err(|error| error.kind()),
+                    Err(CalendarQueryErrorKind::UnresolvedGap { date, .. }) if date == trade_date
+                ));
+            }
+        }
+    }
+
+    #[test]
     fn every_shipped_row_matches_the_sheet_per_year() {
         let rows = rows_per_year(lse());
         assert_eq!(
             rows.len(),
             195,
-            "157 closures, 30 scalar half days, eight replacements and no withheld dates"
+            "157 closures, 22 scalar half days, eight replacements and eight withheld dates"
         );
         let expected: [(i16, (usize, usize, usize, usize)); 20] = [
             (2010, (8, 2, 0, 0)),
@@ -3813,10 +3837,10 @@ mod lse {
             (2013, (8, 2, 0, 0)),
             (2014, (8, 2, 0, 0)),
             (2015, (8, 0, 2, 0)),
-            (2016, (8, 2, 0, 0)),
-            (2017, (8, 2, 0, 0)),
-            (2018, (8, 2, 0, 0)),
-            (2019, (8, 2, 0, 0)),
+            (2016, (8, 0, 0, 2)),
+            (2017, (8, 0, 0, 2)),
+            (2018, (8, 0, 0, 2)),
+            (2019, (8, 0, 0, 2)),
             (2020, (8, 2, 0, 0)),
             (2021, (8, 2, 0, 0)),
             (2022, (9, 2, 0, 0)),
@@ -3848,7 +3872,9 @@ mod lse {
         }
         let half_days: Vec<(i16, i8, i8)> = rows
             .iter()
-            .filter(|(_, kind, _)| kind == "early close" || kind == "replacement")
+            .filter(|(_, kind, _)| {
+                matches!(kind.as_str(), "early close" | "replacement" | "unsourced")
+            })
             .map(|(date, _, _)| *date)
             .collect();
         assert_eq!(

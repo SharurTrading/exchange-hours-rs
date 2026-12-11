@@ -5,7 +5,7 @@
 //! Evidence and derivations: `docs/evidence/lse.md`.
 
 use super::EvidenceTier::T1;
-use super::HolidayKind::{Closed, ReplacementBlocks};
+use super::HolidayKind::{Closed, ReplacementBlocks, Unsourced};
 use super::fences::early_close;
 use super::{HolidayTable, holidays};
 use crate::calendar::exceptions::ExceptionBlock;
@@ -222,7 +222,7 @@ pub(crate) static TABLE: &HolidayTable = holidays! {
         // 2016-12-23 - T1 - LSE-LSEGBUSDAYS-2015-12-21 - Christmas: the half
         // day before the weekend Christmas pair, closing process from 12:30
         // London time.
-        (2016, 12, 23, early_close(HALF_DAY_12_30), T1, "LSE-LSEGBUSDAYS-2015-12-21"),
+        (2016, 12, 23, Unsourced, T1, "LSE-LSEGBUSDAYS-2015-12-21"),
         // 2016-12-26 - T1 - LSE-LSEGBUSDAYS-2015-12-21 - Boxing Day.
         (2016, 12, 26, Closed, T1, "LSE-LSEGBUSDAYS-2015-12-21"),
         // 2016-12-27 - T1 - LSE-LSEGBUSDAYS-2015-12-21 - Christmas Holiday:
@@ -230,7 +230,7 @@ pub(crate) static TABLE: &HolidayTable = holidays! {
         (2016, 12, 27, Closed, T1, "LSE-LSEGBUSDAYS-2015-12-21"),
         // 2016-12-30 - T1 - LSE-LSEGBUSDAYS-2015-12-21 - New Year: closing
         // process from 12:30 London time.
-        (2016, 12, 30, early_close(HALF_DAY_12_30), T1, "LSE-LSEGBUSDAYS-2015-12-21"),
+        (2016, 12, 30, Unsourced, T1, "LSE-LSEGBUSDAYS-2015-12-21"),
         // 2017-01-02 - T1 - LSE-LSEGBUSDAYS-2016-11-22 - New Year Holiday:
         // the New-Year-Day substitute.
         (2017, 1, 2, Closed, T1, "LSE-LSEGBUSDAYS-2016-11-22"),
@@ -247,14 +247,14 @@ pub(crate) static TABLE: &HolidayTable = holidays! {
         (2017, 8, 28, Closed, T1, "LSE-LSEGBUSDAYS-2016-11-22"),
         // 2017-12-22 - T1 - LSE-LSEGBUSDAYS-2016-11-22 - Christmas: closing
         // process from 12:30 London time.
-        (2017, 12, 22, early_close(HALF_DAY_12_30), T1, "LSE-LSEGBUSDAYS-2016-11-22"),
+        (2017, 12, 22, Unsourced, T1, "LSE-LSEGBUSDAYS-2016-11-22"),
         // 2017-12-25 - T1 - LSE-LSEGBUSDAYS-2016-11-22 - Christmas Day.
         (2017, 12, 25, Closed, T1, "LSE-LSEGBUSDAYS-2016-11-22"),
         // 2017-12-26 - T1 - LSE-LSEGBUSDAYS-2016-11-22 - Boxing Day.
         (2017, 12, 26, Closed, T1, "LSE-LSEGBUSDAYS-2016-11-22"),
         // 2017-12-29 - T1 - LSE-LSEGBUSDAYS-2016-11-22 - New Year: closing
         // process from 12:30 London time.
-        (2017, 12, 29, early_close(HALF_DAY_12_30), T1, "LSE-LSEGBUSDAYS-2016-11-22"),
+        (2017, 12, 29, Unsourced, T1, "LSE-LSEGBUSDAYS-2016-11-22"),
         // 2018-01-01 - T1 - LSE-LSEGBUSDAYS-2017-12-02 - New Year's Day.
         (2018, 1, 1, Closed, T1, "LSE-LSEGBUSDAYS-2017-12-02"),
         // 2018-03-30 - T1 - LSE-LSEGBUSDAYS-2017-12-02 - Good Friday.
@@ -270,14 +270,14 @@ pub(crate) static TABLE: &HolidayTable = holidays! {
         (2018, 8, 27, Closed, T1, "LSE-LSEGBUSDAYS-2017-12-02"),
         // 2018-12-24 - T1 - LSE-LSEGBUSDAYS-2017-12-02 - Christmas Eve:
         // closing process from 12:30 London time.
-        (2018, 12, 24, early_close(HALF_DAY_12_30), T1, "LSE-LSEGBUSDAYS-2017-12-02"),
+        (2018, 12, 24, Unsourced, T1, "LSE-LSEGBUSDAYS-2017-12-02"),
         // 2018-12-25 - T1 - LSE-LSEGBUSDAYS-2017-12-02 - Christmas Day.
         (2018, 12, 25, Closed, T1, "LSE-LSEGBUSDAYS-2017-12-02"),
         // 2018-12-26 - T1 - LSE-LSEGBUSDAYS-2017-12-02 - Boxing Day.
         (2018, 12, 26, Closed, T1, "LSE-LSEGBUSDAYS-2017-12-02"),
         // 2018-12-31 - T1 - LSE-LSEGBUSDAYS-2017-12-02 - New Year's Eve:
         // closing process from 12:30 London time.
-        (2018, 12, 31, early_close(HALF_DAY_12_30), T1, "LSE-LSEGBUSDAYS-2017-12-02"),
+        (2018, 12, 31, Unsourced, T1, "LSE-LSEGBUSDAYS-2017-12-02"),
         // 2019-01-01 - T1 - LSE-LSEGBUSDAYS-2017-12-02 - New Year's Day;
         // first stated by the December 2017 capture.
         (2019, 1, 1, Closed, T1, "LSE-LSEGBUSDAYS-2017-12-02"),
@@ -294,14 +294,14 @@ pub(crate) static TABLE: &HolidayTable = holidays! {
         (2019, 8, 26, Closed, T1, "LSE-LSEGBUSDAYS-2019-03-26"),
         // 2019-12-24 - T1 - LSE-LSEGBUSDAYS-2019-03-26 - Christmas Eve:
         // closing process from 12:30 London time.
-        (2019, 12, 24, early_close(HALF_DAY_12_30), T1, "LSE-LSEGBUSDAYS-2019-03-26"),
+        (2019, 12, 24, Unsourced, T1, "LSE-LSEGBUSDAYS-2019-03-26"),
         // 2019-12-25 - T1 - LSE-LSEGBUSDAYS-2019-03-26 - Christmas Day.
         (2019, 12, 25, Closed, T1, "LSE-LSEGBUSDAYS-2019-03-26"),
         // 2019-12-26 - T1 - LSE-LSEGBUSDAYS-2019-03-26 - Boxing Day.
         (2019, 12, 26, Closed, T1, "LSE-LSEGBUSDAYS-2019-03-26"),
         // 2019-12-31 - T1 - LSE-LSEGBUSDAYS-2019-03-26 - New Year's Eve:
         // closing process from 12:30 London time.
-        (2019, 12, 31, early_close(HALF_DAY_12_30), T1, "LSE-LSEGBUSDAYS-2019-03-26"),
+        (2019, 12, 31, Unsourced, T1, "LSE-LSEGBUSDAYS-2019-03-26"),
         // 2020-01-01 - T1 - LSE-LSEGBUSDAYS-2019-03-26 - New Year's Day.
         (2020, 1, 1, Closed, T1, "LSE-LSEGBUSDAYS-2019-03-26"),
         // 2020-04-10 - T1 - LSE-LSEGBUSDAYS-2019-06-14 - Good Friday.

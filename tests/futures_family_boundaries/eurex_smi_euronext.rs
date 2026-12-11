@@ -3,7 +3,7 @@
 //! The `eurex_smi` and `euronext_index_futures` families: public-surface
 //! baselines, the 2010-07-05 SMI cutover on both sides at Zurich midnight, the
 //! holiday-table splits that make each table its own scope, and the Euronext
-//! floor's explicit refusals below the 2026-10-11 retrieval.
+//! floor's explicit refusals below the earliest full-phase timetable.
 
 use super::prelude::*;
 use crate::support::zones::{PARIS, UTC, ZURICH};
@@ -374,21 +374,21 @@ fn the_smi_wire_name_is_canonical() {
 // ---------------------------------------------------------------------------
 
 /// The family answers its shared Central Order Book grid on and after the
-/// 2026-10-11 contract-page retrieval, on both sides of the DST changeover,
-/// and refuses every date below the retrieval explicitly.
+/// 2026-10-19 product timetable, on both sides of the DST changeover,
+/// and refuses dates without a sourced full-phase schedule.
 #[test]
 fn the_euronext_grid_answers_from_its_horizon_and_refuses_below_it() {
     let key = MarketHoursKey::EuronextIndexFutures;
     let calendar = calendar_for_market_hours_key(key);
 
-    // 2026-10-12 is a Monday inside CEST: the open is 08:00 local = 06:00 UTC,
+    // 2026-10-19 is a Monday inside CEST: the open is 08:00 local = 06:00 UTC,
     // the close 22:00 local = 20:00 UTC, end-exclusive.
-    let open = paris((2026, 10, 12), (8, 0, 0));
-    assert_eq!(open, utc(2026, 10, 12, 6, 0), "08:00 CEST is 06:00 UTC");
+    let open = paris((2026, 10, 19), (8, 0, 0));
+    assert_eq!(open, utc(2026, 10, 19, 6, 0), "08:00 CEST is 06:00 UTC");
     assert!(!open_at(key, just_before(open)));
     assert!(open_regular_at(key, open));
-    let close = paris((2026, 10, 12), (22, 0, 0));
-    assert_eq!(close, utc(2026, 10, 12, 20, 0));
+    let close = paris((2026, 10, 19), (22, 0, 0));
+    assert_eq!(close, utc(2026, 10, 19, 20, 0));
     assert!(open_at(key, close - SignedDuration::from_secs(1)));
     assert!(!open_at(key, close), "the 22:00 close is end-exclusive");
 
@@ -402,8 +402,7 @@ fn the_euronext_grid_answers_from_its_horizon_and_refuses_below_it() {
     assert!(open_at(key, winter_close - SignedDuration::from_secs(1)));
     assert!(!open_at(key, winter_close));
 
-    // No lunch break and no order-entry phase: the grid runs 08:00-22:00
-    // straight through, and order acceptance is exactly the open state.
+    // The order book trades straight through while the earlier call only accepts orders.
     let mid = paris((2026, 11, 16), (13, 0, 0));
     assert!(open_at(key, mid), "the grid has no lunch break");
     assert_eq!(
@@ -411,31 +410,34 @@ fn the_euronext_grid_answers_from_its_horizon_and_refuses_below_it() {
         SessionState::OpenRegular
     );
     let early = paris((2026, 11, 16), (7, 45, 0));
-    assert!(
-        !hours_for_market_hours_key(key, early).is_accepting_orders(early),
-        "no pre-open phase is published, so 07:45 accepts nothing"
-    );
+    assert_eq!(calendar.session_state(early), Ok(SessionState::OrderEntry));
+    assert_eq!(calendar.is_order_entry_only(early), Ok(true));
 
     // The weekend boundary: Friday trades to the end-exclusive close, Saturday
     // is dark, and Monday opens at the published instant.
-    assert!(open_at(key, paris((2026, 10, 16), (21, 59, 0))));
+    assert!(open_at(key, paris((2026, 10, 23), (21, 59, 0))));
+    assert!(
+        calendar
+            .is_open(paris((2026, 10, 16), (21, 59, 0)))
+            .is_err()
+    );
     assert!(
         !calendar
-            .is_open(paris((2026, 10, 17), (12, 0, 0)))
+            .is_open(paris((2026, 10, 24), (12, 0, 0)))
             .expect("the coverage contract must answer a covered date"),
-        "Saturday 17 October 2026 is closed"
+        "Saturday 24 October 2026 is closed"
     );
     assert!(!open_at(key, just_before(open)));
-    let monday = paris((2026, 10, 19), (8, 0, 0));
+    let monday = paris((2026, 10, 26), (8, 0, 0));
     assert!(open_regular_at(key, monday));
 
     // Trade dates: the day session ends inside its own civil day, so the
     // trade date is the Paris date of the final close.
     assert_eq!(
         calendar
-            .trade_date(paris((2026, 10, 12), (21, 0, 0)))
+            .trade_date(paris((2026, 10, 19), (21, 0, 0)))
             .expect("the coverage contract must answer a covered date"),
-        Some(day(2026, 10, 12))
+        Some(day(2026, 10, 19))
     );
 
     // Below the horizon the whole date refuses: the grid is carried, not
@@ -491,8 +493,8 @@ fn the_euronext_2012_and_2013_releases_classify_closures_and_withhold_eve_hours(
 }
 
 /// The family's holiday rows on the answerable side of the horizon: the
-/// Christmas closure answers, the two announced-but-unstated half days refuse
-/// as `Unsourced`, and the table's window is the operator's published one.
+/// 2026 Christmas closure and half-days answer through the product timetable.
+/// The still-unspecified 2027 half-days refuse as `Unsourced`.
 #[test]
 fn the_euronext_table_classifies_its_answerable_dates_and_withholds_the_unstated_eves() {
     let calendar = calendar_for_market_hours_key(MarketHoursKey::EuronextIndexFutures);
@@ -521,15 +523,32 @@ fn the_euronext_table_classifies_its_answerable_dates_and_withholds_the_unstated
             .expect("the coverage contract must answer a covered date")
     );
 
-    // The 2026 and 2027 half days are announced with unstated instants: the
-    // table withholds them and the classification refuses typed instead of
-    // claiming an ordinary or shortened day.
-    for eve in [
-        day(2026, 12, 24),
-        day(2026, 12, 31),
-        day(2027, 12, 24),
-        day(2027, 12, 31),
-    ] {
+    for civil_day in [24, 31] {
+        let date = (2026, 12, civil_day);
+        assert_eq!(
+            calendar
+                .holiday_on(day(2026, 12, civil_day))
+                .map(Holiday::kind),
+            Some(HolidayKind::EarlyClose {
+                close_ssm: 14 * 3_600
+            })
+        );
+        assert_eq!(
+            calendar.is_accepting_orders(paris(date, (7, 29, 59))),
+            Ok(false)
+        );
+        assert_eq!(
+            calendar.is_order_entry_only(paris(date, (7, 30, 0))),
+            Ok(true)
+        );
+        assert_eq!(calendar.is_open(paris(date, (7, 59, 59))), Ok(false));
+        assert_eq!(calendar.is_open(paris(date, (8, 0, 0))), Ok(true));
+        assert_eq!(calendar.is_open(paris(date, (13, 59, 59))), Ok(true));
+        assert_eq!(calendar.is_open(paris(date, (14, 0, 0))), Ok(false));
+    }
+
+    // The 2027 calendar announces its eves while deferring product hours.
+    for eve in [day(2027, 12, 24), day(2027, 12, 31)] {
         assert_eq!(
             calendar.holiday_on(eve).map(Holiday::kind),
             Some(HolidayKind::Unsourced),

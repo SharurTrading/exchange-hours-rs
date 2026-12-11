@@ -1,52 +1,11 @@
 // SPDX-License-Identifier: MIT-0
 
-//! Euronext Paris holiday rows, 2010-2027.
-//!
-//! Keyed by the crate's own venue-local trade date in `Europe/Paris`. Euronext
-//! Paris runs no overnight session, so an event date and its trade date are one
-//! civil day and the conversion is the identity.
-//!
-//! The whole block is **T1**: the operator's own holiday calendar, read across
-//! four generations — the per-year NYSE Euronext press releases and cash-
-//! market notice of 2010-2012 (the operator's `Trading Calendar Archives`
-//! page lists each year's document with its own URL), the 2012 Info-Flash for
-//! 2013, the NYSE Euronext `trading-hours-and-holidays` and `nyse-euronext-
-//! trading-calendar` pages (2014-2015, one calendar for every Euronext cash
-//! market), the `en/trading-calendars-hours` page (2016-2019, one calendar
-//! per year) and the `live.euronext.com` `trading-hours-holidays` page
-//! (2019-2026, per-market tables whose Paris is the last column), with the
-//! per-year end-of-year appendix XLSX beside the newest two. Twenty archived
-//! page states and five operator documents pin the years 2010-2025 (the
-//! evidence file's `### Documents` table); the live retrieval corroborates
-//! the newest rows.
-//!
-//! December half days are **early closes at the operator's stated instant**,
-//! which moved across the eras: the 2010 appendix's grid prints Trading to
-//! 13:55, a 14:00 closing uncross and TAL to 14:05 (the same shape the 2025
-//! appendix prints), so the 2010 eves end at 14:05; the 2011 press release
-//! states its eves `close at 5.35 pm CET` (17:35, the closing-auction end);
-//! the 2012 notice states 14:00; the 2013 Info-Flash states 14:00 while the
-//! operator's 2014-01-12 page restates 14:05, so 2013 holds the narrowest
-//! sourced value, 14:00; 2014, 2015 and 2018-2021 print `all instruments
-//! closing by 14:05 CET`; and the 2024 and 2025 end-of-year appendices print
-//! the same 14:05 grid as 2010. 2016 and 2017 print `close at the usual
-//! times` for their substitute December Fridays — no half day. 2022 and 2023
-//! move to the per-market table, where the 23/30 December 2022 and 22/29
-//! December 2023 half days are **Dublin's** substitutes and the Paris column
-//! prints `Full Day Trading`; Paris ships no row for them. The 2026 eves
-//! print `**Half Trading Day` with the hours "To be announced" —
-//! `Unsourced`. The 2027 calendar (the operator's notice of 06 November 2026)
-//! prints the same shape for Paris: `Closed` on 1 January, Good Friday 26
-//! March and Easter Monday 29 March, `*Half Trading Day` on both December
-//! eves with the hours again deferred to the end-of-year appendix, and every
-//! other printed row (Maundy Thursday, Ascension, Whit Monday, the May and
-//! June orthodox dates, Oxi Day, the 27 December substitute) `Full Trading
-//! Day`. This table encodes **Paris only**; the other markets' columns
-//! are out of this identity's scope, and the follow-up for them is recorded
-//! in [`docs/evidence/euronext_paris.md`](../../../../../docs/evidence/euronext_paris.md).
+//! Euronext Paris cash holidays, 2010–2027.
+//! See [evidence](../../../../../docs/evidence/euronext_paris.md).
 
 use super::EvidenceTier::T1;
-use super::HolidayKind::{Closed, Unsourced};
+use super::HolidayKind::{Closed, ReplacementBlocks, Unsourced};
+use super::euronext_half_days::CENTRAL;
 use super::fences::early_close;
 use super::{HolidayTable, holidays};
 
@@ -362,16 +321,12 @@ pub(crate) static TABLE: &HolidayTable = holidays! {
         (2026, 4, 6, Closed, T1, "EURONEXT-IF-2026"),
         // 2026-05-01 - T1 - EURONEXT-IF-2026 - Labour Day: Paris `Closed`.
         (2026, 5, 1, Closed, T1, "EURONEXT-IF-2026"),
-        // 2026-12-24 - T1 - EURONEXT-IF-2026 - Christmas Eve: Paris prints
-        // `**Half Trading Day` but the 2026 end-of-year hours are announced
-        // and unstated ("To be announced"), so no instant is claimed.
-        (2026, 12, 24, Unsourced, T1, "EURONEXT-IF-2026"),
+        // 2026-12-24 - T1 - EURONEXT-CASH-YEAR-END-2026 - principal-share half day.
+        (2026, 12, 24, ReplacementBlocks(&CENTRAL), T1, "EURONEXT-CASH-YEAR-END-2026"),
         // 2026-12-25 - T1 - EURONEXT-IF-2026 - Christmas: Paris `Closed`.
         (2026, 12, 25, Closed, T1, "EURONEXT-IF-2026"),
-        // 2026-12-31 - T1 - EURONEXT-IF-2026 - New Year's Eve: Paris prints
-        // `**Half Trading Day` but the 2026 end-of-year hours are announced
-        // and unstated ("To be announced"), so no instant is claimed.
-        (2026, 12, 31, Unsourced, T1, "EURONEXT-IF-2026"),
+        // 2026-12-31 - T1 - EURONEXT-CASH-YEAR-END-2026 - principal-share half day.
+        (2026, 12, 31, ReplacementBlocks(&CENTRAL), T1, "EURONEXT-CASH-YEAR-END-2026"),
         // 2027-01-01 - T1 - EURONEXT-IF-2027 - New Year's Day: Paris
         // `Closed`.
         (2027, 1, 1, Closed, T1, "EURONEXT-IF-2027"),

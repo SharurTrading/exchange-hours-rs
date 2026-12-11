@@ -148,7 +148,7 @@ fn the_view_changes_nothing_after_coverage() {
     assert_eq!(view.is_open(at), nyse().is_open(at));
     assert!(view.is_open(at).is_err());
     let paris = ExchangeCalendar::new(Exchange::EuronextParis);
-    let withheld = utc("2026-12-24T10:00:00Z");
+    let withheld = utc("2027-12-24T10:00:00Z");
     assert_eq!(
         paris.with_next_known_week().is_open(withheld),
         paris.is_open(withheld)

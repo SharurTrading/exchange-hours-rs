@@ -225,23 +225,23 @@ fn an_identity_with_no_table_answers_its_normal_week() {
 #[test]
 fn a_withheld_date_reads_the_normal_week() {
     let paris = ExchangeCalendar::new(Exchange::EuronextParis);
-    let at = utc("2026-12-24T10:00:00Z");
+    let at = utc("2027-12-24T10:00:00Z");
     assert_eq!(
         paris.is_open(at).map_err(|error| error.kind()),
         Err(CalendarQueryErrorKind::UnresolvedGap {
             source: paris.source(),
-            date: date(2026, 12, 24),
+            date: date(2027, 12, 24),
         })
     );
     let view = paris.with_last_known_week();
     assert_eq!(view.is_open(at), Ok(true));
-    assert_eq!(view.is_open(utc("2026-12-24T20:00:00Z")), Ok(false));
+    assert_eq!(view.is_open(utc("2027-12-24T20:00:00Z")), Ok(false));
     assert_eq!(
-        view.is_closed_trade_date(date(2026, 12, 24), SessionKind::Both),
+        view.is_closed_trade_date(date(2027, 12, 24), SessionKind::Both),
         Ok(false)
     );
     assert_eq!(
-        view.coverage().coverage_on(date(2026, 12, 24)),
+        view.coverage().coverage_on(date(2027, 12, 24)),
         DateCoverage::NormalWeekOnly
     );
 }
@@ -249,15 +249,15 @@ fn a_withheld_date_reads_the_normal_week() {
 #[test]
 fn a_date_beside_a_withheld_date_answers_every_query() {
     let paris = ExchangeCalendar::new(Exchange::EuronextParis);
-    let at = utc("2026-12-23T17:00:00Z");
+    let at = utc("2027-12-23T17:00:00Z");
     assert!(paris.next_session_open_after(at).is_err());
     let view = paris.with_last_known_week();
     assert_eq!(
         view.next_session_open_after(at),
-        Ok(Some(utc("2026-12-24T08:00:00Z")))
+        Ok(Some(utc("2027-12-24T08:00:00Z")))
     );
     assert_eq!(
-        view.coverage().coverage_on(date(2026, 12, 23)),
+        view.coverage().coverage_on(date(2027, 12, 23)),
         DateCoverage::Covered
     );
 }

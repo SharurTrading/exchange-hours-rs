@@ -6,14 +6,32 @@
 
 ### Added
 
+- Extend the SGX Securities holiday calendar through December 2027, including
+  the exchange's three half-day sessions ([#401](https://github.com/SharurTrading/exchange-hours-rs/issues/401)).
 - Add a README demo from Sharur showing market sessions and upcoming exchange holidays.
+
+- Extend NZX Main Board holiday coverage through January 4, 2028.
+- Extend B3 cash-equity holiday coverage through 2027, with the published Ash Wednesday phases.
+
+- Extend Xetra holiday coverage through 2033.
 
 ### Fixed
 
+- End Xetra Extended Retail trading at 20:00 CEST on three May 2027 trading holidays.
+
+- Preserve the TSX Christmas Eve 2026 Last Sale Trading session through 13:30 Toronto time.
+- Resolve the December 2026 Euronext half-days for four cash markets and CAC 40 and AEX index futures.
+- Include the published 07:30–08:00 order-entry call for Euronext CAC 40 and AEX index futures from the October 19, 2026 timetable.
 - Model the Nasdaq Stock Market Night Session from its December 6, 2026
   launch. It matches 21:00–03:55 New York time on evenings preceding a
   business day and belongs to the following trade date
   ([#396](https://github.com/SharurTrading/exchange-hours-rs/issues/396)).
+- Assign both CFE and VIX Thanksgiving trading intervals from 2018 through 2025 to the published Friday trade date and the 2023–2025 Memorial Day intervals to Tuesday.
+- Add the 19:25–19:40 São Paulo time B3 cash-market session on nine
+  November and December 2026 stock-option exercise dates
+  ([#419](https://github.com/SharurTrading/exchange-hours-rs/issues/419)).
+- Preserve Nasdaq extended matching until 17:00 ET on 15 historical abbreviated
+  trading dates where Nasdaq published the full close schedule.
 
 ## [2.0.0] - 2026-11-27
 

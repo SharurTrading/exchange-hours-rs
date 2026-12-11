@@ -1,15 +1,7 @@
 // SPDX-License-Identifier: MIT-0
 
 //! Xetra cash-market date exceptions.
-//! Audited windows: 2010-01-01..2024-12-31 and 2025-01-01..2032-12-31.
-//!
-//! The 2025-2027 rows key the page's per-year columns (`DB-TC-PAGE-2025`
-//! capture, then the live page `DB-TC-PAGE`); the 2028-2032 rows key the same
-//! page's `Non-trading days at Frankfurter Wertpapierbörse (FWB®)` table
-//! covering 2026-2032 (`DB-TC-PAGE-2028-2032`), whose caveat — "* The
-//! overview is for information purposes only. Changes for future years are
-//! not excluded." — is recorded as a residual risk in the evidence file, and
-//! whose `**` dates are full closures when they fall on a weekday.
+//! Audited windows: 2010-01-01..2024-12-31 and 2025-01-01..2033-12-31.
 //!
 //! Evidence: [`docs/evidence/xetra.md`](../../../../../docs/evidence/xetra.md).
 
@@ -41,7 +33,7 @@ static FINAL_SESSION_2026: [ExceptionBlock; 7] = [
 /// A date inside an audited window with no row follows its normal-week profile.
 // Evidence: docs/evidence/xetra.md
 pub(crate) static TABLE: &HolidayTable = holidays! {
-    coverage: [(2010, 1, 1) ..= (2024, 12, 31), (2025, 1, 1) ..= (2032, 12, 31)],
+    coverage: [(2010, 1, 1) ..= (2024, 12, 31), (2025, 1, 1) ..= (2033, 12, 31)],
     rows: [
         // DB-TC-PDF-2010: the operator's own calendar sentence for 2010
         // 2010-01-01 - T1 - DB-TC-PDF-2010 - New Year's Day.
@@ -318,6 +310,12 @@ pub(crate) static TABLE: &HolidayTable = holidays! {
         (2027, 3, 26, Closed, T1, "DB-TC-PAGE"),
         // 2027-03-29 - T1 - DB-TC-PAGE - Easter Monday.
         (2027, 3, 29, Closed, T1, "DB-TC-PAGE"),
+        // 2027-05-06 - T1 - DB-TC-PAGE-2026-12-11 - Ascension Day, Extended Retail closes 20:00 CEST.
+        (2027, 5, 6, early_close(HOLIDAY_CLOSE_SSM), T1, "DB-TC-PAGE-2026-12-11"),
+        // 2027-05-17 - T1 - DB-TC-PAGE-2026-12-11 - Whit Monday, Extended Retail closes 20:00 CEST.
+        (2027, 5, 17, early_close(HOLIDAY_CLOSE_SSM), T1, "DB-TC-PAGE-2026-12-11"),
+        // 2027-05-27 - T1 - DB-TC-PAGE-2026-12-11 - Corpus Christi, Extended Retail closes 20:00 CEST.
+        (2027, 5, 27, early_close(HOLIDAY_CLOSE_SSM), T1, "DB-TC-PAGE-2026-12-11"),
         // 2027-12-24 - T1 - DB-TC-PAGE - Christmas Eve: "No trading but
         // settlement is open".
         (2027, 12, 24, Closed, T1, "DB-TC-PAGE"),
@@ -402,5 +400,11 @@ pub(crate) static TABLE: &HolidayTable = holidays! {
         // 2032-12-31 - T1 - DB-TC-PAGE-2028-2032 - New Year's Eve: "No trading
         // but settlement is open".
         (2032, 12, 31, Closed, T1, "DB-TC-PAGE-2028-2032"),
+        // 2033-04-15 - T1 - DB-TC-PAGE-2026-12-11 - Good Friday.
+        (2033, 4, 15, Closed, T1, "DB-TC-PAGE-2026-12-11"),
+        // 2033-04-18 - T1 - DB-TC-PAGE-2026-12-11 - Easter Monday.
+        (2033, 4, 18, Closed, T1, "DB-TC-PAGE-2026-12-11"),
+        // 2033-12-26 - T1 - DB-TC-PAGE-2026-12-11 - Boxing Day.
+        (2033, 12, 26, Closed, T1, "DB-TC-PAGE-2026-12-11"),
     ],
 };

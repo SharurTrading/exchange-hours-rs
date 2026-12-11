@@ -856,8 +856,8 @@ fn date_level_incompleteness() -> &'static [(&'static str, usize)] {
         // clock, so every cross-family dispute retired and the single
         // remaining withheld date is the family's own 2023-01-16 marker.
         ("cbot", 1),
-        ("euronext_paris", 4),
-        ("euronext_amsterdam", 4),
+        ("euronext_paris", 2),
+        ("euronext_amsterdam", 2),
         ("bme", 2),
         ("nasdaq", 2),
         // 0 since the 2026-10-14 UTC wave-2 build: the incompleteness is the
@@ -1026,8 +1026,8 @@ fn inventory_completeness_verdicts_match_the_metadata() {
          programmes; eurex_smi joined the complete group on 2026-10-13 UTC: its 2010-2026 window \
          carries no Unsourced date and its 2010-07-05 revision sources the grid from the floor, so \
          only its order-entry windows are carried; euronext_index_futures joined the incomplete \
-         group the same day — its grid is witnessed only by the 2026-10-11 contract pages, so dates \
-         below the retrieval refuse as carried, and its 34 Unsourced dates stand withheld; \
+         group the same day — the 2026-10-19 timetable supplies the full-phase grid, so dates \
+         before its effective date refuse as carried, and its 23 Unsourced dates stand withheld; \
          bme_ibex joined the complete group on 2026-10-14 UTC - its 2025 sample answers inside the \
          second audited window above the 2010-06-18 horizon, its carried floor span and 2012-2013 \
          window gap refusing beside the served answer - and ice_europe_gilts reads incomplete on \

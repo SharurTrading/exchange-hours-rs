@@ -19,7 +19,15 @@ static MOURNING_2025_01_09_BLOCKS: [ExceptionBlock; 1] =
     [ExceptionBlock::extended(-1, 17 * 3_600, 8 * 3_600 + 30 * 60)];
 
 // Evidence: docs/evidence/cfe.md, docs/evidence/cfe_vix.md
-#[rustfmt::skip]
+static THANKSGIVING_2018_2020_FRIDAY_BLOCKS: [ExceptionBlock; 5] = [
+    ExceptionBlock::order_entry(-2, 16 * 3_600 + 45 * 60 + 6, 17 * 3_600),
+    ExceptionBlock::extended(-2, 17 * 3_600, 10 * 3_600 + 30 * 60),
+    ExceptionBlock::order_entry(-1, 16 * 3_600 + 45 * 60, 17 * 3_600),
+    ExceptionBlock::extended(-1, 17 * 3_600, 8 * 3_600 + 30 * 60),
+    ExceptionBlock::regular(0, 8 * 3_600 + 30 * 60, 12 * 3_600 + 15 * 60),
+];
+
+// Evidence: docs/evidence/cfe.md, docs/evidence/cfe_vix.md
 static THANKSGIVING_FRIDAY_BLOCKS: [ExceptionBlock; 5] = [
     ExceptionBlock::order_entry(-2, 16 * 3_600 + 45 * 60 + 6, 17 * 3_600),
     ExceptionBlock::extended(-2, 17 * 3_600, 10 * 3_600 + 30 * 60),
@@ -226,11 +234,10 @@ pub(crate) static TABLE: &HolidayTable = holidays! {
         (2018, 7, 4, early_close(10 * 3_600 + 30 * 60), T1, "CBOE-SU-2018-INDEPENDENCE"),
         // 2018-09-03 - T1 - CBOE-SU-2018-LABOR - Labor Day, 10:30 CT.
         (2018, 9, 3, early_close(10 * 3_600 + 30 * 60), T1, "CBOE-SU-2018-LABOR"),
-        // 2018-11-22 - T1 - CBOE-SU-2018-THANKSGIVING - Thanksgiving Day, 10:30 CT.
-        (2018, 11, 22, early_close(10 * 3_600 + 30 * 60), T1, "CBOE-SU-2018-THANKSGIVING"),
-        // 2018-11-23 - T1 - CBOE-SU-2018-THANKSGIVING - Thanksgiving half day,
-        // 12:15 CT; the Wednesday-evening leg belongs to the 2018-11-22 row.
-        (2018, 11, 23, early_close(12 * 3_600 + 15 * 60), T1, "CBOE-SU-2018-THANKSGIVING"),
+        // 2018-11-22 - T1 - CBOE-SU-2018-THANKSGIVING - No Thursday trade date.
+        (2018, 11, 22, Closed, T1, "CBOE-SU-2018-THANKSGIVING"),
+        // 2018-11-23 - T1 - CBOE-SU-2018-THANKSGIVING - Both extended legs and the shortened Friday regular session.
+        (2018, 11, 23, ReplacementBlocks(&THANKSGIVING_2018_2020_FRIDAY_BLOCKS), T1, "CBOE-SU-2018-THANKSGIVING"),
         // 2018-12-24 - T1 - CBOE-SU-2018-CHRISTMAS - Christmas Eve: the notice
         // states trading in all CFE products will close at 12:15 p.m.
         (2018, 12, 24, early_close(12 * 3_600 + 15 * 60), T1, "CBOE-SU-2018-CHRISTMAS"),
@@ -259,11 +266,10 @@ pub(crate) static TABLE: &HolidayTable = holidays! {
         (2019, 7, 4, early_close(10 * 3_600 + 30 * 60), T1, "CBOE-SU-2019-INDEPENDENCE"),
         // 2019-09-02 - T1 - CBOE-SU-2019-LABOR - Labor Day, 10:30 CT.
         (2019, 9, 2, early_close(10 * 3_600 + 30 * 60), T1, "CBOE-SU-2019-LABOR"),
-        // 2019-11-28 - T1 - CBOE-SU-2019-THANKSGIVING - Thanksgiving Day, 10:30 CT.
-        (2019, 11, 28, early_close(10 * 3_600 + 30 * 60), T1, "CBOE-SU-2019-THANKSGIVING"),
-        // 2019-11-29 - T1 - CBOE-SU-2019-THANKSGIVING - Thanksgiving half day,
-        // 12:15 CT.
-        (2019, 11, 29, early_close(12 * 3_600 + 15 * 60), T1, "CBOE-SU-2019-THANKSGIVING"),
+        // 2019-11-28 - T1 - CBOE-SU-2019-THANKSGIVING - No Thursday trade date.
+        (2019, 11, 28, Closed, T1, "CBOE-SU-2019-THANKSGIVING"),
+        // 2019-11-29 - T1 - CBOE-SU-2019-THANKSGIVING - Both extended legs and the shortened Friday regular session.
+        (2019, 11, 29, ReplacementBlocks(&THANKSGIVING_2018_2020_FRIDAY_BLOCKS), T1, "CBOE-SU-2019-THANKSGIVING"),
         // 2019-12-24 - T1 - CBOE-SU-2019-CHRISTMAS - Christmas Eve: the
         // notice's per-product table closes VX at 12:15 p.m.
         (2019, 12, 24, early_close(12 * 3_600 + 15 * 60), T1, "CBOE-SU-2019-CHRISTMAS"),
@@ -288,11 +294,10 @@ pub(crate) static TABLE: &HolidayTable = holidays! {
         (2020, 7, 3, early_close(10 * 3_600 + 30 * 60), T1, "CBOE-SU-2020-INDEPENDENCE"),
         // 2020-09-07 - T1 - CBOE-SU-2020-LABOR - Labor Day, 10:30 CT.
         (2020, 9, 7, early_close(10 * 3_600 + 30 * 60), T1, "CBOE-SU-2020-LABOR"),
-        // 2020-11-26 - T1 - CBOE-SU-2020-THANKSGIVING - Thanksgiving Day, 10:30 CT.
-        (2020, 11, 26, early_close(10 * 3_600 + 30 * 60), T1, "CBOE-SU-2020-THANKSGIVING"),
-        // 2020-11-27 - T1 - CBOE-SU-2020-THANKSGIVING - Thanksgiving half day,
-        // 12:15 CT.
-        (2020, 11, 27, early_close(12 * 3_600 + 15 * 60), T1, "CBOE-SU-2020-THANKSGIVING"),
+        // 2020-11-26 - T1 - CBOE-SU-2020-THANKSGIVING - No Thursday trade date.
+        (2020, 11, 26, Closed, T1, "CBOE-SU-2020-THANKSGIVING"),
+        // 2020-11-27 - T1 - CBOE-SU-2020-THANKSGIVING - Both extended legs and the shortened Friday regular session.
+        (2020, 11, 27, ReplacementBlocks(&THANKSGIVING_2018_2020_FRIDAY_BLOCKS), T1, "CBOE-SU-2020-THANKSGIVING"),
         // 2020-12-24 - T1 - CBOE-SU-2020-CHRISTMAS - Christmas Eve: the
         // notice's per-product table closes VX at 12:15 p.m.
         (2020, 12, 24, early_close(12 * 3_600 + 15 * 60), T1, "CBOE-SU-2020-CHRISTMAS"),
@@ -318,11 +323,10 @@ pub(crate) static TABLE: &HolidayTable = holidays! {
         (2021, 7, 5, early_close(10 * 3_600 + 30 * 60), T1, "CBOE-SU-2021-INDEPENDENCE"),
         // 2021-09-06 - T1 - CBOE-SU-2021-LABOR - Labor Day, 10:30 CT.
         (2021, 9, 6, early_close(10 * 3_600 + 30 * 60), T1, "CBOE-SU-2021-LABOR"),
-        // 2021-11-25 - T1 - CBOE-SU-2021-THANKSGIVING - Thanksgiving Day, 10:30 CT.
-        (2021, 11, 25, early_close(10 * 3_600 + 30 * 60), T1, "CBOE-SU-2021-THANKSGIVING"),
-        // 2021-11-26 - T1 - CBOE-SU-2021-THANKSGIVING - Thanksgiving half day,
-        // 12:15 CT.
-        (2021, 11, 26, early_close(12 * 3_600 + 15 * 60), T1, "CBOE-SU-2021-THANKSGIVING"),
+        // 2021-11-25 - T1 - CBOE-SU-2021-THANKSGIVING - No Thursday trade date.
+        (2021, 11, 25, Closed, T1, "CBOE-SU-2021-THANKSGIVING"),
+        // 2021-11-26 - T1 - CBOE-SU-2021-THANKSGIVING - Both extended legs and the shortened Friday regular session.
+        (2021, 11, 26, ReplacementBlocks(&THANKSGIVING_FRIDAY_BLOCKS), T1, "CBOE-SU-2021-THANKSGIVING"),
         // 2021-12-24 - T1 - CBOE-SU-2021-CHRISTMAS - Christmas observed Friday:
         // the notice states the closure and no Thursday-evening hours.
         (2021, 12, 24, Closed, T1, "CBOE-SU-2021-CHRISTMAS"),
@@ -342,11 +346,10 @@ pub(crate) static TABLE: &HolidayTable = holidays! {
         (2022, 7, 4, early_close(10 * 3_600 + 30 * 60), T1, "CBOE-SU-2022-INDEPENDENCE"),
         // 2022-09-05 - T1 - CBOE-SU-2022-LABOR - Labor Day, 10:30 CT.
         (2022, 9, 5, early_close(10 * 3_600 + 30 * 60), T1, "CBOE-SU-2022-LABOR"),
-        // 2022-11-24 - T1 - CBOE-SU-2022-THANKSGIVING - Thanksgiving Day, 10:30 CT.
-        (2022, 11, 24, early_close(10 * 3_600 + 30 * 60), T1, "CBOE-SU-2022-THANKSGIVING"),
-        // 2022-11-25 - T1 - CBOE-SU-2022-THANKSGIVING - Thanksgiving half day,
-        // 12:15 CT.
-        (2022, 11, 25, early_close(12 * 3_600 + 15 * 60), T1, "CBOE-SU-2022-THANKSGIVING"),
+        // 2022-11-24 - T1 - CBOE-SU-2022-THANKSGIVING - No Thursday trade date.
+        (2022, 11, 24, Closed, T1, "CBOE-SU-2022-THANKSGIVING"),
+        // 2022-11-25 - T1 - CBOE-SU-2022-THANKSGIVING - Both extended legs and the shortened Friday regular session.
+        (2022, 11, 25, ReplacementBlocks(&THANKSGIVING_FRIDAY_BLOCKS), T1, "CBOE-SU-2022-THANKSGIVING"),
         // 2022-12-26 - T1 - CBOE-SU-2022-CHRISTMAS - Christmas observed Monday:
         // the notice's table prints no Sunday-evening or Monday session, and
         // Friday 2022-12-23's normal 3:00/4:00 PM closes are printed beside it.
@@ -363,8 +366,10 @@ pub(crate) static TABLE: &HolidayTable = holidays! {
         // the notice's table stops the Thursday-evening leg at the regular
         // open and prints no regular session.
         (2023, 4, 7, early_close(8 * 3_600 + 30 * 60), T1, "CBOE-SU-2023-GOOD-FRIDAY"),
-        // 2023-05-29 - T1 - CBOE-SU-2023-MEMORIAL - Memorial Day, 10:30 CT.
-        (2023, 5, 29, early_close(10 * 3_600 + 30 * 60), T1, "CBOE-SU-2023-MEMORIAL"),
+        // 2023-05-29 - T1 - CBOE-SU-2023-MEMORIAL - No Memorial Day trade date.
+        (2023, 5, 29, Closed, T1, "CBOE-SU-2023-MEMORIAL"),
+        // 2023-05-30 - T1 - CBOE-SU-2023-MEMORIAL - Holiday ETH and Tuesday session.
+        (2023, 5, 30, ReplacementBlocks(&MONDAY_HOLIDAY_TUESDAY_BLOCKS), T1, "CBOE-SU-2023-MEMORIAL"),
         // 2023-06-19 - T1 - CBOE-SU-2023-JUNETEENTH - Juneteenth, 10:30 CT.
         (2023, 6, 19, early_close(10 * 3_600 + 30 * 60), T1, "CBOE-SU-2023-JUNETEENTH"),
         // 2023-07-03 - T1 - CBOE-SU-2023-INDEPENDENCE - the eve before the
@@ -375,11 +380,10 @@ pub(crate) static TABLE: &HolidayTable = holidays! {
         (2023, 7, 4, early_close(10 * 3_600 + 30 * 60), T1, "CBOE-SU-2023-INDEPENDENCE"),
         // 2023-09-04 - T1 - CBOE-SU-2023-LABOR - Labor Day, 10:30 CT.
         (2023, 9, 4, early_close(10 * 3_600 + 30 * 60), T1, "CBOE-SU-2023-LABOR"),
-        // 2023-11-23 - T1 - CBOE-SU-2023-THANKSGIVING - Thanksgiving Day, 10:30 CT.
-        (2023, 11, 23, early_close(10 * 3_600 + 30 * 60), T1, "CBOE-SU-2023-THANKSGIVING"),
-        // 2023-11-24 - T1 - CBOE-SU-2023-THANKSGIVING - Thanksgiving half day,
-        // 12:15 CT.
-        (2023, 11, 24, early_close(12 * 3_600 + 15 * 60), T1, "CBOE-SU-2023-THANKSGIVING"),
+        // 2023-11-23 - T1 - CBOE-SU-2023-THANKSGIVING - No Thursday trade date.
+        (2023, 11, 23, Closed, T1, "CBOE-SU-2023-THANKSGIVING"),
+        // 2023-11-24 - T1 - CBOE-SU-2023-THANKSGIVING - Both extended legs and the shortened Friday regular session.
+        (2023, 11, 24, ReplacementBlocks(&THANKSGIVING_FRIDAY_BLOCKS), T1, "CBOE-SU-2023-THANKSGIVING"),
         // 2023-12-25 - T1 - CBOE-SU-2023-CHRISTMAS - Christmas on a Monday: the
         // notice's table prints no Sunday-evening or Monday session.
         (2023, 12, 25, Closed, T1, "CBOE-SU-2023-CHRISTMAS"),
@@ -394,8 +398,10 @@ pub(crate) static TABLE: &HolidayTable = holidays! {
         // notice's table prints no Friday session and its Trade Date row skips
         // the day, so no session belongs to it.
         (2024, 3, 29, Closed, T1, "CBOE-SU-2024-GOOD-FRIDAY"),
-        // 2024-05-27 - T1 - CBOE-SU-2024-MEMORIAL - Memorial Day, 10:30 CT.
-        (2024, 5, 27, early_close(10 * 3_600 + 30 * 60), T1, "CBOE-SU-2024-MEMORIAL"),
+        // 2024-05-27 - T1 - CBOE-SU-2024-MEMORIAL - No Memorial Day trade date.
+        (2024, 5, 27, Closed, T1, "CBOE-SU-2024-MEMORIAL"),
+        // 2024-05-28 - T1 - CBOE-SU-2024-MEMORIAL - Holiday ETH and Tuesday session.
+        (2024, 5, 28, ReplacementBlocks(&MONDAY_HOLIDAY_TUESDAY_BLOCKS), T1, "CBOE-SU-2024-MEMORIAL"),
         // 2024-06-19 - T1 - CBOE-SU-2024-JUNETEENTH - Juneteenth, 10:30 CT.
         (2024, 6, 19, early_close(10 * 3_600 + 30 * 60), T1, "CBOE-SU-2024-JUNETEENTH"),
         // 2024-07-03 - T1 - CBOE-SU-2024-INDEPENDENCE - the eve before the
@@ -407,11 +413,10 @@ pub(crate) static TABLE: &HolidayTable = holidays! {
         (2024, 7, 4, early_close(10 * 3_600 + 30 * 60), T1, "CBOE-SU-2024-INDEPENDENCE"),
         // 2024-09-02 - T1 - CBOE-SU-2024-LABOR - Labor Day, 10:30 CT.
         (2024, 9, 2, early_close(10 * 3_600 + 30 * 60), T1, "CBOE-SU-2024-LABOR"),
-        // 2024-11-28 - T1 - CBOE-SU-2024-THANKSGIVING - Thanksgiving Day, 10:30 CT.
-        (2024, 11, 28, early_close(10 * 3_600 + 30 * 60), T1, "CBOE-SU-2024-THANKSGIVING"),
-        // 2024-11-29 - T1 - CBOE-SU-2024-THANKSGIVING - Thanksgiving half day,
-        // 12:15 CT.
-        (2024, 11, 29, early_close(12 * 3_600 + 15 * 60), T1, "CBOE-SU-2024-THANKSGIVING"),
+        // 2024-11-28 - T1 - CBOE-SU-2024-THANKSGIVING - No Thursday trade date.
+        (2024, 11, 28, Closed, T1, "CBOE-SU-2024-THANKSGIVING"),
+        // 2024-11-29 - T1 - CBOE-SU-2024-THANKSGIVING - Both extended legs and the shortened Friday regular session.
+        (2024, 11, 29, ReplacementBlocks(&THANKSGIVING_FRIDAY_BLOCKS), T1, "CBOE-SU-2024-THANKSGIVING"),
         // 2024-12-24 - T1 - CBOE-SU-2024-CHRISTMAS - Christmas Eve: the
         // notice's table closes the Tuesday RTH at 12:15 (trade date Tuesday,
         // December 24, 2024).
@@ -436,8 +441,10 @@ pub(crate) static TABLE: &HolidayTable = holidays! {
         // prints no Friday close and no Friday trade date, so the day is deleted
         // outright rather than clipped at the regular open.
         (2025, 4, 18, Closed, T1, "CBOE-SU-2025-GOOD-FRIDAY"),
-        // 2025-05-26 - T1 - CBOE-SU-2025-MEMORIAL - Memorial Day, 10:30 CT.
-        (2025, 5, 26, early_close(10 * 3_600 + 30 * 60), T1, "CBOE-SU-2025-MEMORIAL"),
+        // 2025-05-26 - T1 - CBOE-SU-2025-MEMORIAL - No Memorial Day trade date.
+        (2025, 5, 26, Closed, T1, "CBOE-SU-2025-MEMORIAL"),
+        // 2025-05-27 - T1 - CBOE-SU-2025-MEMORIAL - Holiday ETH and Tuesday session.
+        (2025, 5, 27, ReplacementBlocks(&MONDAY_HOLIDAY_TUESDAY_BLOCKS), T1, "CBOE-SU-2025-MEMORIAL"),
         // 2025-06-19 - T1 - CBOE-SU-2025-JUNETEENTH - Juneteenth, 10:30 CT.
         (2025, 6, 19, early_close(10 * 3_600 + 30 * 60), T1, "CBOE-SU-2025-JUNETEENTH"),
         // 2025-07-03 - T1 - CBOE-SU-2025-INDEPENDENCE - Independence Day
@@ -449,11 +456,10 @@ pub(crate) static TABLE: &HolidayTable = holidays! {
         (2025, 7, 4, Closed, T1, "CBOE-SU-2025-INDEPENDENCE"),
         // 2025-09-01 - T1 - CBOE-SU-2025-LABOR - Labor Day, 10:30 CT.
         (2025, 9, 1, early_close(10 * 3_600 + 30 * 60), T1, "CBOE-SU-2025-LABOR"),
-        // 2025-11-27 - T1 - CBOE-SU-2025-THANKSGIVING - Thanksgiving Day, 10:30 CT.
-        (2025, 11, 27, early_close(10 * 3_600 + 30 * 60), T1, "CBOE-SU-2025-THANKSGIVING"),
-        // 2025-11-28 - T1 - CBOE-SU-2025-THANKSGIVING - Thanksgiving half day,
-        // 12:15 CT; the Thursday-evening leg belongs to the 2025-11-27 row.
-        (2025, 11, 28, early_close(12 * 3_600 + 15 * 60), T1, "CBOE-SU-2025-THANKSGIVING"),
+        // 2025-11-27 - T1 - CBOE-SU-2025-THANKSGIVING - No Thursday trade date.
+        (2025, 11, 27, Closed, T1, "CBOE-SU-2025-THANKSGIVING"),
+        // 2025-11-28 - T1 - CBOE-SU-2025-THANKSGIVING - Both extended legs and the shortened Friday regular session.
+        (2025, 11, 28, ReplacementBlocks(&THANKSGIVING_FRIDAY_BLOCKS), T1, "CBOE-SU-2025-THANKSGIVING"),
         // 2025-12-24 - T1 - CBOE-SU-2025-CHRISTMAS - Christmas Eve, 12:15 CT;
         // the missing Thursday-evening leg belongs to the 2025-12-25 row.
         (2025, 12, 24, early_close(12 * 3_600 + 15 * 60), T1, "CBOE-SU-2025-CHRISTMAS"),

@@ -1,55 +1,20 @@
 // SPDX-License-Identifier: MIT-0
 
-//! Toronto Stock Exchange (TSX) holiday rows, 2010-2027 across two audited
-//! windows.
-//!
-//! Keyed by the crate's own venue-local trade date in `America/Toronto`. TSX
-//! runs no overnight session, so an event date and its trade date are one
-//! civil day and the conversion is the identity.
-//!
-//! The whole block is **T1**: the operator's own statements. 2017-2027 is read
-//! from TMX Group's "Stock Market Holidays - Stock Markets Closed" calendar at
-//! `tsx.com/en/trading/calendars-and-trading-hours/calendar` — one server-
-//! rendered page carrying the current year's list in full and the next year's
-//! from Q4, pinned by Wayback `id_` captures of its two paths (the 2018
-//! relaunch path's first capture 2018-09-11 restates the complete 2017 list
-//! in its archive section; the `/en/` path carries 2024-2025) plus the live
-//! retrievals of 2026-09-28 (2025-2026) and 2026-11-03 (2027). **2010-2014**
-//! is read from the operator's own
-//! per-holiday closure news releases and Holiday (Operating) Schedule
-//! releases on `tmx.com` (found 2026-09-30 UTC by domain-wide CDX sweeps of
-//! `tsx.com` and `tmx.com`; the all-time release sweep enumerated every
-//! holiday release the archive holds): each release states Toronto Stock
-//! Exchange closed, or open until 1:00 p.m. EST on a Christmas Eve, for an
-//! unconditional named date. **2011-12-23..2012-01-02** keys on the 2011-12-12
-//! *TMX Group Holiday Operating Schedule* release itself, recovered
-//! 2026-10-03 UTC from the release series' own Mondo Visione verbatim public
-//! mirror (the same series whose 2016 edition reads word-for-word against the
-//! operator's CNW wire mirror). **2013-09-02..2016-12-31** keys on the same
-//! release series' verbatim public wire mirrors (CNW/PR Newswire, retrieved
-//! live 2026-10-02 UTC) and on two further operator pages: TMX Money's own
-//! "Market Hours & Holiday" page as served 2014-01-09 printing the complete
-//! 2014 list, and the `tsx.com` "Calendar & Events" page as served 2015-03-15
-//! printing the complete 2015 and 2016 lists. All of this is recorded in
-//! [`docs/evidence/tsx.md`](../../../../../docs/evidence/tsx.md).
-//!
-//! The Christmas Eve early closes are the operator's own sentences: the
-//! 2018-2021 and 2024-2027 rows ride the calendar page's `1:00 PM (TSX/TSXV)`
-//! footnote and sentence (the 1:30 half applies to the ALPHA/ALPHA X/DRK
-//! book systems and is outside this venue's scope; the 2021 sentence was
-//! printed `subject to Board Approval` in January 2021 and the 2022-01-28
-//! capture witnesses the discharged state), the 2010 and 2012 rows ride
-//! the news releases' `Open until 1:00 p.m. (EST)` — the same 13:00 Toronto
-//! instant — and the 2013, 2014 and 2015 rows ride the wire mirrors' and
-//! trading notice's identical prints. The U.S. holidays the calendar page
-//! lists under a separate heading are footnoted as **special-settlement**
-//! days for USD issues, not trading closures, so none of them is encoded
-//! (LAW-SESSION-NOT-EXPIRY).
+//! Toronto Stock Exchange cash-equity holidays, 2010–2016 and 2017–2027.
+//! See [evidence](../../../../../docs/evidence/tsx.md).
 
 use super::EvidenceTier::T1;
-use super::HolidayKind::Closed;
+use super::HolidayKind::{Closed, ReplacementBlocks};
 use super::fences::early_close;
 use super::{HolidayTable, holidays};
+use crate::calendar::exceptions::ExceptionBlock;
+
+static CHRISTMAS_EVE_2026_BLOCKS: [ExceptionBlock; 4] = [
+    ExceptionBlock::order_entry(0, 7 * 3_600, 9 * 3_600 + 30 * 60),
+    ExceptionBlock::regular(0, 9 * 3_600 + 30 * 60, 13 * 3_600),
+    ExceptionBlock::extended(0, 13 * 3_600, 13 * 3_600 + 5 * 60),
+    ExceptionBlock::extended(0, 13 * 3_600 + 10 * 60, 13 * 3_600 + 30 * 60),
+];
 
 /// TSX's stated Christmas Eve close, 1:00 PM Toronto time.
 ///
@@ -514,9 +479,8 @@ pub(crate) static TABLE: &HolidayTable = holidays! {
         (2026, 9, 7, Closed, T1, "TSX-CAL-2026-09-28"),
         // 2026-10-12 - T1 - TSX-CAL-2026-09-28 - Thanksgiving Day.
         (2026, 10, 12, Closed, T1, "TSX-CAL-2026-09-28"),
-        // 2026-12-24 - T1 - TSX-CAL-2026-09-28 - Christmas Eve: closing at
-        // 1:00 PM (TSX/TSXV).
-        (2026, 12, 24, early_close(HALF_DAY_13_00), T1, "TSX-CAL-2026-09-28"),
+        // 2026-12-24 - T1 - TSX-2026-058 - Christmas Eve phase schedule.
+        (2026, 12, 24, ReplacementBlocks(&CHRISTMAS_EVE_2026_BLOCKS), T1, "TSX-2026-058"),
         // 2026-12-25 - T1 - TSX-CAL-2026-09-28 - Christmas Day.
         (2026, 12, 25, Closed, T1, "TSX-CAL-2026-09-28"),
         // 2026-12-28 - T1 - TSX-CAL-2026-09-28 - In Lieu of Boxing Day.

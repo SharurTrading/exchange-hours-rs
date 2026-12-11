@@ -1,10 +1,11 @@
 // SPDX-License-Identifier: MIT-0
 
-//! Holiday rows for the CAC 40 and AEX index futures, 2010–2027.
-//! [Evidence](../../../../docs/evidence/euronext_index_futures.md).
+//! Euronext CAC 40 and AEX index futures holidays, 2010–2027.
+//! See [evidence](../../../../../docs/evidence/euronext_index_futures.md).
 
 use super::EvidenceTier::T1;
 use super::HolidayKind::{Closed, Unsourced};
+use super::fences::early_close;
 use super::{HolidayTable, holidays};
 
 /// Euronext index-futures holiday table.
@@ -218,12 +219,12 @@ pub(crate) static TABLE: &HolidayTable = holidays! {
         (2026, 4, 6, Closed, T1, "EURONEXT-IF-2026"),
         // 2026-05-01 - T1 - EURONEXT-IF-2026 - Labour Day.
         (2026, 5, 1, Closed, T1, "EURONEXT-IF-2026"),
-        // 2026-12-24 - T1 - EURONEXT-IF-2026 - December half day.
-        (2026, 12, 24, Unsourced, T1, "EURONEXT-IF-2026"),
+        // 2026-12-24 - T1 - EURONEXT-DERIV-HOURS-2026-10-19 - 14:00 CET central order book close.
+        (2026, 12, 24, early_close(14 * 3_600), T1, "EURONEXT-DERIV-HOURS-2026-10-19"),
         // 2026-12-25 - T1 - EURONEXT-IF-2026 - Christmas Day.
         (2026, 12, 25, Closed, T1, "EURONEXT-IF-2026"),
-        // 2026-12-31 - T1 - EURONEXT-IF-2026 - December half day.
-        (2026, 12, 31, Unsourced, T1, "EURONEXT-IF-2026"),
+        // 2026-12-31 - T1 - EURONEXT-DERIV-HOURS-2026-10-19 - 14:00 CET central order book close.
+        (2026, 12, 31, early_close(14 * 3_600), T1, "EURONEXT-DERIV-HOURS-2026-10-19"),
         // 2027-01-01 - T1 - EURONEXT-IF-2027 - New Year's Day.
         (2027, 1, 1, Closed, T1, "EURONEXT-IF-2027"),
         // 2027-03-26 - T1 - EURONEXT-IF-2027 - Good Friday.

@@ -146,13 +146,13 @@ statement).
 
 **Corpus and retrieval story (2026-09-27 UTC).** Every artifact is the operator's own page or alert, saved under `holidays/raw/nyse-nasdaq/nasdaq/` in the research store with its sha256 (`manifest.json` beside each directory). The cash-equity schedule is the operator's "U.S. Equity and Options Markets Holiday Schedule" page on `nasdaqtrader.com` (the operator's own trader channel): captured roughly monthly by the Wayback Machine 2010-2025, one replay per schedule year is saved, plus the live 2026 page and the live `nasdaq.com` holiday-schedule page and its PDF twin (which restate the 2026 grid with "1:00 p.m. ET" times). A December-of-year-Y capture normally carries the year Y+1 schedule, so row citations follow the schedule an artifact governs, and the Documents table records each artifact's stated window. The 2010 and 2011 pages print the cash market's early close as `Early Market Close* TBA` with the footnote "NASDAQ will continue to send alerts to notify customers of days when the Market will close early. Please refer to those alerts for full information, including system operating times"; from the 2012 page on, the cash market's own times are printed (`Early Close - U.S. 1:00 p.m.`). The TBA-era alerts the footnote defers to — Equity Trader Alerts 2010-73 and 2011-54, plus the Sandy pair 2012-44/2012-45 and the mourning alert 2025-1 — were recovered 2026-10-09 UTC (three live off the operator's still-serving Trader News pages through a cookie warm-up, one as a Wayback `id_` replay) and are saved beside the sheets under `alerts/`.
 
-**Abbreviated trading and phase evidence.** The legacy scalar rows carry the 13:00 ET close printed on historical sheets. Nasdaq's standing calendar directs readers to its dated alerts for complete operating times. Equity Trader Alert 2026-69 separates the Nasdaq day session from the Nasdaq extended session on 2026-11-27, with 13:00 and 17:00 ET closes respectively. The 04:00 ET pre-market and 09:30 ET regular open use the unchanged normal-week grid. The Nasdaq Texas, PSX, options and reporting-service rows have separate scopes.
+**Abbreviated trading and phase evidence.** Nasdaq directs readers to dated alerts for the complete timetable. The alerts for the 15 historical replacement dates and 2026-11-27 give the Nasdaq Stock Market's regular and extended closes at 13:00 and 17:00 ET. The normal-week evidence supplies the 09:30 ET regular open and the pre-market open at 07:00 ET before 2013-03-18 or 04:00 ET from that day. The 2023 Thanksgiving alert's Thursday sentence mistypes the year as 2022. Its November 2023 dateline, repeated Friday November 24 reference and the annual calendar identify the early close as 2023-11-24. The new raw captures are under `holidays/raw/nyse-nasdaq/nasdaq/early-closes-2026-12-10/`. The remaining historical scalar rows still need their complete timetable verified in #418.
 
 For 2026-12-24 and 2027-11-26, the calendars specify the 13:00 ET regular close and the complete extended session remains unpublished. These two dates use `Unsourced` until exact-date phase terms can be confirmed in [#418](https://github.com/SharurTrading/exchange-hours-rs/issues/418). That issue also tracks verification of older scalar rows against date-specific alerts. The overnight portion follows the same trade-date coverage verdict.
 
 **The four former withholdings closed 2026-10-09 UTC on the operator's own Equity Trader Alerts.** LAW-NO-FABRICATED-DATES kept each date out of the table until an operator artifact stated it, and the retrievals that day supplied one per date:
 
-- **2010-11-26 and 2011-11-25.** The sheets print `Early Market Close* TBA` and defer to alerts; the alerts are Equity Trader Alerts **2010-73** and **2011-54** ("NASDAQ OMX U.S. Markets will be Closed on Thursday, November 25, 2010, and will Close Early on Friday, November 26, 2010" — the 2011 alert the same way for November 24/25), each printing an "Early Closing Schedule" whose `NASDAQ Day Session` and `NASDAQ Closing Cross` rows read `4:00 p.m.` normal, `1:00 p.m.` early, with a `NASDAQ Extended Session` row to 5:00 p.m. The sheets' standing footnote defers "full information, including system operating times" to these alerts, and the alert prints no continuing session for the Nasdaq Stock Market after the 1:00 p.m. close beyond its system-schedule rows, so the row is `EarlyClose{13:00}` and the whole envelope clips, exactly as the 2012-and-later sheet dates. Both alerts still serve live from the operator's own Trader News pages (`nasdaqtrader.com/TraderNews.aspx?id=ETA2010-73` and `id=ETA2011-54`, retrieved 2026-10-09 through a cookie warm-up after the Incapsula wall; bytes in the store's `alerts/` directory). The prior retrievals had missed them because the bot wall answered plain clients and the Wayback CDX held no capture of either URL (the store's `cdx_tradernews_eta2010-5x_6x` and `eta2011-4x` files record those negatives).
+- **2010-11-26 and 2011-11-25.** The sheets defer to Equity Trader Alerts **2010-73** and **2011-54**. Both alerts give a 13:00 regular close and a 17:00 extended close. The 07:00 pre-market open comes from the normal-week sources below. The original operator responses are retained under `alerts/`.
 - **2012-10-30.** Equity Trader Alert **2012-45**, "NASDAQ OMX Markets Closed on Tuesday, October 30, 2012 Due to Hurricane Sandy", states the closure unconditionally: "NASDAQ OMX will close all U.S. equity and derivatives exchanges, as well as the NASDAQ/FINRA TRF on Tuesday, October 30th, due to Hurricane Sandy" and "NASDAQ OMX has made the decision to close all of its U.S. equity and derivatives exchanges ... on Tuesday, October 30th". The alert also still serves live from the operator's own page (`id=ETA2012-45`); the Wayback CDX holds no capture of that URL (the store's `cdx_tradernews_eta2012-4x` file shows 44, 46, 47 and 49 captured and 45 absent), which is why the four attempts recorded through 2026-09-27 closed negative, and the sibling alert 2012-47 (a testing notice that runs the production system "in a testing capacity" on the Tuesday) stays out of the record because its language is conditional ("the expected resumption of trading on Wednesday").
 - **2025-01-09.** Equity Trader Alert **2025-1**, "Trade Settlement and EX dates for Thursday, January 9, 2025", restates the closure the operator announced in its Equity Trader Alert 2024-86: "As announced in Equity Trader Alert #2024-86, Nasdaq U.S. equities markets, options markets, and the FINRA/Nasdaq TRFs will be closed on Thursday, January 9, 2025, in observance of the passing of President Jimmy Carter", with "Markets Impacted: The Nasdaq Stock Market". The row keys on the 2025-1 replay (Wayback capture `20250122151135`) because the live channel's Trader News redesign serves stale content on replay — the capture of the `id=ETA2024-86` URL at the same archive instant serves alert 2024-85's bytes, which is recorded here so a future pass does not cite that capture for the closure.
 
@@ -170,7 +170,7 @@ For 2026-12-24 and 2027-11-26, the calendars specify the 13:00 ET regular close 
 | 2010-07-05 | closed | `Closed` | `NQ-HOL-2010` | T1 | event date 2010-07-05; the sheet prints no session for it |
 | 2010-09-06 | closed | `Closed` | `NQ-HOL-2010` | T1 | event date 2010-09-06; the sheet prints no session for it |
 | 2010-11-25 | closed | `Closed` | `NQ-HOL-2010` | T1 | event date 2010-11-25; the sheet prints no session for it |
-| 2010-11-26 | early close | `Early Closing Schedule`: `NASDAQ Day Session 4:00 p.m. / 1:00 p.m.`; `NASDAQ Closing Cross 4:00 p.m. / 1:00 p.m.` | `NQ-ETA-2010-73` | T1 | event date 2010-11-26; the alert's early-closing schedule prints the 1:00 p.m. close and nothing after it |
+| 2010-11-26 | replacement blocks | regular close 13:00 ET and extended close 17:00 ET | `NQ-ETA-2010-73` | T1 | Nasdaq day and extended session rows in the dated operator alert |
 | 2010-12-24 | closed | `Closed` | `NQ-HOL-2010` | T1 | event date 2010-12-24; the sheet prints no session for it |
 
 ### 2011
@@ -184,7 +184,7 @@ For 2026-12-24 and 2027-11-26, the calendars specify the 13:00 ET regular close 
 | 2011-07-04 | closed | `Closed` | `NQ-HOL-2011` | T1 | event date 2011-07-04; the sheet prints no session for it |
 | 2011-09-05 | closed | `Closed` | `NQ-HOL-2011` | T1 | event date 2011-09-05; the sheet prints no session for it |
 | 2011-11-24 | closed | `Closed` | `NQ-HOL-2011` | T1 | event date 2011-11-24; the sheet prints no session for it |
-| 2011-11-25 | early close | `Early Closing Schedule`: `NASDAQ Day Session 4:00 p.m. / 1:00 p.m.`; `NASDAQ Closing Cross 4:00 p.m. / 1:00 p.m.` | `NQ-ETA-2011-54` | T1 | event date 2011-11-25; the alert's early-closing schedule prints the 1:00 p.m. close and nothing after it |
+| 2011-11-25 | replacement blocks | regular close 13:00 ET and extended close 17:00 ET | `NQ-ETA-2011-54` | T1 | Nasdaq day and extended session rows in the dated operator alert |
 | 2011-12-26 | closed | `Closed` | `NQ-HOL-2011` | T1 | event date 2011-12-26; the sheet prints no session for it |
 
 ### 2012
@@ -215,7 +215,7 @@ For 2026-12-24 and 2027-11-26, the calendars specify the 13:00 ET regular close 
 | 2013-02-18 | closed | `Closed` | `NQ-HOL-2013` | T1 | event date 2013-02-18; the sheet prints no session for it |
 | 2013-03-29 | closed | `Closed` | `NQ-HOL-2013` | T1 | event date 2013-03-29; the sheet prints no session for it |
 | 2013-05-27 | closed | `Closed` | `NQ-HOL-2013` | T1 | event date 2013-05-27; the sheet prints no session for it |
-| 2013-07-03 | early close | `Early Close - U.S. 1:00 p.m.` | `NQ-HOL-2013` | T1 | event date 2013-07-03; the sheet prints the 1:00 p.m. close and nothing after it |
+| 2013-07-03 | replacement blocks | regular close 13:00 ET and extended close 17:00 ET | `NQ-ETA-2013-63` | T1 | Nasdaq day and extended session rows in the dated operator alert |
 | 2013-07-04 | closed | `Closed` | `NQ-HOL-2013` | T1 | event date 2013-07-04; the sheet prints no session for it |
 | 2013-09-02 | closed | `Closed` | `NQ-HOL-2013` | T1 | event date 2013-09-02; the sheet prints no session for it |
 | 2013-11-28 | closed | `Closed` | `NQ-HOL-2013` | T1 | event date 2013-11-28; the sheet prints no session for it |
@@ -232,7 +232,7 @@ For 2026-12-24 and 2027-11-26, the calendars specify the 13:00 ET regular close 
 | 2014-02-17 | closed | `Closed` | `NQ-HOL-2014` | T1 | event date 2014-02-17; the sheet prints no session for it |
 | 2014-04-18 | closed | `Closed` | `NQ-HOL-2014` | T1 | event date 2014-04-18; the sheet prints no session for it |
 | 2014-05-26 | closed | `Closed` | `NQ-HOL-2014` | T1 | event date 2014-05-26; the sheet prints no session for it |
-| 2014-07-03 | early close | `Early Close - U.S. 1:00 p.m.` | `NQ-HOL-2014` | T1 | event date 2014-07-03; the sheet prints the 1:00 p.m. close and nothing after it |
+| 2014-07-03 | replacement blocks | regular close 13:00 ET and extended close 17:00 ET | `NQ-ETA-2014-43` | T1 | Nasdaq day and extended session rows in the dated operator alert |
 | 2014-07-04 | closed | `Closed` | `NQ-HOL-2014` | T1 | event date 2014-07-04; the sheet prints no session for it |
 | 2014-09-01 | closed | `Closed` | `NQ-HOL-2014` | T1 | event date 2014-09-01; the sheet prints no session for it |
 | 2014-11-27 | closed | `Closed` | `NQ-HOL-2014` | T1 | event date 2014-11-27; the sheet prints no session for it |
@@ -296,11 +296,11 @@ For 2026-12-24 and 2027-11-26, the calendars specify the 13:00 ET regular close 
 | 2018-02-19 | closed | `Closed` | `NQ-HOL-2018` | T1 | event date 2018-02-19; the sheet prints no session for it |
 | 2018-03-30 | closed | `Closed` | `NQ-HOL-2018` | T1 | event date 2018-03-30; the sheet prints no session for it |
 | 2018-05-28 | closed | `Closed` | `NQ-HOL-2018` | T1 | event date 2018-05-28; the sheet prints no session for it |
-| 2018-07-03 | early close | `Early Close - U.S. 1:00 p.m.` | `NQ-HOL-2018` | T1 | event date 2018-07-03; the sheet prints the 1:00 p.m. close and nothing after it |
+| 2018-07-03 | replacement blocks | regular close 13:00 ET and extended close 17:00 ET | `NQ-ETA-2018-49` | T1 | Nasdaq day and extended session rows in the dated operator alert |
 | 2018-07-04 | closed | `Closed` | `NQ-HOL-2018` | T1 | event date 2018-07-04; the sheet prints no session for it |
 | 2018-09-03 | closed | `Closed` | `NQ-HOL-2018` | T1 | event date 2018-09-03; the sheet prints no session for it |
 | 2018-11-22 | closed | `Closed` | `NQ-HOL-2018` | T1 | event date 2018-11-22; the sheet prints no session for it |
-| 2018-11-23 | early close | `Early Close - U.S. 1:00 p.m.` | `NQ-HOL-2018` | T1 | event date 2018-11-23; the sheet prints the 1:00 p.m. close and nothing after it |
+| 2018-11-23 | replacement blocks | regular close 13:00 ET and extended close 17:00 ET | `NQ-ETA-2018-92` | T1 | Nasdaq day and extended session rows in the dated operator alert |
 | 2018-12-24 | early close | `Early Close - U.S. 1:00 p.m.` | `NQ-HOL-2018` | T1 | event date 2018-12-24; the sheet prints the 1:00 p.m. close and nothing after it |
 | 2018-12-25 | closed | `Closed` | `NQ-HOL-2018` | T1 | event date 2018-12-25; the sheet prints no session for it |
 
@@ -317,8 +317,8 @@ For 2026-12-24 and 2027-11-26, the calendars specify the 13:00 ET regular close 
 | 2019-07-04 | closed | `Closed` | `NQ-HOL-2019` | T1 | event date 2019-07-04; the sheet prints no session for it |
 | 2019-09-02 | closed | `Closed` | `NQ-HOL-2019` | T1 | event date 2019-09-02; the sheet prints no session for it |
 | 2019-11-28 | closed | `Closed` | `NQ-HOL-2019` | T1 | event date 2019-11-28; the sheet prints no session for it |
-| 2019-11-29 | early close | `Early Close - U.S. 1:00 p.m.` | `NQ-HOL-2019` | T1 | event date 2019-11-29; the sheet prints the 1:00 p.m. close and nothing after it |
-| 2019-12-24 | early close | `Early Close - U.S. 1:00 p.m.` | `NQ-HOL-2019` | T1 | event date 2019-12-24; the sheet prints the 1:00 p.m. close and nothing after it |
+| 2019-11-29 | replacement blocks | regular close 13:00 ET and extended close 17:00 ET | `NQ-ETA-2019-87` | T1 | Nasdaq day and extended session rows in the dated operator alert |
+| 2019-12-24 | replacement blocks | regular close 13:00 ET and extended close 17:00 ET | `NQ-ETA-2019-93` | T1 | Nasdaq day and extended session rows in the dated operator alert |
 | 2019-12-25 | closed | `Closed` | `NQ-HOL-2019` | T1 | event date 2019-12-25; the sheet prints no session for it |
 
 ### 2020
@@ -333,8 +333,8 @@ For 2026-12-24 and 2027-11-26, the calendars specify the 13:00 ET regular close 
 | 2020-07-03 | closed | `Closed` | `NQ-HOL-2020` | T1 | event date 2020-07-03; the sheet prints no session for it |
 | 2020-09-07 | closed | `Closed` | `NQ-HOL-2020` | T1 | event date 2020-09-07; the sheet prints no session for it |
 | 2020-11-26 | closed | `Closed` | `NQ-HOL-2020` | T1 | event date 2020-11-26; the sheet prints no session for it |
-| 2020-11-27 | early close | `Early Close - U.S. 1:00 p.m.` | `NQ-HOL-2020` | T1 | event date 2020-11-27; the sheet prints the 1:00 p.m. close and nothing after it |
-| 2020-12-24 | early close | `Early Close - U.S. 1:00 p.m.` | `NQ-HOL-2020` | T1 | event date 2020-12-24; the sheet prints the 1:00 p.m. close and nothing after it |
+| 2020-11-27 | replacement blocks | regular close 13:00 ET and extended close 17:00 ET | `NQ-ETA-2020-76` | T1 | Nasdaq day and extended session rows in the dated operator alert |
+| 2020-12-24 | replacement blocks | regular close 13:00 ET and extended close 17:00 ET | `NQ-ETA-2020-85` | T1 | Nasdaq day and extended session rows in the dated operator alert |
 | 2020-12-25 | closed | `Closed` | `NQ-HOL-2020` | T1 | event date 2020-12-25; the sheet prints no session for it |
 
 ### 2021
@@ -364,7 +364,7 @@ For 2026-12-24 and 2027-11-26, the calendars specify the 13:00 ET regular close 
 | 2022-07-04 | closed | `Closed` | `NQ-HOL-2022` | T1 | event date 2022-07-04; the sheet prints no session for it |
 | 2022-09-05 | closed | `Closed` | `NQ-HOL-2022` | T1 | event date 2022-09-05; the sheet prints no session for it |
 | 2022-11-24 | closed | `Closed` | `NQ-HOL-2022` | T1 | event date 2022-11-24; the sheet prints no session for it |
-| 2022-11-25 | early close | `Early Close - U.S. 1:00 p.m.` | `NQ-HOL-2022` | T1 | event date 2022-11-25; the sheet prints the 1:00 p.m. close and nothing after it |
+| 2022-11-25 | replacement blocks | regular close 13:00 ET and extended close 17:00 ET | `NQ-ETA-2022-99` | T1 | Nasdaq day and extended session rows in the dated operator alert |
 | 2022-12-26 | closed | `Closed` | `NQ-HOL-2022` | T1 | event date 2022-12-26; the sheet prints no session for it |
 
 ### 2023
@@ -380,7 +380,7 @@ For 2026-12-24 and 2027-11-26, the calendars specify the 13:00 ET regular close 
 | 2023-07-04 | closed | `Closed` | `NQ-HOL-2023` | T1 | event date 2023-07-04; the sheet prints no session for it |
 | 2023-09-04 | closed | `Closed` | `NQ-HOL-2023` | T1 | event date 2023-09-04; the sheet prints no session for it |
 | 2023-11-23 | closed | `Closed` | `NQ-HOL-2023` | T1 | event date 2023-11-23; the sheet prints no session for it |
-| 2023-11-24 | early close | `Early Close - U.S. 1:00 p.m.` | `NQ-HOL-2023` | T1 | event date 2023-11-24; the sheet prints the 1:00 p.m. close and nothing after it |
+| 2023-11-24 | replacement blocks | regular close 13:00 ET and extended close 17:00 ET | `NQ-ETA-2023-61` | T1 | Nasdaq day and extended session rows in the dated operator alert |
 | 2023-12-25 | closed | `Closed` | `NQ-HOL-2023` | T1 | event date 2023-12-25; the sheet prints no session for it |
 
 ### 2024
@@ -397,8 +397,8 @@ For 2026-12-24 and 2027-11-26, the calendars specify the 13:00 ET regular close 
 | 2024-07-04 | closed | `Closed` | `NQ-HOL-2024` | T1 | event date 2024-07-04; the sheet prints no session for it |
 | 2024-09-02 | closed | `Closed` | `NQ-HOL-2024` | T1 | event date 2024-09-02; the sheet prints no session for it |
 | 2024-11-28 | closed | `Closed` | `NQ-HOL-2024` | T1 | event date 2024-11-28; the sheet prints no session for it |
-| 2024-11-29 | early close | `Early Close - U.S. 1:00 p.m.` | `NQ-HOL-2024` | T1 | event date 2024-11-29; the sheet prints the 1:00 p.m. close and nothing after it |
-| 2024-12-24 | early close | `Early Close - U.S. 1:00 p.m.` | `NQ-HOL-2024` | T1 | event date 2024-12-24; the sheet prints the 1:00 p.m. close and nothing after it |
+| 2024-11-29 | replacement blocks | regular close 13:00 ET and extended close 17:00 ET | `NQ-ETA-2024-77` | T1 | Nasdaq day and extended session rows in the dated operator alert |
+| 2024-12-24 | replacement blocks | regular close 13:00 ET and extended close 17:00 ET | `NQ-ETA-2024-84` | T1 | Nasdaq day and extended session rows in the dated operator alert |
 | 2024-12-25 | closed | `Closed` | `NQ-HOL-2024` | T1 | event date 2024-12-25; the sheet prints no session for it |
 
 ### 2025
@@ -416,7 +416,7 @@ For 2026-12-24 and 2027-11-26, the calendars specify the 13:00 ET regular close 
 | 2025-07-04 | closed | `Closed` | `NQ-HOL-2025` | T1 | event date 2025-07-04; the sheet prints no session for it |
 | 2025-09-01 | closed | `Closed` | `NQ-HOL-2025` | T1 | event date 2025-09-01; the sheet prints no session for it |
 | 2025-11-27 | closed | `Closed` | `NQ-HOL-2025` | T1 | event date 2025-11-27; the sheet prints no session for it |
-| 2025-11-28 | early close | `Early Close - U.S. 1:00 p.m.` | `NQ-HOL-2025` | T1 | event date 2025-11-28; the sheet prints the 1:00 p.m. close and nothing after it |
+| 2025-11-28 | replacement blocks | regular close 13:00 ET and extended close 17:00 ET | `NQ-ETA-2025-92` | T1 | Nasdaq day and extended session rows in the dated operator alert |
 | 2025-12-24 | early close | `Early Close - U.S. 1:00 p.m.` | `NQ-HOL-2025` | T1 | event date 2025-12-24; the sheet prints the 1:00 p.m. close and nothing after it |
 | 2025-12-25 | closed | `Closed` | `NQ-HOL-2025` | T1 | event date 2025-12-25; the sheet prints no session for it |
 
@@ -476,6 +476,19 @@ The PDF uses filled orange circles for exchange holidays and an outlined orange 
 | `NQ-HOL-2025` | 2024-12-29 .. 2025-12-31 | <https://web.archive.org/web/20241229150248id_/https://www.nasdaqtrader.com/Trader.aspx?id=Calendar> | captured 2024-12-29, retrieved 2026-09-27 | T1 | `8b57f45eb7cc7e6aa373591d48be9b2e77ff3319500c107a0caebff9d2f32db9` |
 | `NQ-HOL-2026` | 2026-01-01 .. 2026-12-31 | <https://www.nasdaqtrader.com/trader.aspx?id=calendar> | retrieved 2026-09-27 | T1 | `47db9c37c67e3bd095a5e596b02bf61b3ca3d49de48f45a9d4c7e3de5745270a` |
 | `NQ-HOL-2027` | 2027-01-01 .. 2027-12-31 | <https://www.nasdaq.com/docs/2027-trading-calendar> | retrieved 2026-11-27 | T1 | `9f751f5b9fdacebffbeab1c87b03d368cf92659c1fc7df2a28b3b72614a3a57b` |
+| `NQ-ETA-2013-63` | 2013-07-03 | <https://www.nasdaqtrader.com/TraderNews.aspx?id=ETA2013-63> | retrieved 2026-12-10 23:42 UTC | T1 | `d782fcd54a661ee3ba1b9741b789eab6558029c3b4561c1bf7e8223ccaaa6e25` |
+| `NQ-ETA-2014-43` | 2014-07-03 | <https://www.nasdaqtrader.com/TraderNews.aspx?id=ETA2014-43> | retrieved 2026-12-10 23:42 UTC | T1 | `6746024a01b63eb0695bdf6c4f99ee14181f9272d5acf080d23e095e75aadb0a` |
+| `NQ-ETA-2018-49` | 2018-07-03 | <https://www.nasdaqtrader.com/TraderNews.aspx?id=ETA2018-49> | retrieved 2026-12-10 23:42 UTC | T1 | `a763629f9ea32ceab5cafa2481f446acdd42efabb9bfa7e5deb3c7b9b644aada` |
+| `NQ-ETA-2018-92` | 2018-11-23 | <https://www.nasdaqtrader.com/TraderNews.aspx?id=ETA2018-92> | retrieved 2026-12-10 23:42 UTC | T1 | `c3446f84fd0ceadc81db279cf9687a750788148591dde2bc29afe171280d5a48` |
+| `NQ-ETA-2019-87` | 2019-11-29 | <https://www.nasdaqtrader.com/TraderNews.aspx?id=ETA2019-87> | retrieved 2026-12-10 23:42 UTC | T1 | `dbe342d55349670201667d2eaeda6d9d6043f31046cd6fbdf7d8f70cba8eb0b8` |
+| `NQ-ETA-2019-93` | 2019-12-24 | <https://www.nasdaqtrader.com/TraderNews.aspx?id=ETA2019-93> | retrieved 2026-12-10 23:42 UTC | T1 | `af918865a7b59805c62a2913a593bbd419d2fe07e54926170d2d5e62a2c96c99` |
+| `NQ-ETA-2020-76` | 2020-11-27 | <https://classic.nasdaqtrader.com/TraderNews.aspx?id=ETA+2020-76> | retrieved 2026-12-10 23:42 UTC | T1 | `9efcfd28429c8cdc5aa4c53a79e0d739c7b5841f01437007018cd1ea94cbac11` |
+| `NQ-ETA-2020-85` | 2020-12-24 | <https://classic.nasdaqtrader.com/TraderNews.aspx?id=ETA2020-85> | retrieved 2026-12-10 23:42 UTC | T1 | `11b14dd9f8e8013750ff074659bd38f37689d6441719e455ddf2079fabd4e8af` |
+| `NQ-ETA-2022-99` | 2022-11-25 | <https://classic.nasdaqtrader.com/TraderNews.aspx?id=ETA2022-99> | retrieved 2026-12-10 23:42 UTC | T1 | `6521d5237c1747f5094932463be167480c9f1cc6556de6e413c7a516e54cecd6` |
+| `NQ-ETA-2023-61` | 2023-11-24 | <https://classic.nasdaqtrader.com/TraderNews.aspx?id=ETA2023-61> | retrieved 2026-12-10 23:42 UTC | T1 | `f9918fa9b1b97d735f34438d9dff587b180f67020448bf377a2bce393a522165` |
+| `NQ-ETA-2024-77` | 2024-11-29 | <https://classic.nasdaqtrader.com/TraderNews.aspx?id=ETA2024-77> | retrieved 2026-12-10 23:42 UTC | T1 | `07354c88b6223b633dd5980287b1aaa5077a7135e686a434b3f930b79f81528b` |
+| `NQ-ETA-2024-84` | 2024-12-24 | <https://www.nasdaqtrader.com/TraderNews.aspx?id=ETA2024-84> | retrieved 2026-12-10 23:42 UTC | T1 | `5837612a54189a2430e334ef79d539884fe0b0789ed8717775d609a7a7ad7c7e` |
+| `NQ-ETA-2025-92` | 2025-11-28 | <https://www.nasdaqtrader.com/TraderNews.aspx?id=ETA2025-92> | retrieved 2026-12-10 23:42 UTC | T1 | `a98532472718683dc33e25a84935c831442fee6ff3acc8e6ad0f15b7e50b39ce` |
 | `NQ-ETA-2026-69` | 2026-11-27 | <https://www.nasdaqtrader.com/TraderNews.aspx?id=ETA2026-69> | retrieved 2026-11-27 | T1 | `5bb15073c78682748be94ba222fb26570821e75b6a928ebb5a39df2ac9d4953e` |
 | `NQ-SANDY-2012` | 2012-10-29 | <https://www.nasdaqtrader.com/TraderNews.aspx?id=ETA2012-44> | captured 2012-10-29, retrieved 2026-09-27 | T1 | `04ff48074681a33f0a14e59411c75ffd34604b806955bdcaa60bad4f0f2a33cc` |
 | `NQ-ETA-2010-73` | 2010-11-26 | <https://www.nasdaqtrader.com/TraderNews.aspx?id=ETA2010-73> (Equity Trader Alert 2010-73) | retrieved 2026-10-09 21:51:36 UTC | T1 | `6ac1373ee80378093980bb7055da31b2cadccba8fc0b0a7ce1fb34fa6d09c067` |

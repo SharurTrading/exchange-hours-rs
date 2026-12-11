@@ -1,92 +1,7 @@
 // SPDX-License-Identifier: MIT-0
 
-//! NZX Main Board holiday rows, 2010-2024 backfilled alongside the operator's
-//! published rolling horizon (2025 through 2027-01-04).
-//!
-//! Keyed by the crate's venue-local trade date in `Pacific/Auckland` (design
-//! memo D1). NZX sessions do not wrap past local midnight, so every holiday
-//! row lands on its own civil date. NZX's trading-hours pages print no
-//! consolidated year sheets: the operator's `Market Holidays & Trading Hours`
-//! statements roll with the page (the 2010-2017 era pages list upcoming
-//! closures, the 2018+ pages print the current year's full table), so those
-//! rows are read from successive
-//! Wayback `id_` replays of the operator's own pages, per era:
-//! `nzx.com/markets/key-dates/trading-hours` (2010-2011),
-//! `nzx.com/markets/NZSX/trading_hours` (2011-2017),
-//! `nzx.com/investing/nzx-trading-hours` (2018-2019),
-//! `nzx.com/services/nzx-trading/hours-boards` (2020-2024) and the current
-//! `nzx.com/investing/nzx-trading-hours` page (2025-2027). The wayback replays
-//! are verbatim captures of the operator's own pages, so every row is T1. The
-//! per-row derivation is recorded in
-//! [`docs/evidence/nzx.md`](../../../../../docs/evidence/nzx.md).
-//!
-//! The audited window is one continuous span, `2010-01-01..2027-01-04`. The
-//! 2026-09-30 UTC re-sweep with the CDX service working found the operator's
-//! Derivatives trading-hours page of 2017-07-18
-//! (`nzx.com/Derivatives/trading_hours`, capture `20170718122509`), whose own
-//! `Market Closed or Abbreviated Trading` table prints the exchange closures
-//! retrospectively from Good Friday 2017-04-14 — the same table the Main
-//! Board page carries, agreeing with the 2017-06-23 Main Board capture on
-//! every shared date — so the four 2017 dates it adds key to it
-//! (`NZX-DX-2017-07-18`). The operator's own live holiday memorandum "NZX
-//! Market Holidays – 2016/2017" (announcement 294559, issued 19 December
-//! 2016, retrieved 2026-10-02 UTC) prints the 2016/2017 season's closures and
-//! abbreviated trading days from 2016-12-23 onward (`NZX-MEMO-2016-2017`).
-//! The 2016-04-26..2016-12-22 season — which the memorandum's 2015/2016
-//! announcement-system predecessor would have printed, and which that system
-//! purges — closed on 2026-10-03 UTC from the series' own edition on the
-//! operator's derivatives site: *"NZX Dairy Derivatives Market Holidays –
-//! 2015/2016"* (NZX Client and Market Services, 20 November 2015), served as
-//! `nzxfutures.com/system/downloads/15/Market_Holidays_Memo.pdf` and replayed
-//! from Wayback capture `20170520051811` (`NZX-DD-2015-11-20`). It prints
-//! `6 June 2016 Queen's Birthday Closed` and
-//! `24 October 2016 Labour Day Closed` — the two rows the span needed — and
-//! its complete 2015/2016 season list (24 December 2015 through 27 December
-//! 2016) prints nothing else inside the former gap, so those two rows key to
-//! it and the window runs unbroken from the floor to the operator's horizon.
-//! The memo is addressed to the dairy-derivatives market, and the evidence
-//! file records the market-scope step that lets its national-holiday rows key
-//! this identity: every date it shares with any Main Board artifact in the
-//! 2013-2016 era (three editions of the series survive) agrees, the one
-//! known cross-market divergence is the abbreviated days at Christmas 2016 —
-//! dairy 24 December against Main Board 23 December — which sit outside this
-//! span and stay keyed to the Main Board memorandum. Issue #209 is closed by
-//! this data.
-//!
-//! The abbreviated-trading days ship as replacement block sets restating the
-//! operator's own abbreviated grid for their era, **not** scalar early closes,
-//! for the same reason the 2025-2026 module records: the operator's abbreviated
-//! grid keeps a tradeable closing auction after the shortened Normal Trading
-//! window, which a scalar clip cannot state. Three grids are in force across
-//! the window, each printed by the era's own page:
-//!
-//! - **2010-2012** (`ERA_2010_ABBREVIATED_DAY_BLOCKS`): Pre-open 9:00-10:00,
-//!   Normal Trading 10:00-15:45, Pre-Close 15:45-16:00, Adjust 16:00-16:30.
-//! - **2013-2020** (`ERA_2013_ABBREVIATED_DAY_BLOCKS`): Pre-open 9:00-10:00,
-//!   Normal Trading 10:00-12:45, Pre-Close 12:45-13:00, Adjust 13:00-13:30.
-//!   The 2016 abbreviated days the 2016/2017 memorandum keys (23 and 30
-//!   December) hold the same 12:45 grid at its narrowest sourced value across
-//!   the capture span: the 2015-04-27 page before it and the 2017-06-23 page
-//!   after it print the identical 12:45 abbreviated column, and no capture
-//!   survives between them. (The 2017-07-18 page is the Equity Derivatives
-//!   trading-hours page — its abbreviated column is the derivatives grid, so
-//!   it is not part of this basis.) The 2020 abbreviated days (24 and
-//!   31 December) hold the 9:00 Pre-open at
-//!   its narrowest sourced value: the operator's 2020-06-08 page still printed
-//!   the 9:00 Pre-open while the 2021-01-12 page printed 8:30, and no capture
-//!   survives between them, so the disputed hour stays out. The same rule
-//!   governs the 2013 December days against the 2013-05-16 capture's older
-//!   15:45 grid column: the 12:45 close the 2013-01-16 page prints is the
-//!   narrowest sourced value across that undated span.
-//! - **2021 onward** (`ABBREVIATED_DAY_BLOCKS`): Pre-open 8:30-10:00 (the
-//!   sourced 2020-04-06 pre-open move), Normal Trading 10:00-12:45, Pre-Close
-//!   12:45-13:00, Adjust 13:00-13:30.
-//!
-//! In each grid the Pre-Close slice stops 30 seconds before its end so the
-//! randomised closing uncross stays out of the order-entry block, and the
-//! closing-uncross envelope (±30 seconds around the Pre-Close end) ships as
-//! the tradeable `extended` block, exactly as the current era's blocks do.
-//! Enquiry and Adjust accept no matched orders and state no blocks.
+//! NZX Main Board holiday rows, 2010 through January 4, 2028.
+//! See [evidence](../../../../../docs/evidence/nzx.md).
 
 use super::EvidenceTier::T1;
 use super::HolidayKind::{Closed, ReplacementBlocks};
@@ -170,11 +85,11 @@ static ABBREVIATED_DAY_BLOCKS: [ExceptionBlock; 4] = [
 /// operator's `services/nzx-trading/hours-boards` page replays; 2025 rows cite
 /// the operator's page as replayed 2025-01-23 (New Year's Day and the day
 /// after, which that replay had already rotated out, cite the 2024-12-16
-/// replay that still prints them), and Waitangi Day 2026 onward cite the
-/// 2026-02-03 replay.
+/// replay that still prints them), and rows through 2027-01-04 cite the 2026-02-03 replay. The
+/// later dates cite Product Operations memorandum 484808.
 // Evidence: docs/evidence/nzx.md
 pub(crate) static TABLE: &HolidayTable = holidays! {
-    coverage: [(2010, 1, 1) ..= (2027, 1, 4)],
+    coverage: [(2010, 1, 1) ..= (2028, 1, 4)],
     rows: [
         // 2010-01-01 - T1 - NZX-KD-2010-01-05 - New Year's Day, `Closed`.
         (2010, 1, 1, Closed, T1, "NZX-KD-2010-01-05"),
@@ -722,11 +637,35 @@ pub(crate) static TABLE: &HolidayTable = holidays! {
         // 2026-12-31 - T1 - NZX-TH-2026-02-03 - Business Day Prior to New
         // Year's Day, `Abbreviated Trading`.
         (2026, 12, 31, ReplacementBlocks(&ABBREVIATED_DAY_BLOCKS), T1, "NZX-TH-2026-02-03"),
-        // 2027-01-01 - T1 - NZX-TH-2026-02-03 - New Year's Day, `Closed`, the
-        // last year the operator's table reaches.
+        // 2027-01-01 - T1 - NZX-TH-2026-02-03 - New Year's Day.
         (2027, 1, 1, Closed, T1, "NZX-TH-2026-02-03"),
-        // 2027-01-04 - T1 - NZX-TH-2026-02-03 - Day after New Year's Day,
-        // `Closed`, the operator's published horizon.
+        // 2027-01-04 - T1 - NZX-TH-2026-02-03 - Day after New Year's Day in lieu.
         (2027, 1, 4, Closed, T1, "NZX-TH-2026-02-03"),
+        // 2027-02-08 - T1 - NZX-MEMO-484808 - Waitangi Day in lieu.
+        (2027, 2, 8, Closed, T1, "NZX-MEMO-484808"),
+        // 2027-03-26 - T1 - NZX-MEMO-484808 - Good Friday.
+        (2027, 3, 26, Closed, T1, "NZX-MEMO-484808"),
+        // 2027-03-29 - T1 - NZX-MEMO-484808 - Easter Monday.
+        (2027, 3, 29, Closed, T1, "NZX-MEMO-484808"),
+        // 2027-04-26 - T1 - NZX-MEMO-484808 - ANZAC Day in lieu.
+        (2027, 4, 26, Closed, T1, "NZX-MEMO-484808"),
+        // 2027-06-07 - T1 - NZX-MEMO-484808 - King's Birthday.
+        (2027, 6, 7, Closed, T1, "NZX-MEMO-484808"),
+        // 2027-06-25 - T1 - NZX-MEMO-484808 - Matariki.
+        (2027, 6, 25, Closed, T1, "NZX-MEMO-484808"),
+        // 2027-10-25 - T1 - NZX-MEMO-484808 - Labour Day.
+        (2027, 10, 25, Closed, T1, "NZX-MEMO-484808"),
+        // 2027-12-24 - T1 - NZX-MEMO-484808 - Christmas Eve abbreviated trading.
+        (2027, 12, 24, ReplacementBlocks(&ABBREVIATED_DAY_BLOCKS), T1, "NZX-MEMO-484808"),
+        // 2027-12-27 - T1 - NZX-MEMO-484808 - Christmas Day in lieu.
+        (2027, 12, 27, Closed, T1, "NZX-MEMO-484808"),
+        // 2027-12-28 - T1 - NZX-MEMO-484808 - Boxing Day in lieu.
+        (2027, 12, 28, Closed, T1, "NZX-MEMO-484808"),
+        // 2027-12-31 - T1 - NZX-MEMO-484808 - New Year's Eve abbreviated trading.
+        (2027, 12, 31, ReplacementBlocks(&ABBREVIATED_DAY_BLOCKS), T1, "NZX-MEMO-484808"),
+        // 2028-01-03 - T1 - NZX-MEMO-484808 - New Year's Day in lieu.
+        (2028, 1, 3, Closed, T1, "NZX-MEMO-484808"),
+        // 2028-01-04 - T1 - NZX-MEMO-484808 - Day after New Year's Day in lieu.
+        (2028, 1, 4, Closed, T1, "NZX-MEMO-484808"),
     ],
 };

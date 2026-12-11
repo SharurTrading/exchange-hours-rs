@@ -88,7 +88,8 @@ TSX and TSX Venture Exchange will close early at 1:00 p.m.`), so the 2021 row ke
 later artifact and the discharge is recorded beside it. This identity's scope is the Toronto
 Stock Exchange cash-equity market, whose close is the printed 1:00 PM TSX/TSXV instant; the
 1:30 half belongs to the ALPHA/ALPHA X/DRK book systems, which are separate trading venues
-outside this row. No other date in any audited list carries an early close, late open or
+outside this row. Notice 2026-058 supplies the full TSX/TSXV session for December 24, 2026,
+including the conditional closing-auction envelope and a later last-sale interval. No other date in any audited list carries an early close, late open or
 half-day marking, and the 2022 and 2023 lists print no Christmas Eve line (24 December fell
 on a weekend both years).
 
@@ -400,7 +401,7 @@ July-to-December precedent).
 | 2026-08-03 | closed | `Civic Holiday - Monday, August 3, 2026` | `TSX-CAL-2026-09-28` | T1 | the operator's own printed date; trade date is the same civil day |
 | 2026-09-07 | closed | `Labour Day - Monday, September 7, 2026` | `TSX-CAL-2026-09-28` | T1 | the operator's own printed date; trade date is the same civil day |
 | 2026-10-12 | closed | `Thanksgiving Day - Monday, October 12, 2026` | `TSX-CAL-2026-09-28` | T1 | the operator's own printed date; trade date is the same civil day |
-| 2026-12-24 | early close | `Christmas Eve - Thursday, December 24, 2026*` — `* Closing at 1:00 PM (TSX/TSXV) and 1:30 (ALPHA/ALPHA X/DRK)` | `TSX-CAL-2026-09-28` | T1 | the printed event date; the TSX/TSXV half of the footnote is the day's final close, 13:00 Toronto time |
+| 2026-12-24 | replacement blocks | TSX/TSXV: order entry at 07:00, main trading 09:30–13:00, conditional closing auction 13:00–13:05, Last Sale Trading 13:10–13:30 Toronto time | `TSX-2026-058` | T1 | The closing-price determination begins at 13:00 and can trigger an execution in the same way as the normal-week Price Movement Extension. The notice puts the next, cancellation-only state at 13:05, which bounds the holiday auction envelope. |
 | 2026-12-25 | closed | `Christmas Day - Friday, December 25, 2026` | `TSX-CAL-2026-09-28` | T1 | the operator's own printed date; trade date is the same civil day |
 | 2026-12-28 | closed | `In Lieu of Boxing Day - Monday, December 28, 2026` | `TSX-CAL-2026-09-28` | T1 | the operator's own in-lieu print (Boxing Day falls on the Saturday); trade date is the same civil day |
 
@@ -481,6 +482,7 @@ July-to-December precedent).
 | `TSX-CAL-2024-12-17` | 2024-01-01 .. 2025-12-31 (the updated 2024 list with the Christmas Eve row; the 2025 list) | <https://web.archive.org/web/20241217084235id_/https://www.tsx.com/en/trading/calendars-and-trading-hours/calendar> | Wayback `id_` replay of capture `20241217084235`, retrieved 2026-09-29T07:16:12Z | T1 | `02c0cc75ea2fae867884d53fa6b237b7dcfea10509dbc3b9707e06658096eff8` |
 | `TSX-CAL-2025-01-24` | 2024-01-01 .. 2025-12-31 (both lists corroborated) | <https://web.archive.org/web/20250124071909id_/https://www.tsx.com/en/trading/calendars-and-trading-hours/calendar> | Wayback `id_` replay of capture `20250124071909`, retrieved 2026-09-29T07:16:27Z | T1 | `e327500acbb2d9d5da49478c8f1ec8242eba10324624f5ea2d72af52cbb861b9` |
 | `TSX-CAL-2026-09-28` | 2025-01-01 .. 2026-12-31 | <https://www.tsx.com/en/trading/calendars-and-trading-hours/calendar> | retrieved 2026-09-28 01:06 | T1 | `983d3108683e59f3b6045ffd862e699113316a14960f54880ef33a627718e7d2` |
+| `TSX-2026-058` | 2026-12-24 | <https://www.tsx.com/en/trading/toronto-stock-exchange/trading-notices?id=1247> | retrieved 2026-12-10 22:56 UTC | T1 | `595e81afef553928977e90b193ab90cfb12a2a636bdf6b97a41feb3c38ccb4d9` |
 | `TSX-CAL-2026-11-03` | 2027-01-01 .. 2027-12-31 | <https://www.tsx.com/en/trading/calendars-and-trading-hours/calendar> | retrieved 2026-11-03 01:57 UTC | T1 | `90c806a9fadbf5255ea702495eb30e1b532816ff45db9ae395cc4b7367e3de45` |
 
 `TSX-CAL-2019-08-20`, `TSX-CAL-2020-03-29`, `TSX-CAL-2021-01-25`, `TSX-CAL-2023-01-16`,

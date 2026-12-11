@@ -100,16 +100,6 @@ fn the_2012_era_scalar_rows() {
 }
 
 #[test]
-fn the_two_tba_early_closes_carry_their_alerts_time() {
-    // The sheets print `TBA` and defer to the alerts; the alerts are the
-    // operator's own Equity Trader Alerts 2010-73 and 2011-54, whose Early
-    // Closing Schedule prints the NASDAQ day session and closing cross at
-    // 1:00 p.m. (recovered 2026-10-09 UTC from the operator's live pages).
-    assert_early_close((2010, 11, 26), "2010 day after Thanksgiving");
-    assert_early_close((2011, 11, 25), "2011 day after Thanksgiving");
-}
-
-#[test]
 fn both_sandy_closures_are_sourced() {
     assert_closed((2012, 10, 29), "2012 Sandy Monday (ETA2012-44)");
     assert_closed((2012, 10, 30), "2012 Sandy Tuesday (ETA2012-45)");
@@ -169,7 +159,6 @@ fn pre_horizon_rows_fence_data_and_date_aware_queries_answer() {
 #[test]
 fn the_2025_2026_rows() {
     assert_closed((2025, 7, 4), "2025 Independence Day");
-    assert_early_close((2025, 11, 28), "2025 day after Thanksgiving");
     assert_early_close((2025, 12, 24), "2025 Christmas Eve");
     assert_closed((2026, 12, 25), "2026 Christmas");
 }
@@ -219,7 +208,7 @@ fn every_scalar_early_close_is_the_printed_one_oclock() {
     }
     assert_eq!(closed + early + unsourced + replacements, 205);
     assert_eq!(unsourced, 2);
-    assert_eq!(replacements, 1);
+    assert_eq!(replacements, 16);
 }
 
 #[test]
@@ -243,17 +232,15 @@ fn the_window_ends_where_the_operator_stops_publishing() {
     );
 }
 
-#[test]
-fn thanksgiving_friday_2026_keeps_extended_matching_until_1700() {
+fn assert_abbreviated_sessions(date: (i16, i8, i8), premarket_hour: u32) {
     let calendar = nasdaq();
-    let friday = (2026, 11, 27);
-    let premarket = et(friday, (4, 0, 0));
-    let regular_open = et(friday, (9, 30, 0));
-    let regular_close = et(friday, (13, 0, 0));
-    let extended_close = et(friday, (17, 0, 0));
+    let premarket = et(date, (premarket_hour, 0, 0));
+    let regular_open = et(date, (9, 30, 0));
+    let regular_close = et(date, (13, 0, 0));
+    let extended_close = et(date, (17, 0, 0));
     let tick = SignedDuration::from_nanos(1);
     assert!(matches!(
-        row_of(friday),
+        row_of(date),
         Some(HolidayKind::ReplacementBlocks(_))
     ));
     assert_eq!(calendar.is_open(premarket - tick), Ok(false));
@@ -269,7 +256,32 @@ fn thanksgiving_friday_2026_keeps_extended_matching_until_1700() {
     );
     assert_eq!(calendar.is_open(extended_close - tick), Ok(true));
     assert_eq!(calendar.is_open(extended_close), Ok(false));
-    assert_eq!(calendar.trade_date(regular_close), Ok(Some(day(friday))));
+    assert_eq!(calendar.trade_date(regular_close), Ok(Some(day(date))));
+}
+
+#[test]
+fn dated_early_closes_keep_extended_matching_until_1700() {
+    for date in [(2010, 11, 26), (2011, 11, 25)] {
+        assert_abbreviated_sessions(date, 7);
+    }
+    for date in [
+        (2013, 7, 3),
+        (2014, 7, 3),
+        (2018, 7, 3),
+        (2018, 11, 23),
+        (2019, 11, 29),
+        (2019, 12, 24),
+        (2020, 11, 27),
+        (2020, 12, 24),
+        (2022, 11, 25),
+        (2023, 11, 24),
+        (2024, 11, 29),
+        (2024, 12, 24),
+        (2025, 11, 28),
+        (2026, 11, 27),
+    ] {
+        assert_abbreviated_sessions(date, 4);
+    }
 }
 
 #[test]

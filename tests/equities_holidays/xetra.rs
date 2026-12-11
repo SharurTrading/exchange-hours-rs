@@ -1,8 +1,8 @@
 // SPDX-License-Identifier: MIT-0
 
-//! Xetra holiday rows, 2025-2032: the FWB non-trading-days closure set, with
-//! 20:00 early closes only on the trading holidays the operator names (2026
-//! only) and weekend-falling table entries keying no row.
+//! Xetra holiday rows, 2025-2033: the FWB non-trading-days closure set, with
+//! 20:00 early closes on the published 2026 and 2027 trading holidays.
+//! Weekend entries have no row.
 
 use super::prelude::*;
 use crate::support::date_opt;
@@ -23,25 +23,25 @@ fn calendar() -> ExchangeCalendar {
 }
 
 #[test]
-fn coverage_opens_at_the_2010_floor_and_stops_at_the_2032_schedule() {
+fn coverage_opens_at_the_2010_floor_and_stops_at_the_2033_schedule() {
     let calendar = calendar();
     let coverage = calendar
         .holiday_coverage()
         .expect("xetra ships a built-in table");
     assert_eq!(coverage.first(), day(2010, 1, 1));
-    assert_eq!(coverage.last(), day(2032, 12, 31));
+    assert_eq!(coverage.last(), day(2033, 12, 31));
     let windows = coverage.windows();
     assert_eq!(
         windows,
         vec![
             (day(2010, 1, 1), day(2024, 12, 31)),
-            (day(2025, 1, 1), day(2032, 12, 31)),
+            (day(2025, 1, 1), day(2033, 12, 31)),
         ],
         "two audited windows, one per document wave"
     );
     // Outside the windows the table has no answer at all.
     assert_eq!(calendar.holiday_on(day(2009, 12, 31)), None);
-    assert_eq!(calendar.holiday_on(day(2033, 1, 2)), None);
+    assert_eq!(calendar.holiday_on(day(2034, 1, 2)), None);
     // Inside the second window the page's weekend-falling entries key no row:
     // 2028's New Year's Day (Saturday) and both starred eves (Sundays).
     assert_eq!(calendar.holiday_on(day(2028, 1, 1)), None);
@@ -369,22 +369,72 @@ fn every_printed_2027_closure_ships() {
             day(2027, 12, 31),
         ],
     );
-    // The 2027 PDF marks trading holidays only with the conditional
-    // "Trading hours may differ" footnote and states no final hours, so no
-    // early close is inferred; Ascension answers as an ordinary Thursday.
-    assert_eq!(calendar.holiday_on(day(2027, 5, 6)), None);
-    assert!(
-        calendar
-            .is_open(de((2027, 5, 6), (12, 0, 0)))
-            .expect("the coverage contract must answer a covered date"),
-        "the 2027 trading holidays answer as ordinary days in this table"
-    );
+    for holiday in [(2027, 5, 6), (2027, 5, 17), (2027, 5, 27)] {
+        assert_early_close(
+            "xetra",
+            calendar,
+            &BERLIN,
+            holiday,
+            20 * 3_600,
+            "DB-TC-PAGE-2026-12-11",
+        );
+    }
+    assert_eq!(calendar.holiday_on(day(2027, 12, 30)), None);
+}
+
+#[test]
+fn retail_holiday_closes_matching_and_keeps_the_fixed_post_trading_queue() {
+    let calendar = calendar();
+    for date in [
+        (2026, 5, 14),
+        (2026, 5, 25),
+        (2026, 6, 4),
+        (2027, 5, 6),
+        (2027, 5, 17),
+        (2027, 5, 27),
+    ] {
+        assert_eq!(calendar.is_order_entry_only(de(date, (7, 0, 0))), Ok(true));
+        assert_eq!(calendar.is_open_regular(de(date, (10, 0, 0))), Ok(true));
+        assert_eq!(calendar.is_open_extended(de(date, (19, 59, 59))), Ok(true));
+        assert_eq!(calendar.is_open(de(date, (20, 0, 0))), Ok(false));
+        assert_eq!(
+            calendar.is_accepting_orders(de(date, (20, 2, 0))),
+            Ok(false)
+        );
+        assert_eq!(calendar.is_order_entry_only(de(date, (22, 2, 0))), Ok(true));
+        assert_eq!(
+            calendar.is_accepting_orders(de(date, (22, 5, 0))),
+            Ok(false)
+        );
+    }
+}
+
+#[test]
+fn every_printed_2033_weekday_closure_ships() {
+    let calendar = calendar();
+    let closures = [day(2033, 4, 15), day(2033, 4, 18), day(2033, 12, 26)];
+    assert_closed("xetra", calendar, &BERLIN, &closures);
+    for closure in closures {
+        assert_eq!(
+            calendar.holiday_on(closure).unwrap().document_id(),
+            "DB-TC-PAGE-2026-12-11"
+        );
+    }
+    for weekend in [
+        day(2033, 1, 1),
+        day(2033, 5, 1),
+        day(2033, 12, 24),
+        day(2033, 12, 25),
+        day(2033, 12, 31),
+    ] {
+        assert_eq!(calendar.holiday_on(weekend), None);
+    }
 }
 
 /// The page table's 2028-2032 columns: every weekday entry ships as `Closed`
 /// under the year-spanning document id, every weekend-falling entry (with its
 /// `**` marker where printed) keys no row, and the named trading-holiday note
-/// staying scoped to 2026 keeps every Ascension/Whit Monday/Corpus Christi of
+/// staying scoped to 2027 keeps every Ascension/Whit Monday/Corpus Christi of
 /// these years an ordinary day. Flipping any shipped row or promoting a
 /// weekend entry fails here.
 #[test]
@@ -475,7 +525,7 @@ fn every_printed_2028_through_2032_closure_ships() {
         assert_eq!(row.kind(), HolidayKind::Closed);
         assert_eq!(row.document_id(), "DB-TC-PAGE-2028-2032");
     }
-    // The named trading-holiday note remains scoped to 2026, so Ascension,
+    // The named trading-holiday note remains scoped to 2027, so Ascension,
     // Whit Monday and Corpus Christi of the extension years ship no early
     // close and answer as ordinary days (the #200 watch stands). The probes
     // are the years' actual movable dates: Ascension 2028-05-25, Whit Monday

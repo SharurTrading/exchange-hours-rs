@@ -146,7 +146,7 @@ permission to submit new orders continues through the transition.
 | 2014-11-27 | closed | The holiday is part of the next business day. | `CFE-IC14-065` | T1 | Any matching on the holiday civil date uses the next business day’s replacement blocks. |
 | 2014-11-28 | replacement blocks | Wed 15:29–15:30 order entry and Wed 15:30–Thu 10:30 ETH. Thu 10:30–17:00 order entry and Thu 17:00–Fri 08:30 ETH, then Fri 08:30–12:15 RTH. | `CFE-IC14-065` | T1 | The house holiday trading session clears Friday. The order-admitting halt and pre-open join at 16:15. |
 | 2014-12-24 | early close | VX matching closes at 12:15 CT. | `CFE-IC14-074` | T1 | The VX market closes at the published time. The earlier TAS or other product cutoffs have a separate scope. |
-| 2014-12-25 | closed | CFE closed for Christmas. | `CFE-IC14-074` | T1 | The closure removes the holiday trade date and any session that would lead into it. |
+| 2014-12-25 | closed | No separate VX business day. Matching resumes at 17:00 CT for December 26. | `CFE-IC14-074` | T1 | The evening matching session and its pre-open belong to the following trade date. |
 | 2014-12-26 | replacement blocks | Thu 16:15–17:00 order entry and Thu 17:00–Fri 08:30 ETH, then Fri 08:30–15:15 RTH. | `CFE-IC14-074` | T1 | The exchange circular supplies the pre-open in addition to the matching times in the issuer release. |
 
 ### 2015
@@ -155,7 +155,7 @@ The February-through-January window combines the archived Cboe press releases wi
 
 | Trade date | Kind | Instant as printed | Document | Tier | Derived from |
 |---|---|---|---|---|---|
-| 2015-01-01 | closed | CFE closed for New Year’s Day. | `CFE-IC14-075` | T1 | The closure removes the holiday trade date and any session that would lead into it. |
+| 2015-01-01 | closed | No separate VX business day. Matching resumes at 17:00 CT for January 2. | `CFE-IC14-075` | T1 | The evening matching session and its pre-open belong to the following trade date. |
 | 2015-01-02 | replacement blocks | Thu 16:15–17:00 order entry and Thu 17:00–Fri 08:30 ETH, then Fri 08:30–15:15 RTH. | `CFE-IC14-075` | T1 | The exchange circular supplies the pre-open in addition to the matching times in the issuer release. |
 | 2015-01-19 | closed | Holiday session is part of the next Business Day | `CFE-IC15-001` | T1 | The clearing footnote assigns the holiday trading session to the following Tuesday. |
 | 2015-01-20 | replacement blocks | Sun 16:15–17:00 order entry and Sun 17:00–Mon 10:30 ETH; Mon 10:30–17:00 order entry, Mon 17:00–Tue 08:30 ETH, Tue 08:30–15:15 RTH (CT) | `CFE-IC15-001` | T1 | The submission table permits orders during the Monday halt and pre-open, and the hours table assigns both matching legs to the Tuesday business day. |

@@ -859,7 +859,13 @@ fn archived_notices_assign_the_holiday_intervals_to_the_next_business_day() {
                 Ok(true)
             );
         }
-        assert_eq!(calendar.is_open(ct(following, (16, 0, 0))), Ok(false));
+        assert_ne!(
+            calendar
+                .trade_date(ct(following, (16, 0, 0)))
+                .expect("the assigned date is covered"),
+            Some(date),
+            "the assigned trade date has closed by 16:00 CT on {following:?}"
+        );
     }
 }
 

@@ -17,6 +17,9 @@
 
 ### Fixed
 
+- Apply the HKEX index futures 17:00–03:00 after-hours schedule from its
+  July 20, 2026 effective date.
+
 - End Xetra Extended Retail trading at 20:00 CEST on three May 2027 trading holidays.
 
 - Preserve the TSX Christmas Eve 2026 Last Sale Trading session through 13:30 Toronto time.

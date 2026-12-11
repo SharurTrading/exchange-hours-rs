@@ -183,10 +183,7 @@ static HKEX_INDEX_AHT_1715_2345: StaticHoursProfile = StaticHoursProfile {
     has_weekend_close: true,
 };
 
-// --- Current overnight shape: T+1 5:00pm-3:00am (witnessed by the live page
-// retrieved 2026-10-11; keyed to 2026-10-12, the local opening day of the
-// first session it governs — the Monday-evening leg — so the prior Friday's
-// leg is answered entirely under the state in force when it opened) ----------
+// 2026-07-20 — T1 — HKEX-LSD-029-2026 — the T+1 session opens at 17:00.
 
 pub(crate) static HKEX_INDEX_AHT_0300_EXTENDED: &[SessionRule] = &[SessionRule {
     days: MON_FRI,
@@ -203,11 +200,6 @@ static HKEX_INDEX_AHT_0300: StaticHoursProfile = StaticHoursProfile {
     has_weekend_close: true,
 };
 
-// Six dated rows over a sourced floor. The last three govern bracketed-undated
-// changeovers: each is keyed to the opening day of the first session its later
-// state governs, the undated span between the flanking witnesses serves the
-// sourced intersection, and the disputed remainders are residuals in the file
-// below.
 // Evidence: docs/evidence/hkex_index_futures.md
 pub(crate) static HKEX_INDEX_FUTURES_REVISIONS: &[Revision] = revisions![
     (2011, 3, 7, &HKEX_INDEX_PHASE1, "HKEX-HSIF-PAGE-2011-06"),
@@ -221,13 +213,7 @@ pub(crate) static HKEX_INDEX_FUTURES_REVISIONS: &[Revision] = revisions![
         &HKEX_INDEX_AHT_1715_2345,
         "HKEX-HSIF-PAGE-2016-09"
     ),
-    (
-        2026,
-        10,
-        12,
-        &HKEX_INDEX_AHT_0300,
-        "HKEX-HOURS-DERIV-CURRENT"
-    ),
+    (2026, 7, 20, &HKEX_INDEX_AHT_0300, "HKEX-LSD-029-2026"),
 ];
 
 /// Selects the HKEX index-futures profile in force on `as_of`'s Hong Kong day.

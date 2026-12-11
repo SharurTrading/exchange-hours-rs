@@ -1334,20 +1334,22 @@ fn tadawul_window_ships_only_closures() {
         }
         date = date.tomorrow().expect("the window stays representable");
     }
-    assert_eq!(closed, 98, "closures, Tadawul 2021-2029-04-26");
-    assert_eq!(unsourced, 3, "the 2028/2029 page-gap dates withhold");
+    assert_eq!(closed, 100, "closures, Tadawul 2021-2029-04-29");
+    assert_eq!(
+        unsourced, 1,
+        "the 2028 National Day substitute remains unresolved"
+    );
 }
 
 #[test]
 fn tadawul_page_gap_dates_refuse_rather_than_claim() {
     let calendar = calendar_for(Exchange::Tadawul);
-    // The operator's 2028 tab prints no Founding Day entry, no National-Day
-    // observance (2028-09-23 is a Saturday and no Sunday substitute is
-    // stated), and the 2029 tab so far lists only the Eid windows — so the
-    // three trade dates those gaps put at risk ship `Unsourced` rows that
-    // change no answer: the classification refuses instead of claiming the
-    // day normal, and the closure question refuses with it.
-    for date in [(2028, 2, 22), (2028, 9, 24), (2029, 2, 22)] {
+    for date in [(2028, 2, 22), (2029, 2, 22)] {
+        assert_closed(calendar, date, "Tadawul Founding Day", &riyadh);
+    }
+    // The operator has not announced whether National Day moves to Sunday.
+    {
+        let date = (2028, 9, 24);
         assert_eq!(
             calendar
                 .holiday_on(day(date.0, date.1, date.2))

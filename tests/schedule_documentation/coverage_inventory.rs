@@ -877,7 +877,7 @@ fn date_level_incompleteness() -> &'static [(&'static str, usize)] {
         // page already printed key the extension to the witnessed resume day,
         // and the three dates its 2028/2029 tabs leave unworked (2028-02-22,
         // 2028-09-24, 2029-02-22) ship `Unsourced` rows that claim nothing.
-        ("tadawul", 3),
+        ("tadawul", 1),
     ]
 }
 

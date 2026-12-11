@@ -75,13 +75,13 @@ fn b3_selects_current_short_and_northern_winter_long_grids() {
         regular_window(&calendar.hours_at(local(&tz, short_day, (12, 0, 0)))),
         (10 * 3600, 16 * 3600 + 55 * 60)
     );
-    // Five ordinary short-grid days: regular 10:00-16:55, closing call to
-    // 17:00, after-market 17:30-18:00.
+    // The Friday stock-option exercise has 15 minutes of after-market
+    // matching. The other four weekdays have 30 minutes.
     assert_eq!(
         calendar
             .normal_week_open_seconds_containing(local(&tz, short_day, (12, 0, 0)))
             .expect("an audited week answers"),
-        5 * (24_900 + 300 + 1_800)
+        5 * (24_900 + 300) + 4 * 1_800 + 900
     );
 
     let long_day = (2026, 1, 14);
@@ -113,13 +113,13 @@ fn b3_selects_current_short_and_northern_winter_long_grids() {
         regular_window(&calendar.hours_at(local(&tz, long_day, (12, 0, 0)))),
         (10 * 3600, 17 * 3600 + 55 * 60)
     );
-    // Five ordinary long-grid days: regular 10:00-17:55 and closing call to
-    // 18:00.
+    // The long grid has no ordinary after-market. The Friday monthly stock
+    // expiration adds 15 minutes of matching.
     assert_eq!(
         calendar
             .normal_week_open_seconds_containing(local(&tz, long_day, (12, 0, 0)))
             .expect("an audited week answers"),
-        5 * (28_500 + 300)
+        5 * (28_500 + 300) + 900
     );
 
     // 2028 lies beyond the audited holiday calendar.

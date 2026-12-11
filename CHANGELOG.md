@@ -15,7 +15,19 @@
 
 - Extend Xetra holiday coverage through 2033.
 
+- Extend the OANDA UK FX, TRY, US commodity CFD, spot-metal and US index
+  CFD holiday calendars through January 26, 2027,
+  including Christmas Day 2026 and New Year’s Day 2027.
+- Include OANDA UK’s 2026 Thanksgiving hours for US Treasury CFDs.
+
 ### Fixed
+
+- Correct ASX cash order-entry and auction phases and preserve the published shortened sessions for 2018, 2020, 2021, 2024 and 2025 (#422).
+- Assign the CFE and VIX Memorial Day sessions in 2017–2022 and 2026
+  to the exchange’s Tuesday trade dates and the 2015–2017 Thanksgiving
+  sessions to Friday, including the published order-entry phases ([#420](https://github.com/SharurTrading/exchange-hours-rs/issues/420)).
+- Apply the HKEX index futures 17:00–03:00 after-hours schedule from its
+  July 20, 2026 effective date.
 
 - End Xetra Extended Retail trading at 20:00 CEST on three May 2027 trading holidays.
 
@@ -27,8 +39,9 @@
   business day and belongs to the following trade date
   ([#396](https://github.com/SharurTrading/exchange-hours-rs/issues/396)).
 - Assign both CFE and VIX Thanksgiving trading intervals from 2018 through 2025 to the published Friday trade date and the 2023–2025 Memorial Day intervals to Tuesday.
-- Add the 19:25–19:40 São Paulo time B3 cash-market session on nine
-  November and December 2026 stock-option exercise dates
+- Apply the published B3 cash-market after-hours timetable on 70 stock-option
+  exercise dates through March 12, 2027. Report the December 30, 2026
+  exercise schedule as unresolved pending B3 confirmation
   ([#419](https://github.com/SharurTrading/exchange-hours-rs/issues/419)).
 - Preserve Nasdaq extended matching until 17:00 ET on 15 historical abbreviated
   trading dates where Nasdaq published the full close schedule.

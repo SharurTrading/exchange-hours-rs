@@ -565,6 +565,8 @@ pub(crate) static TABLE: &HolidayTable = holidays! {
         (2026, 7, 1, Closed, T1, "HKEX-HOL-CURRENT"),
         // 2026-10-01 - T1 - HKEX-HOL-CURRENT - operator Holiday (no trading)
         (2026, 10, 1, Closed, T1, "HKEX-HOL-CURRENT"),
+        // 2026-10-02 - T1 - HKEX-HOL-CURRENT - National Day evening ran no AHT; remove the wrapped leg.
+        (2026, 10, 2, late_open(8 * 3_600 + 45 * 60), T1, "HKEX-HOL-CURRENT"),
         // 2026-10-19 - T1 - HKEX-HOL-CURRENT - operator Holiday (no trading)
         (2026, 10, 19, Closed, T1, "HKEX-HOL-CURRENT"),
         // 2026-10-20 - T1 - HKEX-HOL-CURRENT - the holiday evening ran no AHT session; the late open removes the wrapped leg and keeps the following day's own sessions

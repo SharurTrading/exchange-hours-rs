@@ -23,8 +23,8 @@ use crate::support::{PROFILE_INSTANT, local_opt};
 use exchange_hours::{MarketHoursKey, hours_for_market_hours_key};
 use jiff::Timestamp;
 
-/// Families whose dated selector deliberately omits an undatable phase, with
-/// the phase each one drops. Every entry must actually diverge; a stale entry
+/// Families with documented order-acceptance differences between the June
+/// sample and the August snapshot, with the reason for each. Every entry must actually diverge; a stale entry
 /// fails just as loudly as an unexpected one.
 const DOCUMENTED_DIVERGENCE: &[(MarketHoursKey, &str)] = &[
     // The four standard CME families' Sunday queue narrowing moved out of the
@@ -40,6 +40,11 @@ const DOCUMENTED_DIVERGENCE: &[(MarketHoursKey, &str)] = &[
          pre-open while the fixed snapshot resolves after the circular's \
          effective day and serves the 00:45-01:00 one",
     ),
+    (
+        MarketHoursKey::HkexIndexFutures,
+        "the June sample precedes the July 20, 2026 HKFE revision; the August \
+         snapshot serves the approved 17:00-03:00 after-hours session",
+    ),
 ];
 
 /// Families whose dated timeline carries a dated revision between the
@@ -50,7 +55,10 @@ const DOCUMENTED_DIVERGENCE: &[(MarketHoursKey, &str)] = &[
 /// an omitted phase, and the direction pin below still holds: the outgoing
 /// grid is the narrower one, so the dated surface is never the more
 /// permissive.
-const DOCUMENTED_REVISION_SPAN: &[MarketHoursKey] = &[MarketHoursKey::IceEuropeGilts];
+const DOCUMENTED_REVISION_SPAN: &[MarketHoursKey] = &[
+    MarketHoursKey::IceEuropeGilts,
+    MarketHoursKey::HkexIndexFutures,
+];
 
 /// A Monday-to-Sunday week in June 2026, sampled every five minutes.
 fn normal_week_samples() -> impl Iterator<Item = Timestamp> {

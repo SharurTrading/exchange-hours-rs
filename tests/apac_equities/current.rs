@@ -14,7 +14,8 @@ fn asx_current_baseline() {
     let h = hours_for_exchange(Exchange::Asx, PROFILE_INSTANT);
     let tz = SYDNEY;
     assert!(!h.is_open(local(&tz, (2026, 8, 19), (6, 59, 0))));
-    assert!(h.is_open_extended(local(&tz, (2026, 8, 19), (7, 0, 0))));
+    assert!(h.is_order_entry_only(local(&tz, (2026, 8, 19), (7, 0, 0))));
+    assert!(!h.is_open(local(&tz, (2026, 8, 19), (7, 0, 0))));
     assert!(h.is_open_regular(local(&tz, (2026, 8, 19), (10, 0, 0))));
     assert!(!h.is_open_regular(local(&tz, (2026, 8, 19), (16, 0, 0))));
     assert!(h.is_open_extended(local(&tz, (2026, 8, 19), (16, 15, 0))));

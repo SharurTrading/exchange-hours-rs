@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: MIT-0
 
-//! OANDA holiday data, 2024-01-01..2024-12-31 and 2025-01-01..2026-10-30. Evidence: `docs/evidence/oanda_us_bond_cfd.md`.
+//! OANDA holiday data, 2024-01-01..2024-12-31 and 2025-01-01..2026-12-23. Evidence: `docs/evidence/oanda_us_bond_cfd.md`.
 
 use super::fences::{early_close, late_open};
 use crate::calendar::ExceptionBlock;
@@ -24,7 +24,7 @@ static THANKSGIVING_REOPEN: [ExceptionBlock; 1] = [ExceptionBlock::regular(-1, 1
 /// The book's built-in holiday rows and the window they were audited over.
 // Evidence: docs/evidence/oanda_us_bond_cfd.md
 pub(crate) static TABLE: &HolidayTable = holidays! {
-    coverage: [(2024, 1, 1) ..= (2024, 12, 31), (2025, 1, 1) ..= (2026, 10, 30)],
+    coverage: [(2024, 1, 1) ..= (2024, 12, 31), (2025, 1, 1) ..= (2026, 12, 23)],
     rows: [
         // 2024-01-01 - T1 - OANDA-UK-CARTER-2025-WAYBACK - New Year: the holiday closes before the evening reopen
         (2024, 1, 1, Closed, T1, "OANDA-UK-CARTER-2025-WAYBACK"),
@@ -126,5 +126,9 @@ pub(crate) static TABLE: &HolidayTable = holidays! {
         (2026, 7, 3, early_close(12 * 3_600 + 59 * 60), T1, "OANDA-UK-HOLIDAYS"),
         // 2026-09-07 - T1 - OANDA-UK-HOLIDAYS - Labor Day: closes 12:59, reopens 18:01
         (2026, 9, 7, early_close(12 * 3_600 + 59 * 60), T1, "OANDA-UK-HOLIDAYS"),
+        // 2026-11-26 - T1 - OANDA-UK-HOLIDAYS-CURRENT-2026-12-11 - Thanksgiving closes at 12:59 ET
+        (2026, 11, 26, early_close(12 * 3_600 + 59 * 60), T1, "OANDA-UK-HOLIDAYS-CURRENT-2026-12-11"),
+        // 2026-11-27 - T1 - OANDA-UK-HOLIDAYS-CURRENT-2026-12-11 - Holiday Friday closes at 13:14 ET
+        (2026, 11, 27, early_close(13 * 3_600 + 14 * 60), T1, "OANDA-UK-HOLIDAYS-CURRENT-2026-12-11"),
     ],
 };

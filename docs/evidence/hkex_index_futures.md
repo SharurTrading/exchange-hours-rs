@@ -60,15 +60,12 @@ converted to the crate's trade dates.
     witness, and the T+1 start holds at 5:15pm from the 2014 witness — across
     the whole undated span only the intersection (day to 4:15pm, T+1
     5:15pm-11:45pm) holds under both flanking states.
-  - T+1 5:15pm-11:45pm → 5:00pm-3:00am: the live derivatives trading-hours
-    page (retrieved 2026-10-11; "Updated 20 Jul 2026") and the HSI product
-    page print "5:00 p.m. - 03:00 a.m. the next day". The real changeover
-    (2017) is uncaptured; the row is keyed to 2026-10-12 — the local opening
-    day of the first session the later state governs, the Monday-evening leg —
-    so the prior Friday's leg answers entirely under the state in force when
-    it opened, and the whole span between the 2016 and 2026 witnesses serves
-    the sourced intersection (5:15pm-11:45pm), with the remainder disclosed
-    under Gaps.
+  - T+1 opening moves from 17:15 to 17:00 on July 20, 2026.
+    Approved HKFE rule amendments LSD/029/2026 specify 17:00–03:00 HKT
+    for HSI, HSCEI and both minis. MO/DT/156/26 confirms the first
+    affected session was Monday evening, July 20. The earlier 01:00
+    and 03:00 overnight closes remain a historical coverage gap in the
+    shipped data (#332).
 
 ### Half-day and holiday conventions
 
@@ -83,15 +80,18 @@ converted to the crate's trade dates.
   following trading day, there will be no after-hours trading session for
   Hang Seng Index Futures and Options …: <date> – Bank holiday in both the
   United Kingdom and the United States" — the listed date is the suspended
-  AHT evening. The current (2026/2027) page's HSI note drops the UK/US list,
-  so no suspension rows ship from 2026.
+  AHT evening. The June 25 implementation circular MO/DT/156/26 removes
+  the suspension effective July 20, 2026. It supersedes the May 31, 2027
+  suspension in MO/DT/134/26, which predates the approved July launch.
+  The HKEX trading calendar updated July 31 omits that suspension.
+
 - Trade dates: the T+1 session's trades are "registered as the following day's
   trades" (the AHFT information paper; the circular states it as "registered
   as the following business day"), which is the crate's final-close
   convention. Through the
   same-day 11:00pm/11:45pm eras every session's trade date is its own civil
   day, so a holiday's `Closed` row removes that day's AHT with the day itself;
-  in the wrapped 03:00 era (served from 2026-10-12) a holiday evening's leg
+  in the wrapped 03:00 era (served from 2026-07-20) a holiday evening's leg
   belongs to the following trade date and is removed by a late-open row (or by
   a Saturday closure, whose trade date holds only that leg).
 
@@ -113,10 +113,9 @@ converted to the crate's trade dates.
 - 2016-07-22 — T2 — HKEX-HSIF-PAGE-2016-09 — day close 4:30pm against the
   unchanged T+1 5:15pm-11:45pm; keyed to the snapshot's "Updated: 22/07/2016"
   stamp, onset undated.
-- 2026-10-12 — T2 — HKEX-HOURS-DERIV-CURRENT — the overnight T+1 shape
-  5:00pm-3:00am; keyed to the local opening day of the first session the
-  later state governs (the Monday-evening leg after the page's 2026-10-11
-  retrieval), onset undated.
+- 2026-07-20 — T1 — HKEX-LSD-029-2026 — 17:00–03:00 HKT after-hours
+  grid effective for HSI and HSCEI futures and minis. MO/DT/156/26 dates
+  the first affected evening session.
 
 ## Sources
 
@@ -132,21 +131,14 @@ converted to the crate's trade dates.
 
 ## Gaps and residual risks
 
-- **The bracketed AHT cutovers (tracked in the crate's #332).** The changeover
-  days of the 11:00pm→11:45pm close, the 4:15→4:30pm day close with the
-  5:00→5:15pm T+1 start, and the 5:15pm-11:45pm→5:00pm-3:00am overnight shape
-  are uncaptured: every hunt closed negative on the operator's circular
-  archive. Each undated span therefore serves the sourced intersection — the
-  window that holds under both flanking states — and the residuals are
-  per-span: below the 2014 witness the T+1 runs 5:00-11:00pm wherever the real
-  11:45pm changeover preceded the witness; across the 2014-2016 span the
-  served 5:15pm start under-reports the 5:00-5:15pm slice wherever the real
-  2016 changeover preceded the 22/07/2016 page (and the 5:15pm hold
-  under-reports it early in the span where the 2014 page's 5:00pm start may
-  still have been in force); and across the 2016-2026 span the served
-  5:15pm-11:45pm window under-reports the overnight session wherever the real
-  changeover preceded the witness. Closers: the operator's dated circular for
-  each change, or contract-page captures inside the spans.
+- **Historical AHT cutovers (tracked in the crate's #332).** The runtime
+  still uses the sourced intersection around the 2014 and 2016 page
+  witnesses and serves 17:15–23:45 through the July 2026 cutover. HKEX
+  dated the earlier AHT close extensions in its
+  [2017 implementation announcement](https://www.hkex.com.hk/News/Market-Communications/2017/171012news?sc_lang=en)
+  and [2019 implementation announcement](https://www.hkex.com.hk/News/Market-Communications/2019/190520news?sc_lang=en).
+  The historical repair requires the corresponding earlier holiday
+  trade-date remapping under #332.
 - **2013–2016 UK/US AHT suspensions (tracked in the crate's #332).** The
   circular's holiday rule (no T+1 on a bank holiday in both the UK and the
   United States) is sourced, but the operator's per-year notes listing the
@@ -186,6 +178,9 @@ table's eve row removes.)
 | `HKEX-HSIF-PAGE-2011-06` | HSI futures contract summary, Updated 07/03/2011 (Phase 1 + Phase 2 effective day) | <https://www.hkex.com.hk/eng/prod/drprod/hsif/Contract_Summary.htm> | retrieved 2026-10-11 UTC | T2 | `1ce7b1d10bcbc3c96fca8cb73f71aff6c993b35ea2408fe671f6bf187049afbf` |
 | `HKEX-HSIF-PAGE-2015-07` | HSI futures contract summary, Updated 03/11/2014 (T+1 11:45pm) | <https://www.hkex.com.hk/eng/prod/drprod/hsif/Contract_Summary.htm> | retrieved 2026-10-11 UTC | T2 | `14e792c207caf907301d4d9ae48c3e61dbde90f59b6252d05eac430943a4971c` |
 | `HKEX-HSIF-PAGE-2016-09` | HSI futures contract summary, Updated 22/07/2016 (4:30pm + T+1 5:15-11:45pm) | <https://www.hkex.com.hk/eng/prod/drprod/hsif/Contract_Summary.htm> | retrieved 2026-10-11 UTC | T2 | `283bc30a3281f376c6b30fa96aee85470e783ed415f24b7815df166cae9ca7e2` |
+| `HKEX-LSD-029-2026` | Approved rules effective 2026-07-20; direct HSI/HSCEI and mini futures session schedule | <https://www.hkex.com.hk/-/media/HKEX-Market/Services/Circulars-and-Notices/Participant-and-Members-Circulars/HKFE/2026/029_26_HKFE_AHT_e.pdf> | retrieved 2026-12-11 UTC, [research store #89](https://github.com/SharurTrading/exchange-hours-evidence/pull/89) | T1 | `6a5e3d9afc660690cf6f9abc641d03c3cca66e0e210dc7092fd9ae6004b722f9` |
+| `HKEX-MO-DT-156-26` | Launch of the after-hours enhancements on Monday evening 2026-07-20 | <https://www.hkex.com.hk/-/media/HKEX-Market/Services/Circulars-and-Notices/Participant-and-Members-Circulars/HKFE/2026/MO_DT_156_26_e.pdf> | retrieved 2026-12-11 UTC, [research store #89](https://github.com/SharurTrading/exchange-hours-evidence/pull/89) | T1 | `318424ac8a227645475e8f50bdd9412095c20412085e6ebb983ce2ec5f67e850` |
+| `HKEX-MO-DT-134-26` | Original 2027 holiday circular, superseded for 2027-05-31 AHT | <https://www.hkex.com.hk/-/media/HKEX-Market/Services/Circulars-and-Notices/Participant-and-Members-Circulars/HKFE/2026/MO_DT_134_26_e.pdf> | retrieved 2026-12-11 UTC, [research store #89](https://github.com/SharurTrading/exchange-hours-evidence/pull/89) | T1 | `1000fb679e61c8c1d939c64cbf08e66383f4ae66d27b237c11a86cf09ae67c9d` |
 | `HKEX-HOURS-DERIV-CURRENT` | derivatives trading-hours page, Updated 20/31 Jul 2026 (current grids, 12:30pm half-day close) | <https://www.hkex.com.hk/Services/Trading-hours-and-Severe-Weather-Arrangements/Trading-Hours/Derivatives-Market> | retrieved 2026-10-11 UTC | T2 | `6be2690a910de4fdc179245f120c9ce4df8a1c2336757390748f74e7282d7706` |
 | `HKEX-TC-2010` | 2010-01-01 .. 2010-12-31 | <https://web.archive.org/web/20100331081510id_/http://www.hkex.com.hk/eng/market/sec_tradinfo/tradcal/documents/2010cal.pdf> (capture `20100331081510`) | Wayback `id_` replay of capture `20100331081510`, retrieved 2026-09-29 02:44:32 UTC | T1 | `84cb12d8c3343f5070fa53297a4ee10773993d6e06fd9e09b09b67f977a2f005` |
 | `HKEX-TC-2011` | 2011-01-01 .. 2011-12-31 | <https://web.archive.org/web/20101202113436id_/http://www.hkex.com.hk/eng/market/sec_tradinfo/tradcal/documents/2011cal.pdf> (capture `20101202113436`) | Wayback `id_` replay of capture `20101202113436`, retrieved 2026-09-29 02:44:34 UTC | T1 | `fec9dc8da4926f0fd52e3c4fdee85e78da74619176c3ccf3e01ed7e6989ccf5c` |
@@ -532,6 +527,7 @@ every cell above records the retrieval that saved them.
 | 2026-06-19 | closed | — | `HKEX-HOL-CURRENT` | T1 | operator Holiday (no trading) |
 | 2026-07-01 | closed | — | `HKEX-HOL-CURRENT` | T1 | operator Holiday (no trading) |
 | 2026-10-01 | closed | — | `HKEX-HOL-CURRENT` | T1 | operator Holiday (no trading) |
+| 2026-10-02 | late open | 08:45 | `HKEX-HOL-CURRENT` | T1 | National Day had no evening AHT, so the trade date starts with its own morning order entry. |
 | 2026-10-19 | closed | — | `HKEX-HOL-CURRENT` | T1 | operator Holiday (no trading) |
 | 2026-10-20 | late open | 08:45 | `HKEX-HOL-CURRENT` | T1 | the holiday evening ran no AHT session; the late open removes the wrapped leg and keeps the following day's own sessions |
 | 2026-12-24 | replacement blocks | blocks regular(-1, 61200, 10800); orderentry(0, 31500, 33300); regular(0, 33300, 45000) | `HKEX-HOL-CURRENT` | T1 | the half-day eve closes at 12:30 p.m. with no afternoon session and no evening AHT; the prior evening's AHT leg runs to 03:00 and the day's own morning runs to the half-day close |

@@ -1,15 +1,15 @@
 // SPDX-License-Identifier: MIT-0
 
 //! Cboe Futures Exchange holiday rows shared by the CFE venue and VIX futures.
-//! Audited windows: 2014-12-24..2015-01-02, 2015-02-15..2016-01-20, and
-//! 2017-04-10..2027-12-31.
+//! Audited windows: 2014-12-24..2015-01-02, 2015-02-15..2016-01-20,
+//! 2016-11-24..2016-11-25, and 2017-04-10..2027-12-31.
 //!
 //! Evidence: [CFE](../../../../../docs/evidence/cfe.md) and
 //! [CFE VIX](../../../../../docs/evidence/cfe_vix.md) (LAW-EVIDENCE-FILES).
 
 use super::EvidenceTier::T1;
 use super::HolidayKind::{Closed, ReplacementBlocks};
-use super::fences::{early_close, late_open, late_open_and_early_close};
+use super::fences::{early_close, late_open};
 use super::{HolidayTable, holidays};
 use crate::calendar::exceptions::ExceptionBlock;
 
@@ -17,6 +17,15 @@ use crate::calendar::exceptions::ExceptionBlock;
 #[rustfmt::skip]
 static MOURNING_2025_01_09_BLOCKS: [ExceptionBlock; 1] =
     [ExceptionBlock::extended(-1, 17 * 3_600, 8 * 3_600 + 30 * 60)];
+
+// Evidence: docs/evidence/cfe.md, docs/evidence/cfe_vix.md
+static THANKSGIVING_PRE_MIGRATION_FRIDAY_BLOCKS: [ExceptionBlock; 5] = [
+    ExceptionBlock::order_entry(-2, 15 * 3_600 + 29 * 60, 15 * 3_600 + 30 * 60),
+    ExceptionBlock::extended(-2, 15 * 3_600 + 30 * 60, 10 * 3_600 + 30 * 60),
+    ExceptionBlock::order_entry(-1, 10 * 3_600 + 30 * 60, 17 * 3_600),
+    ExceptionBlock::extended(-1, 17 * 3_600, 8 * 3_600 + 30 * 60),
+    ExceptionBlock::regular(0, 8 * 3_600 + 30 * 60, 12 * 3_600 + 15 * 60),
+];
 
 // Evidence: docs/evidence/cfe.md, docs/evidence/cfe_vix.md
 static THANKSGIVING_2018_2020_FRIDAY_BLOCKS: [ExceptionBlock; 5] = [
@@ -34,6 +43,45 @@ static THANKSGIVING_FRIDAY_BLOCKS: [ExceptionBlock; 5] = [
     ExceptionBlock::order_entry(-1, 16 * 3_600 + 45 * 60 + 6, 17 * 3_600),
     ExceptionBlock::extended(-1, 17 * 3_600, 8 * 3_600 + 30 * 60),
     ExceptionBlock::regular(0, 8 * 3_600 + 30 * 60, 12 * 3_600 + 15 * 60),
+];
+
+// Evidence: docs/evidence/cfe.md, docs/evidence/cfe_vix.md
+static MEMORIAL_2017_TUESDAY_BLOCKS: [ExceptionBlock; 5] = [
+    ExceptionBlock::order_entry(-2, 16 * 3_600 + 15 * 60, 17 * 3_600),
+    ExceptionBlock::extended(-2, 17 * 3_600, 10 * 3_600 + 30 * 60),
+    ExceptionBlock::order_entry(-1, 10 * 3_600 + 30 * 60, 17 * 3_600),
+    ExceptionBlock::extended(-1, 17 * 3_600, 8 * 3_600 + 30 * 60),
+    ExceptionBlock::regular(0, 8 * 3_600 + 30 * 60, 15 * 3_600 + 15 * 60),
+];
+
+static MEMORIAL_2018_TUESDAY_BLOCKS: [ExceptionBlock; 7] = [
+    ExceptionBlock::order_entry(-2, 16 * 3_600 + 3, 17 * 3_600),
+    ExceptionBlock::extended(-2, 17 * 3_600, 10 * 3_600 + 30 * 60),
+    ExceptionBlock::order_entry(-1, 16 * 3_600 + 45 * 60, 17 * 3_600),
+    ExceptionBlock::extended(-1, 17 * 3_600, 8 * 3_600 + 30 * 60),
+    ExceptionBlock::regular(0, 8 * 3_600 + 30 * 60, 15 * 3_600 + 15 * 60),
+    ExceptionBlock::order_entry(0, 15 * 3_600 + 15 * 60, 15 * 3_600 + 30 * 60),
+    ExceptionBlock::extended(0, 15 * 3_600 + 30 * 60, 16 * 3_600),
+];
+
+static MEMORIAL_2019_2020_TUESDAY_BLOCKS: [ExceptionBlock; 7] = [
+    ExceptionBlock::order_entry(-2, 16 * 3_600 + 6, 17 * 3_600),
+    ExceptionBlock::extended(-2, 17 * 3_600, 10 * 3_600 + 30 * 60),
+    ExceptionBlock::order_entry(-1, 16 * 3_600 + 45 * 60, 17 * 3_600),
+    ExceptionBlock::extended(-1, 17 * 3_600, 8 * 3_600 + 30 * 60),
+    ExceptionBlock::regular(0, 8 * 3_600 + 30 * 60, 15 * 3_600 + 15 * 60),
+    ExceptionBlock::order_entry(0, 15 * 3_600 + 15 * 60, 15 * 3_600 + 30 * 60),
+    ExceptionBlock::extended(0, 15 * 3_600 + 30 * 60, 16 * 3_600),
+];
+
+static MEMORIAL_2021_TUESDAY_BLOCKS: [ExceptionBlock; 7] = [
+    ExceptionBlock::order_entry(-2, 16 * 3_600 + 6, 17 * 3_600),
+    ExceptionBlock::extended(-2, 17 * 3_600, 10 * 3_600 + 30 * 60),
+    ExceptionBlock::order_entry(-1, 16 * 3_600 + 45 * 60 + 6, 17 * 3_600),
+    ExceptionBlock::extended(-1, 17 * 3_600, 8 * 3_600 + 30 * 60),
+    ExceptionBlock::regular(0, 8 * 3_600 + 30 * 60, 15 * 3_600 + 15 * 60),
+    ExceptionBlock::order_entry(0, 15 * 3_600 + 15 * 60, 15 * 3_600 + 30 * 60),
+    ExceptionBlock::extended(0, 15 * 3_600 + 30 * 60, 16 * 3_600),
 ];
 
 // Evidence: docs/evidence/cfe.md, Rule 1202 and the 2027 annual schedule.
@@ -60,6 +108,7 @@ pub(crate) static TABLE: &HolidayTable = holidays! {
     coverage: [
         (2014, 12, 24) ..= (2015, 1, 2),
         (2015, 2, 15) ..= (2016, 1, 20),
+        (2016, 11, 24) ..= (2016, 11, 25),
         (2017, 4, 10) ..= (2027, 12, 31),
     ],
     rows: [
@@ -119,15 +168,10 @@ pub(crate) static TABLE: &HolidayTable = holidays! {
         // prints Extended `5:00 p.m. (Monday) to 8:30 a.m.`, so the day's
         // first open moves from 15:30 CT to 17:00 CT on the holiday.
         (2015, 9, 8, late_open(17 * 3_600), T1, "CFE-IC15-039"),
-        // 2015-11-26 - T1 - CBOE-PR-2015-THANKSGIVING - Thanksgiving Day: the
-        // release halts VX at 10:30 a.m. CT (the leg that opened 15:30 CT
-        // Wednesday).
-        (2015, 11, 26, early_close(10 * 3_600 + 30 * 60), T1, "CBOE-PR-2015-THANKSGIVING"),
-        // 2015-11-27 - T1 - CBOE-PR-2015-THANKSGIVING - Thanksgiving half day:
-        // the release prints the Friday leg as resuming 5:00 p.m. CT on the
-        // holiday for business day Friday and closing 12:15 p.m. CT, so both
-        // boundaries move.
-        (2015, 11, 27, late_open_and_early_close(17 * 3_600, 12 * 3_600 + 15 * 60), T1, "CBOE-PR-2015-THANKSGIVING"),
+        // 2015-11-26 - T1 - CBOE-CFEIC15-053 - No Thursday trade date.
+        (2015, 11, 26, Closed, T1, "CBOE-CFEIC15-053"),
+        // 2015-11-27 - T1 - CBOE-CFEIC15-053 - Both extended legs and the shortened Friday regular session.
+        (2015, 11, 27, ReplacementBlocks(&THANKSGIVING_PRE_MIGRATION_FRIDAY_BLOCKS), T1, "CBOE-CFEIC15-053"),
         // 2015-12-24 - T1 - CBOE-PR-2015-CHRISTMAS-NEW-YEAR - Christmas Eve:
         // the release closes VX at 12:15 p.m. CT and holds VX/VXT closed
         // until 5:00 p.m. CT on Sunday 12/27.
@@ -148,19 +192,18 @@ pub(crate) static TABLE: &HolidayTable = holidays! {
         // leg as resuming 5:00 p.m. CT on the holiday for business day
         // Tuesday, so the day's first open moves from 15:30 CT to 17:00 CT.
         (2016, 1, 19, late_open(17 * 3_600), T1, "CBOE-PR-2016-MLK"),
+        // 2016-11-24 - T1 - CBOE-CFEIC16-041 - No Thursday trade date.
+        (2016, 11, 24, Closed, T1, "CBOE-CFEIC16-041"),
+        // 2016-11-25 - T1 - CBOE-CFEIC16-041 - Both extended legs and the shortened Friday regular session.
+        (2016, 11, 25, ReplacementBlocks(&THANKSGIVING_PRE_MIGRATION_FRIDAY_BLOCKS), T1, "CBOE-CFEIC16-041"),
         // 2017-04-14 - T1 - cfe-holiday-calendar @2017-04-10T21:04:29Z - Good
         // Friday: the Friday-holiday chart prints Extended `None` and Regular
         // `None`, so the day is deleted outright.
         (2017, 4, 14, Closed, T1, "cfe-holiday-calendar @2017-04-10T21:04:29Z"),
-        // 2017-05-29 - T1 - cfe-holiday-calendar @2017-04-10T21:04:29Z -
-        // Memorial Day, 10:30 CT (the Monday-holiday chart: Regular `None`,
-        // extended to 10:30 a.m.).
-        (2017, 5, 29, early_close(10 * 3_600 + 30 * 60), T1, "cfe-holiday-calendar @2017-04-10T21:04:29Z"),
-        // 2017-05-30 - T1 - cfe-holiday-calendar @2017-04-10T21:04:29Z - the
-        // chart's Tuesday column prints Extended `5:00 p.m. (Monday) to 8:30
-        // a.m.`, so the day's first open moves from 15:30 CT to 17:00 CT on
-        // the holiday.
-        (2017, 5, 30, late_open(17 * 3_600), T1, "cfe-holiday-calendar @2017-04-10T21:04:29Z"),
+        // 2017-05-29 - T1 - CBOE-CFEIC17-020 - No Memorial Day trade date.
+        (2017, 5, 29, Closed, T1, "CBOE-CFEIC17-020"),
+        // 2017-05-30 - T1 - CBOE-CFEIC17-020 - Holiday ETH and Tuesday session.
+        (2017, 5, 30, ReplacementBlocks(&MEMORIAL_2017_TUESDAY_BLOCKS), T1, "CBOE-CFEIC17-020"),
         // 2017-07-03 - T1 - CFE-IC17-022 - Independence Day eve: `Trading in
         // all CFE products will close at 12:15 p.m. on Monday, July 3, 2017`
         // (recovered 2026-10-10 UTC from Common Crawl CC-MAIN-2017-34; the
@@ -184,15 +227,10 @@ pub(crate) static TABLE: &HolidayTable = holidays! {
         // a.m.`, so the day's first open moves from 15:30 CT to 17:00 CT on
         // the holiday.
         (2017, 9, 5, late_open(17 * 3_600), T1, "cfe-holiday-calendar @2017-06-26T00:36:49Z"),
-        // 2017-11-23 - T1 - cfe-holiday-calendar @2017-11-13T01:40:35Z -
-        // Thanksgiving Day, 10:30 CT (the Thanksgiving chart).
-        (2017, 11, 23, early_close(10 * 3_600 + 30 * 60), T1, "cfe-holiday-calendar @2017-11-13T01:40:35Z"),
-        // 2017-11-24 - T1 - cfe-holiday-calendar @2017-11-13T01:40:35Z -
-        // Thanksgiving half day: the chart's Friday column prints Extended
-        // `5:00 p.m. (Thursday) to 8:30 a.m.` and Regular `8:30 a.m. to 12:15
-        // p.m.`, so the first open moves to 17:00 CT on the holiday and the
-        // close to 12:15 CT.
-        (2017, 11, 24, late_open_and_early_close(17 * 3_600, 12 * 3_600 + 15 * 60), T1, "cfe-holiday-calendar @2017-11-13T01:40:35Z"),
+        // 2017-11-23 - T1 - CBOE-CFEIC17-045 - No Thursday trade date.
+        (2017, 11, 23, Closed, T1, "CBOE-CFEIC17-045"),
+        // 2017-11-24 - T1 - CBOE-CFEIC17-045 - Both extended legs and the shortened Friday regular session.
+        (2017, 11, 24, ReplacementBlocks(&THANKSGIVING_PRE_MIGRATION_FRIDAY_BLOCKS), T1, "CBOE-CFEIC17-045"),
         // 2017-12-25 - T1 - cfe-holiday-calendar @2017-11-13T01:40:35Z -
         // Christmas on a Monday: the Monday-Thursday chart prints no
         // holiday-day session and a 5:00 p.m. reopen on the holiday itself.
@@ -226,8 +264,10 @@ pub(crate) static TABLE: &HolidayTable = holidays! {
         // 2018-03-30 - T1 - CBOE-SU-2018-GOOD-FRIDAY - Good Friday: the notice
         // states trading will be closed for all CFE products.
         (2018, 3, 30, Closed, T1, "CBOE-SU-2018-GOOD-FRIDAY"),
-        // 2018-05-28 - T1 - CBOE-SU-2018-MEMORIAL - Memorial Day, 10:30 CT.
-        (2018, 5, 28, early_close(10 * 3_600 + 30 * 60), T1, "CBOE-SU-2018-MEMORIAL"),
+        // 2018-05-28 - T1 - CBOE-SU-2018-MEMORIAL - No Memorial Day trade date.
+        (2018, 5, 28, Closed, T1, "CBOE-SU-2018-MEMORIAL"),
+        // 2018-05-29 - T1 - CBOE-SU-2018-MEMORIAL - Holiday ETH and Tuesday session.
+        (2018, 5, 29, ReplacementBlocks(&MEMORIAL_2018_TUESDAY_BLOCKS), T1, "CBOE-SU-2018-MEMORIAL"),
         // 2018-07-04 - T1 - CBOE-SU-2018-INDEPENDENCE - Independence Day on a
         // Wednesday, 10:30 CT; the notice's holiday leg opens 5:00 p.m.
         // Tuesday, so 2018-07-03 traded normally.
@@ -256,8 +296,10 @@ pub(crate) static TABLE: &HolidayTable = holidays! {
         // 2019-04-19 - T1 - CBOE-SU-2019-GOOD-FRIDAY - Good Friday: the notice
         // states trading will be closed for all CFE products.
         (2019, 4, 19, Closed, T1, "CBOE-SU-2019-GOOD-FRIDAY"),
-        // 2019-05-27 - T1 - CBOE-SU-2019-MEMORIAL - Memorial Day, 10:30 CT.
-        (2019, 5, 27, early_close(10 * 3_600 + 30 * 60), T1, "CBOE-SU-2019-MEMORIAL"),
+        // 2019-05-27 - T1 - CBOE-SU-2019-MEMORIAL - No Memorial Day trade date.
+        (2019, 5, 27, Closed, T1, "CBOE-SU-2019-MEMORIAL"),
+        // 2019-05-28 - T1 - CBOE-SU-2019-MEMORIAL - Holiday ETH and Tuesday session.
+        (2019, 5, 28, ReplacementBlocks(&MEMORIAL_2019_2020_TUESDAY_BLOCKS), T1, "CBOE-SU-2019-MEMORIAL"),
         // 2019-07-03 - T1 - CBOE-SU-2019-INDEPENDENCE - the eve before the
         // Thursday holiday: the notice states the 12:15 p.m. close outright.
         (2019, 7, 3, early_close(12 * 3_600 + 15 * 60), T1, "CBOE-SU-2019-INDEPENDENCE"),
@@ -287,8 +329,10 @@ pub(crate) static TABLE: &HolidayTable = holidays! {
         // 2020-04-10 - T1 - CBOE-SU-2020-GOOD-FRIDAY - Good Friday: the notice
         // states trading will be closed for all CFE products.
         (2020, 4, 10, Closed, T1, "CBOE-SU-2020-GOOD-FRIDAY"),
-        // 2020-05-25 - T1 - CBOE-SU-2020-MEMORIAL - Memorial Day, 10:30 CT.
-        (2020, 5, 25, early_close(10 * 3_600 + 30 * 60), T1, "CBOE-SU-2020-MEMORIAL"),
+        // 2020-05-25 - T1 - CBOE-SU-2020-MEMORIAL - No Memorial Day trade date.
+        (2020, 5, 25, Closed, T1, "CBOE-SU-2020-MEMORIAL"),
+        // 2020-05-26 - T1 - CBOE-SU-2020-MEMORIAL - Holiday ETH and Tuesday session.
+        (2020, 5, 26, ReplacementBlocks(&MEMORIAL_2019_2020_TUESDAY_BLOCKS), T1, "CBOE-SU-2020-MEMORIAL"),
         // 2020-07-03 - T1 - CBOE-SU-2020-INDEPENDENCE - Independence Day
         // observed Friday, 10:30 CT; the notice states normal hours Thursday.
         (2020, 7, 3, early_close(10 * 3_600 + 30 * 60), T1, "CBOE-SU-2020-INDEPENDENCE"),
@@ -315,8 +359,10 @@ pub(crate) static TABLE: &HolidayTable = holidays! {
         // the notice's table stops the Thursday-evening leg at the regular
         // open and prints no regular session.
         (2021, 4, 2, early_close(8 * 3_600 + 30 * 60), T1, "CBOE-SU-2021-GOOD-FRIDAY"),
-        // 2021-05-31 - T1 - CBOE-SU-2021-MEMORIAL - Memorial Day, 10:30 CT.
-        (2021, 5, 31, early_close(10 * 3_600 + 30 * 60), T1, "CBOE-SU-2021-MEMORIAL"),
+        // 2021-05-31 - T1 - CBOE-SU-2021-MEMORIAL - No Memorial Day trade date.
+        (2021, 5, 31, Closed, T1, "CBOE-SU-2021-MEMORIAL"),
+        // 2021-06-01 - T1 - CBOE-SU-2021-MEMORIAL - Holiday ETH and Tuesday session.
+        (2021, 6, 1, ReplacementBlocks(&MEMORIAL_2021_TUESDAY_BLOCKS), T1, "CBOE-SU-2021-MEMORIAL"),
         // 2021-07-05 - T1 - CBOE-SU-2021-INDEPENDENCE - Independence Day
         // observed Monday, 10:30 CT; the notice's table runs the Sunday-evening
         // leg to 10:30 a.m. (Juneteenth 2021 traded unadjusted: C2021061701).
@@ -337,8 +383,10 @@ pub(crate) static TABLE: &HolidayTable = holidays! {
         // 2022-04-15 - T1 - CBOE-SU-2022-GOOD-FRIDAY - Good Friday: the notice
         // states trading will be closed for all CFE products.
         (2022, 4, 15, Closed, T1, "CBOE-SU-2022-GOOD-FRIDAY"),
-        // 2022-05-30 - T1 - CBOE-SU-2022-MEMORIAL - Memorial Day, 10:30 CT.
-        (2022, 5, 30, early_close(10 * 3_600 + 30 * 60), T1, "CBOE-SU-2022-MEMORIAL"),
+        // 2022-05-30 - T1 - CBOE-SU-2022-MEMORIAL - No Memorial Day trade date.
+        (2022, 5, 30, Closed, T1, "CBOE-SU-2022-MEMORIAL"),
+        // 2022-05-31 - T1 - CBOE-SU-2022-MEMORIAL - Holiday ETH and Tuesday session.
+        (2022, 5, 31, ReplacementBlocks(&MONDAY_HOLIDAY_TUESDAY_BLOCKS), T1, "CBOE-SU-2022-MEMORIAL"),
         // 2022-06-20 - T1 - CBOE-SU-2022-JUNETEENTH - Juneteenth observed
         // Monday, 10:30 CT.
         (2022, 6, 20, early_close(10 * 3_600 + 30 * 60), T1, "CBOE-SU-2022-JUNETEENTH"),
@@ -477,8 +525,10 @@ pub(crate) static TABLE: &HolidayTable = holidays! {
         // 2026-04-03 - T1 - CBOE-HOURS-USFUT-2026 - Good Friday, 08:30 CT: the
         // overnight leg ends at the regular open and no regular session runs.
         (2026, 4, 3, early_close(8 * 3_600 + 30 * 60), T1, "CBOE-HOURS-USFUT-2026"),
-        // 2026-05-25 - T1 - CBOE-HOURS-USFUT-2026 - Memorial Day, 10:30 CT.
-        (2026, 5, 25, early_close(10 * 3_600 + 30 * 60), T1, "CBOE-HOURS-USFUT-2026"),
+        // 2026-05-25 - T1 - CBOE-SU-2026-MEMORIAL - No Memorial Day trade date.
+        (2026, 5, 25, Closed, T1, "CBOE-SU-2026-MEMORIAL"),
+        // 2026-05-26 - T1 - CBOE-SU-2026-MEMORIAL - Holiday ETH and Tuesday session.
+        (2026, 5, 26, ReplacementBlocks(&MONDAY_HOLIDAY_TUESDAY_BLOCKS), T1, "CBOE-SU-2026-MEMORIAL"),
         // 2026-06-19 - T1 - CBOE-HOURS-USFUT-2026 - Juneteenth, 10:30 CT.
         (2026, 6, 19, early_close(10 * 3_600 + 30 * 60), T1, "CBOE-HOURS-USFUT-2026"),
         // 2026-07-03 - T1 - CBOE-HOURS-USFUT-2026 - Independence Day observed, 10:30 CT.

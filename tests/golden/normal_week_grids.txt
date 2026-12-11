@@ -276,11 +276,12 @@ sgx | regular  | MoTuWeThFr---- | 18:15:00-05:15:00 +1d
 sgx | extended | MoTuWeThFr---- | 17:55:00-18:00:00
 sgx | order-en | MoTuWeThFr---- | 07:10:00-07:25:00
 sgx | order-en | MoTuWeThFr---- | 18:05:00-18:15:00
-asx | tz Australia/Sydney | week_open_seconds 165450
-asx | regular  | MoTuWeThFr---- | 10:00:00-16:00:00
-asx | extended | MoTuWeThFr---- | 07:00:00-09:59:00
-asx | extended | MoTuWeThFr---- | 09:59:00-10:00:00
-asx | extended | MoTuWeThFr---- | 16:10:00-16:21:30
+asx | tz Australia/Sydney | week_open_seconds 111450
+asx | regular  | MoTuWeThFr---- | 09:59:45-16:00:00
+asx | extended | MoTuWeThFr---- | 09:59:00-09:59:15
+asx | extended | MoTuWeThFr---- | 16:10:00-16:10:30
+asx | extended | MoTuWeThFr---- | 16:11:00-16:21:30
+asx | order-en | MoTuWeThFr---- | 07:00:00-09:59:00
 asx | order-en | MoTuWeThFr---- | 16:00:00-16:10:00
 tmx_australia | tz Australia/Sydney | week_open_seconds 168000
 tmx_australia | regular  | MoTuWeThFr---- | 10:00:00-16:13:00
@@ -774,10 +775,10 @@ bme_ibex | tz Europe/Madrid | week_open_seconds 252000
 bme_ibex | regular  | MoTuWeThFr---- | 08:00:00-22:00:00
 bme_ibex | extended | (none)
 bme_ibex | order-en | MoTuWeThFr---- | 07:55:00-08:00:00
-hkex_index_futures | tz Asia/Hong_Kong | week_open_seconds 229500
+hkex_index_futures | tz Asia/Hong_Kong | week_open_seconds 292500
 hkex_index_futures | regular  | MoTuWeThFr---- | 09:15:00-12:00:00
 hkex_index_futures | regular  | MoTuWeThFr---- | 13:00:00-16:30:00
-hkex_index_futures | extended | MoTuWeThFr---- | 17:15:00-23:45:00
+hkex_index_futures | extended | MoTuWeThFr---- | 17:00:00-03:00:00 +1d
 hkex_index_futures | order-en | MoTuWeThFr---- | 08:45:00-09:15:00
 hkex_index_futures | order-en | MoTuWeThFr---- | 12:30:00-13:00:00
 ice_europe_gilts | tz Europe/London | week_open_seconds 360000

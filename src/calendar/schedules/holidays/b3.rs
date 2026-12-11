@@ -4,7 +4,7 @@
 //! See [evidence](../../../../../docs/evidence/b3.md).
 
 use super::EvidenceTier::T1;
-use super::HolidayKind::{Closed, ReplacementBlocks, Unsourced};
+use super::HolidayKind::{Closed, ReplacementBlocks};
 use super::fences::late_open;
 use super::{HolidayTable, holidays};
 use crate::calendar::exceptions::ExceptionBlock;
@@ -726,8 +726,8 @@ pub(crate) static TABLE: &HolidayTable = holidays! {
         (2026, 12, 24, Closed, T1, "B3-NEWS-CAL-2026"),
         // 2026-12-25 - T1 - B3-NEWS-CAL-2026 - Natal.
         (2026, 12, 25, Closed, T1, "B3-NEWS-CAL-2026"),
-        // 2026-12-30 - T1 - B3-CE-066-2026-VNC - year-end expiry disputed.
-        (2026, 12, 30, Unsourced, T1, "B3-CE-066-2026-VNC"),
+        // 2026-12-30 - T1 - B3-OC-055-2026-VNC - cash after-market.
+        (2026, 12, 30, ReplacementBlocks(&OPTION_EXERCISE_STANDARD_TIME), T1, "B3-OC-055-2026-VNC"),
         // 2026-12-31 - T1 - B3-NEWS-CAL-2026 - Véspera de Ano Novo: the
         // article states no trading session on B3.
         (2026, 12, 31, Closed, T1, "B3-NEWS-CAL-2026"),

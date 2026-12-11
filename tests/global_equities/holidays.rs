@@ -636,6 +636,7 @@ fn b3_cash_after_market_follows_the_stock_option_exercise_dates() {
         (2026, 12, 11),
         (2026, 12, 18),
         (2026, 12, 23),
+        (2026, 12, 30),
         (2027, 1, 8),
         (2027, 1, 15),
         (2027, 1, 22),
@@ -691,13 +692,6 @@ fn b3_cash_after_market_follows_the_stock_option_exercise_dates() {
         assert_eq!(calendar.is_open(close), Ok(false));
     }
 
-    let disputed = day(2026, 12, 30);
-    assert!(matches!(
-        calendar
-            .is_open_extended(sao_paulo((2026, 12, 30), (19, 25, 0)))
-            .map_err(|error| error.kind()),
-        Err(CalendarQueryErrorKind::UnresolvedGap { date, .. }) if date == disputed
-    ));
     assert_eq!(
         calendar.is_open(sao_paulo((2027, 1, 7), (19, 25, 0))),
         Ok(false)
@@ -976,7 +970,7 @@ fn b3_window_counts_closures_late_opens_and_replacements() {
     }
     assert_eq!(
         (closed, late_opens, replacements, unsourced),
-        (220, 16, 71, 1),
+        (220, 16, 72, 0),
         "closure, late-open, replacement and unsourced counts, B3 2011–2027"
     );
     // Every late open is the year's Ash Wednesday: one per calendar year of

@@ -49,7 +49,7 @@
   ([#419](https://github.com/SharurTrading/exchange-hours-rs/issues/419)).
 - Classify B3 cash closing calls as order entry on recurring grids from
   December 2015 and on published holiday replacement schedules (#419).
-- Preserve Nasdaq extended matching until 17:00 ET on 30 historical abbreviated
+- Preserve Nasdaq extended matching until 17:00 ET on 32 historical abbreviated
   trading dates and on December 24, 2026 and November 26, 2027. The latter two
   trade dates include their preceding Night Sessions (#418).
 

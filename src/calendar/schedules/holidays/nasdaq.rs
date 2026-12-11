@@ -87,7 +87,7 @@ pub(crate) static TABLE: &HolidayTable = holidays! {
         (2013, 9, 2, Closed, T1, "NQ-HOL-2013"),
         (2013, 11, 28, Closed, T1, "NQ-HOL-2013"),
         (2013, 11, 29, ReplacementBlocks(&ABBREVIATED_DAY), T1, "NQ-DTN-2013-51"),
-        (2013, 12, 24, early_close(13 * 3_600), T1, "NQ-HOL-2013"),
+        (2013, 12, 24, ReplacementBlocks(&ABBREVIATED_DAY), T1, "NQ-ETA-2013-119"),
         (2013, 12, 25, Closed, T1, "NQ-HOL-2013"),
         // 2014 - NQ-HOL-2014.
         (2014, 1, 1, Closed, T1, "NQ-HOL-2014"),
@@ -100,7 +100,7 @@ pub(crate) static TABLE: &HolidayTable = holidays! {
         (2014, 9, 1, Closed, T1, "NQ-HOL-2014"),
         (2014, 11, 27, Closed, T1, "NQ-HOL-2014"),
         (2014, 11, 28, ReplacementBlocks(&ABBREVIATED_DAY), T1, "NQ-DTN-2014-39"),
-        (2014, 12, 24, early_close(13 * 3_600), T1, "NQ-HOL-2014"),
+        (2014, 12, 24, ReplacementBlocks(&ABBREVIATED_DAY), T1, "NQ-ETA-2014-127"),
         (2014, 12, 25, Closed, T1, "NQ-HOL-2014"),
         // 2015 - NQ-HOL-2015: Independence Day observed Friday July 3.
         (2015, 1, 1, Closed, T1, "NQ-HOL-2015"),

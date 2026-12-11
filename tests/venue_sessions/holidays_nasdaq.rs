@@ -205,7 +205,7 @@ fn every_scalar_early_close_is_the_printed_one_oclock() {
     }
     assert_eq!(closed + early + unsourced + replacements, 205);
     assert_eq!(unsourced, 0);
-    assert_eq!(replacements, 33);
+    assert_eq!(replacements, 35);
 }
 
 #[test]
@@ -286,7 +286,9 @@ fn recovered_historical_abbreviated_sessions_keep_matching_until_1700() {
     assert_abbreviated_sessions((2012, 7, 3), 7);
     assert_abbreviated_sessions((2012, 11, 23), 7);
     assert_abbreviated_sessions((2013, 11, 29), 4);
+    assert_abbreviated_sessions((2013, 12, 24), 4);
     assert_abbreviated_sessions((2014, 11, 28), 4);
+    assert_abbreviated_sessions((2014, 12, 24), 4);
     assert_abbreviated_sessions((2015, 11, 27), 4);
     assert_abbreviated_sessions((2015, 12, 24), 4);
     assert_abbreviated_sessions((2016, 11, 25), 4);

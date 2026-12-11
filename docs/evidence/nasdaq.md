@@ -155,9 +155,14 @@ alerts identify the Nasdaq Stock Market in the trading schedule, separately
 from feed transmission. The UTP alerts explicitly describe market trading
 sessions, including the Nasdaq market as a participant, and separately
 document the SIP transmission schedule. The original bytes are under
-`holidays/raw/nyse-nasdaq/nasdaq/early-closes-2026-12-11/`. The Christmas Eve
-dates 2012-12-24, 2013-12-24 and 2014-12-24 retain their scalar regular close.
-Their extended closes still need contemporaneous confirmation in #418.
+`holidays/raw/nyse-nasdaq/nasdaq/early-closes-2026-12-11/`. Christmas Eves
+2013-12-24 and 2014-12-24 have since been verified in Equity Trader Alerts
+2013-119 and 2014-127. Both alerts name the Nasdaq extended matching close
+at 17:00 ET, and UTP 2014-10 independently states the 2014 session hours.
+The captured notices are under
+`holidays/raw/nyse-nasdaq/nasdaq/christmas-eves-2026-12-11/`.
+The 2012-12-24 regular close remains a scalar; its extended session still
+needs contemporaneous confirmation in #418.
 
 The annual calendars designate 2026-12-24 and 2027-11-26 as scheduled
 13:00 ET early closes. Nasdaq’s explanatory statement in SR-NASDAQ-2022-069
@@ -248,7 +253,7 @@ only 2027, and the monthly review checks for the 2028 operator publication.
 | 2013-09-02 | closed | `Closed` | `NQ-HOL-2013` | T1 | event date 2013-09-02; the sheet prints no session for it |
 | 2013-11-28 | closed | `Closed` | `NQ-HOL-2013` | T1 | event date 2013-11-28; the sheet prints no session for it |
 | 2013-11-29 | replacement blocks | regular close 13:00 ET and extended close 17:00 ET | `NQ-DTN-2013-51` | T1 | Nasdaq’s dated trading session schedule |
-| 2013-12-24 | early close | `Early Close - U.S. 1:00 p.m.` | `NQ-HOL-2013` | T1 | event date 2013-12-24; the sheet prints the 1:00 p.m. close and nothing after it |
+| 2013-12-24 | replacement blocks | regular close 13:00 ET and extended close 17:00 ET | `NQ-ETA-2013-119` | T1 | Nasdaq’s dated day and extended trading rows |
 | 2013-12-25 | closed | `Closed` | `NQ-HOL-2013` | T1 | event date 2013-12-25; the sheet prints no session for it |
 
 ### 2014
@@ -265,7 +270,7 @@ only 2027, and the monthly review checks for the 2028 operator publication.
 | 2014-09-01 | closed | `Closed` | `NQ-HOL-2014` | T1 | event date 2014-09-01; the sheet prints no session for it |
 | 2014-11-27 | closed | `Closed` | `NQ-HOL-2014` | T1 | event date 2014-11-27; the sheet prints no session for it |
 | 2014-11-28 | replacement blocks | regular close 13:00 ET and extended close 17:00 ET | `NQ-DTN-2014-39` | T1 | Nasdaq’s dated trading session schedule |
-| 2014-12-24 | early close | `Early Close - U.S. 1:00 p.m.` | `NQ-HOL-2014` | T1 | event date 2014-12-24; the sheet prints the 1:00 p.m. close and nothing after it |
+| 2014-12-24 | replacement blocks | regular close 13:00 ET and extended close 17:00 ET | `NQ-ETA-2014-127` | T1 | Nasdaq’s dated day and extended trading rows |
 | 2014-12-25 | closed | `Closed` | `NQ-HOL-2014` | T1 | event date 2014-12-25; the sheet prints no session for it |
 
 ### 2015
@@ -563,6 +568,9 @@ The PDF uses filled orange circles for exchange holidays and an outlined orange 
 | `NQ-UTP-2024-09` | 2024-07-03 | <https://www.nasdaqtrader.com/TraderNews.aspx?id=UTP2024-09> | retrieved 2026-12-11 UTC | T1 | `4b03256d738c2f1e5f26cb3da25cf789a23abd0d1cff2f6258d1478423fa1ee1` |
 | `NQ-UTP-2025-14` | 2025-07-03 | <https://www.nasdaqtrader.com/TraderNews.aspx?id=UTP2025-14> | retrieved 2026-12-11 UTC | T1 | `17fc596f3141c2475d77628f6c4ecb19c515969d8989fea202391eb4eb79091e` |
 | `NQ-ETA-2025-99` | 2025-12-24 | <https://www.nasdaqtrader.com/TraderNews.aspx?id=ETA2025-99> | retrieved 2026-12-11 UTC | T1 | `78a3e2169567a72f3b84f59464d40e3a582591a7dc34fa0ff216fd43588f93d4` |
+| `NQ-ETA-2013-119` | 2013-12-24 | <https://www.nasdaqtrader.com/TraderNews.aspx?id=ETA2013-119> | retrieved 2026-12-11 UTC | T1 | `d33c92441f7423f509f72b45e62fbfa09f2fcfae76f2367e85fd4a93e41e9a2c` |
+| `NQ-ETA-2014-127` | 2014-12-24 | <https://www.nasdaqtrader.com/TraderNews.aspx?id=ETA2014-127> | retrieved 2026-12-11 UTC | T1 | `984800c4ba39d924ca56010ecefac38ccb9926de15d343142dd2fef18c6209c4` |
+| `NQ-UTP-2014-10` | 2014-12-24 | <https://www.nasdaqtrader.com/TraderNews.aspx?id=UTP2014-10> | retrieved 2026-12-11 UTC | T1 | `d2c6a1dafd59f869726651e0103930f23ad2fc3beac8e5058c2557e03b4bb1c5` |
 | `NQ-EARLY-CLOSE-2022-069` | 2026-12-24 and 2027-11-26 | <https://www.govinfo.gov/content/pkg/FR-2022-12-12/pdf/2022-26865.pdf> | retrieved 2026-12-11 UTC | T1 | `15f1d1a50cc41694db7d1cf085b207a6af68287525df7db5b88b2b7e279743d5` |
 | `NQ-NIGHT-2025-109-AMENDMENT-2` | continuation of 17:00 Scheduled Early Close | <https://www.sec.gov/comments/sr-nasdaq-2025-109/srnasdaq2025109-730247-2275014.pdf> | retained under `normal-weeks/nasdaq-night-session-2026-11-15/` | T1 | `8f3cdd993d875ceab8b4bc14633445c6ea9d88f6211acc3a1c099a5e24a0613b` |
 | `NQ-NIGHT-EQ1-RULEBOOK-2026-11-15` | no rows keyed (live Nasdaq Equity 1; §1(a)(19) names the Night Session Proposed Rule Change gate, §1(a)(9) System Hours, §1(a)(17)-(23) the session definitions) | <https://listingcenter.nasdaq.com/rulebook/nasdaq/rules/Nasdaq%20Equity%201> | retrieved 2026-11-15 01:04 UTC | T1 | `9f1d836f4666a77718c58a2a8d68df1df22950f2ba0e3b57a46ee9f9d252fc08` |

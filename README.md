@@ -368,7 +368,7 @@ evidence file). Where a phase's endpoints are sourced at two values and only
 the changeover day is undated, the crate serves the window that holds under
 every sourced state and discloses the disputed margin; where a scope's evidence
 runs out entirely, the crate refuses with an explicit typed error rather than
-claiming hours it cannot support. `30 of 96` exchange rows still name a Basis
+claiming hours it cannot support. `31 of 96` exchange rows still name a Basis
 gap in the ledger, each with its disclosed residual or external closer.
 
 **Which window a gap sits in decides what it costs you.** A gap in a phase where
@@ -377,9 +377,9 @@ reports a market as tradeable. A gap in an order-entry window only changes
 whether orders could be *queued* ahead of an open that is itself modelled
 correctly; no trade can print in one of those windows on any venue in this crate.
 Every `Partial` row states which kind it is in its Basis cell, and the split is
-**37 order-entry to 37 executable** across the 74 rows in the ledger. The
+**38 order-entry to 37 executable** across the 75 rows in the ledger. The
 order-entry gaps concern older queues or post-close phases. The executable
-thirty-seven — `b3`, whose December 30, 2026 exercise session is unresolved,
+thirty-seven — `b3`, whose historical and later 2027 exercise sessions are partial,
 the ICE Futures U.S. keys,
 the SGX equity-index keys, `nyse` and `nyse_american`,
 whose January-2010 off-hours crossing phase was reclassified from order-entry on
@@ -416,8 +416,8 @@ reach holidays through the caller's `DayPolicy`.
 
 Every non-synthetic identity was compared with its official current-hours or
 rulebook material and its notice/evidence channel. All 96 current profiles are
-primary-supported within their stated scope. The 66 **Primary** rows have no
-known modeled-history gap since January 2010 or their sourced launch; 30
+primary-supported within their stated scope. The 65 **Primary** rows have no
+known modeled-history gap since January 2010 or their sourced launch; 31
 **Partial** rows name an older queue, PCP phase, or exact onset that available
 primary evidence cannot date. The basis vocabulary is closed at four values —
 **Primary**, **Partial / executable**, **Partial / order-entry** and

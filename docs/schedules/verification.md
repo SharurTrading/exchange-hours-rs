@@ -124,11 +124,11 @@ was worked.
 
 **Classification complete, 2026-09-01; revised 2026-09-02, 2026-09-05, 2026-09-06, 2026-09-09, 2026-09-12, 2026-09-30 and 2026-12-11.**
 Every `Partial` row states its gap kind in its Basis cell.
-Of the 74, **37 are order-entry** — the trading session
+Of the 75, **38 are order-entry** — the trading session
 is sourced and what is undated is a queue or post-close phase in which no trade
 can print — and **37 are executable**, where the uncertainty touches a window
-where trades print. The executable thirty-seven are `b3`, whose December 30, 2026
-exercise session is unresolved (#419), the six ICE Futures U.S. keys
+where trades print. The executable thirty-seven are `b3`, whose historical and
+later 2027 exercise sessions are partial (#419), the six ICE Futures U.S. keys
 (their pre-August-2011 grid is carried back, bounded by document availability),
 the five SGX equity-index keys (a sourced intersection, sessionless
 before the first surviving calendar edition), `nyse` and `nyse_american`,

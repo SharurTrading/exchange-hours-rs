@@ -140,7 +140,8 @@ statement).
 
 ## Holidays
 
-**Coverage:** 2010-01-01..2027-12-31 (inclusive trade dates). Tier: T1 throughout. Two dates await full session terms.
+**Coverage:** 2010-01-01..2027-12-31 (inclusive trade dates). Tier: T1 throughout.
+Three early closes retain scalar boundaries pending historical phase evidence.
 
 **Service tier.** SharurPlatform routes Nasdaq cash equities. The calendar is reviewed monthly under LAW-WATCH. On 2026-11-27 UTC, Nasdaq's own holiday page linked its 2027 trading calendar. The PDF gives ten full exchange holidays and one 13:00 ET core close. The rest of 2027 is audited against that calendar.
 
@@ -180,7 +181,10 @@ standing rule or change to the production night endpoint.
 - **2012-10-30.** Equity Trader Alert **2012-45**, "NASDAQ OMX Markets Closed on Tuesday, October 30, 2012 Due to Hurricane Sandy", states the closure unconditionally: "NASDAQ OMX will close all U.S. equity and derivatives exchanges, as well as the NASDAQ/FINRA TRF on Tuesday, October 30th, due to Hurricane Sandy" and "NASDAQ OMX has made the decision to close all of its U.S. equity and derivatives exchanges ... on Tuesday, October 30th". The alert also still serves live from the operator's own page (`id=ETA2012-45`); the Wayback CDX holds no capture of that URL (the store's `cdx_tradernews_eta2012-4x` file shows 44, 46, 47 and 49 captured and 45 absent), which is why the four attempts recorded through 2026-09-27 closed negative, and the sibling alert 2012-47 (a testing notice that runs the production system "in a testing capacity" on the Tuesday) stays out of the record because its language is conditional ("the expected resumption of trading on Wednesday").
 - **2025-01-09.** Equity Trader Alert **2025-1**, "Trade Settlement and EX dates for Thursday, January 9, 2025", restates the closure the operator announced in its Equity Trader Alert 2024-86: "As announced in Equity Trader Alert #2024-86, Nasdaq U.S. equities markets, options markets, and the FINRA/Nasdaq TRFs will be closed on Thursday, January 9, 2025, in observance of the passing of President Jimmy Carter", with "Markets Impacted: The Nasdaq Stock Market". The row keys on the 2025-1 replay (Wayback capture `20250122151135`) because the live channel's Trader News redesign serves stale content on replay — the capture of the `id=ETA2024-86` URL at the same archive instant serves alert 2024-85's bytes, which is recorded here so a future pass does not cite that capture for the closure.
 
-**Gaps and residual risks.** The two abbreviated dates above remain withheld pending exact operating schedules. The 2027 trading calendar marks only 2027, and the monthly review checks for the 2028 operator publication.
+**Gaps and residual risks.** The historical December 24 sessions in 2012,
+2013 and 2014 retain the published 13:00 scalar close. Their exact extended
+matching boundaries remain tracked in #418. The 2027 trading calendar marks
+only 2027, and the monthly review checks for the 2028 operator publication.
 
 ### 2010
 

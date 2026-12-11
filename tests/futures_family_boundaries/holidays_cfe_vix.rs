@@ -630,224 +630,37 @@ fn every_2025_early_close_matches_the_notice_that_states_it() {
 #[test]
 fn dated_holiday_notices_assign_both_legs_to_the_next_business_day() {
     let calendar = cfe();
-    for (prior, holiday, reopen, following, first_queue_minute, second_queue_minute, end_hour) in [
-        (
-            (2022, 7, 3),
-            (2022, 7, 4),
-            (2022, 7, 4),
-            (2022, 7, 5),
-            0,
-            45,
-            10,
-        ),
-        (
-            (2022, 9, 4),
-            (2022, 9, 5),
-            (2022, 9, 5),
-            (2022, 9, 6),
-            0,
-            45,
-            10,
-        ),
-        (
-            (2023, 1, 15),
-            (2023, 1, 16),
-            (2023, 1, 16),
-            (2023, 1, 17),
-            0,
-            45,
-            10,
-        ),
-        (
-            (2023, 2, 19),
-            (2023, 2, 20),
-            (2023, 2, 20),
-            (2023, 2, 21),
-            0,
-            45,
-            10,
-        ),
-        (
-            (2023, 4, 6),
-            (2023, 4, 7),
-            (2023, 4, 9),
-            (2023, 4, 10),
-            45,
-            0,
-            8,
-        ),
-        (
-            (2023, 6, 18),
-            (2023, 6, 19),
-            (2023, 6, 19),
-            (2023, 6, 20),
-            0,
-            45,
-            10,
-        ),
-        (
-            (2023, 7, 3),
-            (2023, 7, 4),
-            (2023, 7, 4),
-            (2023, 7, 5),
-            45,
-            45,
-            10,
-        ),
-        (
-            (2023, 9, 3),
-            (2023, 9, 4),
-            (2023, 9, 4),
-            (2023, 9, 5),
-            0,
-            45,
-            10,
-        ),
-        (
-            (2024, 1, 14),
-            (2024, 1, 15),
-            (2024, 1, 15),
-            (2024, 1, 16),
-            0,
-            45,
-            10,
-        ),
-        (
-            (2024, 2, 18),
-            (2024, 2, 19),
-            (2024, 2, 19),
-            (2024, 2, 20),
-            0,
-            45,
-            10,
-        ),
-        (
-            (2024, 6, 18),
-            (2024, 6, 19),
-            (2024, 6, 19),
-            (2024, 6, 20),
-            45,
-            45,
-            10,
-        ),
-        (
-            (2024, 7, 3),
-            (2024, 7, 4),
-            (2024, 7, 4),
-            (2024, 7, 5),
-            45,
-            45,
-            10,
-        ),
-        (
-            (2024, 9, 1),
-            (2024, 9, 2),
-            (2024, 9, 2),
-            (2024, 9, 3),
-            0,
-            45,
-            10,
-        ),
-        (
-            (2025, 1, 19),
-            (2025, 1, 20),
-            (2025, 1, 20),
-            (2025, 1, 21),
-            0,
-            45,
-            10,
-        ),
-        (
-            (2025, 2, 16),
-            (2025, 2, 17),
-            (2025, 2, 17),
-            (2025, 2, 18),
-            0,
-            45,
-            10,
-        ),
-        (
-            (2025, 6, 18),
-            (2025, 6, 19),
-            (2025, 6, 19),
-            (2025, 6, 20),
-            45,
-            45,
-            10,
-        ),
-        (
-            (2025, 7, 3),
-            (2025, 7, 4),
-            (2025, 7, 6),
-            (2025, 7, 7),
-            45,
-            0,
-            10,
-        ),
-        (
-            (2025, 8, 31),
-            (2025, 9, 1),
-            (2025, 9, 1),
-            (2025, 9, 2),
-            0,
-            45,
-            10,
-        ),
-        (
-            (2026, 1, 18),
-            (2026, 1, 19),
-            (2026, 1, 19),
-            (2026, 1, 20),
-            0,
-            45,
-            10,
-        ),
-        (
-            (2026, 2, 15),
-            (2026, 2, 16),
-            (2026, 2, 16),
-            (2026, 2, 17),
-            0,
-            45,
-            10,
-        ),
-        (
-            (2026, 4, 2),
-            (2026, 4, 3),
-            (2026, 4, 5),
-            (2026, 4, 6),
-            45,
-            0,
-            8,
-        ),
-        (
-            (2026, 6, 18),
-            (2026, 6, 19),
-            (2026, 6, 21),
-            (2026, 6, 22),
-            45,
-            0,
-            10,
-        ),
-        (
-            (2026, 7, 2),
-            (2026, 7, 3),
-            (2026, 7, 5),
-            (2026, 7, 6),
-            45,
-            0,
-            10,
-        ),
-        (
-            (2026, 9, 6),
-            (2026, 9, 7),
-            (2026, 9, 7),
-            (2026, 9, 8),
-            0,
-            45,
-            10,
-        ),
-    ] {
+    // Prior evening, holiday, reopening evening, trade date, queue-start minutes, halt hour.
+    #[rustfmt::skip]
+    let cases = [
+        ((2022, 7, 3), (2022, 7, 4), (2022, 7, 4), (2022, 7, 5), 0, 45, 10),
+        ((2022, 9, 4), (2022, 9, 5), (2022, 9, 5), (2022, 9, 6), 0, 45, 10),
+        ((2023, 1, 15), (2023, 1, 16), (2023, 1, 16), (2023, 1, 17), 0, 45, 10),
+        ((2023, 2, 19), (2023, 2, 20), (2023, 2, 20), (2023, 2, 21), 0, 45, 10),
+        ((2023, 4, 6), (2023, 4, 7), (2023, 4, 9), (2023, 4, 10), 45, 0, 8),
+        ((2023, 6, 18), (2023, 6, 19), (2023, 6, 19), (2023, 6, 20), 0, 45, 10),
+        ((2023, 7, 3), (2023, 7, 4), (2023, 7, 4), (2023, 7, 5), 45, 45, 10),
+        ((2023, 9, 3), (2023, 9, 4), (2023, 9, 4), (2023, 9, 5), 0, 45, 10),
+        ((2024, 1, 14), (2024, 1, 15), (2024, 1, 15), (2024, 1, 16), 0, 45, 10),
+        ((2024, 2, 18), (2024, 2, 19), (2024, 2, 19), (2024, 2, 20), 0, 45, 10),
+        ((2024, 6, 18), (2024, 6, 19), (2024, 6, 19), (2024, 6, 20), 45, 45, 10),
+        ((2024, 7, 3), (2024, 7, 4), (2024, 7, 4), (2024, 7, 5), 45, 45, 10),
+        ((2024, 9, 1), (2024, 9, 2), (2024, 9, 2), (2024, 9, 3), 0, 45, 10),
+        ((2025, 1, 19), (2025, 1, 20), (2025, 1, 20), (2025, 1, 21), 0, 45, 10),
+        ((2025, 2, 16), (2025, 2, 17), (2025, 2, 17), (2025, 2, 18), 0, 45, 10),
+        ((2025, 6, 18), (2025, 6, 19), (2025, 6, 19), (2025, 6, 20), 45, 45, 10),
+        ((2025, 7, 3), (2025, 7, 4), (2025, 7, 6), (2025, 7, 7), 45, 0, 10),
+        ((2025, 8, 31), (2025, 9, 1), (2025, 9, 1), (2025, 9, 2), 0, 45, 10),
+        ((2026, 1, 18), (2026, 1, 19), (2026, 1, 19), (2026, 1, 20), 0, 45, 10),
+        ((2026, 2, 15), (2026, 2, 16), (2026, 2, 16), (2026, 2, 17), 0, 45, 10),
+        ((2026, 4, 2), (2026, 4, 3), (2026, 4, 5), (2026, 4, 6), 45, 0, 8),
+        ((2026, 6, 18), (2026, 6, 19), (2026, 6, 21), (2026, 6, 22), 45, 0, 10),
+        ((2026, 7, 2), (2026, 7, 3), (2026, 7, 5), (2026, 7, 6), 45, 0, 10),
+        ((2026, 9, 6), (2026, 9, 7), (2026, 9, 7), (2026, 9, 8), 0, 45, 10),
+    ];
+    for (prior, holiday, reopen, following, first_queue_minute, second_queue_minute, end_hour) in
+        cases
+    {
         assert_eq!(
             calendar.holiday_on(date_of(holiday)).map(Holiday::kind),
             Some(HolidayKind::Closed)
@@ -996,34 +809,33 @@ fn every_pre_2025_closure_is_a_date_its_document_gives_no_session() {
 #[test]
 fn good_friday_2021_ends_the_overnight_leg_at_the_regular_open() {
     let calendar = cfe();
-    for cell in [(2021, 4, 2)] {
-        let cutoff = ct(cell, (8, 30, 0));
-        assert_eq!(
-            calendar.holiday_on(date_of(cell)).map(Holiday::kind),
-            Some(HolidayKind::EarlyClose {
-                close_ssm: 8 * 3_600 + 30 * 60
-            }),
-            "{cell:?}: the notice stops the Thursday-evening leg at the regular open"
-        );
-        assert!(
-            calendar
-                .is_open(cutoff - SignedDuration::from_nanos(1))
-                .expect("the coverage contract must answer a covered date"),
-            "{cell:?} is open one nanosecond before 08:30"
-        );
-        assert!(
-            !calendar
-                .is_open(cutoff)
-                .expect("the coverage contract must answer a covered date"),
-            "{cell:?} is closed at 08:30 (closes are end-exclusive)"
-        );
-        assert!(
-            !calendar
-                .is_open(ct(cell, (12, 0, 0)))
-                .expect("the coverage contract must answer a covered date"),
-            "{cell:?} runs no regular session"
-        );
-    }
+    let cell = (2021, 4, 2);
+    let cutoff = ct(cell, (8, 30, 0));
+    assert_eq!(
+        calendar.holiday_on(date_of(cell)).map(Holiday::kind),
+        Some(HolidayKind::EarlyClose {
+            close_ssm: 8 * 3_600 + 30 * 60
+        }),
+        "{cell:?}: the notice stops the Thursday-evening leg at the regular open"
+    );
+    assert!(
+        calendar
+            .is_open(cutoff - SignedDuration::from_nanos(1))
+            .expect("the coverage contract must answer a covered date"),
+        "{cell:?} is open one nanosecond before 08:30"
+    );
+    assert!(
+        !calendar
+            .is_open(cutoff)
+            .expect("the coverage contract must answer a covered date"),
+        "{cell:?} is closed at 08:30 (closes are end-exclusive)"
+    );
+    assert!(
+        !calendar
+            .is_open(ct(cell, (12, 0, 0)))
+            .expect("the coverage contract must answer a covered date"),
+        "{cell:?} runs no regular session"
+    );
 }
 
 /// The wrap deletions the closures and half days state: an evening leg whose

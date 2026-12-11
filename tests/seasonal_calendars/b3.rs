@@ -49,9 +49,9 @@ fn b3_selects_current_short_and_northern_winter_long_grids() {
     );
     assert!(
         calendar
-            .is_open_extended(local(&tz, short_day, (16, 55, 0)))
+            .is_order_entry_only(local(&tz, short_day, (16, 55, 0)))
             .expect("an audited date answers"),
-        "the closing call at 16:55 is extended"
+        "the closing call at 16:55 collects orders"
     );
     assert!(
         !calendar
@@ -76,13 +76,12 @@ fn b3_selects_current_short_and_northern_winter_long_grids() {
         (10 * 3600, 16 * 3600 + 55 * 60)
     );
     // The Friday stock-option exercise has 15 minutes of after-market
-    // matching and its closing call is order entry. The other four
-    // weekdays keep the ordinary grid's call and after-market envelopes.
+    // matching. The other four weekdays have 30 minutes.
     assert_eq!(
         calendar
             .normal_week_open_seconds_containing(local(&tz, short_day, (12, 0, 0)))
             .expect("an audited week answers"),
-        5 * 24_900 + 4 * (300 + 1_800) + 900
+        5 * 24_900 + 4 * 1_800 + 900
     );
 
     let long_day = (2026, 1, 14);
@@ -100,9 +99,9 @@ fn b3_selects_current_short_and_northern_winter_long_grids() {
     );
     assert!(
         calendar
-            .is_open_extended(local(&tz, long_day, (17, 55, 0)))
+            .is_order_entry_only(local(&tz, long_day, (17, 55, 0)))
             .expect("an audited date answers"),
-        "the long day's closing call is extended"
+        "the long day's closing call collects orders"
     );
     assert!(
         !calendar
@@ -115,12 +114,12 @@ fn b3_selects_current_short_and_northern_winter_long_grids() {
         (10 * 3600, 17 * 3600 + 55 * 60)
     );
     // The long grid has no ordinary after-market. The Friday monthly stock
-    // expiration adds 15 minutes of matching. Its closing call is order entry.
+    // expiration adds 15 minutes of matching.
     assert_eq!(
         calendar
             .normal_week_open_seconds_containing(local(&tz, long_day, (12, 0, 0)))
             .expect("an audited week answers"),
-        5 * 28_500 + 4 * 300 + 900
+        5 * 28_500 + 900
     );
 
     // 2028 lies beyond the audited holiday calendar.
@@ -156,6 +155,11 @@ fn b3_reference_grid_cutover_and_historical_offset_regimes_are_exact() {
     );
 
     let cutover = local(&tz, (2015, 12, 21), (0, 0, 0));
+    let old_call = local(&tz, (2015, 12, 18), (16, 55, 0));
+    let recurring_call = local(&tz, (2015, 12, 21), (17, 55, 0));
+    assert_eq!(calendar.is_open_extended(old_call), Ok(true));
+    assert_eq!(calendar.is_order_entry_only(recurring_call), Ok(true));
+    assert_eq!(calendar.is_open(recurring_call), Ok(false));
 
     assert_eq!(
         regular_window(&calendar.hours_at(cutover - SignedDuration::from_nanos(1))),

@@ -502,11 +502,11 @@ tadawul | regular  | MoTuWeTh----Su | 10:00:00-15:00:00
 tadawul | extended | MoTuWeTh----Su | 15:00:00-15:20:00
 tadawul | extended | MoTuWeTh----Su | 15:20:00-16:00:00
 tadawul | order-en | MoTuWeTh----Su | 09:30:00-10:00:00
-b3 | tz America/Sao_Paulo | week_open_seconds 135000
+b3 | tz America/Sao_Paulo | week_open_seconds 133500
 b3 | regular  | MoTuWeThFr---- | 10:00:00-16:55:00
-b3 | extended | MoTuWeThFr---- | 16:55:00-17:00:00
 b3 | extended | MoTuWeThFr---- | 17:30:00-18:00:00
 b3 | order-en | MoTuWeThFr---- | 09:45:00-10:00:00
+b3 | order-en | MoTuWeThFr---- | 16:55:00-17:00:00
 bmv | tz America/Mexico_City | week_open_seconds 131700
 bmv | regular  | MoTuWeThFr---- | 07:30:00-14:00:00
 bmv | extended | MoTuWeThFr---- | 07:00:00-07:30:00

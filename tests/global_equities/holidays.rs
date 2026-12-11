@@ -830,7 +830,7 @@ fn b3_ash_wednesday_opens_late_at_1300_sao_paulo() {
         );
         assert!(
             calendar
-                .is_open(sao_paulo(date, (17, 55, 0)))
+                .is_order_entry_only(sao_paulo(date, (17, 55, 0)))
                 .expect("a covered date answers"),
             "{date:?} keeps the closing call at 17:55"
         );
@@ -893,7 +893,7 @@ fn b3_window_ordinary_weekdays_and_coverage_endpoints() {
     // after the closing call and after-market envelope, end-exclusive.
     assert_ordinary_weekday(calendar, (2025, 6, 17), (10, 0), (18, 0), &sao_paulo);
     // The short grid's regular session ends at 16:55 and hands straight into
-    // the closing call: the venue keeps trading, the regular session does not.
+    // the closing call, which collects orders.
     let (_, regular_close) = calendar
         .session_bounds(sao_paulo((2025, 6, 17), (16, 0, 0)))
         .expect("a covered date answers")
@@ -905,13 +905,16 @@ fn b3_window_ordinary_weekdays_and_coverage_endpoints() {
     );
     assert!(
         calendar
-            .is_open_extended(sao_paulo((2025, 6, 17), (16, 56, 0)))
+            .is_order_entry_only(sao_paulo((2025, 6, 17), (16, 56, 0)))
             .expect("a covered date answers"),
-        "the closing call after the regular close is extended"
+        "the closing call after the regular close collects orders"
     );
-    // An ordinary weekday inside the backfilled era: 2016 sits on the fixed
-    // short grid, and its 16:55 regular close hands into the extended call.
-    assert_ordinary_weekday(calendar, (2016, 6, 15), (10, 0), (17, 0), &sao_paulo);
+    // The opening and closing calls apply to the recurring grid in 2016.
+    assert_ordinary_weekday(calendar, (2016, 6, 15), (10, 0), (16, 55), &sao_paulo);
+    assert_eq!(
+        calendar.is_order_entry_only(sao_paulo((2016, 6, 15), (16, 56, 0))),
+        Ok(true)
+    );
     let coverage = calendar
         .holiday_coverage()
         .expect("B3 ships a built-in table");

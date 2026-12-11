@@ -17,6 +17,7 @@
 
 - Extend the OANDA UK FX and TRY holiday calendars through January 26, 2027,
   including Christmas Day 2026 and New Year’s Day 2027.
+- Include OANDA UK’s 2026 Thanksgiving hours for US Treasury CFDs.
 
 ### Fixed
 

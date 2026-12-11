@@ -176,3 +176,24 @@ fn uk_fx_year_end_closures_preserve_the_eve_bounds_and_next_open() {
         }
     }
 }
+
+#[test]
+fn uk_treasury_cfds_follow_the_explicit_thanksgiving_closes() {
+    let calendar = ExchangeCalendar::for_market_hours_key(MarketHoursKey::OandaUsBondCfd);
+    for (open, close) in [
+        ("2026-11-25T23:01:00Z", "2026-11-26T17:59:00Z"),
+        ("2026-11-26T23:01:00Z", "2026-11-27T18:14:00Z"),
+    ] {
+        assert_eq!(
+            calendar.session_bounds(utc(open)),
+            Ok(Some((utc(open), utc(close))))
+        );
+        assert_eq!(
+            calendar.is_open(utc(close) - SignedDuration::from_secs(1)),
+            Ok(true)
+        );
+        assert_eq!(calendar.is_open(utc(close)), Ok(false));
+    }
+    assert_eq!(calendar.is_open(utc("2026-12-23T12:00:00Z")), Ok(true));
+    assert!(calendar.is_open(utc("2026-12-24T12:00:00Z")).is_err());
+}

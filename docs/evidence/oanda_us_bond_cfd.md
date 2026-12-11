@@ -45,7 +45,7 @@ indices or Japan 225.
 
 ## Holidays
 
-**Coverage:** 2024-01-01..2024-12-31, 2025-01-01..2026-10-30 (inclusive trade dates; the operator's
+**Coverage:** 2024-01-01..2024-12-31, 2025-01-01..2026-12-23 (inclusive trade dates; the operator's
 own holiday page's dated sections, all times Eastern). Tier: T1 throughout.
 
 The group is the page's `US indices and bonds`, including its split `US
@@ -122,6 +122,14 @@ context (`OANDA-UK-CARTER-2025-WAYBACK`), while bonds explicitly close at
 | 2026-06-19 | early close | `Early close at 12:59` | `OANDA-UK-HOLIDAYS` | T1 | Juneteenth |
 | 2026-07-03 | early close | `Early close at 12:59` | `OANDA-UK-HOLIDAYS` | T1 | Independence Day |
 | 2026-09-07 | early close | `Early close at 12:59 and reopening at 18:01` | `OANDA-UK-HOLIDAYS` | T1 | Labor Day |
+| 2026-11-26 | early close | `US indices and bonds: Close early at 12:59 PM, reopen at 6:01 PM` | `OANDA-UK-HOLIDAYS-CURRENT-2026-12-11` | T1 | Thanksgiving. |
+| 2026-11-27 | early close | `US indices and bonds: Close early at 1:14 PM` | `OANDA-UK-HOLIDAYS-CURRENT-2026-12-11` | T1 | Prior evening’s stated 18:01 ET reopen is the ordinary Friday opening. |
+
+The 2026-12-11 UTC capture extends the bond audit through 2026-12-23.
+The 2026-12-24 section and later holiday sections do not give bond hours.
+The earlier sources give independent bond rows at Christmas and New Year,
+so the later index-only statements leave the bond arrangement unverified
+starting on Christmas Eve (#332).
 
 ## Dated selectors
 
@@ -171,6 +179,7 @@ The spans, and what each rests on:
 | `OANDA-UK-HOURS-2023-JUN-WAYBACK` | 2023-06-05 observation; not a cutover | <https://web.archive.org/web/20230605093523id_/https://www.oanda.com/uk-en/trading/hours-of-operation/> | capture 2023-06-05; retrieved 2026-10-11 UTC | T1 | `98ddc07cf38727b2a861fd1f48c503b1b597054cbec9d1dde4b3dde1801ffb56` |
 | `OANDA-UK-HOURS-2024-WAYBACK` | 2024-02-21 | <https://web.archive.org/web/20240221005503id_/https://www.oanda.com/uk-en/trading/hours-of-operation/> | Wayback `id_` replay of capture `20240221005503`, retrieved 2026-10-10 UTC | T1 | `aab9b3032c1d53e6155009fce6a5156983c2d21a2f0bd768f1860f465b8b6a63` |
 | `OANDA-UK-HOURS-2022-WAYBACK` | 2022-05-18 | <https://web.archive.org/web/20220518092953id_/https://www.oanda.com/uk-en/trading/hours-of-operation/> | Wayback `id_` replay of capture `20220518092953`, retrieved 2026-10-10 UTC | T1 | `8dd71db7accc2a40faeb531f0c5c29db0eb289c9ef45a69bc14b75148257cbea` |
+| `OANDA-UK-HOLIDAYS-CURRENT-2026-12-11` | 2026-11-25 .. 2027-01-26 | <https://www.oanda.com/uk-en/trading/holiday-trading-hours/> | retrieved 2026-12-11 00:16 UTC | T1 | `a1cf4f368d970d19abad4221fe3d628298111cd1a43e46644245bd58264ccd10` |
 
 Store paths: see [`oanda_fx.md`](oanda_fx.md).
 

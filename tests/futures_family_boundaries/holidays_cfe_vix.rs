@@ -1165,36 +1165,6 @@ fn the_2015_spring_rows_answer_from_the_releases_and_circulars() {
             open_ssm: 17 * 3_600
         }),
     );
-    // Good Friday 2015-04-03: the circular's own session table runs one
-    // continuous extended session from 15:30 CT Thursday to the operator's
-    // printed 08:15 CT Friday close, with Regular `None` — so the Thursday
-    // evening trades straight through and the Friday closes at 08:15.
-    assert_eq!(
-        calendar.holiday_on(day(2015, 4, 3)).map(Holiday::kind),
-        Some(HolidayKind::EarlyClose {
-            close_ssm: 8 * 3_600 + 15 * 60
-        }),
-    );
-    for probe in [(2015, 4, 2, 16, 0), (2015, 4, 2, 23, 0), (2015, 4, 3, 7, 0)] {
-        assert!(
-            calendar
-                .is_open(ct((probe.0, probe.1, probe.2), (probe.3, probe.4, 0)))
-                .expect("the coverage contract must answer a covered date"),
-            "the holiday session runs continuously from Thursday 15:30 CT: {probe:?}"
-        );
-    }
-    assert!(
-        !calendar
-            .is_open(ct((2015, 4, 3), (8, 15, 0)))
-            .expect("the coverage contract must answer a covered date"),
-        "2015-04-03 is closed at the printed 08:15 CT close"
-    );
-    assert!(
-        !calendar
-            .is_open(ct((2015, 4, 3), (10, 0, 0)))
-            .expect("the coverage contract must answer a covered date"),
-        "no regular session runs on 2015-04-03"
-    );
     // Independence Day observed Friday 2015-07-03: the circular states the
     // closure, the Thursday 15:15 close, and a normal Sunday reopen.
     assert_eq!(
@@ -1217,6 +1187,40 @@ fn the_2015_spring_rows_answer_from_the_releases_and_circulars() {
             .is_open(ct((2015, 7, 5), (17, 30, 0)))
             .expect("the coverage contract must answer a covered date"),
         "the Sunday reopen is the normal 17:00 CT"
+    );
+}
+
+#[test]
+fn good_friday_2015_trades_on_the_following_monday_trade_date() {
+    let calendar = cfe();
+    let thursday = (2015, 4, 2);
+    let friday = (2015, 4, 3);
+    let sunday = (2015, 4, 5);
+    let monday = (2015, 4, 6);
+    assert_eq!(
+        calendar.is_closed_trade_date(date_of(friday), SessionKind::Both),
+        Ok(true)
+    );
+    for queue in [ct(thursday, (15, 29, 0)), ct(sunday, (16, 15, 0))] {
+        assert_eq!(calendar.is_order_entry_only(queue), Ok(true));
+        assert_eq!(calendar.trade_date(queue), Ok(Some(date_of(monday))));
+    }
+    for timestamp in [
+        ct(thursday, (15, 30, 0)),
+        ct(friday, (8, 14, 59)),
+        ct(sunday, (17, 0, 0)),
+        ct(monday, (8, 30, 0)),
+    ] {
+        assert_eq!(calendar.is_open(timestamp), Ok(true));
+        assert_eq!(calendar.trade_date(timestamp), Ok(Some(date_of(monday))));
+    }
+    assert_eq!(
+        calendar.is_accepting_orders(ct(friday, (8, 15, 0))),
+        Ok(false)
+    );
+    assert_eq!(
+        calendar.next_session_open_after(ct(friday, (8, 15, 0))),
+        Ok(Some(ct(sunday, (17, 0, 0))))
     );
 }
 
@@ -1856,9 +1860,9 @@ fn the_window_ships_only_sourced_holiday_kinds() {
             replacements,
             unsourced
         ),
-        (109, 3, 13, 0, 1, 7, 0, 77, 0),
+        (110, 3, 13, 0, 0, 7, 0, 78, 0),
         "closures, 10:30/12:15/08:30/08:15 CT early closes, 17:00 late opens, combined \
-         half-day rows, 77 replacements and zero withheld dates (2017-07-03 is \
+         half-day rows, 78 replacements and zero withheld dates (2017-07-03 is \
          CFEIC17-022's own 12:15 row since 2026-10-10 UTC), across the four windows"
     );
 }

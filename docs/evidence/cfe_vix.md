@@ -47,6 +47,16 @@ Keyed to the operator's press release of December 16, 2014 (`CBOE, C2 and CFE Tr
 
 **Gaps, 2014:** none in this window. Every date the release modifies ships a row, and the dates between the printed arrangements are audited normal by the release's own regular-hours cells. The release's New Year arrangement keys two rows of trade dates in 2015, recorded under their own year below.
 
+**Remaining pre-migration holiday phases.** The 2015 Presidents' Day and 2016
+MLK press releases assign both holiday matching legs to Tuesday, but do
+not state which order actions the halt permits or when queues begin.
+The closing sources for these phases are IC15-004 and IC16-001. For
+2017 Labor Day, the annual chart supplies matching times. The retained
+operator index identifies IC17-030. Its submission and clearing tables
+would establish accepted orders during the halt and the business-day
+assignment. These residuals are tracked in
+[#420](https://github.com/SharurTrading/exchange-hours-rs/issues/420).
+
 ### 2015
 
 Keyed to the operator's 2015 press releases and the CFE information circulars IC15-011, IC15-023, IC15-028 and IC15-039 the releases name, all recovered 2026-10-06 UTC; the circular is the row's key where both survive, and each pair agrees date-for-instant. The fuller derivation is in [`cfe.md`](cfe.md); the 2014 release's New Year table keys the first two rows.
@@ -57,7 +67,8 @@ Keyed to the operator's 2015 press releases and the CFE information circulars IC
 | 2015-01-02 | late open | `5:00 p.m. CT on Thur, 1/1 to 8:30 a.m. CT on Fri, 1/2 – Extended trading hours*` — `* For business day Friday, 1/2` | `CBOE-PR-2014-CHRISTMAS-NEW-YEAR` | T1 | Cboe trade date named verbatim; the leg begins 5:00 p.m. CT on the holiday |
 | 2015-02-16 | early close | `Trading halt at 10:30 a.m. CT (VX & VXT futures)` — the release's Sunday column prints `Regular open* at 5:00 p.m. CT (VX & VXT futures)` `* For business day Tuesday, 2/17/15` | `CBOE-PR-2015-PRESIDENTS` | T1 | Cboe event date 2015-02-16; the Sunday-evening leg is trade date 2015-02-16's own and stops at 10:30 with Regular `None`, and the window opens 2015-02-15 because the release itself names that Sunday wrap |
 | 2015-02-17 | late open | `Trading resumes* at 5:00 p.m. CT (VX & VXT futures)` — `* For business day Tuesday, 2/17/15` | `CBOE-PR-2015-PRESIDENTS` | T1 | Cboe trade date named verbatim; the Tuesday leg begins 5:00 p.m. CT on the holiday, so the day's first open moves from 15:30 CT to 17:00 CT |
-| 2015-04-03 | early close | Extended `3:30 p.m. (Thursday) to 8:15 a.m. (Friday)` with Saturday `None` and Regular `None` for the holiday; the release names the same day: `VIX futures close at 8:15 a.m. CT` | `CFE-IC15-011` | T1 | Cboe event date 2015-04-03; the circular's own holiday-session table runs one continuous extended session from Thursday 15:30 CT to the printed 08:15 CT Friday close with no regular session — the employment-report window, not the later 08:30 shape |
+| 2015-04-03 | closed | VX holiday session clears on Monday, April 6 | `CFE-IC15-011` | T1 | `CBOE-PR-2015-GOOD-FRIDAY` assigns the holiday trading outright to Monday, April 6. |
+| 2015-04-06 | replacement blocks | Thu 15:29–15:30 queue and Thu 15:30–Fri 08:15 ETH; Sun 16:15–17:00 queue, Sun 17:00–Mon 08:30 ETH, Mon 08:30–15:15 RTH (CT) | `CFE-IC15-011` | T1 | The VX submission table specifies Friday's close, Sunday's queue and resumption, and Monday's regular session. The first interval starts at the ordinary weekday 15:30 CT matching open and retains the 15:29 CT queue from IC13-041. Only cancels may have been accepted between Friday’s close and Sunday’s queue. |
 | 2015-05-25 | closed | Holiday session is part of the next Business Day | `CFE-IC15-023` | T1 | The circular’s footnote excludes a separate holiday trade date. |
 | 2015-05-26 | replacement blocks | Sun 16:15–17:00 queue and Sun 17:00–Mon 10:30 ETH; Mon 10:30–17:00 queue, Mon 17:00–Tue 08:30 ETH, Tue 08:30–15:15 RTH (CT) | `CFE-IC15-023` | T1 | The submission table permits orders throughout the holiday halt and pre-open. The next day retains its 08:30–15:15 RTH. |
 | 2015-07-03 | closed | `CBOE Futures Exchange, LLC (CFE) will be closed for trading in all products in observance of the Independence Day holiday on Friday, July 3, 2015.` — `Trading on CFE will close at 3:15 p.m. (Chicago time) on Thursday, July 2, 2015.` and `CFE will have a normal trading schedule on Sunday, July 5, 2015 when CFE reopens following the holiday.` | `CFE-IC15-028` | T1 | Cboe event date 2015-07-03; the closure states the Thursday 15:15 close and the normal Sunday reopen, so the Thursday-evening wrap is deleted with the closed Friday |

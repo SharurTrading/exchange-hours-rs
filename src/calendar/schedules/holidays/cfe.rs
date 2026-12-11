@@ -46,6 +46,15 @@ static THANKSGIVING_FRIDAY_BLOCKS: [ExceptionBlock; 5] = [
 ];
 
 // Evidence: docs/evidence/cfe.md, docs/evidence/cfe_vix.md
+static GOOD_FRIDAY_2015_MONDAY_BLOCKS: [ExceptionBlock; 5] = [
+    ExceptionBlock::order_entry(-4, 15 * 3_600 + 29 * 60, 15 * 3_600 + 30 * 60),
+    ExceptionBlock::extended(-4, 15 * 3_600 + 30 * 60, 8 * 3_600 + 15 * 60),
+    ExceptionBlock::order_entry(-1, 16 * 3_600 + 15 * 60, 17 * 3_600),
+    ExceptionBlock::extended(-1, 17 * 3_600, 8 * 3_600 + 30 * 60),
+    ExceptionBlock::regular(0, 8 * 3_600 + 30 * 60, 15 * 3_600 + 15 * 60),
+];
+
+// Evidence: docs/evidence/cfe.md, docs/evidence/cfe_vix.md
 static SUNDAY_HOLIDAY_PRE_MIGRATION_BLOCKS: [ExceptionBlock; 5] = [
     ExceptionBlock::order_entry(-2, 16 * 3_600 + 15 * 60, 17 * 3_600),
     ExceptionBlock::extended(-2, 17 * 3_600, 10 * 3_600 + 30 * 60),
@@ -201,12 +210,10 @@ pub(crate) static TABLE: &HolidayTable = holidays! {
         // Tuesday leg as resuming 5:00 p.m. CT on the holiday for business day
         // Tuesday, so the day's first open moves from 15:30 CT to 17:00 CT.
         (2015, 2, 17, late_open(17 * 3_600), T1, "CBOE-PR-2015-PRESIDENTS"),
-        // 2015-04-03 - T1 - CFE-IC15-011 - Good Friday: the circular's own
-        // holiday-session table runs one extended session `3:30 p.m.
-        // (Thursday) to 8:15 a.m. (Friday)` with Regular `None` — the 08:15
-        // close is the operator's own printed instant (the employment-report
-        // window), not the later 08:30 shape.
-        (2015, 4, 3, early_close(8 * 3_600 + 15 * 60), T1, "CFE-IC15-011"),
+        // 2015-04-03 - T1 - CFE-IC15-011 - No separate Good Friday trade date.
+        (2015, 4, 3, Closed, T1, "CFE-IC15-011"),
+        // 2015-04-06 - T1 - CFE-IC15-011 - Good Friday VX and Monday sessions.
+        (2015, 4, 6, ReplacementBlocks(&GOOD_FRIDAY_2015_MONDAY_BLOCKS), T1, "CFE-IC15-011"),
         // 2015-05-25 - T1 - CFE-IC15-023 - No separate holiday trade date.
         (2015, 5, 25, Closed, T1, "CFE-IC15-023"),
         // 2015-05-26 - T1 - CFE-IC15-023 - Both ETH legs and accepted order entry.

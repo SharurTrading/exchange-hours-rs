@@ -90,10 +90,8 @@ fn assert_early_close(cell: (i16, i8, i8), label: &str) {
 }
 
 #[test]
-fn the_2012_era_scalar_rows() {
+fn the_2012_calendar_closures_and_remaining_scalar() {
     // The first year the sheet prints the cash market's early close times.
-    assert_early_close((2012, 7, 3), "2012 July 3 early close");
-    assert_early_close((2012, 11, 23), "2012 day after Thanksgiving");
     assert_early_close((2012, 12, 24), "2012 Christmas Eve");
     assert_closed((2012, 7, 4), "2012 Independence Day");
     assert_closed((2012, 12, 25), "2012 Christmas");
@@ -140,7 +138,7 @@ fn pre_horizon_rows_fence_data_and_date_aware_queries_answer() {
     // The normal week sources to the 2010-01-01 floor (the operator's own SEC
     // filings and archived Trading Hours page), so a 2012 early-close date the
     // holiday table answers now answers through the date-aware contract too:
-    // open mid-morning, closed at the printed 1:00 p.m. edge.
+    // regular matching ends at 13:00, with extended matching until 17:00.
     let calendar = nasdaq();
     assert!(
         calendar
@@ -150,7 +148,7 @@ fn pre_horizon_rows_fence_data_and_date_aware_queries_answer() {
     );
     assert!(
         !calendar
-            .is_open(et((2012, 11, 23), (13, 0, 0)))
+            .is_open_regular(et((2012, 11, 23), (13, 0, 0)))
             .expect("2012-11-23 is inside the sourced span"),
         "the printed 1:00 p.m. close is end-exclusive"
     );
@@ -159,7 +157,6 @@ fn pre_horizon_rows_fence_data_and_date_aware_queries_answer() {
 #[test]
 fn the_2025_2026_rows() {
     assert_closed((2025, 7, 4), "2025 Independence Day");
-    assert_early_close((2025, 12, 24), "2025 Christmas Eve");
     assert_closed((2026, 12, 25), "2026 Christmas");
 }
 
@@ -207,8 +204,8 @@ fn every_scalar_early_close_is_the_printed_one_oclock() {
             .expect("the walk stays representable");
     }
     assert_eq!(closed + early + unsourced + replacements, 205);
-    assert_eq!(unsourced, 2);
-    assert_eq!(replacements, 16);
+    assert_eq!(unsourced, 0);
+    assert_eq!(replacements, 35);
 }
 
 #[test]
@@ -285,7 +282,28 @@ fn dated_early_closes_keep_extended_matching_until_1700() {
 }
 
 #[test]
-fn the_2027_calendar_and_pending_full_early_close_schedules() {
+fn recovered_historical_abbreviated_sessions_keep_matching_until_1700() {
+    assert_abbreviated_sessions((2012, 7, 3), 7);
+    assert_abbreviated_sessions((2012, 11, 23), 7);
+    assert_abbreviated_sessions((2013, 11, 29), 4);
+    assert_abbreviated_sessions((2013, 12, 24), 4);
+    assert_abbreviated_sessions((2014, 11, 28), 4);
+    assert_abbreviated_sessions((2014, 12, 24), 4);
+    assert_abbreviated_sessions((2015, 11, 27), 4);
+    assert_abbreviated_sessions((2015, 12, 24), 4);
+    assert_abbreviated_sessions((2016, 11, 25), 4);
+    assert_abbreviated_sessions((2017, 7, 3), 4);
+    assert_abbreviated_sessions((2017, 11, 24), 4);
+    assert_abbreviated_sessions((2018, 12, 24), 4);
+    assert_abbreviated_sessions((2019, 7, 3), 4);
+    assert_abbreviated_sessions((2021, 11, 26), 4);
+    assert_abbreviated_sessions((2024, 7, 3), 4);
+    assert_abbreviated_sessions((2025, 7, 3), 4);
+    assert_abbreviated_sessions((2025, 12, 24), 4);
+}
+
+#[test]
+fn the_2027_calendar_and_published_abbreviated_sessions() {
     for date in [
         (2027, 1, 1),
         (2027, 1, 18),
@@ -301,14 +319,7 @@ fn the_2027_calendar_and_pending_full_early_close_schedules() {
         assert_closed(date, "2027 Nasdaq trading calendar");
     }
     for date in [(2026, 12, 24), (2027, 11, 26)] {
-        assert_eq!(row_of(date), Some(HolidayKind::Unsourced));
-        let error = nasdaq()
-            .is_open(et(date, (14, 0, 0)))
-            .expect_err("the extended session's exact disposition is unpublished");
-        assert!(matches!(
-            error.kind(),
-            CalendarQueryErrorKind::UnresolvedGap { .. }
-        ));
+        assert_abbreviated_sessions(date, 4);
     }
     assert_eq!(nasdaq().is_open(et((2027, 12, 31), (10, 0, 0))), Ok(true));
 }

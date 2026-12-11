@@ -39,8 +39,8 @@ fn seasonal_daily_candles_use_the_profile_for_each_trading_day() {
     assert_eq!(
         b3.time_end_of_day(b3_long)
             .expect("an audited date answers"),
-        Some(local(&sao_paulo, (2026, 1, 14), (18, 0, 0))),
-        "the long day's final close is the closing-call end"
+        Some(local(&sao_paulo, (2026, 1, 14), (17, 55, 0))),
+        "the long day's executable session ends when the closing call starts"
     );
 
     let bmv = calendar_for_exchange(Exchange::Bmv);

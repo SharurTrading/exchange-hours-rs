@@ -31,6 +31,9 @@ The family uses the operator’s annual European market calendars wherever their
 - **2022–2026.** The operator's per-market tables identify cash and derivatives dates. The December 2026 dates combine that calendar designation with the product-hours table for FTI and FCE, which states the shared 07:30–08:00 Call Phase and 08:00–14:00 CET for the Central Order Book on half days. Earlier cash-only appendices do not supply a product-hours schedule for these futures.
 - **Rows of other markets never touch this family.** The Oslo-only, Dublin-only and Milan-only rows print `Full Trading Day` for Paris (and Amsterdam where the table has the column), so no row ships for them.
 
+The operator's 2027 year-end half-day publication is tracked in
+[#439](https://github.com/SharurTrading/exchange-hours-rs/issues/439).
+
 ### Documents
 
 | Document | Window | Replay or service URL | Capture or retrieval, UTC | Tier | sha256 |

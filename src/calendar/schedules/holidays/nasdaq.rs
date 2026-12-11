@@ -3,13 +3,20 @@
 //! The Nasdaq Stock Market holiday rows, 2010-01-01..2027-12-31. See [the evidence record](../../../../../docs/evidence/nasdaq.md).
 
 use super::EvidenceTier::T1;
-use super::HolidayKind::{Closed, ReplacementBlocks, Unsourced};
+use super::HolidayKind::{Closed, ReplacementBlocks};
 use super::fences::early_close;
 use super::{HolidayTable, holidays};
 use crate::calendar::ExceptionBlock;
 
 // Evidence: docs/evidence/nasdaq.md.
 static ABBREVIATED_DAY: [ExceptionBlock; 3] = [
+    ExceptionBlock::extended(0, 4 * 3_600, 9 * 3_600 + 30 * 60),
+    ExceptionBlock::regular(0, 9 * 3_600 + 30 * 60, 13 * 3_600),
+    ExceptionBlock::extended(0, 13 * 3_600, 17 * 3_600),
+];
+
+static ABBREVIATED_DAY_WITH_NIGHT: [ExceptionBlock; 4] = [
+    ExceptionBlock::extended(-1, 21 * 3_600, 3 * 3_600 + 55 * 60),
     ExceptionBlock::extended(0, 4 * 3_600, 9 * 3_600 + 30 * 60),
     ExceptionBlock::regular(0, 9 * 3_600 + 30 * 60, 13 * 3_600),
     ExceptionBlock::extended(0, 13 * 3_600, 17 * 3_600),
@@ -56,7 +63,7 @@ pub(crate) static TABLE: &HolidayTable = holidays! {
         (2012, 2, 20, Closed, T1, "NQ-HOL-2011"),
         (2012, 4, 6, Closed, T1, "NQ-HOL-2011"),
         (2012, 5, 28, Closed, T1, "NQ-HOL-2011"),
-        (2012, 7, 3, early_close(13 * 3_600), T1, "NQ-HOL-2012"),
+        (2012, 7, 3, ReplacementBlocks(&ABBREVIATED_DAY_PRE_2013_03_18), T1, "NQ-DTN-2012-20"),
         (2012, 7, 4, Closed, T1, "NQ-HOL-2012"),
         (2012, 9, 3, Closed, T1, "NQ-HOL-2012"),
         (2012, 10, 29, Closed, T1, "NQ-SANDY-2012"),
@@ -66,7 +73,7 @@ pub(crate) static TABLE: &HolidayTable = holidays! {
         // Tuesday, October 30th").
         (2012, 10, 30, Closed, T1, "NQ-ETA-2012-45"),
         (2012, 11, 22, Closed, T1, "NQ-HOL-2012"),
-        (2012, 11, 23, early_close(13 * 3_600), T1, "NQ-HOL-2012"),
+        (2012, 11, 23, ReplacementBlocks(&ABBREVIATED_DAY_PRE_2013_03_18), T1, "NQ-DTN-2012-34"),
         (2012, 12, 24, early_close(13 * 3_600), T1, "NQ-HOL-2012"),
         (2012, 12, 25, Closed, T1, "NQ-HOL-2012"),
         // 2013 - NQ-HOL-2013.
@@ -79,8 +86,8 @@ pub(crate) static TABLE: &HolidayTable = holidays! {
         (2013, 7, 4, Closed, T1, "NQ-HOL-2013"),
         (2013, 9, 2, Closed, T1, "NQ-HOL-2013"),
         (2013, 11, 28, Closed, T1, "NQ-HOL-2013"),
-        (2013, 11, 29, early_close(13 * 3_600), T1, "NQ-HOL-2013"),
-        (2013, 12, 24, early_close(13 * 3_600), T1, "NQ-HOL-2013"),
+        (2013, 11, 29, ReplacementBlocks(&ABBREVIATED_DAY), T1, "NQ-DTN-2013-51"),
+        (2013, 12, 24, ReplacementBlocks(&ABBREVIATED_DAY), T1, "NQ-ETA-2013-119"),
         (2013, 12, 25, Closed, T1, "NQ-HOL-2013"),
         // 2014 - NQ-HOL-2014.
         (2014, 1, 1, Closed, T1, "NQ-HOL-2014"),
@@ -92,8 +99,8 @@ pub(crate) static TABLE: &HolidayTable = holidays! {
         (2014, 7, 4, Closed, T1, "NQ-HOL-2014"),
         (2014, 9, 1, Closed, T1, "NQ-HOL-2014"),
         (2014, 11, 27, Closed, T1, "NQ-HOL-2014"),
-        (2014, 11, 28, early_close(13 * 3_600), T1, "NQ-HOL-2014"),
-        (2014, 12, 24, early_close(13 * 3_600), T1, "NQ-HOL-2014"),
+        (2014, 11, 28, ReplacementBlocks(&ABBREVIATED_DAY), T1, "NQ-DTN-2014-39"),
+        (2014, 12, 24, ReplacementBlocks(&ABBREVIATED_DAY), T1, "NQ-ETA-2014-127"),
         (2014, 12, 25, Closed, T1, "NQ-HOL-2014"),
         // 2015 - NQ-HOL-2015: Independence Day observed Friday July 3.
         (2015, 1, 1, Closed, T1, "NQ-HOL-2015"),
@@ -104,8 +111,8 @@ pub(crate) static TABLE: &HolidayTable = holidays! {
         (2015, 7, 3, Closed, T1, "NQ-HOL-2015"),
         (2015, 9, 7, Closed, T1, "NQ-HOL-2015"),
         (2015, 11, 26, Closed, T1, "NQ-HOL-2015"),
-        (2015, 11, 27, early_close(13 * 3_600), T1, "NQ-HOL-2015"),
-        (2015, 12, 24, early_close(13 * 3_600), T1, "NQ-HOL-2015"),
+        (2015, 11, 27, ReplacementBlocks(&ABBREVIATED_DAY), T1, "NQ-ETA-2015-182"),
+        (2015, 12, 24, ReplacementBlocks(&ABBREVIATED_DAY), T1, "NQ-UTP-2015-21"),
         (2015, 12, 25, Closed, T1, "NQ-HOL-2015"),
         // 2016 - NQ-HOL-2015 (2016 table).
         (2016, 1, 1, Closed, T1, "NQ-HOL-2015"),
@@ -116,7 +123,7 @@ pub(crate) static TABLE: &HolidayTable = holidays! {
         (2016, 7, 4, Closed, T1, "NQ-HOL-2015"),
         (2016, 9, 5, Closed, T1, "NQ-HOL-2015"),
         (2016, 11, 24, Closed, T1, "NQ-HOL-2015"),
-        (2016, 11, 25, early_close(13 * 3_600), T1, "NQ-HOL-2015"),
+        (2016, 11, 25, ReplacementBlocks(&ABBREVIATED_DAY), T1, "NQ-ETA-2016-292"),
         (2016, 12, 26, Closed, T1, "NQ-HOL-2015"),
         // 2017 - NQ-HOL-2017 (the December-2016 capture of the 2017 page).
         (2017, 1, 2, Closed, T1, "NQ-HOL-2017"),
@@ -124,11 +131,11 @@ pub(crate) static TABLE: &HolidayTable = holidays! {
         (2017, 2, 20, Closed, T1, "NQ-HOL-2017"),
         (2017, 4, 14, Closed, T1, "NQ-HOL-2017"),
         (2017, 5, 29, Closed, T1, "NQ-HOL-2017"),
-        (2017, 7, 3, early_close(13 * 3_600), T1, "NQ-HOL-2017"),
+        (2017, 7, 3, ReplacementBlocks(&ABBREVIATED_DAY), T1, "NQ-ETA-2017-140"),
         (2017, 7, 4, Closed, T1, "NQ-HOL-2017"),
         (2017, 9, 4, Closed, T1, "NQ-HOL-2017"),
         (2017, 11, 23, Closed, T1, "NQ-HOL-2017"),
-        (2017, 11, 24, early_close(13 * 3_600), T1, "NQ-HOL-2017"),
+        (2017, 11, 24, ReplacementBlocks(&ABBREVIATED_DAY), T1, "NQ-UTP-2017-13"),
         (2017, 12, 25, Closed, T1, "NQ-HOL-2017"),
         // 2018 - NQ-HOL-2018 (the December-2017 capture of the 2018 page).
         (2018, 1, 1, Closed, T1, "NQ-HOL-2018"),
@@ -141,7 +148,7 @@ pub(crate) static TABLE: &HolidayTable = holidays! {
         (2018, 9, 3, Closed, T1, "NQ-HOL-2018"),
         (2018, 11, 22, Closed, T1, "NQ-HOL-2018"),
         (2018, 11, 23, ReplacementBlocks(&ABBREVIATED_DAY), T1, "NQ-ETA-2018-92"),
-        (2018, 12, 24, early_close(13 * 3_600), T1, "NQ-HOL-2018"),
+        (2018, 12, 24, ReplacementBlocks(&ABBREVIATED_DAY), T1, "NQ-UTP-2018-17"),
         (2018, 12, 25, Closed, T1, "NQ-HOL-2018"),
         // 2019 - NQ-HOL-2019 (the December-2018 capture of the 2019 page).
         (2019, 1, 1, Closed, T1, "NQ-HOL-2019"),
@@ -149,7 +156,7 @@ pub(crate) static TABLE: &HolidayTable = holidays! {
         (2019, 2, 18, Closed, T1, "NQ-HOL-2019"),
         (2019, 4, 19, Closed, T1, "NQ-HOL-2019"),
         (2019, 5, 27, Closed, T1, "NQ-HOL-2019"),
-        (2019, 7, 3, early_close(13 * 3_600), T1, "NQ-HOL-2019"),
+        (2019, 7, 3, ReplacementBlocks(&ABBREVIATED_DAY), T1, "NQ-ETA-2019-50"),
         (2019, 7, 4, Closed, T1, "NQ-HOL-2019"),
         (2019, 9, 2, Closed, T1, "NQ-HOL-2019"),
         (2019, 11, 28, Closed, T1, "NQ-HOL-2019"),
@@ -177,7 +184,7 @@ pub(crate) static TABLE: &HolidayTable = holidays! {
         (2021, 7, 5, Closed, T1, "NQ-HOL-2021"),
         (2021, 9, 6, Closed, T1, "NQ-HOL-2021"),
         (2021, 11, 25, Closed, T1, "NQ-HOL-2021"),
-        (2021, 11, 26, early_close(13 * 3_600), T1, "NQ-HOL-2021"),
+        (2021, 11, 26, ReplacementBlocks(&ABBREVIATED_DAY), T1, "NQ-UTP-2021-15"),
         (2021, 12, 24, Closed, T1, "NQ-HOL-2021"),
         // 2022 - NQ-HOL-2022 (the December-2021 capture of the 2022 page);
         // Juneteenth enters the grid, observed Monday June 20.
@@ -210,7 +217,7 @@ pub(crate) static TABLE: &HolidayTable = holidays! {
         (2024, 3, 29, Closed, T1, "NQ-HOL-2024"),
         (2024, 5, 27, Closed, T1, "NQ-HOL-2024"),
         (2024, 6, 19, Closed, T1, "NQ-HOL-2024"),
-        (2024, 7, 3, early_close(13 * 3_600), T1, "NQ-HOL-2024"),
+        (2024, 7, 3, ReplacementBlocks(&ABBREVIATED_DAY), T1, "NQ-UTP-2024-09"),
         (2024, 7, 4, Closed, T1, "NQ-HOL-2024"),
         (2024, 9, 2, Closed, T1, "NQ-HOL-2024"),
         (2024, 11, 28, Closed, T1, "NQ-HOL-2024"),
@@ -229,12 +236,12 @@ pub(crate) static TABLE: &HolidayTable = holidays! {
         (2025, 4, 18, Closed, T1, "NQ-HOL-2025"),
         (2025, 5, 26, Closed, T1, "NQ-HOL-2025"),
         (2025, 6, 19, Closed, T1, "NQ-HOL-2025"),
-        (2025, 7, 3, early_close(13 * 3_600), T1, "NQ-HOL-2025"),
+        (2025, 7, 3, ReplacementBlocks(&ABBREVIATED_DAY), T1, "NQ-UTP-2025-14"),
         (2025, 7, 4, Closed, T1, "NQ-HOL-2025"),
         (2025, 9, 1, Closed, T1, "NQ-HOL-2025"),
         (2025, 11, 27, Closed, T1, "NQ-HOL-2025"),
         (2025, 11, 28, ReplacementBlocks(&ABBREVIATED_DAY), T1, "NQ-ETA-2025-92"),
-        (2025, 12, 24, early_close(13 * 3_600), T1, "NQ-HOL-2025"),
+        (2025, 12, 24, ReplacementBlocks(&ABBREVIATED_DAY), T1, "NQ-ETA-2025-99"),
         (2025, 12, 25, Closed, T1, "NQ-HOL-2025"),
         // 2026 - NQ-HOL-2026 (live operator calendar page).
         (2026, 1, 1, Closed, T1, "NQ-HOL-2026"),
@@ -247,9 +254,9 @@ pub(crate) static TABLE: &HolidayTable = holidays! {
         (2026, 9, 7, Closed, T1, "NQ-HOL-2026"),
         (2026, 11, 26, Closed, T1, "NQ-HOL-2026"),
         (2026, 11, 27, ReplacementBlocks(&ABBREVIATED_DAY), T1, "NQ-ETA-2026-69"),
-        (2026, 12, 24, Unsourced, T1, "NQ-HOL-2026"),
+        (2026, 12, 24, ReplacementBlocks(&ABBREVIATED_DAY_WITH_NIGHT), T1, "NQ-HOL-2026"),
         (2026, 12, 25, Closed, T1, "NQ-HOL-2026"),
-        // 2027 trading calendar, with full hours for the abbreviated session tracked in #418.
+        // 2027 trading calendar and Scheduled Early Close rule.
         (2027, 1, 1, Closed, T1, "NQ-HOL-2027"),
         (2027, 1, 18, Closed, T1, "NQ-HOL-2027"),
         (2027, 2, 15, Closed, T1, "NQ-HOL-2027"),
@@ -259,7 +266,7 @@ pub(crate) static TABLE: &HolidayTable = holidays! {
         (2027, 7, 5, Closed, T1, "NQ-HOL-2027"),
         (2027, 9, 6, Closed, T1, "NQ-HOL-2027"),
         (2027, 11, 25, Closed, T1, "NQ-HOL-2027"),
-        (2027, 11, 26, Unsourced, T1, "NQ-HOL-2027"),
+        (2027, 11, 26, ReplacementBlocks(&ABBREVIATED_DAY_WITH_NIGHT), T1, "NQ-HOL-2027"),
         (2027, 12, 24, Closed, T1, "NQ-HOL-2027"),
     ],
 };

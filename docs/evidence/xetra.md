@@ -300,7 +300,7 @@ remains available because it feeds the following session. The
 corroborate the 22:05 end of Post Trading. Both ordinary-phase artifacts
 are retained beside the holiday calendar in the research store.
 
-The December 30 watch remains tracked in #200 and #116. The 2027 closure
+The December 30 watch remains tracked in #200. The 2027 closure
 column agrees with the existing five weekday closures.
 
 ### 2028

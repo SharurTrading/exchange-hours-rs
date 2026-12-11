@@ -105,6 +105,9 @@ date or evidence that a future publication has already happened. Runtime rows
 use the separately retrieved current operator webpage at T1. The PDF is retained
 only to disclose this lineage conflict.
 
+The operator's 2027 year-end half-day publication is tracked in
+[#439](https://github.com/SharurTrading/exchange-hours-rs/issues/439).
+
 ### Documents
 
 | Document | Window | Replay or service URL | Capture or retrieval, UTC | Tier | sha256 |

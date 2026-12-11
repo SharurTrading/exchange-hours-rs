@@ -1,52 +1,12 @@
 // SPDX-License-Identifier: MIT-0
 
 //! Saudi Exchange (Tadawul) Main Market holiday rows, 2021-2029.
-//!
-//! Keyed by the venue-local trade date in `Asia/Riyadh`. The Main Market
-//! trades Sunday-Thursday, so an operator holiday that falls on a Friday or
-//! Saturday changes no trade date and ships no row; every row below is a
-//! Sunday-Thursday date the operator's own calendar removes from trading.
-//!
-//! The whole block is **T1**: the operator's own
-//! `Saudi Exchange Holiday Calendar` page (Exchange Media Centre), whose
-//! entries state the arrangement in session language — most Eid entries print
-//! `Trading will discontinue at the end of trading day <date>. Trading will
-//! resume after the holiday on <date>.`, the 2021-2022 Eid Al Fiter entries
-//! print the holiday's first and last day, and each Founding Day / National
-//! Day entry prints the single day observed. The Eid dates carry the
-//! operator's own annotation `* According to the UMM AL-QURA calendar`: the
-//! dates are read from the operator's printed calendar, never computed. The
-//! 2025 Founding Day entry is the operator's own observance statement — Sunday
-//! 23 February 2025, not Saturday the 22nd — so the row keys to the printed
-//! day. The one 2026-09-28 capture carries 2020-2029, so the Eid windows it
-//! prints for 2028 and 2029 key rows beside the encoded years: Eid Al Fiter
-//! 27/02/2028-02/03/2028 (discontinue end of trading day 24/02/2028, resume
-//! 05/03/2028), Eid Al Adha 03/05/2028-09/05/2028 (resume 10/05/2028), Eid Al
-//! Fiter 12/02/2029-18/02/2029 (resume 19/02/2029) and Eid Al Adha
-//! 22/04/2029-26/04/2029 (resume 29/04/2029), with the printed weekend legs
-//! keying no row. Coverage ends 2029-04-29 — the resume day the final Eid
-//! entry witnesses, the capture's last stated date: the 2028 tab prints no Founding Day entry (every year since the 2022 institution states the day)
-//! year's tab does) and no National-Day observance statement (23/09/2028 is a
-//! Saturday and the tab states no Sunday substitute), and the 2029 tab so far
-//! lists only the two Eid windows, so the trade dates those gaps put at risk —
-//! 2028-02-22, 2028-09-24 and 2029-02-22 — ship `Unsourced` rows rather than
-//! an audited-normal claim. The page's oldest complete entry is the 2020 Eid
-//! Al Fiter, whose year cannot stand alone because the same page states no
-//! Eid Al Adha 2020, so coverage begins at 2021-01-01 and
-//! 2013-06-29..2020-12-31 is an unaudited span with the closing condition
-//! recorded in
-//! [`docs/evidence/tadawul.md`](../../../../../docs/evidence/tadawul.md).
+//! See [evidence](../../../../../docs/evidence/tadawul.md).
 
 use super::EvidenceTier::T1;
 use super::HolidayKind::{Closed, Unsourced};
 use super::{HolidayTable, holidays};
 
-/// The Saudi Exchange Main Market's built-in holiday rows and the window they
-/// were audited over.
-///
-/// Every row is one entry of the operator's holiday calendar page. A date
-/// inside the window with no row is audited normal; the three page-gap dates
-/// carry `Unsourced` rows and change no answer.
 // Evidence: docs/evidence/tadawul.md
 pub(crate) static TABLE: &HolidayTable = holidays! {
     coverage: [(2021, 1, 1) ..= (2029, 4, 29)],
@@ -275,11 +235,8 @@ pub(crate) static TABLE: &HolidayTable = holidays! {
         // 2027-09-23 - T1 - TADAWUL-HOLCAL-2026-09-28 - National Day,
         // Thursday.
         (2027, 9, 23, Closed, T1, "TADAWUL-HOLCAL-2026-09-28"),
-        // 2028-02-22 - T1 - TADAWUL-HOLCAL-2026-09-28 - Founding Day's fixed
-        // date, a Tuesday; the page's 2028 tab prints no entry (every year
-        // since the 2022 institution states the day), so the claim is
-        // withheld.
-        (2028, 2, 22, Unsourced, T1, "TADAWUL-HOLCAL-2026-09-28"),
+        // 2028-02-22 - T1 - TADAWUL-TRADING-CYCLE-2026-06-15 - Founding Day.
+        (2028, 2, 22, Closed, T1, "TADAWUL-TRADING-CYCLE-2026-06-15"),
         // 2028-02-27 - T1 - TADAWUL-HOLCAL-2026-09-28 - Eid Al Fiter: the
         // entry states `Trading will discontinue at the end of trading day
         // 24/02/2028. Trading will resume after the holiday on 05/03/2028`;
@@ -335,11 +292,8 @@ pub(crate) static TABLE: &HolidayTable = holidays! {
         // 2029-02-18 - T1 - TADAWUL-HOLCAL-2026-09-28 - Eid Al Fiter, Sunday;
         // trading resumes Monday 19/02.
         (2029, 2, 18, Closed, T1, "TADAWUL-HOLCAL-2026-09-28"),
-        // 2029-02-22 - T1 - TADAWUL-HOLCAL-2026-09-28 - Founding Day's fixed
-        // date, a Thursday; the page's 2029 tab so far lists only the two Eid
-        // windows (every year since 2022 states the day), so the claim is
-        // withheld.
-        (2029, 2, 22, Unsourced, T1, "TADAWUL-HOLCAL-2026-09-28"),
+        // 2029-02-22 - T1 - TADAWUL-TRADING-CYCLE-2026-06-15 - Founding Day.
+        (2029, 2, 22, Closed, T1, "TADAWUL-TRADING-CYCLE-2026-06-15"),
         // 2029-04-22 - T1 - TADAWUL-HOLCAL-2026-09-28 - Eid Al Adha: the
         // entry states `Trading will discontinue at the end of trading day
         // 19/04/2029. Trading will resume after the holiday on 29/04/2029`;

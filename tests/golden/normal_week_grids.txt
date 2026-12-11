@@ -390,12 +390,13 @@ twse | regular  | MoTuWeThFr---- | 09:00:00-13:25:00
 twse | extended | MoTuWeThFr---- | 08:00:00-08:30:00
 twse | extended | MoTuWeThFr---- | 09:00:00-17:00:00
 twse | order-en | MoTuWeThFr---- | 08:30:00-09:00:00
-lse | tz Europe/London | week_open_seconds 159000
+lse | tz Europe/London | week_open_seconds 154500
 lse | regular  | MoTuWeThFr---- | 08:00:30-16:30:00
-lse | extended | MoTuWeThFr---- | 07:50:00-08:00:30
-lse | extended | MoTuWeThFr---- | 16:30:00-16:35:30
+lse | extended | MoTuWeThFr---- | 08:00:00-08:00:30
+lse | extended | MoTuWeThFr---- | 16:35:00-16:35:30
 lse | extended | MoTuWeThFr---- | 16:35:30-16:40:00
-lse | order-en | MoTuWeThFr---- | 07:00:00-07:50:00
+lse | order-en | MoTuWeThFr---- | 07:50:00-08:00:00
+lse | order-en | MoTuWeThFr---- | 16:30:00-16:35:00
 xetra | tz Europe/Berlin | week_open_seconds 252000
 xetra | regular  | MoTuWeThFr---- | 09:00:30-13:00:00
 xetra | regular  | MoTuWeThFr---- | 13:02:30-17:30:00
@@ -496,15 +497,16 @@ jse | extended | MoTuWeThFr---- | 08:30:00-09:00:00
 jse | extended | MoTuWeThFr---- | 16:50:00-17:00:00
 jse | extended | MoTuWeThFr---- | 17:02:00-17:10:00
 jse | order-en | (none)
-tadawul | tz Asia/Riyadh | week_open_seconds 96000
+tadawul | tz Asia/Riyadh | week_open_seconds 108000
 tadawul | regular  | MoTuWeTh----Su | 10:00:00-15:00:00
 tadawul | extended | MoTuWeTh----Su | 15:00:00-15:20:00
+tadawul | extended | MoTuWeTh----Su | 15:20:00-16:00:00
 tadawul | order-en | MoTuWeTh----Su | 09:30:00-10:00:00
-b3 | tz America/Sao_Paulo | week_open_seconds 135000
+b3 | tz America/Sao_Paulo | week_open_seconds 133500
 b3 | regular  | MoTuWeThFr---- | 10:00:00-16:55:00
-b3 | extended | MoTuWeThFr---- | 16:55:00-17:00:00
 b3 | extended | MoTuWeThFr---- | 17:30:00-18:00:00
 b3 | order-en | MoTuWeThFr---- | 09:45:00-10:00:00
+b3 | order-en | MoTuWeThFr---- | 16:55:00-17:00:00
 bmv | tz America/Mexico_City | week_open_seconds 131700
 bmv | regular  | MoTuWeThFr---- | 07:30:00-14:00:00
 bmv | extended | MoTuWeThFr---- | 07:00:00-07:30:00

@@ -42,8 +42,14 @@ The ordinary SETS profile returns to one continuous regular segment on 2020-09-2
 The production workbook's SETS-L1 standard-day C/D columns corroborate the later
 arrangement and list the closing call at 16:30, randomized uncross from 16:35, and
 crossing to 16:40. The operator's current guide and reject codes distinguish
-post-close cancellation and reporting from order acceptance or matching. The
-noon revision uses the existing closing and crossing blocks.
+post-close cancellation and reporting from order acceptance or matching.
+
+MIT201 §7.2 separates order collection during a call from the uncross.
+The 2010 rehearsal and the SETS-L1 standard-day timetable give the
+scheduled opening and closing calls. The profile classifies
+07:50–08:00 and 16:30–16:35 London time as order entry. Each possible
+uncross starts at the nominal end of its call, within the existing
+30-second randomization envelope. CPX keeps its existing boundary.
 
 ## Holidays
 
@@ -200,10 +206,21 @@ next review).
 | 2015-05-04 | closed | `Early May Bank Holiday` — `NON-trading day & NON-settlement day in EUI` | ``LSE-LSEGBUSDAYS-2015-01-03`` | T1 | the operator's own printed date; corroborated by the 2015-04-05 capture |
 | 2015-05-25 | closed | `Spring Bank Holiday` — `NON-trading day & NON-settlement day in EUI` | ``LSE-LSEGBUSDAYS-2015-01-03`` | T1 | the operator's own printed date; corroborated by the 2015-04-05 capture |
 | 2015-08-31 | closed | `Summer Bank holiday` — `NON-trading day & NON-settlement day in EUI` | ``LSE-LSEGBUSDAYS-2015-01-03`` | T1 | the operator's own printed date; corroborated by the 2015-04-05 capture |
-| 2015-12-24 | early close | `Christmas Eve` — `Markets closing process commences from 12:30 London time. Standard settlement day` | ``LSE-LSEGBUSDAYS-2015-01-03`` | T1 | the printed event date; corroborated by the 2015-04-05 and 2015-12-21 captures and by the operator's own 2015-12-03 announcement (`live001-03122015`: half trading day on 24 and 31 December 2015) |
+| 2015-12-24 | replacement blocks | Christmas Eve SETS half-day | `LSE-MIT-PARAMETERS-2015-07` | T1 | `LSE-NOTICE-2015-12-03` names both dates and applies the workbook's shortened Trading Cycles tab |
 | 2015-12-25 | closed | `Christmas Day` — `NON-trading day & NON-settlement day in EUI` | ``LSE-LSEGBUSDAYS-2015-01-03`` | T1 | the operator's own printed date; corroborated by the 2015-04-05 and 2015-12-21 captures |
 | 2015-12-28 | closed | `Boxing Day (holiday)` — `NON-trading day & NON-settlement day in EUI` | ``LSE-LSEGBUSDAYS-2015-01-03`` | T1 | the operator's own substitute-day print (25 December fell on Friday); corroborated by the 2015-04-05 and 2015-12-21 captures |
-| 2015-12-31 | early close | `New Year's Eve` — `Markets closing process commences from 12:30 London time. Standard settlement day` | ``LSE-LSEGBUSDAYS-2015-01-03`` | T1 | the printed event date; corroborated by the 2015-04-05 and 2015-12-21 captures and by the operator's own 2015-12-03 announcement |
+| 2015-12-31 | replacement blocks | New Year's Eve SETS half-day | `LSE-MIT-PARAMETERS-2015-07` | T1 | `LSE-NOTICE-2015-12-03` names both dates and applies the workbook's shortened Trading Cycles tab |
+
+The December 2015 Service Announcement applies the July production workbook's
+SETS shortened-cycle columns to both dates. Its phases, in London time, are
+order entry 07:50–08:00, opening uncross 08:00–08:00:30, regular trading
+08:00:30–12:30, closing call 12:30–12:35, closing uncross 12:35–12:35:30,
+order entry during Closing Price Publication 12:35:30–12:35:31, and
+Closing Price Crossing 12:35:31–12:40. This applies the deterministic latest
+uncross convention to the workbook's 30-second random window. Orders
+accepted during Closing Price Publication are parked until crossing starts
+(`LSE-MIT201-12.4+`).
+The workbook labels 12:40 onward Post Close.
 
 ### 2016
 
@@ -215,10 +232,10 @@ next review).
 | 2016-05-02 | closed | `Early May Bank Holiday` — `NON-trading day & NON-settlement day in EUI` | ``LSE-LSEGBUSDAYS-2015-12-21`` | T1 | the operator's own printed date; corroborated by the 2016-01-18 and 2016-04-17 captures |
 | 2016-05-30 | closed | `Spring Bank Holiday` — `NON-trading day & NON-settlement day in EUI` | ``LSE-LSEGBUSDAYS-2015-12-21`` | T1 | the operator's own printed date; corroborated by the 2016-01-18 and 2016-04-17 captures |
 | 2016-08-29 | closed | `Summer Bank Holiday` — `NON-trading day & NON-settlement day in EUI` | ``LSE-LSEGBUSDAYS-2015-12-21`` | T1 | the operator's own printed date; corroborated by the 2016-01-18 and 2016-04-17 captures |
-| 2016-12-23 | early close | `Christmas` — `Markets closing process commences from 12:30 London time. Standard settlement day` | ``LSE-LSEGBUSDAYS-2015-12-21`` | T1 | the printed event date (24/25 December fell at the weekend so the half day is the printed Friday); corroborated by the 2016-01-18, 2016-04-17 and 2016-11-22 captures |
+| 2016-12-23 | unsourced | `Christmas` — `Markets closing process commences from 12:30 London time. Standard settlement day` | ``LSE-LSEGBUSDAYS-2015-12-21`` | T1 | The calendar gives the start of the closing process. N18/19 confirms that the normal noon auction does not apply. The full half-day phases are unavailable (#421). |
 | 2016-12-26 | closed | `Boxing Day` — `NON-trading day & NON-settlement day in EUI` | ``LSE-LSEGBUSDAYS-2015-12-21`` | T1 | the operator's own printed date; corroborated by the 2016-01-18, 2016-04-17 and 2016-11-22 captures |
 | 2016-12-27 | closed | `Christmas Holiday` — `NON-trading day & NON-settlement day in EUI` | ``LSE-LSEGBUSDAYS-2015-12-21`` | T1 | the operator's own substitute-day print; corroborated by the 2016-01-18, 2016-04-17 and 2016-11-22 captures |
-| 2016-12-30 | early close | `New Year` — `Markets closing process commences from 12:30 London time. Standard settlement day` | ``LSE-LSEGBUSDAYS-2015-12-21`` | T1 | the printed event date; corroborated by the 2016-01-18, 2016-04-17 and 2016-11-22 captures |
+| 2016-12-30 | unsourced | `New Year` — `Markets closing process commences from 12:30 London time. Standard settlement day` | ``LSE-LSEGBUSDAYS-2015-12-21`` | T1 | The calendar gives the start of the closing process. N18/19 confirms that the normal noon auction does not apply. The full half-day phases are unavailable (#421). |
 
 ### 2017
 
@@ -230,10 +247,10 @@ next review).
 | 2017-05-01 | closed | `Early May Bank Holiday` — `NON-trading day & NON-settlement day in EUI` | ``LSE-LSEGBUSDAYS-2016-11-22`` | T1 | the operator's own printed date; corroborated by the 2017-02-04 and 2017-05-05 captures |
 | 2017-05-29 | closed | `Spring Bank Holiday` — `NON-trading day & NON-settlement day in EUI` | ``LSE-LSEGBUSDAYS-2016-11-22`` | T1 | the operator's own printed date; corroborated by the 2017-02-04 and 2017-05-05 captures |
 | 2017-08-28 | closed | `Summer Bank Holiday` — `NON-trading day & NON-settlement day in EUI` | ``LSE-LSEGBUSDAYS-2016-11-22`` | T1 | the operator's own printed date; corroborated by the 2017-02-04 and 2017-05-05 captures |
-| 2017-12-22 | early close | `Christmas` — `Markets closing process commences from 12:30 London time. Standard settlement day` | ``LSE-LSEGBUSDAYS-2016-11-22`` | T1 | the printed event date; corroborated by the 2017-02-04, 2017-05-05 and 2017-12-02 captures |
+| 2017-12-22 | unsourced | `Christmas` — `Markets closing process commences from 12:30 London time. Standard settlement day` | ``LSE-LSEGBUSDAYS-2016-11-22`` | T1 | The calendar gives the start of the closing process. N18/19 confirms that the normal noon auction does not apply. The full half-day phases are unavailable (#421). |
 | 2017-12-25 | closed | `Christmas Day` — `NON-trading day & NON-settlement day in EUI` | ``LSE-LSEGBUSDAYS-2016-11-22`` | T1 | the operator's own printed date; corroborated by the 2017-02-04, 2017-05-05 and 2017-12-02 captures |
 | 2017-12-26 | closed | `Boxing Day` — `NON-trading day & NON-settlement day in EUI` | ``LSE-LSEGBUSDAYS-2016-11-22`` | T1 | the operator's own printed date; corroborated by the 2017-02-04, 2017-05-05 and 2017-12-02 captures |
-| 2017-12-29 | early close | `New Year` — `Markets closing process commences from 12:30 London time. Standard settlement day` | ``LSE-LSEGBUSDAYS-2016-11-22`` | T1 | the printed event date; corroborated by the 2017-02-04, 2017-05-05 and 2017-12-02 captures |
+| 2017-12-29 | unsourced | `New Year` — `Markets closing process commences from 12:30 London time. Standard settlement day` | ``LSE-LSEGBUSDAYS-2016-11-22`` | T1 | The calendar gives the start of the closing process. N18/19 confirms that the normal noon auction does not apply. The full half-day phases are unavailable (#421). |
 
 ### 2018
 
@@ -245,10 +262,10 @@ next review).
 | 2018-05-07 | closed | `Early May Bank Holiday` — `NON-trading day. Also NON-settlement day in EUI` | ``LSE-LSEGBUSDAYS-2017-12-02`` | T1 | the operator's own printed date; corroborated by the 2018-02-03 and 2018-05-03 captures |
 | 2018-05-28 | closed | `Spring Bank Holiday` — `NON-trading day. Also NON-settlement day in EUI` | ``LSE-LSEGBUSDAYS-2017-12-02`` | T1 | the operator's own printed date; corroborated by the 2018-02-03 and 2018-05-03 captures |
 | 2018-08-27 | closed | `Summer bank Holiday` — `NON-trading day. Also NON-settlement day in EUI` | ``LSE-LSEGBUSDAYS-2017-12-02`` | T1 | the operator's own printed date; corroborated by the 2018-02-03, 2018-05-03 and 2018-10-01 captures |
-| 2018-12-24 | early close | `Christmas Eve` — `Markets closing process commences from 12:30 London time. Standard settlement day` | ``LSE-LSEGBUSDAYS-2017-12-02`` | T1 | the printed event date; corroborated by the 2018-02-03, 2018-05-03 and 2018-10-01 captures |
+| 2018-12-24 | unsourced | `Christmas Eve` — `Markets closing process commences from 12:30 London time. Standard settlement day` | ``LSE-LSEGBUSDAYS-2017-12-02`` | T1 | The calendar gives the start of the closing process. N18/19 confirms that the normal noon auction does not apply. The full half-day phases are unavailable (#421). |
 | 2018-12-25 | closed | `Christmas Day` — `NON-trading day. Also NON-settlement day in EUI` | ``LSE-LSEGBUSDAYS-2017-12-02`` | T1 | the operator's own printed date; corroborated by the 2018-02-03, 2018-05-03 and 2018-10-01 captures |
 | 2018-12-26 | closed | `Boxing Day` — `NON-trading day. Also NON-settlement day in EUI` | ``LSE-LSEGBUSDAYS-2017-12-02`` | T1 | the operator's own printed date; corroborated by the 2018-02-03, 2018-05-03 and 2018-10-01 captures |
-| 2018-12-31 | early close | `New Year's Eve` — `Markets closing process commences from 12:30 London time. Standard settlement day` | ``LSE-LSEGBUSDAYS-2017-12-02`` | T1 | the printed event date; corroborated by the 2018-02-03, 2018-05-03 and 2018-10-01 captures |
+| 2018-12-31 | unsourced | `New Year's Eve` — `Markets closing process commences from 12:30 London time. Standard settlement day` | ``LSE-LSEGBUSDAYS-2017-12-02`` | T1 | The calendar gives the start of the closing process. N18/19 confirms that the normal noon auction does not apply. The full half-day phases are unavailable (#421). |
 
 ### 2019
 
@@ -260,10 +277,10 @@ next review).
 | 2019-05-06 | closed | `Early May Bank Holiday` — `NON-trading day. Also NON-settlement day in EUI` | ``LSE-LSEGBUSDAYS-2018-10-01`` | T1 | the operator's own printed date; corroborated by the 2019-03-26 capture |
 | 2019-05-27 | closed | `Spring Bank Holiday` — `NON-trading day. Also NON-settlement day in EUI` | ``LSE-LSEGBUSDAYS-2018-10-01`` | T1 | the operator's own printed date; corroborated by the 2019-03-26 and 2019-06-14 captures |
 | 2019-08-26 | closed | `Summer Bank Holiday` — `NON-trading day. Also GBX/ GBP NON-settlement day in EUI` | ``LSE-LSEGBUSDAYS-2019-03-26`` | T1 | the operator's own printed date; corroborated by the 2019-06-14 capture |
-| 2019-12-24 | early close | `Christmas Eve` — `Markets closing process commences from 12:30 London time. Standard settlement day` | ``LSE-LSEGBUSDAYS-2019-03-26`` | T1 | the printed event date; corroborated by the 2019-06-14, 2019-12-19 and 2020-03-17 captures |
+| 2019-12-24 | unsourced | `Christmas Eve` — `Markets closing process commences from 12:30 London time. Standard settlement day` | ``LSE-LSEGBUSDAYS-2019-03-26`` | T1 | The calendar gives the start of the closing process. N18/19 confirms that the normal noon auction does not apply. The full half-day phases are unavailable (#421). |
 | 2019-12-25 | closed | `Christmas Day` — `NON-trading day. Also GBX/ GBP NON-settlement day in EUI` | ``LSE-LSEGBUSDAYS-2019-03-26`` | T1 | the operator's own printed date; corroborated by the 2019-06-14, 2019-12-19 and 2020-03-17 captures |
 | 2019-12-26 | closed | `Boxing Day` — `NON-trading day, Also GBX/ GBP NON-settlement day in EUI` | ``LSE-LSEGBUSDAYS-2019-03-26`` | T1 | the operator's own printed date; corroborated by the 2019-06-14, 2019-12-19 and 2020-03-17 captures |
-| 2019-12-31 | early close | `New Year's Eve` — `Markets closing process commences from 12:30 London time. Standard settlement day` | ``LSE-LSEGBUSDAYS-2019-03-26`` | T1 | the printed event date; corroborated by the 2019-06-14, 2019-12-19 and 2020-03-17 captures |
+| 2019-12-31 | unsourced | `New Year's Eve` — `Markets closing process commences from 12:30 London time. Standard settlement day` | ``LSE-LSEGBUSDAYS-2019-03-26`` | T1 | The calendar gives the start of the closing process. N18/19 confirms that the normal noon auction does not apply. The full half-day phases are unavailable (#421). |
 
 ### 2020
 
@@ -439,13 +456,24 @@ orders at 07:50 and ends the executable envelope at 12:40. It excludes the
 post-close state through 13:15. Issue [#421](https://github.com/SharurTrading/exchange-hours-rs/issues/421) tracks the ordinary pre-trading history. The five operator artifacts are saved under
 `holidays/raw/lse-sets-half-days-2026-11-27/` in the research store.
 
-The earlier audited half days retain the scalar 12:30 close from their own
-calendar captures. The production workbook keys only the six future replacements.
+The eight 2016–2019 year-end half days are withheld. Outside that span, the
+other earlier audited half days retain the scalar 12:30 close from their own
+calendar captures.
 
 ### Documents
 
 | Document | Window | Replay or service URL | Capture or retrieval, UTC | Tier | sha256 |
 |---|---|---|---|---|---|
+| `LSE-TIS105-INDEX` | January 2010 edition identification | <https://web.archive.org/web/20100913071303id_/http://www.londonstockexchange.com:80/products-and-services/technical-library/technical-specifications/technical-specifications.htm> | Wayback capture 2010-09-13 07:13:03 UTC, `id_` replay retrieved 2026-12-11 UTC | T1 | `7a3de5e42186bdb3b39da31bb7c3fc102bc25b694716fb623344727e32dcb5ab` |
+| `LSE-TIS105-JAN-2010` | TradElect SETS schedule and new-order eligibility | <https://web.archive.org/web/20101007112905id_/http://www.londonstockexchange.com/products-and-services/technical-library/technical-specifications/mifidoctmarketconfigmatrix.xls> | Wayback capture 2010-10-07 11:29:05 UTC, `id_` replay retrieved 2026-12-11 UTC | T1 | `9d72699d5371c5046fcbf403a0b05e16ee496298a3416914319a72741d3c6c54` |
+| `LSE-MIT201-12.4+` | July 2015 Closing Price Publication order handling | <https://web.archive.org/web/20150905112609id_/http://www.londonstockexchange.com/products-and-services/technical-library/millennium-exchange-technical-specifications/mit201010715.doc> | Wayback capture 2015-09-05 11:26:09 UTC, `id_` replay retrieved 2026-12-11 UTC | T1 | `102b939eb742f32ecf405e82db3315f238e53841d79a40cefc423d8c70b71aeb` |
+| `LSE-MIT201-7.1` | Early Millennium trading phases | <https://web.archive.org/web/20110201193513id_/http://www.londonstockexchange.com/products-and-services/millennium-exchange/millennium-exchange-migration/mit201v71.pdf> | Wayback capture 2011-02-01 19:35:13 UTC, `id_` replay retrieved 2026-12-11 UTC | T1 | `65439b43f4a252d534203b1c71c2ddee0d1fd33d39b42a8470424ff4dd3f3c91` |
+| `LSE-MIT203-7` | Early Millennium order management | <https://web.archive.org/web/20110201193516id_/http://www.londonstockexchange.com/products-and-services/millennium-exchange/millennium-exchange-migration/mit203v7.pdf> | Wayback capture 2011-02-01 19:35:16 UTC, `id_` replay retrieved 2026-12-11 UTC | T1 | `93c62ade7b9654900bd495c12c8cdb4924ed15907c20715dcb587c6f33ea2654` |
+| `LSE-MIT-PARAMETERS-V3` | Millennium launch SETS cycle | <https://web.archive.org/web/20110201193500id_/http://www.londonstockexchange.com/products-and-services/millennium-exchange/millennium-exchange-migration/mitparametersversion3.xls> | Wayback capture 2011-02-01 19:35:00 UTC, `id_` replay retrieved 2026-12-11 UTC | T1 | `4c70fdb9f5cc4aac9e5740213d9e8a52bd7bd5c5a0ced1e4842d30fd067a80c0` |
+| `LSE-MIT-PARAMETERS-2011-06` | Millennium SETS phase corroboration | <https://web.archive.org/web/20110626103604id_/http://www.londonstockexchange.com:80/products-and-services/trading-services/millennium-exchange-business-parameters.xls> | Wayback capture 2011-06-26 10:36:04 UTC, `id_` replay retrieved 2026-12-11 UTC | T1 | `14c3a688cd64dd92a0c201cdcafb2a1a7f88ca48f123ddc0df4fa9316adb0bb0` |
+| `LSE-MIT801-11` | 2015 matching-engine rejection table | <https://web.archive.org/web/20150905112448id_/http://www.londonstockexchange.com/products-and-services/technical-library/millennium-exchange-technical-specifications/mit801160615.xls> | Wayback capture 2015-09-05 11:24:48 UTC, `id_` replay retrieved 2026-12-11 UTC | T1 | `14ef69f466e4385db6e948aae48f990081078b631393f50ad62255f8c553f793` |
+| `LSE-MIT-PARAMETERS-2015-07` | 2015 SETS ordinary and shortened phase template | <https://web.archive.org/web/20150905123552id_/http://www.londonstockexchange.com/products-and-services/technical-library/millennium-exchange-technical-specifications/mitparam010715.xls> | Wayback capture 2015-09-05 12:35:52 UTC, `id_` replay retrieved 2026-12-11 UTC | T1 | `18d31f8eaa2478a6f2965924c4d13474e57db2cdfeaa13256a7f1e57dde62bda` |
+| `LSE-MIT-PARAMETERS-DRAFT-6.8` | Shortened phase corroboration only, draft | <https://web.archive.org/web/20191118054343id_/https://www.londonstockexchange.com/products-and-services/technical-library/millennium-exchange-technical-specifications/draftmifidiimillenniumexchangetradechobusinessparameters68.xls> | Wayback capture 2019-11-18 05:43:43 UTC, `id_` replay retrieved 2026-12-11 UTC | T1 | `81338189142034d98a678eb898b74ce1999fdd484939575c45aab495790e76e2` |
 | `LSE notice N15/20` | 2020-09-21 onward | <https://docs.londonstockexchange.com/resources/lse-notices/2020/09/14/n1520.pdf> | retrieved 2026-11-27 06:37:30 UTC | T1 | `86dc935dec6067c9f36d01df1a91f904eea809e9d42c58ee319c26a549dee180` |
 | `LSE-SETS-L1-2026-11-27` | 2026-12-24 .. 2028-12-29 | <https://www.londonstockexchange.com/content/dam/lse/en_us/documents/technical-library/millennium-exchange-and-tradecho-business-parameters.xlsx> | retrieved 2026-11-27 06:31:11 UTC | T1 | `c6779adfc40993c0f4e882957612c860aa6a35d70e804852eb20c460474952d2` |
 | `LSE-MIT201-15.9` | current phase definitions | <https://www.londonstockexchange.com/content/dam/lse/en_us/documents/technical-library/mit201-guide-to-the-trading-system-issue-15-9.pdf> | retrieved 2026-11-27 06:32:14 UTC | T1 | `84217c4e36553b3a55b9a54eab3bc1fed10b2e8a5c2282dcdbbbef1886e465ab` |
@@ -523,11 +551,54 @@ directory's `INDEX.md`).
 
 ## Gaps and residual risks
 
-- **Ordinary pre-trading order entry.** The historical normal-week profile carries a 07:00–07:50 queue. The current production workbook instead labels 05:05–07:50 as the pre-trading state, and MIT801 documents rejection code 9014 for that state. The operator describes new orders during the 07:50 auction call. [#421](https://github.com/SharurTrading/exchange-hours-rs/issues/421) tracks the historical admission boundary.
+- **Ordinary SETS opening order admission.** The January 2010 TradElect
+  configuration matrix TIS105, identified by the operator's technical
+  index, assigns the exhibited SETS sectors an `OPEN` period from 07:00
+  before the admission-enabled `PMMP` starts at 07:50 (sheet 5OM).
+  Sheet 5PU disables participant entry in `OPEN`; 5HV rejects every
+  validity type, including At the Open, and 5PM disallows all new
+  order and quote entries while allowing some deletions. The operator's
+  TradElect production workbook independently distinguishes 07:15 manual
+  reporting from the 07:50 auction call. Neither cancellations nor
+  trade reporting show a new-order queue.
+
+  Millennium's February 2011 go-live notice and its February and June
+  business parameters identify 07:50 as the opening call. The early
+  MIT201 places order entry in the auction call. It distinguishes the
+  preceding Start of Trading, where MIT203 documents a mass-cancellation
+  rejection. MIT801 issue 11 (2015) carries matching-engine reject 009014
+  for Pre-Trading. The production workbook of that era names 07:00–07:50
+  Pre-Trading. The current production workbook starts that state at 05:05
+  and still starts the order-admitting call at 07:50. Current MIT801
+  documents the same pre-trading rejection. Existing GTD orders and their
+  market-data dissemination do not show new member submissions.
+
+  The normal week serves 07:50 as the common order-admitting boundary
+  across the observed production states. This removes the unsupported
+  earlier admission claim without adding a cutover date. The surviving
+  early Millennium documents do not include an exhaustive pre-call
+  validation matrix for every order type; #421 retains that residual.
+
+- **2016–2019 shortened sessions.** The July 2015 published SETS workbook
+  shows regular trading to 12:30, the closing call into its 12:35
+  randomized uncross, one nominal second of Closing Price Publication,
+  and crossing scheduled to 12:40. N01/16 explicitly exempts the Christmas
+  and New Year half days from its new noon auction. A later production
+  ICSD ETF description says its instruments follow the SETS cycle and
+  shows the same nominal half-day phases. The archived v6.8 draft
+  corroborates the 12:30, 12:35 and 12:40 boundaries but has a different
+  presentation of Closing Price Publication. No production appendix
+  from inside 2016–2019 has been recovered. The eight affected dates use
+  `Unsourced` because a scalar at 12:30 would inherit the noon auction,
+  explicitly excluded by N01/16 and N18/19. Closing condition for #421: a
+  dated 2016–2019 production appendix or equivalent venue data establishing
+  the shortened phase sequence, including Closing Price Publication and
+  Crossing.
+
 - **Interpretive step, randomized uncrosses.** The opening and closing uncrosses are randomized, as was the daily intraday auction while it ran. The deterministic profile holds the auction classification through the latest possible edge (08:00:30, 12:02:30, 16:35:30), so the calendar never reports continuous trading while an auction can still run. This is the crate's conservative-envelope convention, not an operator statement about any individual security.
 - **Holiday coverage, five 2025 dates — closed as data 2026-10-11 UTC.** The public mirror described above closes this former gap; the following paragraph records the earlier searches. 2025-04-18, 2025-04-21, 2025-05-05, 2025-05-26 and 2025-08-25 are inside the audited window with `Unsourced` rows: the operator's rolling business-days table had moved past them before any surviving capture, and no archived or live artifact states them (checked 2026-09-28). The dates are Good Friday, Easter Monday and the three bank-holiday Mondays, so the crate claims nothing about them rather than an unaudited closure. Closing condition: a capture of the business-days API dated inside the 2025-01-02..2025-12-17 gap. Re-checked 2026-10-09 (UTC): the CDX query for the API URL across 2025-03..2025-12 returns exactly one capture, the 2025-12-18 one this file already reads, so no earlier 2025 capture exists to close the gap from the API side. The 2026-10-09 (UTC) Common Crawl sweep closed the second archive: the API has zero captures in the 2025 collections (store `holidays/raw/cc-sweeps-2026-10-09.txt`). A third channel closed negative on 2026-10-10 (UTC): the old `lseg.com` Business days page that tiled 2013-2020 answers **301** from 2021 onward, and its redirect target (`londonstockexchange.com/securities-trading/trading-access/business-days`) has exactly two 200 captures inside 2024-2025 — 2024-05-19 and 2025-08-07 — and both are client-side application shells whose bytes state no holiday and no date; the table loads from a runtime API the archive never captured, so no archived byte of the page lists any 2025 holiday (store `holidays/raw/lse-business-days-2024-2025-negatives/`).
 - **Holiday coverage gap 2015-01-02..2019-12-31 and 2020-01-01..2020-05-25 — CLOSED as data (2026-10-02 UTC; [#218](https://github.com/SharurTrading/exchange-hours-rs/issues/218)).** The gap existed because the `.htm` Business days page died in February 2014 and the 2020 SPA page's first Wayback capture is 2020-07-31. The 2026-09-29 search covered both `.htm` URL forms, the `/trade/` prefix, `docs.londonstockexchange.com`, the business-days API URL and a domain-wide `lseg.com` sweep (5 000 collapsed url keys — a CDX truncation, as it turned out: the sweep's cap hid the exchange's own page on the group site). The close came through the operator's own pointer: the December 2015 service announcement `live001-03122015` (capture `20170916002832` — a class the earlier holiday/business-day URL-name greps could not see) cites `www.lseg.com/businessdays` for "Full details of London Stock Exchange trading and EUI settlement days"; that URL 301s (capture `20160423171007`) to `lseg.com/areas-expertise/our-markets/london-stock-exchange/equities-markets/trading-services/business-days`, whose the URL's 155 CDX rows (2013-10-04..2020-07-23) comprise 89 HTTP-200 captures — running continuously from 2013-10-04 to 2020-06-14 — plus 37 redirects and 29 revisits. Seventeen `id_` replays (sha256s in the store's `evidence-thread/SHA256SUMS-lseg-2026-10-02.txt`) tile both former gaps: the 2015-01-03 capture prints all 2015 rows, the 2015-12-21 capture all 2016 rows, the 2016-11-22 capture all 2017 rows, the 2017-12-02 capture all 2018 rows and 2019-01-01, the 2018-10-01 and 2019-03-26 captures the rest of 2019, the 2019-06-14 capture the moved 2020-05-08 VE Day holiday, and the 2019-12-19 capture the whole 2020 year — while the 2020-03-17 capture is dated inside 2020-01-01..2020-05-25 and prints 2020-04-10..2020-12-31, meeting the issue's second closing condition by the letter. The rows and their citations are above; the coverage verdict over 2015-2020 is now audited normal/closed exactly as printed. The five 2025 rolling-table dates were the remaining unaudited dates until the public mirror recovered them on 2026-10-11 UTC.
-- **Holiday coverage gap, 2020-01-01..2020-08-30 (tracked as [#218](https://github.com/SharurTrading/exchange-hours-rs/issues/218)).** The first capture of the `/trade/trading-access/business-days` page is 2020-07-31 and its table starts at 2020-08-31, so New Year 2020, the Easter dates, the VE-Day-moved Early May holiday and Spring 2020 are stated by no surviving artifact (CDX checked 2026-09-29 UTC, including `?lang=` and `?mod=` variants). **Retried 2026-09-29 UTC with the CDX service back up:** the URL's full capture list (26 entries, 2020-07-31 through 2026-03-15) still opens at 2020-07-31, the `?lang=en` and `?mod=article_inline` variants are captured only from 2020-09-19 and 2020-12-21, and a Memento TimeTravel timemap query over both Business-days URLs returned no additional archive. Queries inside the span refuse. Closing condition: a capture dated 2020-01-01..2020-05-25.
+- **Holiday coverage gap, 2020-01-01..2020-08-30 (tracked as [#218](https://github.com/SharurTrading/exchange-hours-rs/issues/218)).** The first capture of the `/trade/trading-access/business-days` page is 2020-07-31 and its table starts at 2020-08-31, so New Year 2020, the Easter dates, the VE-Day-moved Early May holiday and Spring 2020 are stated by no surviving artifact (CDX checked 2026-09-29 UTC, including `?lang=` and `?mod=` variants). **Retried 2026-09-29 UTC with the CDX service back up:** the URL's full capture list (26 entries, 2020-07-31 through 2026-03-15) still opens at 2020-07-31, the `?lang=en` and `?mod=article_inline` variants are captured only from 2020-09-19 and 2020-12-21, and a Memento TimeTravel timemap query over both Business-days URLs returned no additional archive. Those channels did not establish coverage. The 2026-10-02 operator-group captures described above closed the historical gap (#218).
 
 ## Module narrative (moved from src/calendar/schedules/equities/europe/lse.rs on 2026-10-02 UTC)
 

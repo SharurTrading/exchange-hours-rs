@@ -4,7 +4,7 @@
 //! See [evidence](../../../../../docs/evidence/b3.md).
 
 use super::EvidenceTier::T1;
-use super::HolidayKind::{Closed, ReplacementBlocks, Unsourced};
+use super::HolidayKind::{Closed, ReplacementBlocks};
 use super::fences::late_open;
 use super::{HolidayTable, holidays};
 use crate::calendar::exceptions::ExceptionBlock;
@@ -12,21 +12,21 @@ use crate::calendar::exceptions::ExceptionBlock;
 static OPTION_EXERCISE_STANDARD_TIME: [ExceptionBlock; 4] = [
     ExceptionBlock::order_entry(0, 9 * 3_600 + 45 * 60, 10 * 3_600),
     ExceptionBlock::regular(0, 10 * 3_600, 17 * 3_600 + 55 * 60),
-    ExceptionBlock::extended(0, 17 * 3_600 + 55 * 60, 18 * 3_600),
+    ExceptionBlock::order_entry(0, 17 * 3_600 + 55 * 60, 18 * 3_600),
     ExceptionBlock::extended(0, 19 * 3_600 + 25 * 60, 19 * 3_600 + 40 * 60),
 ];
 
 static OPTION_EXERCISE_DAYLIGHT_TIME: [ExceptionBlock; 4] = [
     ExceptionBlock::order_entry(0, 9 * 3_600 + 45 * 60, 10 * 3_600),
     ExceptionBlock::regular(0, 10 * 3_600, 16 * 3_600 + 55 * 60),
-    ExceptionBlock::extended(0, 16 * 3_600 + 55 * 60, 17 * 3_600),
+    ExceptionBlock::order_entry(0, 16 * 3_600 + 55 * 60, 17 * 3_600),
     ExceptionBlock::extended(0, 18 * 3_600 + 25 * 60, 18 * 3_600 + 40 * 60),
 ];
 
 static ASH_WEDNESDAY_2027_BLOCKS: [ExceptionBlock; 3] = [
     ExceptionBlock::order_entry(0, 12 * 3_600 + 45 * 60, 13 * 3_600),
     ExceptionBlock::regular(0, 13 * 3_600, 17 * 3_600 + 55 * 60),
-    ExceptionBlock::extended(0, 17 * 3_600 + 55 * 60, 18 * 3_600),
+    ExceptionBlock::order_entry(0, 17 * 3_600 + 55 * 60, 18 * 3_600),
 ];
 
 // Evidence: docs/evidence/b3.md
@@ -528,6 +528,10 @@ pub(crate) static TABLE: &HolidayTable = holidays! {
         (2024, 5, 1, Closed, T1, "B3-PUMA-FER-2021-2024"),
         // 2024-05-30 - T1 - B3-PUMA-FER-2021-2024 - Corpus Christi.
         (2024, 5, 30, Closed, T1, "B3-PUMA-FER-2021-2024"),
+        // 2024-11-08 - T1 - B3-OC-132-2024-PRE - cash after-market.
+        (2024, 11, 8, ReplacementBlocks(&OPTION_EXERCISE_STANDARD_TIME), T1, "B3-OC-132-2024-PRE"),
+        // 2024-11-14 - T1 - B3-OC-132-2024-PRE - cash after-market.
+        (2024, 11, 14, ReplacementBlocks(&OPTION_EXERCISE_STANDARD_TIME), T1, "B3-OC-132-2024-PRE"),
         // 2024-11-15 - T1 - B3-PUMA-FER-2021-2024 - Proclamação da República.
         (2024, 11, 15, Closed, T1, "B3-PUMA-FER-2021-2024"),
         // 2024-11-20 - T1 - B3-PUMA-FER-2021-2024 - Consciência Negra: a
@@ -535,17 +539,47 @@ pub(crate) static TABLE: &HolidayTable = holidays! {
         // 2024-07-09 Dia da Revolução Constitucionalista ships no row: the
         // page states `Haverá negociação nos mercados de renda variável …`.
         (2024, 11, 20, Closed, T1, "B3-PUMA-FER-2021-2024"),
+        // 2024-11-22 - T1 - B3-OC-132-2024-PRE - cash after-market.
+        (2024, 11, 22, ReplacementBlocks(&OPTION_EXERCISE_STANDARD_TIME), T1, "B3-OC-132-2024-PRE"),
+        // 2024-11-29 - T1 - B3-OC-132-2024-PRE - cash after-market.
+        (2024, 11, 29, ReplacementBlocks(&OPTION_EXERCISE_STANDARD_TIME), T1, "B3-OC-132-2024-PRE"),
+        // 2024-12-06 - T1 - B3-OC-132-2024-PRE - cash after-market.
+        (2024, 12, 6, ReplacementBlocks(&OPTION_EXERCISE_STANDARD_TIME), T1, "B3-OC-132-2024-PRE"),
+        // 2024-12-13 - T1 - B3-OC-132-2024-PRE - cash after-market.
+        (2024, 12, 13, ReplacementBlocks(&OPTION_EXERCISE_STANDARD_TIME), T1, "B3-OC-132-2024-PRE"),
+        // 2024-12-20 - T1 - B3-OC-132-2024-PRE - cash after-market.
+        (2024, 12, 20, ReplacementBlocks(&OPTION_EXERCISE_STANDARD_TIME), T1, "B3-OC-132-2024-PRE"),
         // 2024-12-24 - T1 - B3-PUMA-FER-2021-2024 - Expediente interno nas
         // instituições bancárias (sem sessão de negociação).
         (2024, 12, 24, Closed, T1, "B3-PUMA-FER-2021-2024"),
         // 2024-12-25 - T1 - B3-PUMA-FER-2021-2024 - Natal.
         (2024, 12, 25, Closed, T1, "B3-PUMA-FER-2021-2024"),
+        // 2024-12-27 - T1 - B3-OC-132-2024-PRE - cash after-market.
+        (2024, 12, 27, ReplacementBlocks(&OPTION_EXERCISE_STANDARD_TIME), T1, "B3-OC-132-2024-PRE"),
         // 2024-12-31 - T1 - B3-PUMA-FER-2021-2024 - Expediente interno nas
         // instituições bancárias (sem sessão de negociação).
         (2024, 12, 31, Closed, T1, "B3-PUMA-FER-2021-2024"),
         // 2025-01-01 - T1 - B3-OC-149-2024-PRE - Confraternização Universal:
         // Anexo I lists 1 January and §1.1 states no equities trading.
         (2025, 1, 1, Closed, T1, "B3-OC-149-2024-PRE"),
+        // 2025-01-03 - T1 - B3-OC-132-2024-PRE - cash after-market.
+        (2025, 1, 3, ReplacementBlocks(&OPTION_EXERCISE_STANDARD_TIME), T1, "B3-OC-132-2024-PRE"),
+        // 2025-01-10 - T1 - B3-OC-132-2024-PRE - cash after-market.
+        (2025, 1, 10, ReplacementBlocks(&OPTION_EXERCISE_STANDARD_TIME), T1, "B3-OC-132-2024-PRE"),
+        // 2025-01-17 - T1 - B3-OC-132-2024-PRE - cash after-market.
+        (2025, 1, 17, ReplacementBlocks(&OPTION_EXERCISE_STANDARD_TIME), T1, "B3-OC-132-2024-PRE"),
+        // 2025-01-24 - T1 - B3-OC-132-2024-PRE - cash after-market.
+        (2025, 1, 24, ReplacementBlocks(&OPTION_EXERCISE_STANDARD_TIME), T1, "B3-OC-132-2024-PRE"),
+        // 2025-01-31 - T1 - B3-OC-132-2024-PRE - cash after-market.
+        (2025, 1, 31, ReplacementBlocks(&OPTION_EXERCISE_STANDARD_TIME), T1, "B3-OC-132-2024-PRE"),
+        // 2025-02-07 - T1 - B3-OC-132-2024-PRE - cash after-market.
+        (2025, 2, 7, ReplacementBlocks(&OPTION_EXERCISE_STANDARD_TIME), T1, "B3-OC-132-2024-PRE"),
+        // 2025-02-14 - T1 - B3-OC-132-2024-PRE - cash after-market.
+        (2025, 2, 14, ReplacementBlocks(&OPTION_EXERCISE_STANDARD_TIME), T1, "B3-OC-132-2024-PRE"),
+        // 2025-02-21 - T1 - B3-OC-012-2025-PRE - cash after-market.
+        (2025, 2, 21, ReplacementBlocks(&OPTION_EXERCISE_STANDARD_TIME), T1, "B3-OC-012-2025-PRE"),
+        // 2025-02-28 - T1 - B3-OC-012-2025-PRE - cash after-market.
+        (2025, 2, 28, ReplacementBlocks(&OPTION_EXERCISE_STANDARD_TIME), T1, "B3-OC-012-2025-PRE"),
         // 2025-03-03 - T1 - B3-OC-149-2024-PRE - Carnaval (Monday).
         (2025, 3, 3, Closed, T1, "B3-OC-149-2024-PRE"),
         // 2025-03-04 - T1 - B3-OC-149-2024-PRE - Carnaval (Tuesday).
@@ -555,14 +589,84 @@ pub(crate) static TABLE: &HolidayTable = holidays! {
         // 12:45-13:00 pre-opening, so the long grid's close is unchanged and
         // only the open moves.
         (2025, 3, 5, late_open(13 * 3_600), T1, "B3-OC-149-2024-PRE"),
+        // 2025-03-07 - T1 - B3-OC-012-2025-PRE - cash after-market.
+        (2025, 3, 7, ReplacementBlocks(&OPTION_EXERCISE_STANDARD_TIME), T1, "B3-OC-012-2025-PRE"),
+        // 2025-03-14 - T1 - B3-OC-017-2025-VNC - cash after-market.
+        (2025, 3, 14, ReplacementBlocks(&OPTION_EXERCISE_DAYLIGHT_TIME), T1, "B3-OC-017-2025-VNC"),
+        // 2025-03-21 - T1 - B3-OC-017-2025-VNC - cash after-market.
+        (2025, 3, 21, ReplacementBlocks(&OPTION_EXERCISE_DAYLIGHT_TIME), T1, "B3-OC-017-2025-VNC"),
+        // 2025-03-28 - T1 - B3-OC-017-2025-VNC - cash after-market.
+        (2025, 3, 28, ReplacementBlocks(&OPTION_EXERCISE_DAYLIGHT_TIME), T1, "B3-OC-017-2025-VNC"),
+        // 2025-04-04 - T1 - B3-OC-017-2025-VNC - cash after-market.
+        (2025, 4, 4, ReplacementBlocks(&OPTION_EXERCISE_DAYLIGHT_TIME), T1, "B3-OC-017-2025-VNC"),
+        // 2025-04-11 - T1 - B3-OC-017-2025-VNC - cash after-market.
+        (2025, 4, 11, ReplacementBlocks(&OPTION_EXERCISE_DAYLIGHT_TIME), T1, "B3-OC-017-2025-VNC"),
+        // 2025-04-17 - T1 - B3-OC-017-2025-VNC - cash after-market.
+        (2025, 4, 17, ReplacementBlocks(&OPTION_EXERCISE_DAYLIGHT_TIME), T1, "B3-OC-017-2025-VNC"),
         // 2025-04-18 - T1 - B3-OC-149-2024-PRE - Sexta-feira Santa.
         (2025, 4, 18, Closed, T1, "B3-OC-149-2024-PRE"),
         // 2025-04-21 - T1 - B3-OC-149-2024-PRE - Tiradentes.
         (2025, 4, 21, Closed, T1, "B3-OC-149-2024-PRE"),
+        // 2025-04-25 - T1 - B3-OC-017-2025-VNC - cash after-market.
+        (2025, 4, 25, ReplacementBlocks(&OPTION_EXERCISE_DAYLIGHT_TIME), T1, "B3-OC-017-2025-VNC"),
         // 2025-05-01 - T1 - B3-OC-149-2024-PRE - Dia do Trabalho.
         (2025, 5, 1, Closed, T1, "B3-OC-149-2024-PRE"),
+        // 2025-05-02 - T1 - B3-OC-017-2025-VNC - cash after-market.
+        (2025, 5, 2, ReplacementBlocks(&OPTION_EXERCISE_DAYLIGHT_TIME), T1, "B3-OC-017-2025-VNC"),
+        // 2025-05-09 - T1 - B3-OC-017-2025-VNC - cash after-market.
+        (2025, 5, 9, ReplacementBlocks(&OPTION_EXERCISE_DAYLIGHT_TIME), T1, "B3-OC-017-2025-VNC"),
+        // 2025-05-16 - T1 - B3-OC-017-2025-VNC - cash after-market.
+        (2025, 5, 16, ReplacementBlocks(&OPTION_EXERCISE_DAYLIGHT_TIME), T1, "B3-OC-017-2025-VNC"),
+        // 2025-05-23 - T1 - B3-OC-017-2025-VNC - cash after-market.
+        (2025, 5, 23, ReplacementBlocks(&OPTION_EXERCISE_DAYLIGHT_TIME), T1, "B3-OC-017-2025-VNC"),
+        // 2025-05-30 - T1 - B3-OC-017-2025-VNC - cash after-market.
+        (2025, 5, 30, ReplacementBlocks(&OPTION_EXERCISE_DAYLIGHT_TIME), T1, "B3-OC-017-2025-VNC"),
+        // 2025-06-06 - T1 - B3-OC-017-2025-VNC - cash after-market.
+        (2025, 6, 6, ReplacementBlocks(&OPTION_EXERCISE_DAYLIGHT_TIME), T1, "B3-OC-017-2025-VNC"),
+        // 2025-06-13 - T1 - B3-OC-017-2025-VNC - cash after-market.
+        (2025, 6, 13, ReplacementBlocks(&OPTION_EXERCISE_DAYLIGHT_TIME), T1, "B3-OC-017-2025-VNC"),
         // 2025-06-19 - T1 - B3-OC-149-2024-PRE - Corpus Christi.
         (2025, 6, 19, Closed, T1, "B3-OC-149-2024-PRE"),
+        // 2025-06-20 - T1 - B3-OC-017-2025-VNC - cash after-market.
+        (2025, 6, 20, ReplacementBlocks(&OPTION_EXERCISE_DAYLIGHT_TIME), T1, "B3-OC-017-2025-VNC"),
+        // 2025-06-27 - T1 - B3-OC-017-2025-VNC - cash after-market.
+        (2025, 6, 27, ReplacementBlocks(&OPTION_EXERCISE_DAYLIGHT_TIME), T1, "B3-OC-017-2025-VNC"),
+        // 2025-07-04 - T1 - B3-OC-017-2025-VNC - cash after-market.
+        (2025, 7, 4, ReplacementBlocks(&OPTION_EXERCISE_DAYLIGHT_TIME), T1, "B3-OC-017-2025-VNC"),
+        // 2025-07-11 - T1 - B3-OC-017-2025-VNC - cash after-market.
+        (2025, 7, 11, ReplacementBlocks(&OPTION_EXERCISE_DAYLIGHT_TIME), T1, "B3-OC-017-2025-VNC"),
+        // 2025-07-18 - T1 - B3-OC-017-2025-VNC - cash after-market.
+        (2025, 7, 18, ReplacementBlocks(&OPTION_EXERCISE_DAYLIGHT_TIME), T1, "B3-OC-017-2025-VNC"),
+        // 2025-07-25 - T1 - B3-OC-017-2025-VNC - cash after-market.
+        (2025, 7, 25, ReplacementBlocks(&OPTION_EXERCISE_DAYLIGHT_TIME), T1, "B3-OC-017-2025-VNC"),
+        // 2025-08-01 - T1 - B3-OC-017-2025-VNC - cash after-market.
+        (2025, 8, 1, ReplacementBlocks(&OPTION_EXERCISE_DAYLIGHT_TIME), T1, "B3-OC-017-2025-VNC"),
+        // 2025-08-08 - T1 - B3-OC-017-2025-VNC - cash after-market.
+        (2025, 8, 8, ReplacementBlocks(&OPTION_EXERCISE_DAYLIGHT_TIME), T1, "B3-OC-017-2025-VNC"),
+        // 2025-08-15 - T1 - B3-OC-017-2025-VNC - cash after-market.
+        (2025, 8, 15, ReplacementBlocks(&OPTION_EXERCISE_DAYLIGHT_TIME), T1, "B3-OC-017-2025-VNC"),
+        // 2025-08-22 - T1 - B3-OC-017-2025-VNC - cash after-market.
+        (2025, 8, 22, ReplacementBlocks(&OPTION_EXERCISE_DAYLIGHT_TIME), T1, "B3-OC-017-2025-VNC"),
+        // 2025-08-29 - T1 - B3-OC-017-2025-VNC - cash after-market.
+        (2025, 8, 29, ReplacementBlocks(&OPTION_EXERCISE_DAYLIGHT_TIME), T1, "B3-OC-017-2025-VNC"),
+        // 2025-09-05 - T1 - B3-OC-017-2025-VNC - cash after-market.
+        (2025, 9, 5, ReplacementBlocks(&OPTION_EXERCISE_DAYLIGHT_TIME), T1, "B3-OC-017-2025-VNC"),
+        // 2025-09-12 - T1 - B3-OC-017-2025-VNC - cash after-market.
+        (2025, 9, 12, ReplacementBlocks(&OPTION_EXERCISE_DAYLIGHT_TIME), T1, "B3-OC-017-2025-VNC"),
+        // 2025-09-19 - T1 - B3-OC-017-2025-VNC - cash after-market.
+        (2025, 9, 19, ReplacementBlocks(&OPTION_EXERCISE_DAYLIGHT_TIME), T1, "B3-OC-017-2025-VNC"),
+        // 2025-09-26 - T1 - B3-OC-017-2025-VNC - cash after-market.
+        (2025, 9, 26, ReplacementBlocks(&OPTION_EXERCISE_DAYLIGHT_TIME), T1, "B3-OC-017-2025-VNC"),
+        // 2025-10-03 - T1 - B3-OC-017-2025-VNC - cash after-market.
+        (2025, 10, 3, ReplacementBlocks(&OPTION_EXERCISE_DAYLIGHT_TIME), T1, "B3-OC-017-2025-VNC"),
+        // 2025-10-10 - T1 - B3-OC-017-2025-VNC - cash after-market.
+        (2025, 10, 10, ReplacementBlocks(&OPTION_EXERCISE_DAYLIGHT_TIME), T1, "B3-OC-017-2025-VNC"),
+        // 2025-10-17 - T1 - B3-OC-017-2025-VNC - cash after-market.
+        (2025, 10, 17, ReplacementBlocks(&OPTION_EXERCISE_DAYLIGHT_TIME), T1, "B3-OC-017-2025-VNC"),
+        // 2025-10-24 - T1 - B3-OC-017-2025-VNC - cash after-market.
+        (2025, 10, 24, ReplacementBlocks(&OPTION_EXERCISE_DAYLIGHT_TIME), T1, "B3-OC-017-2025-VNC"),
+        // 2025-10-31 - T1 - B3-OC-017-2025-VNC - cash after-market.
+        (2025, 10, 31, ReplacementBlocks(&OPTION_EXERCISE_DAYLIGHT_TIME), T1, "B3-OC-017-2025-VNC"),
         // 2025-11-07 - T1 - B3-OC-043-2025-VNC - cash after-market.
         (2025, 11, 7, ReplacementBlocks(&OPTION_EXERCISE_STANDARD_TIME), T1, "B3-OC-043-2025-VNC"),
         // 2025-11-14 - T1 - B3-OC-043-2025-VNC - cash after-market.
@@ -726,8 +830,8 @@ pub(crate) static TABLE: &HolidayTable = holidays! {
         (2026, 12, 24, Closed, T1, "B3-NEWS-CAL-2026"),
         // 2026-12-25 - T1 - B3-NEWS-CAL-2026 - Natal.
         (2026, 12, 25, Closed, T1, "B3-NEWS-CAL-2026"),
-        // 2026-12-30 - T1 - B3-CE-066-2026-VNC - year-end expiry disputed.
-        (2026, 12, 30, Unsourced, T1, "B3-CE-066-2026-VNC"),
+        // 2026-12-30 - T1 - B3-OC-055-2026-VNC - cash after-market.
+        (2026, 12, 30, ReplacementBlocks(&OPTION_EXERCISE_STANDARD_TIME), T1, "B3-OC-055-2026-VNC"),
         // 2026-12-31 - T1 - B3-NEWS-CAL-2026 - Véspera de Ano Novo: the
         // article states no trading session on B3.
         (2026, 12, 31, Closed, T1, "B3-NEWS-CAL-2026"),

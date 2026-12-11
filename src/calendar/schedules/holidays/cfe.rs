@@ -272,14 +272,10 @@ pub(crate) static TABLE: &HolidayTable = holidays! {
         (2017, 7, 4, Closed, T1, "CFE-IC17-022"),
         // 2017-07-05 - T1 - CFE-IC17-022 - Both ETH legs and accepted order entry.
         (2017, 7, 5, ReplacementBlocks(&INDEPENDENCE_2017_WEDNESDAY_BLOCKS), T1, "CFE-IC17-022"),
-        // 2017-09-04 - T1 - cfe-holiday-calendar @2017-06-26T00:36:49Z -
-        // Labor Day, 10:30 CT (the Monday-holiday chart).
-        (2017, 9, 4, early_close(10 * 3_600 + 30 * 60), T1, "cfe-holiday-calendar @2017-06-26T00:36:49Z"),
-        // 2017-09-05 - T1 - cfe-holiday-calendar @2017-06-26T00:36:49Z - the
-        // chart's Tuesday column prints Extended `5:00 p.m. (Monday) to 8:30
-        // a.m.`, so the day's first open moves from 15:30 CT to 17:00 CT on
-        // the holiday.
-        (2017, 9, 5, late_open(17 * 3_600), T1, "cfe-holiday-calendar @2017-06-26T00:36:49Z"),
+        // 2017-09-04 - T1 - CBOE-CFEIC17-030 - No separate Labor Day trade date.
+        (2017, 9, 4, Closed, T1, "CBOE-CFEIC17-030"),
+        // 2017-09-05 - T1 - CBOE-CFEIC17-030 - Both ETH legs and accepted order entry.
+        (2017, 9, 5, ReplacementBlocks(&SUNDAY_HOLIDAY_PRE_MIGRATION_BLOCKS), T1, "CBOE-CFEIC17-030"),
         // 2017-11-23 - T1 - CBOE-CFEIC17-045 - No Thursday trade date.
         (2017, 11, 23, Closed, T1, "CBOE-CFEIC17-045"),
         // 2017-11-24 - T1 - CBOE-CFEIC17-045 - Both extended legs and the shortened Friday regular session.

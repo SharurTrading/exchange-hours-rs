@@ -39,11 +39,8 @@ Four document families key the windows. The **rules page** — the operator's ow
 **Remaining pre-migration holiday phases.** The 2015 Presidents' Day and 2016
 MLK press releases assign both holiday matching legs to Tuesday, but do
 not state which order actions the halt permits or when queues begin.
-The closing sources for these phases are IC15-004 and IC16-001. For
-2017 Labor Day, the annual chart supplies matching times. The retained
-operator index identifies IC17-030. Its submission and clearing tables
-would establish accepted orders during the halt and the business-day
-assignment. These residuals are tracked in
+The closing sources for these phases are IC15-004 and IC16-001. These
+residuals are tracked in
 [#420](https://github.com/SharurTrading/exchange-hours-rs/issues/420).
 
 ### 2014
@@ -102,12 +99,13 @@ The 2017 calendar context comes from the operator's own `CFE Holiday Schedule` p
 |---|---|---|---|---|---|
 | 2017-04-14 | closed | `If the holiday is on a Friday: New Year's Day, Good Friday, Independence Day and Christmas — Extended None / Regular None` | `cfe-holiday-calendar @2017-04-10T21:04:29Z` | T1 | The 2017 calendar names `Good Friday – Friday, April 14`; the Friday chart prints no session at all for the day, so the Thursday-evening leg is deleted with it |
 | 2017-05-29 | closed | No separate Memorial Day trade date | `CBOE-CFEIC17-020` | T1 | The notice assigns the holiday session to Tuesday. |
+| `CBOE-CFEIC17-030` | 2017-09-04 .. 2017-09-05 | <https://cdn.cboe.com/resources/regulation/circulars/general/CFE-IC-2017-030.pdf> | retrieved 2026-12-11 UTC, store `holidays/raw/cfe-2017-labor-2026-12-11/` | T1 | `fbec9f021f82696a05ff658b8e2cf29f8b3ef60aea36d2cd5cf35a97bf4dd395` |
 | 2017-05-30 | replacement blocks | Sun 17:00–Mon 10:30 ETH; Mon 17:00–Tue 08:30 ETH; Tue 08:30–15:15 RTH (CT) | `CBOE-CFEIC17-020` | T1 | Sunday pre-open is 16:15–17:00 CT. Monday accepts new orders throughout the 10:30–16:15 halt and 16:15–17:00 pre-open, so the adjacent states form one order-entry block. The circular assigns each matching interval to Tuesday. |
 | 2017-07-03 | early close | `Trading in all CFE products will close at 12:15 p.m. on Monday, July 3, 2017.` — 12:15 CT | `CFE-IC17-022` | T1 | circular dated June 16, 2017, first schedule paragraph, in session language; the rules page's `typically close at 12:15 p.m. on July 3` default is this year's controlling statement |
 | 2017-07-04 | closed | Holiday session is part of the next Business Day | `CFE-IC17-022` | T1 | The circular’s footnote excludes a separate holiday trade date. |
 | 2017-07-05 | replacement blocks | Mon 15:29–15:30 queue and Mon 15:30–Tue 10:30 ETH; Tue 10:30–17:00 queue, Tue 17:00–Wed 08:30 ETH, Wed 08:30–15:15 RTH (CT) | `CFE-IC17-022` | T1 | The submission table permits orders throughout the holiday halt and pre-open. The next day retains its 08:30–15:15 RTH. |
-| 2017-09-04 | early close | `Domestic Holidays Always Observed on Mondays … Regular None, extended to 10:30 a.m.` | `cfe-holiday-calendar @2017-06-26T00:36:49Z` | T1 | The 2017 calendar names `Labor Day – Monday, September 4`; 10:30 CT |
-| 2017-09-05 | late open | `Domestic Holidays Always Observed on Mondays … Tuesday: 5:00 p.m. (Monday) to 8:30 a.m.` | `cfe-holiday-calendar @2017-06-26T00:36:49Z` | T1 | The chart's own Tuesday column prints the leg beginning 5:00 p.m. CT on the holiday |
+| 2017-09-04 | closed | Holiday session is part of the next Business Day | `CBOE-CFEIC17-030` | T1 | Footnote 1 excludes a separate Labor Day trade date. |
+| 2017-09-05 | replacement blocks | Sun 16:15–17:00 queue and Sun 17:00–Mon 10:30 ETH; Mon 10:30–17:00 queue, Mon 17:00–Tue 08:30 ETH, Tue 08:30–15:15 RTH (CT) | `CBOE-CFEIC17-030` | T1 | The submission table permits orders throughout the holiday halt and pre-open. |
 | 2017-11-23 | closed | No separate Thursday trade date | `CBOE-CFEIC17-045` | T1 | The circular assigns the holiday trading session to Friday. |
 | 2017-11-24 | replacement blocks | Wed 15:30–Thu 10:30 ETH; Thu 17:00–Fri 08:30 ETH; Fri 08:30–12:15 RTH (CT) | `CBOE-CFEIC17-045` | T1 | Wednesday pre-open runs 15:29–15:30 CT. Thursday accepts orders throughout the 10:30–16:15 halt and the 16:15–17:00 pre-open. The circular calls Wednesday’s day session normal and expressly includes the Wednesday 15:30 ETH opening in Friday’s trade date. |
 | 2017-12-25 | closed | `If New Years Day or Christmas is on a Monday - Thursday: Extended 5:00 p.m. (on holiday) to 8:30 a.m. (day after holiday) / Regular 8:30 a.m. to 3:15 p.m. (day after holiday)` | `cfe-holiday-calendar @2017-11-13T01:40:35Z` | T1 | The 2017 calendar names `Christmas Day – Monday, December 25`; the chart prints no holiday-day session and the first block opens 17:00 CT on the holiday itself, so the trade date is deleted and the Sunday-evening leg with it. December 24 2017 was a Sunday, so the `typically 12:15` Christmas-Eve default has no session to shorten |

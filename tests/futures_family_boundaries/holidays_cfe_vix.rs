@@ -708,25 +708,6 @@ fn every_2025_closure_is_a_date_its_notice_gives_no_session() {
     }
 }
 
-/// The pre-2025 Monday/Thursday and mid-week floating holidays, one case per
-/// row, from the rules page (2017) and the per-holiday notices (2018-2024).
-///
-/// Every entry states the printed 10:30 CT close, so a row that moves to the
-/// wrong date or loses its clip fails on the date it names rather than on a
-/// count.
-#[test]
-fn every_pre_2025_floating_holiday_stops_the_overnight_leg_at_1030_central() {
-    // 2017 sits on the pre-migration grid, so its rows read through the
-    // era helper below.
-    // 2017-07-04 is asserted in the withheld-day test instead: even its
-    // cutoff probes walk into the leg that opened on the withheld
-    // 2017-07-03, so the helper's instant probes refuse there.
-    assert_early_close_pre_migration((2017, 9, 4), 10 * 60 + 30, "2017 Labor Day");
-    // The 2017-07-04 morning is probed in the withheld-day test instead: its
-    // overnight leg opened on the withheld 2017-07-03 and refuses there.
-    assert_pre_migration_morning((2017, 9, 4), "2017 Labor Day");
-}
-
 /// The December and Independence Day eves the notices state at 12:15 CT.
 #[test]
 fn every_pre_2025_half_day_closes_at_1215_central() {
@@ -1249,6 +1230,13 @@ fn pre_migration_circulars_assign_holiday_matching_and_queues_to_the_next_busine
             (15, 29, 0),
             (15, 30, 0),
         ),
+        (
+            (2017, 9, 3),
+            (2017, 9, 4),
+            (2017, 9, 5),
+            (16, 15, 0),
+            (17, 0, 0),
+        ),
     ] {
         assert_eq!(
             calendar.is_closed_trade_date(date_of(holiday), SessionKind::Both),
@@ -1353,31 +1341,6 @@ fn the_2016_mlk_and_pre_migration_monday_rows_gain_their_tuesday_columns() {
             .expect("the coverage contract must answer a covered date"),
         "the printed 17:00 CT resume opens the 2016-01-19 leg"
     );
-    // The pre-migration Monday rows already inside the 2017-04-10 window gain
-    // their chart's own Tuesday columns as LateOpen rows.
-    {
-        let cell = (2017, 9, 5);
-        let holiday = (2017, 9, 4);
-        assert_eq!(
-            calendar.holiday_on(date_of(cell)).map(Holiday::kind),
-            Some(HolidayKind::LateOpen {
-                open_ssm: 17 * 3_600
-            }),
-            "{cell:?} carries the chart's or notice's Tuesday column"
-        );
-        assert!(
-            !calendar
-                .is_open(ct(holiday, (16, 0, 0)))
-                .expect("the coverage contract must answer a covered date"),
-            "{holiday:?} must be shut inside the 15:30-17:00 stretch"
-        );
-        assert!(
-            calendar
-                .is_open(ct(holiday, (17, 0, 0)))
-                .expect("the coverage contract must answer a covered date"),
-            "{holiday:?}'s 17:00 CT resume opens the Tuesday leg"
-        );
-    }
 }
 
 /// Juneteenth enters the observed set in 2022: the 2022 notice's 10:30 row is
@@ -1860,9 +1823,9 @@ fn the_window_ships_only_sourced_holiday_kinds() {
             replacements,
             unsourced
         ),
-        (110, 3, 13, 0, 0, 7, 0, 78, 0),
+        (111, 2, 13, 0, 0, 6, 0, 79, 0),
         "closures, 10:30/12:15/08:30/08:15 CT early closes, 17:00 late opens, combined \
-         half-day rows, 78 replacements and zero withheld dates (2017-07-03 is \
+         half-day rows, 79 replacements and zero withheld dates (2017-07-03 is \
          CFEIC17-022's own 12:15 row since 2026-10-10 UTC), across the four windows"
     );
 }

@@ -1,8 +1,8 @@
 // SPDX-License-Identifier: MIT-0
 
-//! Built-in holiday rows for CFE (`cfe` venue, `cfe_vix` key) over three
-//! audited windows: 2014-12-24..2015-01-02, 2015-02-15..2016-01-20 and
-//! 2017-04-10 through 2027.
+//! Built-in holiday rows for CFE (`cfe` venue, `cfe_vix` key) over four
+//! audited windows: 2014-12-24..2015-01-02, 2015-02-15..2016-01-20,
+//! 2016-11-24..2016-11-25 and 2017-04-10 through 2027.
 //!
 //! One table serves both identities, so every case below is asserted through
 //! the key and the venue agreement is asserted once at the end.
@@ -400,7 +400,7 @@ fn both_thanksgiving_legs_belong_to_friday() {
 #[test]
 fn pre_migration_thanksgiving_uses_friday_from_wednesday_afternoon() {
     let calendar = cfe();
-    for (year, wednesday_day) in [(2015, 25), (2017, 22)] {
+    for (year, wednesday_day) in [(2015, 25), (2016, 23), (2017, 22)] {
         let wednesday = (year, 11, wednesday_day);
         let thursday = (year, 11, wednesday_day + 1);
         let friday = (year, 11, wednesday_day + 2);
@@ -1462,7 +1462,7 @@ fn the_mourning_day_is_extended_only_and_ends_at_0830_central() {
 }
 
 #[test]
-fn coverage_runs_over_the_three_audited_windows() {
+fn coverage_runs_over_the_four_audited_windows() {
     let calendar = cfe();
     let coverage = calendar
         .holiday_coverage()
@@ -1475,9 +1475,10 @@ fn coverage_runs_over_the_three_audited_windows() {
         vec![
             (day(2014, 12, 24), day(2015, 1, 2)),
             (day(2015, 2, 15), day(2016, 1, 20)),
+            (day(2016, 11, 24), day(2016, 11, 25)),
             (day(2017, 4, 10), day(2027, 12, 31)),
         ],
-        "the three audited windows stop at each unrecovered span's edge"
+        "the four audited windows stop at each unrecovered span's edge"
     );
     assert_eq!(
         calendar.holiday_on(
@@ -1516,7 +1517,7 @@ fn coverage_runs_over_the_three_audited_windows() {
     // wrapped evening leg. 2014-12-24's leg opened 2014-12-23, below the first
     // window where only one flank exists, so the instant query refuses naming
     // it while the row layer answers. 2017-04-10's wrap opened 2017-04-09,
-    // inside the span the second and third windows flank — so the sourced
+    // inside the span the third and fourth windows flank — so the sourced
     // normal week answers there beside the disclosed bridged residual, and the
     // trade date still resolves to the window's own first day. 2017-04-10
     // itself is audited normal; 2014-12-24 and 2015-02-15 carry their own
@@ -1535,7 +1536,7 @@ fn coverage_runs_over_the_three_audited_windows() {
         calendar
             .is_open(ct((2017, 4, 10), (7, 0, 0)))
             .expect("the bridged span answers the normal week it sources"),
-        "the third window's own first day answers inside the wrap the bridged \
+        "the final window's own first day answers inside the wrap the bridged \
          span opened"
     );
     assert!(
@@ -1556,14 +1557,19 @@ fn coverage_runs_over_the_three_audited_windows() {
             .expect("2017-04-11's wrap opened inside the window"),
         "the window's second day answers like the rest of the window"
     );
-    // The two interior spans sit between two audited windows each —
-    // 2015-01-03..2015-02-14 (MLK 2015-01-19 inside) and 2016-01-21..2017-04-09
-    // (the 2016 Presidents'-on arrangements and the early-2017 rows inside) —
+    // Each interior span sits between two audited windows. The isolated
+    // Thanksgiving window leaves the adjacent dates unaudited,
     // so the bridged residual (2026-10-06 convention, #296) answers their
     // session questions from the sourced normal week while the holiday layer
     // stays honestly absent: no row, no audited normal, and the metadata
     // reports `HolidayWindowsBridged` rather than a verdict it cannot claim.
-    for gap in [(2015, 1, 20), (2016, 6, 15), (2017, 2, 21)] {
+    for gap in [
+        (2015, 1, 20),
+        (2016, 6, 15),
+        (2016, 11, 23),
+        (2016, 11, 28),
+        (2017, 2, 21),
+    ] {
         assert_eq!(
             calendar.holiday_on(date_of(gap)),
             None,
@@ -1767,10 +1773,10 @@ fn the_window_ships_only_sourced_holiday_kinds() {
             replacements,
             unsourced
         ),
-        (62, 46, 13, 3, 1, 12, 0, 29, 0),
+        (63, 46, 13, 3, 1, 12, 0, 30, 0),
         "closures, 10:30/12:15/08:30/08:15 CT early closes, 17:00 late opens, combined \
-         half-day rows, 29 replacements and zero withheld dates (2017-07-03 is \
-         CFEIC17-022's own 12:15 row since 2026-10-10 UTC), across the three windows"
+         half-day rows, 30 replacements and zero withheld dates (2017-07-03 is \
+         CFEIC17-022's own 12:15 row since 2026-10-10 UTC), across the four windows"
     );
 }
 

@@ -18,9 +18,9 @@ full verification chain below are the gate. An unresolved in-window gap in
 any served scope blocks a release, subject to the dated
 [current OANDA release-scope exception](AGENTS.md#current-oanda-release-scope--2026-10-12-utc).
 For 1.1.0, the activated scopes retain their historical gaps in #332 and
-actual coverage errors; current defects still block publication. Native
-OANDA holiday coverage stops at trade date 2026-10-30, so check the published
-horizon before relying on later sessions. Unpublished or insufficiently
+actual coverage errors. Current defects still block publication. Check each
+OANDA key's actual horizon in the verification ledger before relying on its
+later sessions. Unpublished or insufficiently
 specified dates stay refused; caller inheritance is disclosed user policy
 and does not certify operator completeness. Dormant incompleteness and broad venue
 intersections do not block it; their limitations remain explicit.

@@ -4,17 +4,16 @@
 
 ## [Unreleased]
 
+## [2.0.1] - 2026-12-11
+
 ### Added
 
 - Extend the SGX Securities holiday calendar through December 2027, including
   the exchange's three half-day sessions ([#401](https://github.com/SharurTrading/exchange-hours-rs/issues/401)).
 - Add a README demo from Sharur showing market sessions and upcoming exchange holidays.
-
 - Extend NZX Main Board holiday coverage through January 4, 2028.
 - Extend B3 cash-equity holiday coverage through 2027, with the published Ash Wednesday phases.
-
 - Extend Xetra holiday coverage through 2033.
-
 - Extend the OANDA UK FX, TRY, US commodity CFD, spot-metal and US index
   CFD holiday calendars through January 26, 2027,
   including Christmas Day 2026 and New Year’s Day 2027.
@@ -28,9 +27,7 @@
   sessions to Friday, including the published order-entry phases ([#420](https://github.com/SharurTrading/exchange-hours-rs/issues/420)).
 - Apply the HKEX index futures 17:00–03:00 after-hours schedule from its
   July 20, 2026 effective date.
-
 - End Xetra Extended Retail trading at 20:00 CEST on three May 2027 trading holidays.
-
 - Preserve the TSX Christmas Eve 2026 Last Sale Trading session through 13:30 Toronto time.
 - Resolve the December 2026 Euronext half-days for four cash markets and CAC 40 and AEX index futures.
 - Include the published 07:30–08:00 order-entry call for Euronext CAC 40 and AEX index futures from the October 19, 2026 timetable.
@@ -45,6 +42,11 @@
   ([#419](https://github.com/SharurTrading/exchange-hours-rs/issues/419)).
 - Preserve Nasdaq extended matching until 17:00 ET on 15 historical abbreviated
   trading dates where Nasdaq published the full close schedule.
+
+### Security
+
+- Update Serde and the test-only serde_json dependency to fix advisory checks
+  and replace yanked releases ([#429](https://github.com/SharurTrading/exchange-hours-rs/pull/429)).
 
 ## [2.0.0] - 2026-11-27
 
@@ -703,5 +705,6 @@
 
 Initial release.
 
-[Unreleased]: https://github.com/SharurTrading/exchange-hours-rs/compare/2.0.0...HEAD
+[Unreleased]: https://github.com/SharurTrading/exchange-hours-rs/compare/2.0.1...HEAD
+[2.0.1]: https://github.com/SharurTrading/exchange-hours-rs/compare/2.0.0...2.0.1
 [2.0.0]: https://github.com/SharurTrading/exchange-hours-rs/compare/v1.4.0...2.0.0

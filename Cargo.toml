@@ -2,7 +2,7 @@
 
 [package]
 name = "exchange-hours"
-version = "2.0.0"
+version = "2.0.1"
 edition = "2024"
 # Deliberately conservative: the language floor is 1.88 (the `let`-chains this
 # crate uses) but 1.95 is what consumers are expected to be on. Verified by the
@@ -102,5 +102,5 @@ path = "tests/contract/session_invariants.rs"
 members = ["xtask"]
 
 [workspace.dependencies]
-exchange-hours = { path = ".", version = "2.0.0" }
+exchange-hours = { path = ".", version = "2.0.1" }
 jiff-tzdb = "=1.0.0"

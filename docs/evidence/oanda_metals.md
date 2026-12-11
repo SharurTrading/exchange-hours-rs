@@ -141,7 +141,7 @@ Artifact: `normal-weeks/oanda-history-audit-2026-10-11/oanda-uk-holidays-2025032
 |---|---|---|---|---|---|
 | 2027-01-01 | closed | `Copper, Platinum, Palladium, Gold, Silver (including crosses): Closed` | `OANDA-UK-HOLIDAYS-CURRENT-2026-12-11` | T1 | Gold and silver including crosses are closed. |
 | 2027-01-18 | early close | `US energies and metals: Early close at 14:29 and reopening at 18:01` | `OANDA-UK-HOLIDAYS-CURRENT-2026-12-11` | T1 | MLK Day closes at 14:29 ET. |
-| 2027-01-19 | replacement blocks | `US energies and metals: Early close at 14:29 and reopening at 18:01` | `OANDA-UK-HOLIDAYS-CURRENT-2026-12-11` | T1 | The stated Monday evening reopen at 18:01 ET combines with the ordinary Tuesday 16:59 ET close. |
+| 2027-01-19 | replacement blocks | `reopening at 18:01` | `OANDA-UK-HOLIDAYS-CURRENT-2026-12-11` | T1 | The stated Monday evening reopen at 18:01 ET combines with the ordinary Tuesday 16:59 ET close. |
 
 The December 11 UTC capture extends the audit through January 26, 2027.
 The December 31 publication gives 16:59 ET for this group, the ordinary

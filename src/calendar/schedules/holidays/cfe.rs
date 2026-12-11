@@ -9,7 +9,7 @@
 
 use super::EvidenceTier::T1;
 use super::HolidayKind::{Closed, ReplacementBlocks};
-use super::fences::{early_close, late_open, late_open_and_early_close};
+use super::fences::{early_close, late_open};
 use super::{HolidayTable, holidays};
 use crate::calendar::exceptions::ExceptionBlock;
 
@@ -19,7 +19,7 @@ static MOURNING_2025_01_09_BLOCKS: [ExceptionBlock; 1] =
     [ExceptionBlock::extended(-1, 17 * 3_600, 8 * 3_600 + 30 * 60)];
 
 // Evidence: docs/evidence/cfe.md, docs/evidence/cfe_vix.md
-static THANKSGIVING_2017_FRIDAY_BLOCKS: [ExceptionBlock; 5] = [
+static THANKSGIVING_PRE_MIGRATION_FRIDAY_BLOCKS: [ExceptionBlock; 5] = [
     ExceptionBlock::order_entry(-2, 15 * 3_600 + 29 * 60, 15 * 3_600 + 30 * 60),
     ExceptionBlock::extended(-2, 15 * 3_600 + 30 * 60, 10 * 3_600 + 30 * 60),
     ExceptionBlock::order_entry(-1, 10 * 3_600 + 30 * 60, 17 * 3_600),
@@ -167,15 +167,10 @@ pub(crate) static TABLE: &HolidayTable = holidays! {
         // prints Extended `5:00 p.m. (Monday) to 8:30 a.m.`, so the day's
         // first open moves from 15:30 CT to 17:00 CT on the holiday.
         (2015, 9, 8, late_open(17 * 3_600), T1, "CFE-IC15-039"),
-        // 2015-11-26 - T1 - CBOE-PR-2015-THANKSGIVING - Thanksgiving Day: the
-        // release halts VX at 10:30 a.m. CT (the leg that opened 15:30 CT
-        // Wednesday).
-        (2015, 11, 26, early_close(10 * 3_600 + 30 * 60), T1, "CBOE-PR-2015-THANKSGIVING"),
-        // 2015-11-27 - T1 - CBOE-PR-2015-THANKSGIVING - Thanksgiving half day:
-        // the release prints the Friday leg as resuming 5:00 p.m. CT on the
-        // holiday for business day Friday and closing 12:15 p.m. CT, so both
-        // boundaries move.
-        (2015, 11, 27, late_open_and_early_close(17 * 3_600, 12 * 3_600 + 15 * 60), T1, "CBOE-PR-2015-THANKSGIVING"),
+        // 2015-11-26 - T1 - CBOE-CFEIC15-053 - No Thursday trade date.
+        (2015, 11, 26, Closed, T1, "CBOE-CFEIC15-053"),
+        // 2015-11-27 - T1 - CBOE-CFEIC15-053 - Both extended legs and the shortened Friday regular session.
+        (2015, 11, 27, ReplacementBlocks(&THANKSGIVING_PRE_MIGRATION_FRIDAY_BLOCKS), T1, "CBOE-CFEIC15-053"),
         // 2015-12-24 - T1 - CBOE-PR-2015-CHRISTMAS-NEW-YEAR - Christmas Eve:
         // the release closes VX at 12:15 p.m. CT and holds VX/VXT closed
         // until 5:00 p.m. CT on Sunday 12/27.
@@ -230,7 +225,7 @@ pub(crate) static TABLE: &HolidayTable = holidays! {
         // 2017-11-23 - T1 - CBOE-CFEIC17-045 - No Thursday trade date.
         (2017, 11, 23, Closed, T1, "CBOE-CFEIC17-045"),
         // 2017-11-24 - T1 - CBOE-CFEIC17-045 - Both extended legs and the shortened Friday regular session.
-        (2017, 11, 24, ReplacementBlocks(&THANKSGIVING_2017_FRIDAY_BLOCKS), T1, "CBOE-CFEIC17-045"),
+        (2017, 11, 24, ReplacementBlocks(&THANKSGIVING_PRE_MIGRATION_FRIDAY_BLOCKS), T1, "CBOE-CFEIC17-045"),
         // 2017-12-25 - T1 - cfe-holiday-calendar @2017-11-13T01:40:35Z -
         // Christmas on a Monday: the Monday-Thursday chart prints no
         // holiday-day session and a 5:00 p.m. reopen on the holiday itself.

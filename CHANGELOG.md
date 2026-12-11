@@ -18,8 +18,8 @@
 ### Fixed
 
 - Assign the CFE and VIX Memorial Day sessions in 2017–2022 and 2026
-  to the exchange’s Tuesday trade dates and the 2017 Thanksgiving session
-  to Friday, including the published order-entry phases ([#420](https://github.com/SharurTrading/exchange-hours-rs/issues/420)).
+  to the exchange’s Tuesday trade dates and the 2015 and 2017 Thanksgiving
+  sessions to Friday, including the published order-entry phases ([#420](https://github.com/SharurTrading/exchange-hours-rs/issues/420)).
 
 - End Xetra Extended Retail trading at 20:00 CEST on three May 2027 trading holidays.
 

@@ -507,6 +507,8 @@ and is covered by the monthly watch.
 | `ASX-TRADE-PHASE-MANUAL` | ASX Trade order and transaction behaviour | <https://www.asxonline.com/content/dam/asxonline/public/documents/asx-trade-refresh-manuals/asx-trade-introduction-and-business-information.pdf> | retrieved 2026-12-11 UTC | T1 | `1574ed0291ab7f5bdf941ecaac548a507659eab4ddea13ea16c53a501d27a6d9` |
 | `ASX-POST-CLOSE-GUIDE` | SR15 CSPA and Post Close phase rules | <https://www.asxonline.com/content/dam/asxonline/public/documents/asx-trade-refresh-manuals/post-close-trading-session-guide.pdf> | retrieved 2026-12-11 UTC | T1 | `ab9e98e7d72f366cdcadac0ee79a8ca307c51e11f2d012d69a57012cd8763122` |
 | `ASX-TRADE-XMAS-1546-2015` | 2015-12-24 and 2015-12-31 closing-auction and late-state notices | <https://www.asxonline.com/content/dam/asxonline/public/notices/2015/dec/asx_046229.pdf> | retrieved 2026-12-11 UTC | T1 | `1d7e9fd7a1ad2cc3e7551f7ef86c7806d0645af4e2000e51dddb025bdd4abb91` |
+| `ASX-TRADE-XMAS-1514-2016` | 2016-12-23 and 2016-12-30 participant notice | <https://asxonline.com/public/notices/2016/dec/1514.16.12.html> | retrieved 2026-12-11 UTC | T1 | `b92e5e2646d981a2fddb7fa4414059f227fac5aa799bec7a413976435afcd6d7` |
+| `ASX-TRADE-XMAS-1318-2019` | 2019-12-24 and 2019-12-31 participant notice | <https://asxonline.com/public/notices/2019/nov/1318.19.11.html> | retrieved 2026-12-11 UTC | T1 | `cef4261ee42054d6c0178a774cf9c7d581c3bcaee0ab46d7cac9d6ff357393b7` |
 | `ASX-ETP-UPDATE-2019-11` | 2019-12-24 and 2019-12-31 closing-auction and late-state notices | <https://www.asx.com.au/content/dam/asx/issuers/asx-investment-products-reports/etp-update/etp-update-november-2019.pdf> | retrieved 2026-12-11 UTC | T1 | `b18f53471f74caf7b0111dfa0c06eb23969f581ee0a58a782a9d46796559b3d0` |
 | `ASX-TRADE-XMAS-2018` | 2018-12-24 and 2018-12-31 abbreviated timetable | <https://www.asxonline.com/content/dam/asxonline/public/notices/2018/dec/asx-trade-christmas-trading-hours-2018-attachment.pdf> | retrieved 2026-12-11 UTC | T1 | `3e8cd4e72c670642fefb4325fdcda6a7c9980e46e7c7c623b842d9295354b953` |
 | `ASX-TRADE-XMAS-2020` | 2020-12-24 and 2020-12-31 abbreviated timetable | <https://asxonline.com/content/dam/asxonline/public/notices/2020/Nov/asx-trade-xmas-attachment.pdf> | retrieved 2026-12-11 UTC | T1 | `a9c592081518440a28e4944b17c4ab45a0f6df97ca6092bbb7c5edd5dbbf04b2` |
@@ -541,15 +543,16 @@ footnote text and corroborates it likewise. The store's
   [#422](https://github.com/SharurTrading/exchange-hours-rs/issues/422) tracks
   recovering the full timetables. New artifacts are retained under
   `holidays/raw/equities/asx/phases-2026-12-11/`.
-  Participant notice 1546.15.12 gives the 2015 December 24 and 31 closing
-  auction as 14:10:30 ±30 seconds. The November 2019 ASX ETP update gives
-  14:10 ±30 seconds for the 2019 December 24 and 31 auction.
-  Both give 14:12 Sydney time as the start of late trading states.
-  The 2015 Appendix A was unavailable and the 2019 update refers to the
-  participant attachment without a link. The Equity Securities timetable
-  still needs to establish the late phase boundaries and permitted actions
-  and reconcile the 2019 auction interval with the 14:10 normal-trading cutoff.
-  The two PDFs are retained in `holidays/raw/equities/asx/shortened-session-2026-12-11/`.
+  Participant notices 1546.15.12, 1514.16.12 and 1318.19.11 give
+  14:10:30 ±30 seconds for the 2015, 2016 and 2019 closing auctions
+  and 14:12 Sydney time for the start of late trading states.
+  The detailed 2019 participant notice gives the auction boundary for
+  trading operations. The November 2019 ETP newsletter summarizes it as
+  14:10 ±30 seconds. The participant timetable attachments for all three
+  years remain unavailable. Their Equity Securities phase rows would
+  establish the late-state end times and permitted actions.
+  Captures are in `holidays/raw/equities/asx/shortened-session-2026-12-11/`
+  and `holidays/raw/equities/asx/participant-notices-2026-12-11/`.
 
 **The 2026-10-05 no-changes verification moved the horizon to the floor.** The
 maintainer's directive of that date asked whether the carried span

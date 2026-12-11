@@ -659,9 +659,12 @@ fn b3_cash_after_market_follows_the_stock_option_exercise_dates() {
             calendar.is_open_regular(sao_paulo(date, (10, 0, 0))),
             Ok(true)
         );
+        let closing_call = sao_paulo(date, (17, 55, 0));
+        assert_eq!(calendar.is_order_entry_only(closing_call), Ok(true));
+        assert_eq!(calendar.is_open(closing_call), Ok(false));
         assert_eq!(
-            calendar.is_open_extended(sao_paulo(date, (17, 55, 0))),
-            Ok(true)
+            calendar.is_accepting_orders(sao_paulo(date, (18, 0, 0))),
+            Ok(false)
         );
         assert_eq!(
             calendar.is_accepting_orders(sao_paulo(date, (18, 25, 0))),
@@ -683,9 +686,12 @@ fn b3_cash_after_market_follows_the_stock_option_exercise_dates() {
             calendar.is_open_regular(sao_paulo(date, (16, 54, 59))),
             Ok(true)
         );
+        let closing_call = sao_paulo(date, (16, 55, 0));
+        assert_eq!(calendar.is_order_entry_only(closing_call), Ok(true));
+        assert_eq!(calendar.is_open(closing_call), Ok(false));
         assert_eq!(
-            calendar.is_open_extended(sao_paulo(date, (16, 55, 0))),
-            Ok(true)
+            calendar.is_accepting_orders(sao_paulo(date, (17, 0, 0))),
+            Ok(false)
         );
         assert_eq!(calendar.is_open(sao_paulo(date, (18, 24, 59))), Ok(false));
         assert_eq!(calendar.session_bounds(open), Ok(Some((open, close))));
@@ -868,7 +874,10 @@ fn b3_2027_ash_wednesday_retains_opening_and_closing_calls() {
     assert_eq!(calendar.is_open_regular(at(13, 0, 0)), Ok(true));
     assert_eq!(calendar.is_open_regular(at(17, 54, 59)), Ok(true));
     assert_eq!(calendar.is_open_regular(at(17, 55, 0)), Ok(false));
-    assert_eq!(calendar.is_open_extended(at(17, 55, 0)), Ok(true));
+    assert_eq!(calendar.is_order_entry_only(at(17, 55, 0)), Ok(true));
+    assert_eq!(calendar.is_open(at(17, 55, 0)), Ok(false));
+    assert_eq!(calendar.is_order_entry_only(at(17, 59, 59)), Ok(true));
+    assert_eq!(calendar.is_accepting_orders(at(18, 0, 0)), Ok(false));
     assert_eq!(calendar.is_open(at(18, 0, 0)), Ok(false));
     for date in [(2027, 1, 25), (2027, 7, 9)] {
         assert!(calendar.holiday_on(day(date.0, date.1, date.2)).is_none());

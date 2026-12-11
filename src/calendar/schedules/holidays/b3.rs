@@ -12,21 +12,21 @@ use crate::calendar::exceptions::ExceptionBlock;
 static OPTION_EXERCISE_STANDARD_TIME: [ExceptionBlock; 4] = [
     ExceptionBlock::order_entry(0, 9 * 3_600 + 45 * 60, 10 * 3_600),
     ExceptionBlock::regular(0, 10 * 3_600, 17 * 3_600 + 55 * 60),
-    ExceptionBlock::extended(0, 17 * 3_600 + 55 * 60, 18 * 3_600),
+    ExceptionBlock::order_entry(0, 17 * 3_600 + 55 * 60, 18 * 3_600),
     ExceptionBlock::extended(0, 19 * 3_600 + 25 * 60, 19 * 3_600 + 40 * 60),
 ];
 
 static OPTION_EXERCISE_DAYLIGHT_TIME: [ExceptionBlock; 4] = [
     ExceptionBlock::order_entry(0, 9 * 3_600 + 45 * 60, 10 * 3_600),
     ExceptionBlock::regular(0, 10 * 3_600, 16 * 3_600 + 55 * 60),
-    ExceptionBlock::extended(0, 16 * 3_600 + 55 * 60, 17 * 3_600),
+    ExceptionBlock::order_entry(0, 16 * 3_600 + 55 * 60, 17 * 3_600),
     ExceptionBlock::extended(0, 18 * 3_600 + 25 * 60, 18 * 3_600 + 40 * 60),
 ];
 
 static ASH_WEDNESDAY_2027_BLOCKS: [ExceptionBlock; 3] = [
     ExceptionBlock::order_entry(0, 12 * 3_600 + 45 * 60, 13 * 3_600),
     ExceptionBlock::regular(0, 13 * 3_600, 17 * 3_600 + 55 * 60),
-    ExceptionBlock::extended(0, 17 * 3_600 + 55 * 60, 18 * 3_600),
+    ExceptionBlock::order_entry(0, 17 * 3_600 + 55 * 60, 18 * 3_600),
 ];
 
 // Evidence: docs/evidence/b3.md

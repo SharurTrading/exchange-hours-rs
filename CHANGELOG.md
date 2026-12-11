@@ -29,6 +29,8 @@
   July 20, 2026 effective date.
 - End Xetra Extended Retail trading at 20:00 CEST on three May 2027 trading holidays.
 - Preserve the TSX Christmas Eve 2026 Last Sale Trading session through 13:30 Toronto time.
+- Classify the ordinary LSE SETS opening and closing auction calls as order
+  entry before their scheduled uncrosses (#421).
 - Resolve the December 2026 Euronext half-days for four cash markets and CAC 40 and AEX index futures.
 - Include the published 07:30–08:00 order-entry call for Euronext CAC 40 and AEX index futures from the October 19, 2026 timetable.
 - Model the Nasdaq Stock Market Night Session from its December 6, 2026

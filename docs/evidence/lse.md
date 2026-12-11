@@ -42,8 +42,14 @@ The ordinary SETS profile returns to one continuous regular segment on 2020-09-2
 The production workbook's SETS-L1 standard-day C/D columns corroborate the later
 arrangement and list the closing call at 16:30, randomized uncross from 16:35, and
 crossing to 16:40. The operator's current guide and reject codes distinguish
-post-close cancellation and reporting from order acceptance or matching. The
-noon revision uses the existing closing and crossing blocks.
+post-close cancellation and reporting from order acceptance or matching.
+
+MIT201 §7.2 separates order collection during a call from the uncross.
+The 2010 rehearsal and the SETS-L1 standard-day timetable give the
+scheduled opening and closing calls. The profile classifies
+07:50–08:00 and 16:30–16:35 London time as order entry. Each possible
+uncross starts at the nominal end of its call, within the existing
+30-second randomization envelope. CPX keeps its existing boundary.
 
 ## Holidays
 
@@ -523,7 +529,14 @@ directory's `INDEX.md`).
 
 ## Gaps and residual risks
 
-- **Ordinary pre-trading order entry.** The historical normal-week profile carries a 07:00–07:50 queue. The current production workbook instead labels 05:05–07:50 as the pre-trading state, and MIT801 documents rejection code 9014 for that state. The operator describes new orders during the 07:50 auction call. [#421](https://github.com/SharurTrading/exchange-hours-rs/issues/421) tracks the historical admission boundary.
+- **Ordinary pre-trading order entry.** The normal-week profile carries
+  a 07:00–07:50 queue. The current production workbook labels
+  05:05–07:50 as Pre-Trading, and MIT801 documents rejection 9014 in that
+  state. The operator describes new orders during the 07:50 auction call.
+  A historical SETS production admission matrix or equivalent dated
+  operator evidence would settle whether any earlier state accepted
+  specific new-order types. [#421](https://github.com/SharurTrading/exchange-hours-rs/issues/421)
+  tracks that admission boundary and the remaining historical auction phases.
 - **Interpretive step, randomized uncrosses.** The opening and closing uncrosses are randomized, as was the daily intraday auction while it ran. The deterministic profile holds the auction classification through the latest possible edge (08:00:30, 12:02:30, 16:35:30), so the calendar never reports continuous trading while an auction can still run. This is the crate's conservative-envelope convention, not an operator statement about any individual security.
 - **Holiday coverage, five 2025 dates — closed as data 2026-10-11 UTC.** The public mirror described above closes this former gap; the following paragraph records the earlier searches. 2025-04-18, 2025-04-21, 2025-05-05, 2025-05-26 and 2025-08-25 are inside the audited window with `Unsourced` rows: the operator's rolling business-days table had moved past them before any surviving capture, and no archived or live artifact states them (checked 2026-09-28). The dates are Good Friday, Easter Monday and the three bank-holiday Mondays, so the crate claims nothing about them rather than an unaudited closure. Closing condition: a capture of the business-days API dated inside the 2025-01-02..2025-12-17 gap. Re-checked 2026-10-09 (UTC): the CDX query for the API URL across 2025-03..2025-12 returns exactly one capture, the 2025-12-18 one this file already reads, so no earlier 2025 capture exists to close the gap from the API side. The 2026-10-09 (UTC) Common Crawl sweep closed the second archive: the API has zero captures in the 2025 collections (store `holidays/raw/cc-sweeps-2026-10-09.txt`). A third channel closed negative on 2026-10-10 (UTC): the old `lseg.com` Business days page that tiled 2013-2020 answers **301** from 2021 onward, and its redirect target (`londonstockexchange.com/securities-trading/trading-access/business-days`) has exactly two 200 captures inside 2024-2025 — 2024-05-19 and 2025-08-07 — and both are client-side application shells whose bytes state no holiday and no date; the table loads from a runtime API the archive never captured, so no archived byte of the page lists any 2025 holiday (store `holidays/raw/lse-business-days-2024-2025-negatives/`).
 - **Holiday coverage gap 2015-01-02..2019-12-31 and 2020-01-01..2020-05-25 — CLOSED as data (2026-10-02 UTC; [#218](https://github.com/SharurTrading/exchange-hours-rs/issues/218)).** The gap existed because the `.htm` Business days page died in February 2014 and the 2020 SPA page's first Wayback capture is 2020-07-31. The 2026-09-29 search covered both `.htm` URL forms, the `/trade/` prefix, `docs.londonstockexchange.com`, the business-days API URL and a domain-wide `lseg.com` sweep (5 000 collapsed url keys — a CDX truncation, as it turned out: the sweep's cap hid the exchange's own page on the group site). The close came through the operator's own pointer: the December 2015 service announcement `live001-03122015` (capture `20170916002832` — a class the earlier holiday/business-day URL-name greps could not see) cites `www.lseg.com/businessdays` for "Full details of London Stock Exchange trading and EUI settlement days"; that URL 301s (capture `20160423171007`) to `lseg.com/areas-expertise/our-markets/london-stock-exchange/equities-markets/trading-services/business-days`, whose the URL's 155 CDX rows (2013-10-04..2020-07-23) comprise 89 HTTP-200 captures — running continuously from 2013-10-04 to 2020-06-14 — plus 37 redirects and 29 revisits. Seventeen `id_` replays (sha256s in the store's `evidence-thread/SHA256SUMS-lseg-2026-10-02.txt`) tile both former gaps: the 2015-01-03 capture prints all 2015 rows, the 2015-12-21 capture all 2016 rows, the 2016-11-22 capture all 2017 rows, the 2017-12-02 capture all 2018 rows and 2019-01-01, the 2018-10-01 and 2019-03-26 captures the rest of 2019, the 2019-06-14 capture the moved 2020-05-08 VE Day holiday, and the 2019-12-19 capture the whole 2020 year — while the 2020-03-17 capture is dated inside 2020-01-01..2020-05-25 and prints 2020-04-10..2020-12-31, meeting the issue's second closing condition by the letter. The rows and their citations are above; the coverage verdict over 2015-2020 is now audited normal/closed exactly as printed. The five 2025 rolling-table dates were the remaining unaudited dates until the public mirror recovered them on 2026-10-11 UTC.

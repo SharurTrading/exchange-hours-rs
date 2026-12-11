@@ -72,15 +72,17 @@ fn lse_sets_current_auction_envelope() {
     let tz = LONDON;
     let date = (2026, 8, 19);
 
-    assert!(!h.is_open(local(&tz, date, (6, 59, 59))));
-    // LSE pre-trading: no on-book execution before the opening auction.
-    assert!(h.is_order_entry_only(local(&tz, date, (7, 0, 0))));
+    assert!(h.is_order_entry_only(local(&tz, date, (7, 50, 0))));
+    assert!(!h.is_open(local(&tz, date, (7, 59, 59))));
+    assert!(h.is_open_extended(local(&tz, date, (8, 0, 0))));
     assert!(h.is_open_extended(local(&tz, date, (8, 0, 29))));
     assert!(h.is_open_regular(local(&tz, date, (8, 0, 30))));
     assert!(h.is_open_regular(local(&tz, date, (12, 0, 0))));
     assert!(!h.is_open_extended(local(&tz, date, (12, 2, 29))));
     assert!(h.is_open_regular(local(&tz, date, (12, 2, 30))));
-    assert!(h.is_open_extended(local(&tz, date, (16, 30, 0))));
+    assert!(h.is_order_entry_only(local(&tz, date, (16, 30, 0))));
+    assert!(!h.is_open(local(&tz, date, (16, 34, 59))));
+    assert!(h.is_open_extended(local(&tz, date, (16, 35, 0))));
     let (_, closing_auction_end) = exchange_hours::session_bounds_with(
         &h,
         local(&tz, date, (16, 35, 29)),

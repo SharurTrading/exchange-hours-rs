@@ -17,20 +17,27 @@ static BASE_REGULAR: &[SessionRule] = &[SessionRule {
 static BASE_EXTENDED: &[SessionRule] = &[
     SessionRule {
         days: MON_FRI,
-        open_ssm: 7 * 3600 + 50 * 60,
+        open_ssm: 8 * 3600,
         close_ssm: 8 * 3600 + 30,
     },
     SessionRule {
         days: MON_FRI,
-        open_ssm: 16 * 3600 + 30 * 60,
+        open_ssm: 16 * 3600 + 35 * 60,
         close_ssm: 16 * 3600 + 35 * 60 + 30,
     },
 ];
-static ORDER_ENTRY: &[SessionRule] = &[SessionRule {
-    days: MON_FRI,
-    open_ssm: 7 * 3600,
-    close_ssm: 7 * 3600 + 50 * 60,
-}];
+static ORDER_ENTRY: &[SessionRule] = &[
+    SessionRule {
+        days: MON_FRI,
+        open_ssm: 7 * 3600,
+        close_ssm: 8 * 3600,
+    },
+    SessionRule {
+        days: MON_FRI,
+        open_ssm: 16 * 3600 + 30 * 60,
+        close_ssm: 16 * 3600 + 35 * 60,
+    },
+];
 static BASE_PROFILE: StaticHoursProfile = StaticHoursProfile {
     tz: Europe::London,
     regular: BASE_REGULAR,
@@ -42,11 +49,7 @@ static BASE_PROFILE: StaticHoursProfile = StaticHoursProfile {
 
 static CPX_EXTENDED: &[SessionRule] = &[
     BASE_EXTENDED[0],
-    SessionRule {
-        days: MON_FRI,
-        open_ssm: 16 * 3600 + 30 * 60,
-        close_ssm: 16 * 3600 + 35 * 60 + 30,
-    },
+    BASE_EXTENDED[1],
     SessionRule {
         days: MON_FRI,
         open_ssm: 16 * 3600 + 35 * 60 + 30,

@@ -113,7 +113,7 @@ static BEFORE_CURB_MIDWEEK_HOLIDAY_BLOCKS: [ExceptionBlock; 7] = [
 ];
 
 static INDEPENDENCE_DAY_2020_BLOCKS: [ExceptionBlock; 7] = [
-    ExceptionBlock::order_entry(-4, 16 * 3_600 + 45 * 60 + 6, 17 * 3_600),
+    ExceptionBlock::order_entry(-4, 16 * 3_600 + 45 * 60 + 3, 17 * 3_600),
     ExceptionBlock::extended(-4, 17 * 3_600, 10 * 3_600 + 30 * 60),
     ExceptionBlock::order_entry(-1, 16 * 3_600, 17 * 3_600),
     ExceptionBlock::extended(-1, 17 * 3_600, 8 * 3_600 + 30 * 60),
@@ -123,9 +123,9 @@ static INDEPENDENCE_DAY_2020_BLOCKS: [ExceptionBlock; 7] = [
 ];
 
 static GOOD_FRIDAY_2021_BLOCKS: [ExceptionBlock; 7] = [
-    ExceptionBlock::order_entry(-4, 16 * 3_600 + 45 * 60 + 6, 17 * 3_600),
+    ExceptionBlock::order_entry(-4, 16 * 3_600 + 45 * 60 + 3, 17 * 3_600),
     ExceptionBlock::extended(-4, 17 * 3_600, 8 * 3_600 + 30 * 60),
-    ExceptionBlock::order_entry(-1, 16 * 3_600 + 6, 17 * 3_600),
+    ExceptionBlock::order_entry(-1, 16 * 3_600, 17 * 3_600),
     ExceptionBlock::extended(-1, 17 * 3_600, 8 * 3_600 + 30 * 60),
     ExceptionBlock::regular(0, 8 * 3_600 + 30 * 60, 15 * 3_600 + 15 * 60),
     ExceptionBlock::order_entry(0, 15 * 3_600 + 15 * 60, 15 * 3_600 + 30 * 60),
@@ -420,10 +420,10 @@ pub(crate) static TABLE: &HolidayTable = holidays! {
         (2021, 2, 15, Closed, T1, "CBOE-SU-2021-PRESIDENTS"),
         // 2021-02-16 - T1 - CBOE-SU-2021-PRESIDENTS - both extended legs share this trade date.
         (2021, 2, 16, ReplacementBlocks(&MEMORIAL_2019_2020_TUESDAY_BLOCKS), T1, "CBOE-SU-2021-PRESIDENTS"),
-        // 2021-04-02 - T1 - CBOE-SU-2021-GOOD-FRIDAY - no separate holiday trade date.
-        (2021, 4, 2, Closed, T1, "CBOE-SU-2021-GOOD-FRIDAY"),
-        // 2021-04-05 - T1 - CBOE-SU-2021-GOOD-FRIDAY - both extended legs share this trade date.
-        (2021, 4, 5, ReplacementBlocks(&GOOD_FRIDAY_2021_BLOCKS), T1, "CBOE-SU-2021-GOOD-FRIDAY"),
+        // 2021-04-02 - T1 - CBOE-SU-2021-GOOD-FRIDAY-REMINDER - no separate holiday trade date.
+        (2021, 4, 2, Closed, T1, "CBOE-SU-2021-GOOD-FRIDAY-REMINDER"),
+        // 2021-04-05 - T1 - CBOE-SU-2021-GOOD-FRIDAY-REMINDER - both extended legs share this trade date.
+        (2021, 4, 5, ReplacementBlocks(&GOOD_FRIDAY_2021_BLOCKS), T1, "CBOE-SU-2021-GOOD-FRIDAY-REMINDER"),
         // 2021-05-31 - T1 - CBOE-SU-2021-MEMORIAL - No Memorial Day trade date.
         (2021, 5, 31, Closed, T1, "CBOE-SU-2021-MEMORIAL"),
         // 2021-06-01 - T1 - CBOE-SU-2021-MEMORIAL - Holiday ETH and Tuesday session.

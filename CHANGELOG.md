@@ -17,6 +17,10 @@
 
 ### Fixed
 
+- Assign the CFE and VIX Memorial Day sessions in 2017, 2019–2022 and 2026
+  to the exchange’s Tuesday trade dates, including the published order-entry
+  phases ([#420](https://github.com/SharurTrading/exchange-hours-rs/issues/420)).
+
 - End Xetra Extended Retail trading at 20:00 CEST on three May 2027 trading holidays.
 
 - Preserve the TSX Christmas Eve 2026 Last Sale Trading session through 13:30 Toronto time.

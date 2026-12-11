@@ -400,7 +400,7 @@ fn both_thanksgiving_legs_belong_to_friday() {
 #[test]
 fn memorial_day_eth_belongs_to_tuesday() {
     let calendar = cfe();
-    for (year, monday) in [(2023, 29), (2024, 27), (2025, 26)] {
+    for (year, monday) in [(2022, 30), (2023, 29), (2024, 27), (2025, 26), (2026, 25)] {
         let sunday = (year, 5, monday - 1);
         let holiday = (year, 5, monday);
         let tuesday = (year, 5, monday + 1);
@@ -431,6 +431,84 @@ fn memorial_day_eth_belongs_to_tuesday() {
         );
         assert!(!calendar.is_open(ct(holiday, (10, 30, 0))).unwrap());
         assert!(!calendar.is_open(ct(tuesday, (16, 0, 0))).unwrap());
+    }
+}
+
+#[test]
+fn older_memorial_days_keep_their_tuesday_phases_and_holiday_order_entry() {
+    let calendar = cfe();
+    for (sunday, monday, tuesday, sunday_entry, monday_entry) in [
+        (
+            (2017, 5, 28),
+            (2017, 5, 29),
+            (2017, 5, 30),
+            (16, 15, 0),
+            (10, 30, 0),
+        ),
+        (
+            (2019, 5, 26),
+            (2019, 5, 27),
+            (2019, 5, 28),
+            (16, 0, 6),
+            (16, 45, 0),
+        ),
+        (
+            (2020, 5, 24),
+            (2020, 5, 25),
+            (2020, 5, 26),
+            (16, 0, 6),
+            (16, 45, 0),
+        ),
+        (
+            (2021, 5, 30),
+            (2021, 5, 31),
+            (2021, 6, 1),
+            (16, 0, 6),
+            (16, 45, 6),
+        ),
+    ] {
+        let trade_date = date_of(tuesday);
+        assert!(
+            calendar
+                .is_closed_trade_date(date_of(monday), SessionKind::Both)
+                .unwrap()
+        );
+        for (open, close) in [
+            (ct(sunday, (17, 0, 0)), ct(monday, (10, 30, 0))),
+            (ct(monday, (17, 0, 0)), ct(tuesday, (8, 30, 0))),
+            (ct(tuesday, (8, 30, 0)), ct(tuesday, (15, 15, 0))),
+        ] {
+            assert_eq!(calendar.trade_date(open), Ok(Some(trade_date)));
+            assert_eq!(calendar.session_bounds(open), Ok(Some((open, close))));
+        }
+        for start in [ct(sunday, sunday_entry), ct(monday, monday_entry)] {
+            assert_eq!(
+                calendar.is_order_entry_only(start - SignedDuration::from_nanos(1)),
+                Ok(false)
+            );
+            assert_eq!(calendar.is_order_entry_only(start), Ok(true));
+            assert_eq!(calendar.is_open(start), Ok(false));
+        }
+        let afternoon = ct(tuesday, (15, 15, 0));
+        let extended_open = ct(tuesday, (15, 30, 0));
+        if tuesday.0 == 2017 {
+            assert_eq!(
+                calendar.is_order_entry_only(ct(monday, (14, 0, 0))),
+                Ok(true)
+            );
+            assert_eq!(calendar.is_order_entry_only(afternoon), Ok(false));
+            assert_eq!(
+                calendar.trade_date(extended_open),
+                Ok(Some(day(2017, 5, 31)))
+            );
+        } else {
+            assert_eq!(calendar.is_order_entry_only(afternoon), Ok(true));
+            assert_eq!(calendar.trade_date(extended_open), Ok(Some(trade_date)));
+            assert_eq!(
+                calendar.session_bounds(extended_open),
+                Ok(Some((extended_open, ct(tuesday, (16, 0, 0)))))
+            );
+        }
     }
 }
 
@@ -540,12 +618,12 @@ fn every_pre_2025_floating_holiday_stops_the_overnight_leg_at_1030_central() {
     // 2017-07-04 is asserted in the withheld-day test instead: even its
     // cutoff probes walk into the leg that opened on the withheld
     // 2017-07-03, so the helper's instant probes refuse there.
-    for cell in [(2017, 5, 29), (2017, 9, 4), (2017, 11, 23)] {
+    for cell in [(2017, 9, 4), (2017, 11, 23)] {
         assert_early_close_pre_migration(cell, 10 * 60 + 30, "2017 rules-page holiday");
     }
     // The 2017-07-04 morning is probed in the withheld-day test instead: its
     // overnight leg opened on the withheld 2017-07-03 and refuses there.
-    for cell in [(2017, 5, 29), (2017, 9, 4), (2017, 11, 23)] {
+    for cell in [(2017, 9, 4), (2017, 11, 23)] {
         assert_pre_migration_morning(cell, "2017 rules-page holiday");
     }
     // 2018-01-15 and 2018-02-19 precede the 2018-02-25 migration, so they sit
@@ -562,22 +640,18 @@ fn every_pre_2025_floating_holiday_stops_the_overnight_leg_at_1030_central() {
         (2018, 9, 3),
         (2019, 1, 21),
         (2019, 2, 18),
-        (2019, 5, 27),
         (2019, 7, 4),
         (2019, 9, 2),
         (2020, 1, 20),
         (2020, 2, 17),
-        (2020, 5, 25),
         (2020, 7, 3),
         (2020, 9, 7),
         (2021, 1, 18),
         (2021, 2, 15),
-        (2021, 5, 31),
         (2021, 7, 5),
         (2021, 9, 6),
         (2022, 1, 17),
         (2022, 2, 21),
-        (2022, 5, 30),
         (2022, 6, 20),
         (2022, 7, 4),
         (2022, 9, 5),
@@ -1205,7 +1279,6 @@ fn the_2016_mlk_and_pre_migration_monday_rows_gain_their_tuesday_columns() {
     // The pre-migration Monday rows already inside the 2017-04-10 window gain
     // their chart's own Tuesday columns as LateOpen rows.
     for (cell, holiday) in [
-        ((2017, 5, 30), (2017, 5, 29)),
         ((2017, 9, 5), (2017, 9, 4)),
         ((2018, 1, 16), (2018, 1, 15)),
         ((2018, 2, 20), (2018, 2, 19)),
@@ -1711,9 +1784,9 @@ fn the_window_ships_only_sourced_holiday_kinds() {
             replacements,
             unsourced
         ),
-        (53, 55, 13, 3, 1, 13, 2, 20, 0),
+        (59, 49, 13, 3, 1, 12, 2, 26, 0),
         "closures, 10:30/12:15/08:30/08:15 CT early closes, 17:00 late opens, combined \
-         half-day rows, twenty replacements and zero withheld dates (2017-07-03 is \
+         half-day rows, 26 replacements and zero withheld dates (2017-07-03 is \
          CFEIC17-022's own 12:15 row since 2026-10-10 UTC), across the three windows"
     );
 }

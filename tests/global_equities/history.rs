@@ -53,6 +53,31 @@ fn lse_cutovers() {
 }
 
 #[test]
+fn lse_sets_opens_order_entry_at_the_auction_call_across_eras() {
+    let calendar = exchange_hours::calendar_for_exchange(Exchange::Lse);
+    for date in [
+        (2010, 1, 11),
+        (2011, 2, 14),
+        (2015, 7, 1),
+        (2017, 7, 3),
+        (2026, 8, 19),
+    ] {
+        assert_eq!(
+            calendar.is_accepting_orders(local(&LONDON, date, (7, 0, 0))),
+            Ok(false)
+        );
+        assert_eq!(
+            calendar.is_accepting_orders(local(&LONDON, date, (7, 49, 59))),
+            Ok(false)
+        );
+        assert_eq!(
+            calendar.is_order_entry_only(local(&LONDON, date, (7, 50, 0))),
+            Ok(true)
+        );
+    }
+}
+
+#[test]
 fn xetra_cutovers() {
     let tz = &BERLIN;
     let probe = (2026, 8, 19);

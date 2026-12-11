@@ -123,6 +123,15 @@ next review).
 
 | Trade date | Kind | Instant as printed | Document | Tier | Derived from |
 |---|---|---|---|---|---|
+| `LSE-TIS105-INDEX` | January 2010 edition identification | <https://web.archive.org/web/20100913071303id_/http://www.londonstockexchange.com:80/products-and-services/technical-library/technical-specifications/technical-specifications.htm> | Wayback capture 2010-09-13 07:13:03 UTC, `id_` replay retrieved 2026-12-11 UTC | T1 | `7a3de5e42186bdb3b39da31bb7c3fc102bc25b694716fb623344727e32dcb5ab` |
+| `LSE-TIS105-JAN-2010` | TradElect SETS schedule and new-order eligibility | <https://web.archive.org/web/20101007112905id_/http://www.londonstockexchange.com/products-and-services/technical-library/technical-specifications/mifidoctmarketconfigmatrix.xls> | Wayback capture 2010-10-07 11:29:05 UTC, `id_` replay retrieved 2026-12-11 UTC | T1 | `9d72699d5371c5046fcbf403a0b05e16ee496298a3416914319a72741d3c6c54` |
+| `LSE-MIT201-7.1` | Early Millennium trading phases | <https://web.archive.org/web/20110201193513id_/http://www.londonstockexchange.com/products-and-services/millennium-exchange/millennium-exchange-migration/mit201v71.pdf> | Wayback capture 2011-02-01 19:35:13 UTC, `id_` replay retrieved 2026-12-11 UTC | T1 | `65439b43f4a252d534203b1c71c2ddee0d1fd33d39b42a8470424ff4dd3f3c91` |
+| `LSE-MIT203-7` | Early Millennium order management | <https://web.archive.org/web/20110201193516id_/http://www.londonstockexchange.com/products-and-services/millennium-exchange/millennium-exchange-migration/mit203v7.pdf> | Wayback capture 2011-02-01 19:35:16 UTC, `id_` replay retrieved 2026-12-11 UTC | T1 | `93c62ade7b9654900bd495c12c8cdb4924ed15907c20715dcb587c6f33ea2654` |
+| `LSE-MIT-PARAMETERS-V3` | Millennium launch SETS cycle | <https://web.archive.org/web/20110201193500id_/http://www.londonstockexchange.com/products-and-services/millennium-exchange/millennium-exchange-migration/mitparametersversion3.xls> | Wayback capture 2011-02-01 19:35:00 UTC, `id_` replay retrieved 2026-12-11 UTC | T1 | `4c70fdb9f5cc4aac9e5740213d9e8a52bd7bd5c5a0ced1e4842d30fd067a80c0` |
+| `LSE-MIT-PARAMETERS-2011-06` | Millennium SETS phase corroboration | <https://web.archive.org/web/20110626103604id_/http://www.londonstockexchange.com:80/products-and-services/trading-services/millennium-exchange-business-parameters.xls> | Wayback capture 2011-06-26 10:36:04 UTC, `id_` replay retrieved 2026-12-11 UTC | T1 | `14c3a688cd64dd92a0c201cdcafb2a1a7f88ca48f123ddc0df4fa9316adb0bb0` |
+| `LSE-MIT801-11` | 2015 matching-engine rejection table | <https://web.archive.org/web/20150905112448id_/http://www.londonstockexchange.com/products-and-services/technical-library/millennium-exchange-technical-specifications/mit801160615.xls> | Wayback capture 2015-09-05 11:24:48 UTC, `id_` replay retrieved 2026-12-11 UTC | T1 | `14ef69f466e4385db6e948aae48f990081078b631393f50ad62255f8c553f793` |
+| `LSE-MIT-PARAMETERS-2015-07` | 2015 SETS ordinary and shortened phase template | <https://web.archive.org/web/20150905123552id_/http://www.londonstockexchange.com/products-and-services/technical-library/millennium-exchange-technical-specifications/mitparam010715.xls> | Wayback capture 2015-09-05 12:35:52 UTC, `id_` replay retrieved 2026-12-11 UTC | T1 | `18d31f8eaa2478a6f2965924c4d13474e57db2cdfeaa13256a7f1e57dde62bda` |
+| `LSE-MIT-PARAMETERS-DRAFT-6.8` | Shortened phase corroboration only, draft | <https://web.archive.org/web/20191118054343id_/https://www.londonstockexchange.com/products-and-services/technical-library/millennium-exchange-technical-specifications/draftmifidiimillenniumexchangetradechobusinessparameters68.xls> | Wayback capture 2019-11-18 05:43:43 UTC, `id_` replay retrieved 2026-12-11 UTC | T1 | `81338189142034d98a678eb898b74ce1999fdd484939575c45aab495790e76e2` |
 | 2010-01-01 | closed | `New Year` — `Friday 1 January` | ``LSE-BUSDAYS-2010-01-30`` | T1 | the operator's own printed date; the `*` marks OTC-reporting availability, not trading |
 | 2010-04-02 | closed | `Easter` — `Friday 2 April` | ``LSE-BUSDAYS-2010-01-30`` | T1 | the operator's own printed date |
 | 2010-04-05 | closed | `Easter` — `Monday 5 April` | ``LSE-BUSDAYS-2010-01-30`` | T1 | the operator's own printed date |
@@ -529,14 +538,47 @@ directory's `INDEX.md`).
 
 ## Gaps and residual risks
 
-- **Ordinary pre-trading order entry.** The normal-week profile carries
-  a 07:00–07:50 queue. The current production workbook labels
-  05:05–07:50 as Pre-Trading, and MIT801 documents rejection 9014 in that
-  state. The operator describes new orders during the 07:50 auction call.
-  A historical SETS production admission matrix or equivalent dated
-  operator evidence would settle whether any earlier state accepted
-  specific new-order types. [#421](https://github.com/SharurTrading/exchange-hours-rs/issues/421)
-  tracks that admission boundary and the remaining historical auction phases.
+- **Ordinary SETS opening order admission.** The January 2010 TradElect
+  configuration matrix TIS105, identified by the operator's technical
+  index, assigns the exhibited SETS sectors an `OPEN` period from 07:00
+  before the admission-enabled `PMMP` starts at 07:50 (sheet 5OM).
+  Sheet 5PU disables participant entry in `OPEN`; 5HV rejects every
+  validity type, including At the Open, and 5PM disallows all new
+  order and quote entries while allowing some deletions. The operator's
+  TradElect production workbook independently distinguishes 07:15 manual
+  reporting from the 07:50 auction call. Neither cancellations nor
+  trade reporting show a new-order queue.
+
+  Millennium's February 2011 go-live notice and its February and June
+  business parameters identify 07:50 as the opening call. The early
+  MIT201 places order entry in the auction call. It distinguishes the
+  preceding Start of Trading, where MIT203 documents a mass-cancellation
+  rejection. MIT801 issue 11 (2015) carries matching-engine reject 009014
+  for Pre-Trading. The production workbook of that era names 07:00–07:50
+  Pre-Trading. The current production workbook starts that state at 05:05
+  and still starts the order-admitting call at 07:50. Current MIT801
+  documents the same pre-trading rejection. Existing GTD orders and their
+  market-data dissemination do not show new member submissions.
+
+  The normal week serves 07:50 as the common order-admitting boundary
+  across the observed production states. This removes the unsupported
+  earlier admission claim without adding a cutover date. The surviving
+  early Millennium documents do not include an exhaustive pre-call
+  validation matrix for every order type; #421 retains that residual.
+
+- **2016–2019 shortened sessions.** The July 2015 published SETS workbook
+  shows regular trading to 12:30, the closing call into its 12:35
+  randomized uncross, one nominal second of Closing Price Publication,
+  and crossing scheduled to 12:40. N01/16 explicitly exempts the Christmas
+  and New Year half days from its new noon auction. A later production
+  ICSD ETF description says its instruments follow the SETS cycle and
+  shows the same nominal half-day phases. The archived v6.8 draft
+  corroborates the 12:30, 12:35 and 12:40 boundaries but has a different
+  presentation of Closing Price Publication. No production appendix
+  from inside 2016–2019 has been recovered. The earlier date rows retain
+  the operator calendar's scalar 12:30 boundary pending exact production
+  phase evidence (#421).
+
 - **Interpretive step, randomized uncrosses.** The opening and closing uncrosses are randomized, as was the daily intraday auction while it ran. The deterministic profile holds the auction classification through the latest possible edge (08:00:30, 12:02:30, 16:35:30), so the calendar never reports continuous trading while an auction can still run. This is the crate's conservative-envelope convention, not an operator statement about any individual security.
 - **Holiday coverage, five 2025 dates — closed as data 2026-10-11 UTC.** The public mirror described above closes this former gap; the following paragraph records the earlier searches. 2025-04-18, 2025-04-21, 2025-05-05, 2025-05-26 and 2025-08-25 are inside the audited window with `Unsourced` rows: the operator's rolling business-days table had moved past them before any surviving capture, and no archived or live artifact states them (checked 2026-09-28). The dates are Good Friday, Easter Monday and the three bank-holiday Mondays, so the crate claims nothing about them rather than an unaudited closure. Closing condition: a capture of the business-days API dated inside the 2025-01-02..2025-12-17 gap. Re-checked 2026-10-09 (UTC): the CDX query for the API URL across 2025-03..2025-12 returns exactly one capture, the 2025-12-18 one this file already reads, so no earlier 2025 capture exists to close the gap from the API side. The 2026-10-09 (UTC) Common Crawl sweep closed the second archive: the API has zero captures in the 2025 collections (store `holidays/raw/cc-sweeps-2026-10-09.txt`). A third channel closed negative on 2026-10-10 (UTC): the old `lseg.com` Business days page that tiled 2013-2020 answers **301** from 2021 onward, and its redirect target (`londonstockexchange.com/securities-trading/trading-access/business-days`) has exactly two 200 captures inside 2024-2025 — 2024-05-19 and 2025-08-07 — and both are client-side application shells whose bytes state no holiday and no date; the table loads from a runtime API the archive never captured, so no archived byte of the page lists any 2025 holiday (store `holidays/raw/lse-business-days-2024-2025-negatives/`).
 - **Holiday coverage gap 2015-01-02..2019-12-31 and 2020-01-01..2020-05-25 — CLOSED as data (2026-10-02 UTC; [#218](https://github.com/SharurTrading/exchange-hours-rs/issues/218)).** The gap existed because the `.htm` Business days page died in February 2014 and the 2020 SPA page's first Wayback capture is 2020-07-31. The 2026-09-29 search covered both `.htm` URL forms, the `/trade/` prefix, `docs.londonstockexchange.com`, the business-days API URL and a domain-wide `lseg.com` sweep (5 000 collapsed url keys — a CDX truncation, as it turned out: the sweep's cap hid the exchange's own page on the group site). The close came through the operator's own pointer: the December 2015 service announcement `live001-03122015` (capture `20170916002832` — a class the earlier holiday/business-day URL-name greps could not see) cites `www.lseg.com/businessdays` for "Full details of London Stock Exchange trading and EUI settlement days"; that URL 301s (capture `20160423171007`) to `lseg.com/areas-expertise/our-markets/london-stock-exchange/equities-markets/trading-services/business-days`, whose the URL's 155 CDX rows (2013-10-04..2020-07-23) comprise 89 HTTP-200 captures — running continuously from 2013-10-04 to 2020-06-14 — plus 37 redirects and 29 revisits. Seventeen `id_` replays (sha256s in the store's `evidence-thread/SHA256SUMS-lseg-2026-10-02.txt`) tile both former gaps: the 2015-01-03 capture prints all 2015 rows, the 2015-12-21 capture all 2016 rows, the 2016-11-22 capture all 2017 rows, the 2017-12-02 capture all 2018 rows and 2019-01-01, the 2018-10-01 and 2019-03-26 captures the rest of 2019, the 2019-06-14 capture the moved 2020-05-08 VE Day holiday, and the 2019-12-19 capture the whole 2020 year — while the 2020-03-17 capture is dated inside 2020-01-01..2020-05-25 and prints 2020-04-10..2020-12-31, meeting the issue's second closing condition by the letter. The rows and their citations are above; the coverage verdict over 2015-2020 is now audited normal/closed exactly as printed. The five 2025 rolling-table dates were the remaining unaudited dates until the public mirror recovered them on 2026-10-11 UTC.

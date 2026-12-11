@@ -395,7 +395,7 @@ lse | regular  | MoTuWeThFr---- | 08:00:30-16:30:00
 lse | extended | MoTuWeThFr---- | 08:00:00-08:00:30
 lse | extended | MoTuWeThFr---- | 16:35:00-16:35:30
 lse | extended | MoTuWeThFr---- | 16:35:30-16:40:00
-lse | order-en | MoTuWeThFr---- | 07:00:00-08:00:00
+lse | order-en | MoTuWeThFr---- | 07:50:00-08:00:00
 lse | order-en | MoTuWeThFr---- | 16:30:00-16:35:00
 xetra | tz Europe/Berlin | week_open_seconds 252000
 xetra | regular  | MoTuWeThFr---- | 09:00:30-13:00:00

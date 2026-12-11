@@ -73,6 +73,7 @@ fn lse_sets_current_auction_envelope() {
     let tz = LONDON;
     let date = (2026, 8, 19);
 
+    assert!(!h.is_accepting_orders(local(&tz, date, (7, 49, 59))));
     assert!(h.is_order_entry_only(local(&tz, date, (7, 50, 0))));
     assert!(!h.is_open(local(&tz, date, (7, 59, 59))));
     assert!(h.is_open_extended(local(&tz, date, (8, 0, 0))));

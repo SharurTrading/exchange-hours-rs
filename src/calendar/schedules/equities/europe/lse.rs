@@ -29,7 +29,7 @@ static BASE_EXTENDED: &[SessionRule] = &[
 static ORDER_ENTRY: &[SessionRule] = &[
     SessionRule {
         days: MON_FRI,
-        open_ssm: 7 * 3600,
+        open_ssm: 7 * 3600 + 50 * 60,
         close_ssm: 8 * 3600,
     },
     SessionRule {

@@ -197,3 +197,33 @@ fn uk_treasury_cfds_follow_the_explicit_thanksgiving_closes() {
     assert_eq!(calendar.is_open(utc("2026-12-23T12:00:00Z")), Ok(true));
     assert!(calendar.is_open(utc("2026-12-24T12:00:00Z")).is_err());
 }
+
+#[test]
+fn uk_us_commodity_cfds_keep_the_published_holiday_bounds() {
+    let calendar = ExchangeCalendar::for_market_hours_key(MarketHoursKey::OandaUsCommodityCfd);
+    for (open, close) in [
+        ("2026-11-25T23:01:00Z", "2026-11-26T19:29:00Z"),
+        ("2026-11-26T23:01:00Z", "2026-11-27T19:44:00Z"),
+        ("2026-12-23T23:01:00Z", "2026-12-24T18:44:00Z"),
+        ("2026-12-30T23:01:00Z", "2026-12-31T21:59:00Z"),
+        ("2027-01-17T23:01:00Z", "2027-01-18T19:29:00Z"),
+        ("2027-01-18T23:01:00Z", "2027-01-19T21:59:00Z"),
+    ] {
+        assert_eq!(
+            calendar.session_bounds(utc(open)),
+            Ok(Some((utc(open), utc(close))))
+        );
+        assert_eq!(
+            calendar.is_open(utc(close) - SignedDuration::from_secs(1)),
+            Ok(true)
+        );
+        assert_eq!(calendar.is_open(utc(close)), Ok(false));
+    }
+    for (year, month, day) in [(2026, 12, 25), (2027, 1, 1)] {
+        let date = date_opt(year, month, day).expect("valid trade date");
+        assert_eq!(
+            calendar.is_closed_trade_date(date, SessionKind::Both),
+            Ok(true)
+        );
+    }
+}

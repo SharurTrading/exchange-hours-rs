@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: MIT-0
 
-//! OANDA holiday data, 2024-02-21..2026-10-30. Evidence: `docs/evidence/oanda_us_commodity_cfd.md`.
+//! OANDA holiday data, 2024-02-21..2027-01-26. Evidence: `docs/evidence/oanda_us_commodity_cfd.md`.
 
 use super::fences::{early_close, late_open};
 use crate::calendar::ExceptionBlock;
@@ -24,7 +24,7 @@ static THANKSGIVING_REOPEN: [ExceptionBlock; 1] = [ExceptionBlock::regular(-1, 1
 /// The book's built-in holiday rows and the window they were audited over.
 // Evidence: docs/evidence/oanda_us_commodity_cfd.md
 pub(crate) static TABLE: &HolidayTable = holidays! {
-    coverage: [(2024, 2, 21) ..= (2026, 10, 30)],
+    coverage: [(2024, 2, 21) ..= (2027, 1, 26)],
     rows: [
         // 2024-03-29 - T1 - OANDA-UK-CARTER-2025-WAYBACK - Good Friday
         (2024, 3, 29, Closed, T1, "OANDA-UK-CARTER-2025-WAYBACK"),
@@ -108,5 +108,17 @@ pub(crate) static TABLE: &HolidayTable = holidays! {
         (2026, 7, 3, early_close(12 * 3_600 + 59 * 60), T1, "OANDA-UK-HOLIDAYS"),
         // 2026-09-07 - T1 - OANDA-UK-HOLIDAYS - Labor Day: closes 14:29, reopens 18:01
         (2026, 9, 7, early_close(14 * 3_600 + 29 * 60), T1, "OANDA-UK-HOLIDAYS"),
+        // 2026-11-26 - T1 - OANDA-UK-HOLIDAYS-CURRENT-2026-12-11 - Closes at 14:29 ET
+        (2026, 11, 26, early_close(14 * 3_600 + 29 * 60), T1, "OANDA-UK-HOLIDAYS-CURRENT-2026-12-11"),
+        // 2026-11-27 - T1 - OANDA-UK-HOLIDAYS-CURRENT-2026-12-11 - Closes at 14:44 ET
+        (2026, 11, 27, early_close(14 * 3_600 + 44 * 60), T1, "OANDA-UK-HOLIDAYS-CURRENT-2026-12-11"),
+        // 2026-12-24 - T1 - OANDA-UK-HOLIDAYS-CURRENT-2026-12-11 - Closes at 13:44 ET
+        (2026, 12, 24, early_close(13 * 3_600 + 44 * 60), T1, "OANDA-UK-HOLIDAYS-CURRENT-2026-12-11"),
+        // 2026-12-25 - T1 - OANDA-UK-HOLIDAYS-CURRENT-2026-12-11 - Closed
+        (2026, 12, 25, Closed, T1, "OANDA-UK-HOLIDAYS-CURRENT-2026-12-11"),
+        // 2027-01-01 - T1 - OANDA-UK-HOLIDAYS-CURRENT-2026-12-11 - Closed
+        (2027, 1, 1, Closed, T1, "OANDA-UK-HOLIDAYS-CURRENT-2026-12-11"),
+        // 2027-01-18 - T1 - OANDA-UK-HOLIDAYS-CURRENT-2026-12-11 - Closes at 14:29 ET
+        (2027, 1, 18, early_close(14 * 3_600 + 29 * 60), T1, "OANDA-UK-HOLIDAYS-CURRENT-2026-12-11"),
     ],
 };

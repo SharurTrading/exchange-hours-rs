@@ -104,7 +104,8 @@ labels and typed coverage behavior. Unaudited history remains unaudited;
 the existing sourced-intersection bridge may answer session questions while
 holiday classification refuses. No capture date becomes an exchange
 cutover. Current source or implementation defects still block release.
-The OANDA UK FX and TRY holiday audit extends through 2027-01-26. The
+The OANDA UK FX, TRY and US commodity CFD holiday audit extends through
+2027-01-26. The
 US Treasury CFD audit extends through 2026-12-23. The other OANDA books
 retain their 2026-10-30 horizon;
 unpublished later dates and insufficiently specified future exceptions

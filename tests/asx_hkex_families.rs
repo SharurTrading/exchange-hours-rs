@@ -650,17 +650,62 @@ fn hkex_dated_and_bracketed_cutovers_answer_on_both_sides() {
             .is_open(hongkong(2015, 6, 1, 16, 20))
             .expect("intersection: 16:15 close")
     );
-    // The overnight shape is first served from 2026-10-12, the opening day of
-    // the first session it governs: the prior Friday leg still ends 23:45.
+}
+
+#[test]
+fn hkex_july_2026_after_hours_change() {
+    let calendar = calendar_for_market_hours_key(MarketHoursKey::HkexIndexFutures);
     assert!(
         !calendar
-            .is_open(hongkong(2026, 10, 11 - 1, 23, 50))
-            .expect("23:45 era")
+            .is_open(hongkong(2026, 7, 17, 17, 0))
+            .expect("prior opening")
+    );
+    assert!(
+        !calendar
+            .is_accepting_orders(hongkong(2026, 7, 20, 16, 59))
+            .expect("inter-session break")
     );
     assert!(
         calendar
-            .is_open(hongkong(2026, 10, 12, 23, 50))
-            .expect("03:00 era")
+            .is_open(hongkong(2026, 7, 20, 17, 0))
+            .expect("new opening")
+    );
+    assert_eq!(
+        calendar
+            .session_bounds(hongkong(2026, 7, 21, 2, 59))
+            .expect("overnight bounds"),
+        Some((hongkong(2026, 7, 20, 17, 0), hongkong(2026, 7, 21, 3, 0)))
+    );
+    assert!(
+        !calendar
+            .is_open(hongkong(2026, 7, 21, 3, 0))
+            .expect("end-exclusive overnight close")
+    );
+    assert!(
+        calendar
+            .is_open(hongkong(2026, 10, 2, 10, 0))
+            .expect("reopening")
+    );
+    assert!(
+        !calendar
+            .is_open(hongkong(2026, 10, 2, 2, 0))
+            .expect("no National Day evening session")
+    );
+}
+
+#[test]
+fn hkex_may_2027_joint_bank_holiday_has_after_hours_trading() {
+    let calendar = calendar_for_market_hours_key(MarketHoursKey::HkexIndexFutures);
+    let after_hours_open = hongkong(2027, 5, 31, 17, 0);
+    let trade_date = date_opt(2027, 6, 1).expect("fixture");
+    assert!(
+        calendar
+            .is_open(after_hours_open)
+            .expect("AHT on joint bank holiday")
+    );
+    assert_eq!(
+        calendar.trade_date(after_hours_open).expect("trade date"),
+        Some(trade_date)
     );
 }
 

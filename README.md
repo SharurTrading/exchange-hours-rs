@@ -13,7 +13,7 @@
 **A Rust library that knows when exchanges are open — and where sessions and chart bars
 begin and end.**
 
-![Sharur demo showing market sessions in timeline and clock views alongside an upcoming exchange holiday calendar](docs/assets/sharur-exchange-hours.gif)
+![Sharur demo showing market sessions in timeline and clock views alongside an upcoming exchange holiday calendar](https://raw.githubusercontent.com/SharurTrading/exchange-hours-rs/2.0.1/docs/assets/sharur-exchange-hours.gif)
 
 *Example use of `exchange-hours` to display market sessions and upcoming exchange
 holidays. Demo by Sharur.*

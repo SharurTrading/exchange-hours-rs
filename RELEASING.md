@@ -71,7 +71,7 @@ version afterwards.
 
 8. Inspect `cargo package --list --locked -p exchange-hours`. Check that the
    calendar and its evidence are present and that the archive excludes
-   `tools/`, `xtask/`, and their repository configuration. The `xtask` package
+   `docs/assets/`, `tools/`, `xtask/`, and their repository configuration. The `xtask` package
    sets `publish = false`.
 9. For changes to the calendar query engine, run the informational performance
    baseline. This is not a correctness gate, but a release review should call

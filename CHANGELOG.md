@@ -4,6 +4,10 @@
 
 ## [Unreleased]
 
+### Fixed
+
+- Exclude the README demo animation from the crate archive.
+
 ## [2.0.1] - 2026-12-11
 
 ### Added

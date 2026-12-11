@@ -31,6 +31,7 @@ exclude = [
     "rust-toolchain.toml",
     "clippy.toml",
     "deny.toml",
+    "docs/assets/",
     "docs/plans/",
     "tools/",
     "xtask/",

@@ -115,7 +115,12 @@ The separately recovered January MLK Day circular opens a narrow coverage window
 
 ### 2017
 
-The 2017 calendar context comes from the operator's own `CFE Holiday Schedule` page, whose captures print the complete **2017 CFE Holiday Calendar** — `New Year's Day – Monday, January 2 (observed)` through `Christmas Day – Monday, December 25`, nine dates — and the per-holiday-type hours tables. Each rules-page row below cites the latest capture that precedes its holiday; the five captures used here (2017-04-10, 2017-06-26, 2017-11-13, 2017-12-29 and, as corroboration, 2019-12-15) print the same 2017 calendar, and their hours tables agree except the Independence Day Extended leg — the April edition prints `5:00 p.m. (July 3)` where the June edition prints `3:30 p.m. (July 3)`; both editions state the July 4 halt at 10:30 CT. The dated IC17-022 circular supplies the July 3 timing.
+The operator's CFE Holiday Schedule captures from April 10, June 26,
+November 13 and December 29, 2017 all list the same nine 2017 holidays.
+The April and June hours tables print different July 3 extended opens:
+17:00 in April and 15:30 in June. Both give a July 4 halt of 10:30 CT.
+Dated circular IC17-022 supplies the July 3 schedule. The December 2019
+capture documents 2019 and 2020.
 
 | Trade date | Kind | Instant as printed | Document | Tier | Derived from |
 |---|---|---|---|---|---|

@@ -379,7 +379,8 @@ correctly; no trade can print in one of those windows on any venue in this crate
 Every `Partial` row states which kind it is in its Basis cell, and the split is
 **37 order-entry to 38 executable** across the 75 rows in the ledger. The
 order-entry gaps concern older queues or post-close phases. The executable
-thirty-seven — `b3`, whose historical and later 2027 exercise sessions are partial,
+thirty-eight — `lse`, which withholds eight phase-incomplete 2016–2019 half days,
+`b3`, whose historical and later 2027 exercise sessions are partial,
 the ICE Futures U.S. keys,
 the SGX equity-index keys, `nyse` and `nyse_american`,
 whose January-2010 off-hours crossing phase was reclassified from order-entry on

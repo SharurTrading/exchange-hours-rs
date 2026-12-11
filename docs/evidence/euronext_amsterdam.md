@@ -301,6 +301,9 @@ Manuals"; `Full Trading Day` on every other printed row, including the 27 Decemb
 | 2027-12-24 | unsourced | `Friday 24 December 2027 (Christmas Eve)` — Amsterdam `*Half Trading Day`, hours deferred to the end-of-year appendix | `EURONEXT-IF-2027` | T1 | the half day is announced by the operator but its instants are unpublished; no status claimed for the hours |
 | 2027-12-31 | unsourced | `Friday 31 December 2027` — Amsterdam `*Half Trading Day`, hours deferred to the end-of-year appendix | `EURONEXT-IF-2027` | T1 | the half day is announced by the operator but its instants are unpublished; no status claimed for the hours |
 
+The operator's 2027 year-end half-day publication is tracked in
+[#439](https://github.com/SharurTrading/exchange-hours-rs/issues/439).
+
 ### Documents
 
 | Document | Window | Replay or service URL | Capture or retrieval, UTC | Tier | sha256 |

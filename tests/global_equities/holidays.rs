@@ -3479,15 +3479,10 @@ mod lse {
     #[test]
     fn the_pre_2025_half_days_close_at_the_printed_1230_london_time() {
         let calendar = lse();
-        // 2012's Christmas Eve (page-level sentence), 2011's printed Friday
-        // 23 December, 2017's printed Friday 22 December (the lseg.com
-        // generation) and 2022's printed Friday 30 December: every pre-2025
-        // half-day shape, each closing at the operator's 12:30 instant,
-        // end-exclusive.
+        // Representative pre-2025 half days with an applicable scalar close.
         for date in [
             (2011, 12, 23),
             (2012, 12, 24),
-            (2017, 12, 22),
             (2022, 12, 30),
             (2024, 12, 24),
         ] {
@@ -3528,10 +3523,8 @@ mod lse {
         // no operator capture (#218) and the queries refused; the operator
         // group's own Business days page on lseg.com — reached through the
         // operator's own 2015 announcement pointer — is captured continuously
-        // through both spans, so they now answer exactly as printed. A
-        // former-gap weekday with no row is audited normal, the former-gap
-        // half day carries its printed instant, and the moved 2020 VE-Day May
-        // holiday closes.
+        // through both spans. A former-gap weekday with no row is audited
+        // normal, and the moved 2020 VE-Day May holiday closes.
         for date in [(2016, 6, 13), (2020, 3, 30), (2020, 8, 28)] {
             assert_eq!(
                 calendar.holiday_on(day(date.0, date.1, date.2)),
@@ -3543,22 +3536,6 @@ mod lse {
                 "lse {date:?}: the former gap answers, it does not refuse"
             );
         }
-        // 2018-12-24 sat in the refused span and now carries the printed half
-        // day: open at noon, shut from the 12:30 close (end-exclusive).
-        assert_eq!(
-            calendar.holiday_on(day(2018, 12, 24)).map(Holiday::kind),
-            Some(HolidayKind::EarlyClose { close_ssm: 45_000 })
-        );
-        assert!(
-            calendar
-                .is_open(london((2018, 12, 24), (12, 0, 0)))
-                .expect("covered")
-        );
-        assert!(
-            !calendar
-                .is_open(london((2018, 12, 24), (12, 30, 0)))
-                .expect("covered")
-        );
         // The 2020 Early May holiday moved to Friday 8 May for the VE Day
         // anniversary, printed as such by the 2019-06-14 capture, and Monday
         // 2020-05-04 is audited normal.

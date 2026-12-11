@@ -224,7 +224,7 @@ so the standing exchange rule closes both days. The annual calendar does
 not list the 2028 National Day observation. September 23 falls on a Saturday.
 The operator has previously announced a Sunday substitute, including Sunday
 September 24, 2023. The 2028 Sunday stays withheld pending the operator's own
-observance announcement (#116). Reconfirm the standing closures against the
+observance announcement (#440). Reconfirm the standing closures against the
 operator's notices by 2028-02-21 and 2029-02-21 UTC.
 
 ### 2028

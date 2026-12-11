@@ -280,10 +280,18 @@ fn nasdaq_night_session_obeys_the_next_trade_dates_holiday_status() {
             .unwrap()
     );
     assert_eq!(calendar.is_open(et((2026, 12, 25), (3, 0, 0))), Ok(false));
-    // A 13:00 core close alone cannot establish a complete Christmas Eve schedule.
-    assert_refused_variant(
-        &calendar.is_open(et((2026, 12, 23), (21, 0, 0))),
-        DateCoverage::UnresolvedGap,
-        "Christmas Eve night leg",
-    );
+    for (evening, trade_day) in [
+        ((2026, 12, 23), (2026, 12, 24)),
+        ((2027, 11, 25), (2027, 11, 26)),
+    ] {
+        let open = et(evening, (21, 0, 0));
+        let close = et(trade_day, (3, 55, 0));
+        assert_eq!(calendar.session_bounds(open), Ok(Some((open, close))));
+        assert_eq!(
+            calendar.trade_date(open).unwrap(),
+            Some(jiff::civil::date(trade_day.0, trade_day.1, trade_day.2))
+        );
+        assert_eq!(calendar.is_accepting_orders(close), Ok(false));
+        assert_eq!(calendar.is_open(et(trade_day, (21, 0, 0))), Ok(false));
+    }
 }

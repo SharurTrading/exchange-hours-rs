@@ -46,8 +46,8 @@ The Sunday-through-Thursday Night Session wraps to the following trade date,
 consistent with the CTA/CQ and UTP trade-date definitions. Full weekday
 closures therefore suppress the evening opening on the preceding civil day.
 Trading can reopen at 21:00 on a Monday-through-Thursday holiday if the next
-day is a business day. The abbreviated dates still withheld in #418 carry
-their refusal through the overnight opening assigned to that trade date.
+day is a business day. The December 2026 and November 2027 Scheduled Early Closes retain the
+preceding Night Session because each following date is a business day.
 
 The primary rollout captures are retained under
 `normal-weeks/nasdaq-night-session-2026-12-10/` in the research store.
@@ -146,9 +146,23 @@ statement).
 
 **Corpus and retrieval story (2026-09-27 UTC).** Every artifact is the operator's own page or alert, saved under `holidays/raw/nyse-nasdaq/nasdaq/` in the research store with its sha256 (`manifest.json` beside each directory). The cash-equity schedule is the operator's "U.S. Equity and Options Markets Holiday Schedule" page on `nasdaqtrader.com` (the operator's own trader channel): captured roughly monthly by the Wayback Machine 2010-2025, one replay per schedule year is saved, plus the live 2026 page and the live `nasdaq.com` holiday-schedule page and its PDF twin (which restate the 2026 grid with "1:00 p.m. ET" times). A December-of-year-Y capture normally carries the year Y+1 schedule, so row citations follow the schedule an artifact governs, and the Documents table records each artifact's stated window. The 2010 and 2011 pages print the cash market's early close as `Early Market Close* TBA` with the footnote "NASDAQ will continue to send alerts to notify customers of days when the Market will close early. Please refer to those alerts for full information, including system operating times"; from the 2012 page on, the cash market's own times are printed (`Early Close - U.S. 1:00 p.m.`). The TBA-era alerts the footnote defers to — Equity Trader Alerts 2010-73 and 2011-54, plus the Sandy pair 2012-44/2012-45 and the mourning alert 2025-1 — were recovered 2026-10-09 UTC (three live off the operator's still-serving Trader News pages through a cookie warm-up, one as a Wayback `id_` replay) and are saved beside the sheets under `alerts/`.
 
-**Abbreviated trading and phase evidence.** Nasdaq directs readers to dated alerts for the complete timetable. The alerts for the 15 historical replacement dates and 2026-11-27 give the Nasdaq Stock Market's regular and extended closes at 13:00 and 17:00 ET. The normal-week evidence supplies the 09:30 ET regular open and the pre-market open at 07:00 ET before 2013-03-18 or 04:00 ET from that day. The 2023 Thanksgiving alert's Thursday sentence mistypes the year as 2022. Its November 2023 dateline, repeated Friday November 24 reference and the annual calendar identify the early close as 2023-11-24. The new raw captures are under `holidays/raw/nyse-nasdaq/nasdaq/early-closes-2026-12-10/`. The remaining historical scalar rows still need their complete timetable verified in #418.
+**Abbreviated trading and phase evidence.** Nasdaq directs readers to dated alerts for the complete timetable. The alerts for the 15 historical replacement dates and 2026-11-27 give the Nasdaq Stock Market's regular and extended closes at 13:00 and 17:00 ET. The normal-week evidence supplies the 09:30 ET regular open and the pre-market open at 07:00 ET before 2013-03-18 or 04:00 ET from that day. The 2023 Thanksgiving alert's Thursday sentence mistypes the year as 2022. Its November 2023 dateline, repeated Friday November 24 reference and the annual calendar identify the early close as 2023-11-24. The new raw captures are under `holidays/raw/nyse-nasdaq/nasdaq/early-closes-2026-12-10/`.
 
-For 2026-12-24 and 2027-11-26, the calendars specify the 13:00 ET regular close and the complete extended session remains unpublished. These two dates use `Unsourced` until exact-date phase terms can be confirmed in [#418](https://github.com/SharurTrading/exchange-hours-rs/issues/418). That issue also tracks verification of older scalar rows against date-specific alerts. The overnight portion follows the same trade-date coverage verdict.
+The annual calendars designate 2026-12-24 and 2027-11-26 as scheduled
+13:00 ET early closes. Nasdaq’s explanatory statement in SR-NASDAQ-2022-069
+describes the extended matching session as ending at 17:00 ET on a Scheduled
+Early Close. The statement specifies a session end in addition to the related
+IOC handling. Equity 4 Rule 4753(e) retains the special 17:00 boundary in the
+operative Night Session filing, Amendment No. 2 to SR-NASDAQ-2025-109.
+ETA2026-69 confirms the same daytime grid for the preceding scheduled early
+close. Equity 1 §1(a)(19) conditions the night opening on the next civil day
+being a business day. The preceding Wednesday and Thursday evenings therefore open at
+21:00 ET, and the scoped trade dates have matching phases through 03:55,
+04:00–09:30, 09:30–13:00 and 13:00–17:00 ET. The annual calendars and standing
+rule supply the phases for [#418](https://github.com/SharurTrading/exchange-hours-rs/issues/418).
+Reconfirm both schedules against Nasdaq’s trader notices before each date
+(2026-12-23 and 2027-11-24 respectively), including any override of the
+standing rule or change to the production night endpoint.
 
 **The four former withholdings closed 2026-10-09 UTC on the operator's own Equity Trader Alerts.** LAW-NO-FABRICATED-DATES kept each date out of the table until an operator artifact stated it, and the retrievals that day supplied one per date:
 
@@ -434,7 +448,7 @@ For 2026-12-24 and 2027-11-26, the calendars specify the 13:00 ET regular close 
 | 2026-09-07 | closed | `Closed` | `NQ-HOL-2026` | T1 | event date 2026-09-07; the sheet prints no session for it |
 | 2026-11-26 | closed | `Closed` | `NQ-HOL-2026` | T1 | event date 2026-11-26; the sheet prints no session for it |
 | 2026-11-27 | replacement blocks | regular close 13:00 ET and extended close 17:00 ET | `NQ-ETA-2026-69` | T1 | Nasdaq day and extended session rows in the dated operator alert |
-| 2026-12-24 | unsourced | regular close 13:00 ET | `NQ-HOL-2026` | T1 | complete phase timetable pending in #418 |
+| 2026-12-24 | replacement blocks | preceding night 21:00–03:55 ET; regular close 13:00 ET; extended close 17:00 ET | `NQ-HOL-2026` | T1 | Annual designation, SR-NASDAQ-2022-069 standing close, and production Night Session rules |
 | 2026-12-25 | closed | `Closed` | `NQ-HOL-2026` | T1 | event date 2026-12-25; the sheet prints no session for it |
 
 ### 2027
@@ -452,7 +466,7 @@ The PDF uses filled orange circles for exchange holidays and an outlined orange 
 | 2027-07-05 | closed | exchange holiday | `NQ-HOL-2027` | T1 | filled orange exchange-holiday marker |
 | 2027-09-06 | closed | exchange holiday | `NQ-HOL-2027` | T1 | filled orange exchange-holiday marker |
 | 2027-11-25 | closed | exchange holiday | `NQ-HOL-2027` | T1 | filled orange exchange-holiday marker |
-| 2027-11-26 | unsourced | regular close 13:00 ET | `NQ-HOL-2027` | T1 | outlined orange early-close marker, with full phases pending in #418 |
+| 2027-11-26 | replacement blocks | preceding night 21:00–03:55 ET; regular close 13:00 ET; extended close 17:00 ET | `NQ-HOL-2027` | T1 | Annual designation, SR-NASDAQ-2022-069 standing close, and production Night Session rules |
 | 2027-12-24 | closed | exchange holiday | `NQ-HOL-2027` | T1 | filled orange exchange-holiday marker |
 
 ### Documents
@@ -520,6 +534,8 @@ The PDF uses filled orange circles for exchange holidays and an outlined orange 
 | `NQ-NIGHT-ETA2026-66` | no rows keyed (Global Trading Hours pre-production availability; the 3:55 a.m. test end is expressly revisable) | <https://www.nasdaqtrader.com/TraderNews.aspx?id=ETA2026-66> | retrieved 2026-11-14 07:12 UTC | T1 | `1f8486e5d014a9b6986c65bb690e55f194d41b5cc400bb8428e6b7c141892175` |
 | `NQ-NIGHT-UTP2026-33` | no rows keyed (the UTP SIP Extended Trading Hours schedule, effective 2026-12-06) | <https://www.nasdaqtrader.com/TraderNews.aspx?id=UTP2026-33> | retrieved 2026-11-14 07:12 UTC | T1 | `e744283cf6e21d220b9c6ef0dad33edbbbe0ad8de9e4417259d1033e2c17c797` |
 | `NQ-NIGHT-ETA2026-39` | no rows keyed (the FINRA/Nasdaq TRF and WorkX hours alignment, effective 2026-12-06) | <https://www.nasdaqtrader.com/TraderNews.aspx?id=ETA2026-39> | retrieved 2026-11-14 07:12 UTC | T1 | `4b61ede2a57af6ca7687cce395ba716a45dba2f5da22155496953657a82d344f` |
+| `NQ-EARLY-CLOSE-2022-069` | 2026-12-24 and 2027-11-26 | <https://www.govinfo.gov/content/pkg/FR-2022-12-12/pdf/2022-26865.pdf> | retrieved 2026-12-11 UTC | T1 | `15f1d1a50cc41694db7d1cf085b207a6af68287525df7db5b88b2b7e279743d5` |
+| `NQ-NIGHT-2025-109-AMENDMENT-2` | continuation of 17:00 Scheduled Early Close | <https://www.sec.gov/comments/sr-nasdaq-2025-109/srnasdaq2025109-730247-2275014.pdf> | retained under `normal-weeks/nasdaq-night-session-2026-11-15/` | T1 | `8f3cdd993d875ceab8b4bc14633445c6ea9d88f6211acc3a1c099a5e24a0613b` |
 | `NQ-NIGHT-EQ1-RULEBOOK-2026-11-15` | no rows keyed (live Nasdaq Equity 1; §1(a)(19) names the Night Session Proposed Rule Change gate, §1(a)(9) System Hours, §1(a)(17)-(23) the session definitions) | <https://listingcenter.nasdaq.com/rulebook/nasdaq/rules/Nasdaq%20Equity%201> | retrieved 2026-11-15 01:04 UTC | T1 | `9f1d836f4666a77718c58a2a8d68df1df22950f2ba0e3b57a46ee9f9d252fc08` |
 | `NQ-NIGHT-EQ4-RULEBOOK-2026-11-15` | no rows keyed (live Nasdaq Equity 4; Rule 4120(b)(1)(B)(v) the Night Session trades throughout, the 8 p.m. halt/9 p.m. resume and order cancellations; Rule 4756 entry hours) | <https://listingcenter.nasdaq.com/rulebook/nasdaq/rules/Nasdaq%20Equity%204> | retrieved 2026-11-15 01:05 UTC | T1 | `31df3e32782f204e639fd9130df506a56bd25bd4c1d660b743128586891e622a` |
 | `NQ-NIGHT-34-105199` | no rows keyed (SEC approval order for SR-NASDAQ-2025-109, 2026-04-10; the 19(b) gate sentence at 91 FR 20233; "All NMS Stocks would be eligible to trade" at 20224; holiday closure/reopen shapes) | <https://listingcenter.nasdaq.com/assets/rulebook/nasdaq/filings/SR-NASDAQ-2025-109_Approval.pdf> | retrieved 2026-11-15 01:05 UTC | T1 | `7abf8ed33f22c6426fa23fb6b5f3242afdab6457f0c0cde67eea14b5f3a8b172` |
@@ -595,8 +611,7 @@ as each source is re-verified.
   and six Nasdaq LLC filings that state no session hour) are indexed in the
   store under `holidays/raw/nyse-nasdaq/nasdaq/normal-week/INDEX.md`.
 - **Monitoring (2026-12-10 UTC).** Check the monthly operator review for
-  a revised overnight cut-off, alongside the outstanding abbreviated-day
-  schedules in #418.
+  a revised overnight cut-off and confirm published abbreviated-day schedules.
 
 ## Module narrative (moved from src/calendar/schedules/equities/us/equities.rs on 2026-09-12 UTC)
 

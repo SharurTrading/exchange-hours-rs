@@ -41,7 +41,8 @@
   on December 30, 2026
   ([#419](https://github.com/SharurTrading/exchange-hours-rs/issues/419)).
 - Preserve Nasdaq extended matching until 17:00 ET on 15 historical abbreviated
-  trading dates where Nasdaq published the full close schedule.
+  trading dates and on December 24, 2026 and November 26, 2027. The latter two
+  trade dates include their preceding Night Sessions (#418).
 
 ### Security
 

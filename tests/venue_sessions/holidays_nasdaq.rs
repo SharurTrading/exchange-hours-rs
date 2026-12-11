@@ -207,8 +207,8 @@ fn every_scalar_early_close_is_the_printed_one_oclock() {
             .expect("the walk stays representable");
     }
     assert_eq!(closed + early + unsourced + replacements, 205);
-    assert_eq!(unsourced, 2);
-    assert_eq!(replacements, 16);
+    assert_eq!(unsourced, 0);
+    assert_eq!(replacements, 18);
 }
 
 #[test]
@@ -285,7 +285,7 @@ fn dated_early_closes_keep_extended_matching_until_1700() {
 }
 
 #[test]
-fn the_2027_calendar_and_pending_full_early_close_schedules() {
+fn the_2027_calendar_and_published_abbreviated_sessions() {
     for date in [
         (2027, 1, 1),
         (2027, 1, 18),
@@ -301,14 +301,7 @@ fn the_2027_calendar_and_pending_full_early_close_schedules() {
         assert_closed(date, "2027 Nasdaq trading calendar");
     }
     for date in [(2026, 12, 24), (2027, 11, 26)] {
-        assert_eq!(row_of(date), Some(HolidayKind::Unsourced));
-        let error = nasdaq()
-            .is_open(et(date, (14, 0, 0)))
-            .expect_err("the extended session's exact disposition is unpublished");
-        assert!(matches!(
-            error.kind(),
-            CalendarQueryErrorKind::UnresolvedGap { .. }
-        ));
+        assert_abbreviated_sessions(date, 4);
     }
     assert_eq!(nasdaq().is_open(et((2027, 12, 31), (10, 0, 0))), Ok(true));
 }

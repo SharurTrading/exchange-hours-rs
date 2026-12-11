@@ -3,13 +3,20 @@
 //! The Nasdaq Stock Market holiday rows, 2010-01-01..2027-12-31. See [the evidence record](../../../../../docs/evidence/nasdaq.md).
 
 use super::EvidenceTier::T1;
-use super::HolidayKind::{Closed, ReplacementBlocks, Unsourced};
+use super::HolidayKind::{Closed, ReplacementBlocks};
 use super::fences::early_close;
 use super::{HolidayTable, holidays};
 use crate::calendar::ExceptionBlock;
 
 // Evidence: docs/evidence/nasdaq.md.
 static ABBREVIATED_DAY: [ExceptionBlock; 3] = [
+    ExceptionBlock::extended(0, 4 * 3_600, 9 * 3_600 + 30 * 60),
+    ExceptionBlock::regular(0, 9 * 3_600 + 30 * 60, 13 * 3_600),
+    ExceptionBlock::extended(0, 13 * 3_600, 17 * 3_600),
+];
+
+static ABBREVIATED_DAY_WITH_NIGHT: [ExceptionBlock; 4] = [
+    ExceptionBlock::extended(-1, 21 * 3_600, 3 * 3_600 + 55 * 60),
     ExceptionBlock::extended(0, 4 * 3_600, 9 * 3_600 + 30 * 60),
     ExceptionBlock::regular(0, 9 * 3_600 + 30 * 60, 13 * 3_600),
     ExceptionBlock::extended(0, 13 * 3_600, 17 * 3_600),
@@ -247,9 +254,9 @@ pub(crate) static TABLE: &HolidayTable = holidays! {
         (2026, 9, 7, Closed, T1, "NQ-HOL-2026"),
         (2026, 11, 26, Closed, T1, "NQ-HOL-2026"),
         (2026, 11, 27, ReplacementBlocks(&ABBREVIATED_DAY), T1, "NQ-ETA-2026-69"),
-        (2026, 12, 24, Unsourced, T1, "NQ-HOL-2026"),
+        (2026, 12, 24, ReplacementBlocks(&ABBREVIATED_DAY_WITH_NIGHT), T1, "NQ-HOL-2026"),
         (2026, 12, 25, Closed, T1, "NQ-HOL-2026"),
-        // 2027 trading calendar, with full hours for the abbreviated session tracked in #418.
+        // 2027 trading calendar and Scheduled Early Close rule.
         (2027, 1, 1, Closed, T1, "NQ-HOL-2027"),
         (2027, 1, 18, Closed, T1, "NQ-HOL-2027"),
         (2027, 2, 15, Closed, T1, "NQ-HOL-2027"),
@@ -259,7 +266,7 @@ pub(crate) static TABLE: &HolidayTable = holidays! {
         (2027, 7, 5, Closed, T1, "NQ-HOL-2027"),
         (2027, 9, 6, Closed, T1, "NQ-HOL-2027"),
         (2027, 11, 25, Closed, T1, "NQ-HOL-2027"),
-        (2027, 11, 26, Unsourced, T1, "NQ-HOL-2027"),
+        (2027, 11, 26, ReplacementBlocks(&ABBREVIATED_DAY_WITH_NIGHT), T1, "NQ-HOL-2027"),
         (2027, 12, 24, Closed, T1, "NQ-HOL-2027"),
     ],
 };

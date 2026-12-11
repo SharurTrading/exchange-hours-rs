@@ -15,6 +15,11 @@
 
 - Extend Xetra holiday coverage through 2033.
 
+- Extend the OANDA UK FX, TRY, US commodity CFD, spot-metal and US index
+  CFD holiday calendars through January 26, 2027,
+  including Christmas Day 2026 and New Year’s Day 2027.
+- Include OANDA UK’s 2026 Thanksgiving hours for US Treasury CFDs.
+
 ### Fixed
 
 - End Xetra Extended Retail trading at 20:00 CEST on three May 2027 trading holidays.

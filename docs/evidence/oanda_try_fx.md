@@ -37,7 +37,7 @@ Interpretation, each step from the operator's own words:
 
 ## Holidays
 
-**Coverage:** 2025-11-17..2026-10-30 (inclusive trade dates, T1 Forex category audit).
+**Coverage:** 2025-11-17..2027-01-26 (inclusive trade dates, T1 Forex category audit).
 
 The archived UK hours page (`OANDA-UK-HOURS-2025-NOV-WAYBACK`) places the
 ordinary FX row and `TRY Pairs` within the same `Forex CFDs` section. The
@@ -62,6 +62,26 @@ earlier carried dates remain explicit coverage limits tracked in #332.
 | Trade date | Kind | Time as printed | Document | Tier | Effect on the TRY grid |
 |---|---|---|---|---|---|
 | 2026-01-01 | closed | `Forex: open at 17:05` | `OANDA-UK-HOLIDAYS` | T1 | The 17:05 New York reopen is 23:05 CET, after the daytime session ends. |
+| 2026-12-25 | closed | `FX: Closed` | `OANDA-UK-HOLIDAYS-CURRENT-2026-12-11` | T1 | Christmas Day has no session. |
+
+### 2027
+
+| Trade date | Kind | Time as printed | Document | Tier | Effect on the TRY grid |
+|---|---|---|---|---|---|
+| 2027-01-01 | closed | `FX: Closed` | `OANDA-UK-HOLIDAYS-CURRENT-2026-12-11` | T1 | New Year’s Day has no session. |
+
+#### Forward FX audit through January 26, 2027
+
+The December 11 UTC capture of the UK publication (`OANDA-UK-HOLIDAYS-CURRENT-2026-12-11`, saved bytes in [the FX evidence file](oanda_fx.md#documents)) extends the
+TRY book, within the operator’s unqualified FX category. Its Thanksgiving, Christmas/New Year and
+January sections show two FX closures, on Friday 2026-12-25 and Friday
+2027-01-01. The source lists “FX: Early close at 16:59” on 2026-12-24
+and 2026-12-31. On those eves, 16:59 ET is 22:59 CET, after the existing 17:00 CET close.
+The other newly published sections, including US Thanksgiving and January
+18, name other products. The final published section is January 26,
+Australia Day. Dates beyond it still refuse holiday-aware queries (#332).
+The next ordinary opening is after the weekend. Confirm the year-end
+changes against the UK holiday page by December 23, 2026 (LAW-WATCH).
 
 ## Dated selectors
 
@@ -80,9 +100,9 @@ unresolved. The module carries only the one witnessed grid.
   replays and the current UK page print the same TRY row.
 - <https://www.oanda.com/uk-en/trading/holiday-trading-hours> — the
   operator's UK holiday page, whose Forex category supplies the bounded
-  2025-11-17..2026-10-30 audit above.
+  October 2026 audit of 2025-11-17..2026-10-30.
 
-### Documents
+## Documents
 
 | Document | Window | Replay or service URL | Capture or retrieval, UTC | Tier | sha256 |
 |---|---|---|---|---|---|
@@ -92,6 +112,7 @@ unresolved. The module carries only the one witnessed grid.
 | `OANDA-UK-HOURS-2026-FEB-WAYBACK` | 2026-02-09 observation | <https://web.archive.org/web/20260209190304id_/https://www.oanda.com/uk-en/trading/hours-of-operation/> | capture 2026-02-09; retrieved 2026-10-13 UTC | T1 | `4166cda4a13fa6acd7c3040ee51f027b39dfc7f50da1bb565d922ebf7b4b8d5b` |
 | `OANDA-UK-HOURS-2026-APR-WAYBACK` | 2026-04-11 observation | <https://web.archive.org/web/20260411231933id_/https://www.oanda.com/uk-en/trading/hours-of-operation/> | capture 2026-04-11; retrieved 2026-10-13 UTC | T1 | `27bf3ed23f951e0db8fd1defe8781923f508166e518232bf28a107965a26c002` |
 | `OANDA-UK-HOLIDAYS` | 2025-01-01 .. 2026-10-30 | <https://www.oanda.com/uk-en/trading/holiday-trading-hours> | captured 2026-10-10 22:44 UTC | T1 | `c7137ce3da4cc19d0431955feedc10fb6b9731214ad3cfc7966160e72f8559da` |
+| `OANDA-UK-HOLIDAYS-CURRENT-2026-12-11` | 2026-11-25 .. 2027-01-26 | <https://www.oanda.com/uk-en/trading/holiday-trading-hours/> | retrieved 2026-12-11 00:16 UTC | T1 | `a1cf4f368d970d19abad4221fe3d628298111cd1a43e46644245bd58264ccd10` |
 | `OANDA-UK-HOURS-PDF` | current | <https://www.oanda.com/uk-en/trading/hours-of-operation/> | rendered 2026-10-10 (maintainer-saved page-to-PDF) | T1 | `d8a853cd621313feec96eb1ee0f45b81b7674dea2e0e6cb50b175e78347153d7` |
 | `OANDA-UK-HOURS-HTML` | current | <https://www.oanda.com/uk-en/trading/hours-of-operation/> | captured 2026-10-10 22:36 | T1 | `60f6143dd5d678b1a34a9937aa938d2884380a33bf3542a4c72f8f03fa3607b7` |
 | `OANDA-UK-HOURS-CURRENT-2026-10-12` | current observation 2026-10-12; no cutover asserted | <https://www.oanda.com/uk-en/trading/hours-of-operation/> | retrieved 2026-10-12 00:39 UTC | T1 | `1c986aee21fdd7b76d04cabc2a8846fe00e08bb28257a27cfada828291c7e063` |

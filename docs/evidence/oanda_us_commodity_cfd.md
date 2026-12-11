@@ -41,7 +41,7 @@ Christmas sections name this book.
 
 ## Holidays
 
-**Coverage:** 2024-02-21..2026-10-30 (inclusive trade dates; the operator's
+**Coverage:** 2024-02-21..2027-01-26 (inclusive trade dates; the operator's
 own holiday page's dated sections, all times Eastern). Tier: T1 throughout.
 
 The group is the page's `US energies and metals` (2026 sections, `US
@@ -107,6 +107,24 @@ rows agree.
 | 2026-06-19 | early close | `Close at 12:59` | `OANDA-UK-HOLIDAYS` | T1 | Juneteenth |
 | 2026-07-03 | early close | `Close at 12:59` | `OANDA-UK-HOLIDAYS` | T1 | Independence Day |
 | 2026-09-07 | early close | `Early close at 14:29 and reopening at 18:01` | `OANDA-UK-HOLIDAYS` | T1 | Labor Day |
+| 2026-11-26 | early close | `US energies and metals: Close early at 2:29 PM, reopen at 6:01 PM` | `OANDA-UK-HOLIDAYS-CURRENT-2026-12-11` | T1 | Thanksgiving closes early. The 18:01 ET reopening is the ordinary Friday opening. |
+| 2026-11-27 | early close | `US energies and metals: Close early at 2:44 PM` | `OANDA-UK-HOLIDAYS-CURRENT-2026-12-11` | T1 | The stated Friday close. |
+| 2026-12-24 | early close | `Natural Gas, WTI Crude Oil: Early close at 13:44; Copper, Platinum, Palladium, Gold, Silver (including crosses): Early close at 13:44` | `OANDA-UK-HOLIDAYS-CURRENT-2026-12-11` | T1 | Both in-scope groups agree. |
+| 2026-12-25 | closed | `Natural Gas, WTI Crude Oil: Closed; Copper, Platinum, Palladium, Gold, Silver (including crosses): Closed` | `OANDA-UK-HOLIDAYS-CURRENT-2026-12-11` | T1 | Both in-scope groups close. |
+
+### 2027
+
+| Trade date | Kind | Instant as printed | Document | Tier | Derived from |
+|---|---|---|---|---|---|
+| 2027-01-01 | closed | `Natural Gas, WTI Crude Oil: Closed; Copper, Platinum, Palladium, Gold, Silver (including crosses): Closed` | `OANDA-UK-HOLIDAYS-CURRENT-2026-12-11` | T1 | Both in-scope groups close. |
+| 2027-01-18 | early close | `US energies and metals: Early close at 14:29 and reopening at 18:01` | `OANDA-UK-HOLIDAYS-CURRENT-2026-12-11` | T1 | The 18:01 ET reopen is the ordinary Tuesday opening. |
+
+The December 11 UTC capture extends the audit through January 26, 2027.
+On December 31 both groups announce 16:59 ET, the ordinary close. Their
+next session is closed explicitly in the January 1 section. The November
+and January “US energies and metals” label applies to this book under the
+same scope as the earlier dates. Confirm the year-end arrangements by
+December 23, 2026 and the MLK arrangement by January 15, 2027 (LAW-WATCH).
 
 ## Dated selectors
 

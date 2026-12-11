@@ -276,11 +276,12 @@ sgx | regular  | MoTuWeThFr---- | 18:15:00-05:15:00 +1d
 sgx | extended | MoTuWeThFr---- | 17:55:00-18:00:00
 sgx | order-en | MoTuWeThFr---- | 07:10:00-07:25:00
 sgx | order-en | MoTuWeThFr---- | 18:05:00-18:15:00
-asx | tz Australia/Sydney | week_open_seconds 165450
-asx | regular  | MoTuWeThFr---- | 10:00:00-16:00:00
-asx | extended | MoTuWeThFr---- | 07:00:00-09:59:00
-asx | extended | MoTuWeThFr---- | 09:59:00-10:00:00
-asx | extended | MoTuWeThFr---- | 16:10:00-16:21:30
+asx | tz Australia/Sydney | week_open_seconds 111450
+asx | regular  | MoTuWeThFr---- | 09:59:45-16:00:00
+asx | extended | MoTuWeThFr---- | 09:59:00-09:59:15
+asx | extended | MoTuWeThFr---- | 16:10:00-16:10:30
+asx | extended | MoTuWeThFr---- | 16:11:00-16:21:30
+asx | order-en | MoTuWeThFr---- | 07:00:00-09:59:00
 asx | order-en | MoTuWeThFr---- | 16:00:00-16:10:00
 tmx_australia | tz Australia/Sydney | week_open_seconds 168000
 tmx_australia | regular  | MoTuWeThFr---- | 10:00:00-16:13:00

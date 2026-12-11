@@ -10,14 +10,21 @@ use super::HolidayKind::{Closed, ReplacementBlocks};
 use super::fences::early_close;
 use super::{HolidayTable, holidays};
 
-static YEAR_END_2026: [ExceptionBlock; 7] = [
+static YEAR_END_SR15: [ExceptionBlock; 6] = [
     ExceptionBlock::order_entry(0, 7 * 3_600, 9 * 3_600 + 59 * 60),
     ExceptionBlock::extended(0, 9 * 3_600 + 59 * 60, 9 * 3_600 + 59 * 60 + 15),
-    ExceptionBlock::extended(0, 9 * 3_600 + 59 * 60 + 45, 10 * 3_600),
-    ExceptionBlock::regular(0, 10 * 3_600, 14 * 3_600),
+    ExceptionBlock::regular(0, 9 * 3_600 + 59 * 60 + 45, 14 * 3_600),
     ExceptionBlock::order_entry(0, 14 * 3_600, 14 * 3_600 + 10 * 60),
     ExceptionBlock::extended(0, 14 * 3_600 + 10 * 60, 14 * 3_600 + 10 * 60 + 30),
     ExceptionBlock::extended(0, 14 * 3_600 + 11 * 60, 14 * 3_600 + 21 * 60 + 30),
+];
+
+static YEAR_END_STAGGERED: [ExceptionBlock; 5] = [
+    ExceptionBlock::order_entry(0, 7 * 3_600, 9 * 3_600 + 59 * 60 + 45),
+    ExceptionBlock::extended(0, 9 * 3_600 + 59 * 60 + 45, 10 * 3_600 + 9 * 60 + 15),
+    ExceptionBlock::regular(0, 10 * 3_600, 14 * 3_600),
+    ExceptionBlock::order_entry(0, 14 * 3_600, 14 * 3_600 + 10 * 60),
+    ExceptionBlock::extended(0, 14 * 3_600 + 10 * 60, 14 * 3_600 + 11 * 60),
 ];
 
 // Evidence: docs/evidence/asx.md
@@ -243,17 +250,15 @@ pub(crate) static TABLE: &HolidayTable = holidays! {
         (2018, 4, 25, Closed, T1, "ASX-CAL-2018"),
         // 2018-06-11 - T1 - ASX-CAL-2018 - Queen's Birthday, `CLOSED`.
         (2018, 6, 11, Closed, T1, "ASX-CAL-2018"),
-        // 2018-12-24 - T1 - ASX-CAL-2018 - Last Business Day before Christmas
-        // Day, `CLOSE EARLY` at 14:10.
-        (2018, 12, 24, early_close(14 * 3_600 + 10 * 60), T1, "ASX-CAL-2018"),
+        // 2018-12-24 - T1 - ASX-TRADE-XMAS-2018 - Equity Securities phase timetable.
+        (2018, 12, 24, ReplacementBlocks(&YEAR_END_STAGGERED), T1, "ASX-TRADE-XMAS-2018"),
         // 2018-12-25 - T1 - ASX-CAL-2018 - Christmas Day, `CLOSED`.
         (2018, 12, 25, Closed, T1, "ASX-CAL-2018"),
         // 2018-12-26 - T1 - ASX-CAL-2018 - Boxing Day / Proclamation Day,
         // `CLOSED`.
         (2018, 12, 26, Closed, T1, "ASX-CAL-2018"),
-        // 2018-12-31 - T1 - ASX-CAL-2018 - Last Business Day of the Year,
-        // `CLOSE EARLY` at 14:10.
-        (2018, 12, 31, early_close(14 * 3_600 + 10 * 60), T1, "ASX-CAL-2018"),
+        // 2018-12-31 - T1 - ASX-TRADE-XMAS-2018 - Equity Securities phase timetable.
+        (2018, 12, 31, ReplacementBlocks(&YEAR_END_STAGGERED), T1, "ASX-TRADE-XMAS-2018"),
         // 2019-01-01 - T1 - ASX-CAL-2019 - New Year's Day, `CLOSED`.
         (2019, 1, 1, Closed, T1, "ASX-CAL-2019"),
         // 2019-01-28 - T1 - ASX-CAL-2019 - Australia Day (Monday, the
@@ -295,17 +300,15 @@ pub(crate) static TABLE: &HolidayTable = holidays! {
         (2020, 4, 25, Closed, T1, "ASX-CAL-2020"),
         // 2020-06-08 - T1 - ASX-CAL-2020 - Queen's Birthday, `CLOSED`.
         (2020, 6, 8, Closed, T1, "ASX-CAL-2020"),
-        // 2020-12-24 - T1 - ASX-CAL-2020 - Last Business Day before Christmas
-        // Day, `CLOSE EARLY` at 14:10.
-        (2020, 12, 24, early_close(14 * 3_600 + 10 * 60), T1, "ASX-CAL-2020"),
+        // 2020-12-24 - T1 - ASX-TRADE-XMAS-2020 - Equity Securities phase timetable.
+        (2020, 12, 24, ReplacementBlocks(&YEAR_END_STAGGERED), T1, "ASX-TRADE-XMAS-2020"),
         // 2020-12-25 - T1 - ASX-CAL-2020 - Christmas Day, `CLOSED`.
         (2020, 12, 25, Closed, T1, "ASX-CAL-2020"),
         // 2020-12-28 - T1 - ASX-CAL-2020 - Boxing Day (Monday, the sheet's
         // own observed date for the Saturday 26 December holiday), `CLOSED`.
         (2020, 12, 28, Closed, T1, "ASX-CAL-2020"),
-        // 2020-12-31 - T1 - ASX-CAL-2020 - Last Business Day of the Year,
-        // `CLOSE EARLY` at 14:10.
-        (2020, 12, 31, early_close(14 * 3_600 + 10 * 60), T1, "ASX-CAL-2020"),
+        // 2020-12-31 - T1 - ASX-TRADE-XMAS-2020 - Equity Securities phase timetable.
+        (2020, 12, 31, ReplacementBlocks(&YEAR_END_STAGGERED), T1, "ASX-TRADE-XMAS-2020"),
         // 2021-01-01 - T1 - ASX-CAL-2021 - New Year's Day, `CLOSED`.
         (2021, 1, 1, Closed, T1, "ASX-CAL-2021"),
         // 2021-01-26 - T1 - ASX-CAL-2021 - Australia Day, `CLOSED`.
@@ -320,9 +323,8 @@ pub(crate) static TABLE: &HolidayTable = holidays! {
         (2021, 4, 25, Closed, T1, "ASX-CAL-2021"),
         // 2021-06-14 - T1 - ASX-CAL-2021 - Queen's Birthday, `CLOSED`.
         (2021, 6, 14, Closed, T1, "ASX-CAL-2021"),
-        // 2021-12-24 - T1 - ASX-CAL-2021 - Last Business Day before Christmas
-        // Day, `CLOSE EARLY` at 14:10.
-        (2021, 12, 24, early_close(14 * 3_600 + 10 * 60), T1, "ASX-CAL-2021"),
+        // 2021-12-24 - T1 - ASX-TRADE-XMAS-2021 - Equity Securities phase timetable.
+        (2021, 12, 24, ReplacementBlocks(&YEAR_END_STAGGERED), T1, "ASX-TRADE-XMAS-2021"),
         // 2021-12-27 - T1 - ASX-CAL-2021 - Christmas Day (Monday, the
         // sheet's own substitute for the Saturday 25 December holiday),
         // `CLOSED`.
@@ -330,9 +332,8 @@ pub(crate) static TABLE: &HolidayTable = holidays! {
         // 2021-12-28 - T1 - ASX-CAL-2021 - Boxing Day (Tuesday, the sheet's
         // own substitute for the Sunday 26 December holiday), `CLOSED`.
         (2021, 12, 28, Closed, T1, "ASX-CAL-2021"),
-        // 2021-12-31 - T1 - ASX-CAL-2021 - Last Business Day of the Year,
-        // `CLOSE EARLY` at 14:10.
-        (2021, 12, 31, early_close(14 * 3_600 + 10 * 60), T1, "ASX-CAL-2021"),
+        // 2021-12-31 - T1 - ASX-TRADE-XMAS-2021 - Equity Securities phase timetable.
+        (2021, 12, 31, ReplacementBlocks(&YEAR_END_STAGGERED), T1, "ASX-TRADE-XMAS-2021"),
         // 2022-01-03 - T1 - ASX-CAL-2022 - New Year's Day (Monday, the
         // sheet's own substitute for the Saturday 1 January holiday),
         // `CLOSED`.
@@ -389,16 +390,14 @@ pub(crate) static TABLE: &HolidayTable = holidays! {
         (2024, 4, 25, Closed, T1, "ASX-CAL-2024"),
         // 2024-06-10 - T1 - ASX-CAL-2024 - King's Birthday, `CLOSED`.
         (2024, 6, 10, Closed, T1, "ASX-CAL-2024"),
-        // 2024-12-24 - T1 - ASX-CAL-2024 - Last Business Day before Christmas
-        // Day, `CLOSE EARLY` at 14:10.
-        (2024, 12, 24, early_close(14 * 3_600 + 10 * 60), T1, "ASX-CAL-2024"),
+        // 2024-12-24 - T1 - ASX-TRADE-XMAS-2024 - Equity Securities phase timetable.
+        (2024, 12, 24, ReplacementBlocks(&YEAR_END_STAGGERED), T1, "ASX-TRADE-XMAS-2024"),
         // 2024-12-25 - T1 - ASX-CAL-2024 - Christmas Day, `CLOSED`.
         (2024, 12, 25, Closed, T1, "ASX-CAL-2024"),
         // 2024-12-26 - T1 - ASX-CAL-2024 - Boxing Day, `CLOSED`.
         (2024, 12, 26, Closed, T1, "ASX-CAL-2024"),
-        // 2024-12-31 - T1 - ASX-CAL-2024 - Last Business Day of the Year,
-        // `CLOSE EARLY` at 14:10.
-        (2024, 12, 31, early_close(14 * 3_600 + 10 * 60), T1, "ASX-CAL-2024"),
+        // 2024-12-31 - T1 - ASX-TRADE-XMAS-2024 - Equity Securities phase timetable.
+        (2024, 12, 31, ReplacementBlocks(&YEAR_END_STAGGERED), T1, "ASX-TRADE-XMAS-2024"),
         // 2025-01-01 - T1 - ASX-CAL-2025 - New Year's Day, `CLOSED`.
         (2025, 1, 1, Closed, T1, "ASX-CAL-2025"),
         // 2025-01-27 - T1 - ASX-CAL-2025 - Australia Day, `CLOSED` (the
@@ -412,16 +411,14 @@ pub(crate) static TABLE: &HolidayTable = holidays! {
         (2025, 4, 25, Closed, T1, "ASX-CAL-2025"),
         // 2025-06-09 - T1 - ASX-CAL-2025 - King's Birthday, `CLOSED`.
         (2025, 6, 9, Closed, T1, "ASX-CAL-2025"),
-        // 2025-12-24 - T1 - ASX-CAL-2025 - Last Business day before Christmas
-        // Day, `CLOSE EARLY`: `Normal trading ceases at 14:10 (Sydney time)`.
-        (2025, 12, 24, early_close(14 * 3_600 + 10 * 60), T1, "ASX-CAL-2025"),
+        // 2025-12-24 - T1 - ASX-TRADE-XMAS-2025 - Equity Securities phase timetable.
+        (2025, 12, 24, ReplacementBlocks(&YEAR_END_SR15), T1, "ASX-TRADE-XMAS-2025"),
         // 2025-12-25 - T1 - ASX-CAL-2025 - Christmas Day, `CLOSED`.
         (2025, 12, 25, Closed, T1, "ASX-CAL-2025"),
         // 2025-12-26 - T1 - ASX-CAL-2025 - Boxing Day, `CLOSED`.
         (2025, 12, 26, Closed, T1, "ASX-CAL-2025"),
-        // 2025-12-31 - T1 - ASX-CAL-2025 - Last Business day of the Year,
-        // `CLOSE EARLY` at 14:10.
-        (2025, 12, 31, early_close(14 * 3_600 + 10 * 60), T1, "ASX-CAL-2025"),
+        // 2025-12-31 - T1 - ASX-TRADE-XMAS-2025 - Equity Securities phase timetable.
+        (2025, 12, 31, ReplacementBlocks(&YEAR_END_SR15), T1, "ASX-TRADE-XMAS-2025"),
         // 2026-01-01 - T1 - ASX-CAL-LIVE - New Year's Day, `CLOSED`.
         (2026, 1, 1, Closed, T1, "ASX-CAL-LIVE"),
         // 2026-01-26 - T1 - ASX-CAL-LIVE - Australia Day, `CLOSED`.
@@ -437,14 +434,14 @@ pub(crate) static TABLE: &HolidayTable = holidays! {
         // 2026-06-08 - T1 - ASX-CAL-LIVE - King's Birthday, `CLOSED`.
         (2026, 6, 8, Closed, T1, "ASX-CAL-LIVE"),
         // 2026-12-24 - T1 - ASX-TRADE-XMAS-2026 - abbreviated Christmas Eve phases
-        (2026, 12, 24, ReplacementBlocks(&YEAR_END_2026), T1, "ASX-TRADE-XMAS-2026"),
+        (2026, 12, 24, ReplacementBlocks(&YEAR_END_SR15), T1, "ASX-TRADE-XMAS-2026"),
         // 2026-12-25 - T1 - ASX-CAL-LIVE - Christmas Day, `CLOSED`.
         (2026, 12, 25, Closed, T1, "ASX-CAL-LIVE"),
         // 2026-12-28 - T1 - ASX-CAL-LIVE - Boxing Day, `CLOSED` (Monday, the
         // sheet's own date for the Saturday 26 December holiday).
         (2026, 12, 28, Closed, T1, "ASX-CAL-LIVE"),
         // 2026-12-31 - T1 - ASX-TRADE-XMAS-2026 - abbreviated New Year's Eve phases
-        (2026, 12, 31, ReplacementBlocks(&YEAR_END_2026), T1, "ASX-TRADE-XMAS-2026"),
+        (2026, 12, 31, ReplacementBlocks(&YEAR_END_SR15), T1, "ASX-TRADE-XMAS-2026"),
         // 2027-01-01 - T1 - ASX-CAL-LIVE - New Year's Day, `CLOSED`.
         (2027, 1, 1, Closed, T1, "ASX-CAL-LIVE"),
         // 2027-01-26 - T1 - ASX-CAL-LIVE - Australia Day, `CLOSED`.

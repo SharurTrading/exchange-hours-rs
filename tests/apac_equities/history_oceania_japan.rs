@@ -67,18 +67,38 @@ fn asx_pre_sr15_grid_is_the_phase_page_print() {
     // The operator's cash-market phase table (2013-09-16, restated 2020-10-22)
     // prints Pre-opening from 7:00 am, the five staggered group opens inside
     // 9:59:45-10:09:15, Normal Trading 10:00-4:00, Pre-CSPA 4:00-4:10 and the
-    // CSPA envelope to 4:12 (docs/evidence/asx.md, Normal week).
+    // CSPA matching before 4:11 (docs/evidence/asx.md, Normal week).
     for probe in [(2013, 9, 17), (2020, 10, 23), (2025, 6, 20)] {
         let h = hours_for_exchange(Exchange::Asx, local(&SYDNEY, probe, (12, 0, 0)));
-        assert!(h.is_open_extended(local(&SYDNEY, probe, (7, 0, 0))));
-        assert!(h.is_open_extended(local(&SYDNEY, probe, (9, 59, 30))));
+        assert!(h.is_order_entry_only(local(&SYDNEY, probe, (7, 0, 0))));
+        assert!(!h.is_open(local(&SYDNEY, probe, (7, 0, 0))));
+        assert!(h.is_order_entry_only(local(&SYDNEY, probe, (9, 59, 30))));
+        assert!(h.is_open_extended(local(&SYDNEY, probe, (9, 59, 45))));
         assert!(h.is_open_regular(local(&SYDNEY, probe, (10, 0, 0))));
         assert!(h.is_open_extended(local(&SYDNEY, probe, (10, 5, 0))));
         assert!(h.is_order_entry_only(local(&SYDNEY, probe, (16, 5, 0))));
         assert!(!h.is_open_extended(local(&SYDNEY, probe, (16, 5, 0))));
-        assert!(h.is_open_extended(local(&SYDNEY, probe, (16, 11, 0))));
+        assert!(h.is_open_extended(local(&SYDNEY, probe, (16, 10, 59))));
+        assert!(!h.is_open(local(&SYDNEY, probe, (16, 11, 0))));
         assert!(!h.is_open(local(&SYDNEY, probe, (16, 13, 0))));
     }
+}
+
+#[test]
+fn asx_sr15_distinguishes_queues_uncrossing_and_buffering() {
+    let date = (2025, 6, 23);
+    let h = hours_for_exchange(Exchange::Asx, local(&SYDNEY, date, (12, 0, 0)));
+    assert!(h.is_order_entry_only(local(&SYDNEY, date, (7, 0, 0))));
+    assert!(!h.is_open(local(&SYDNEY, date, (7, 0, 0))));
+    assert!(h.is_open_extended(local(&SYDNEY, date, (9, 59, 0))));
+    assert!(!h.is_accepting_orders(local(&SYDNEY, date, (9, 59, 15))));
+    assert!(h.is_open_regular(local(&SYDNEY, date, (9, 59, 45))));
+    assert!(h.is_open_regular(local(&SYDNEY, date, (10, 0, 0))));
+    assert!(h.is_order_entry_only(local(&SYDNEY, date, (16, 0, 0))));
+    assert!(h.is_open_extended(local(&SYDNEY, date, (16, 10, 29))));
+    assert!(!h.is_accepting_orders(local(&SYDNEY, date, (16, 10, 30))));
+    assert!(h.is_open_extended(local(&SYDNEY, date, (16, 11, 0))));
+    assert!(!h.is_accepting_orders(local(&SYDNEY, date, (16, 21, 30))));
 }
 
 #[test]

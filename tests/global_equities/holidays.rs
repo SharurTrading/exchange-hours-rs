@@ -620,6 +620,8 @@ fn b3_cash_after_market_follows_the_stock_option_exercise_dates() {
         (2025, 11, 7),
         (2025, 11, 21),
         (2025, 12, 19),
+        (2025, 12, 26),
+        (2026, 1, 2),
         (2026, 1, 9),
         (2026, 1, 16),
         (2026, 1, 30),
@@ -974,7 +976,7 @@ fn b3_window_counts_closures_late_opens_and_replacements() {
     }
     assert_eq!(
         (closed, late_opens, replacements, unsourced),
-        (220, 16, 69, 1),
+        (220, 16, 71, 1),
         "closure, late-open, replacement and unsourced counts, B3 2011–2027"
     );
     // Every late open is the year's Ash Wednesday: one per calendar year of

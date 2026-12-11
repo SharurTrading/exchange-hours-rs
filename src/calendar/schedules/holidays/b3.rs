@@ -585,11 +585,15 @@ pub(crate) static TABLE: &HolidayTable = holidays! {
         (2025, 12, 24, Closed, T1, "B3-OC-149-2024-PRE"),
         // 2025-12-25 - T1 - B3-OC-149-2024-PRE - Natal.
         (2025, 12, 25, Closed, T1, "B3-OC-149-2024-PRE"),
+        // 2025-12-26 - T1 - B3-OC-043-2025-VNC - cash after-market.
+        (2025, 12, 26, ReplacementBlocks(&OPTION_EXERCISE_STANDARD_TIME), T1, "B3-OC-043-2025-VNC"),
         // 2025-12-31 - T1 - B3-OC-149-2024-PRE - Véspera de Ano Novo: the
         // circular states no trading session.
         (2025, 12, 31, Closed, T1, "B3-OC-149-2024-PRE"),
         // 2026-01-01 - T1 - B3-NEWS-CAL-2026 - Confraternização Universal.
         (2026, 1, 1, Closed, T1, "B3-NEWS-CAL-2026"),
+        // 2026-01-02 - T1 - B3-OC-043-2025-VNC - cash after-market.
+        (2026, 1, 2, ReplacementBlocks(&OPTION_EXERCISE_STANDARD_TIME), T1, "B3-OC-043-2025-VNC"),
         // 2026-01-09 - T1 - B3-OC-043-2025-VNC - cash after-market.
         (2026, 1, 9, ReplacementBlocks(&OPTION_EXERCISE_STANDARD_TIME), T1, "B3-OC-043-2025-VNC"),
         // 2026-01-16 - T1 - B3-OC-043-2025-VNC - cash after-market.

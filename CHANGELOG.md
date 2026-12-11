@@ -27,7 +27,7 @@
   business day and belongs to the following trade date
   ([#396](https://github.com/SharurTrading/exchange-hours-rs/issues/396)).
 - Assign both CFE and VIX Thanksgiving trading intervals from 2018 through 2025 to the published Friday trade date and the 2023–2025 Memorial Day intervals to Tuesday.
-- Apply the published B3 cash-market after-hours timetable on 68 stock-option
+- Apply the published B3 cash-market after-hours timetable on 70 stock-option
   exercise dates through March 12, 2027. Report the December 30, 2026
   exercise schedule as unresolved pending B3 confirmation
   ([#419](https://github.com/SharurTrading/exchange-hours-rs/issues/419)).

@@ -22,6 +22,8 @@
 ### Fixed
 
 - Correct ASX cash order-entry and auction phases and preserve the published shortened sessions for 2018, 2020, 2021, 2024 and 2025 (#422).
+- Close Tadawul on Founding Day, February 22, in 2028 and 2029 under the
+  Saudi Exchange's standing holiday schedule.
 - Assign the CFE and VIX Memorial Day sessions in 2017–2022 and 2026
   to the exchange’s Tuesday trade dates and the 2015–2017 Thanksgiving
   sessions to Friday, including the published order-entry phases ([#420](https://github.com/SharurTrading/exchange-hours-rs/issues/420)).
@@ -38,11 +40,15 @@
   business day and belongs to the following trade date
   ([#396](https://github.com/SharurTrading/exchange-hours-rs/issues/396)).
 - Assign both CFE and VIX Thanksgiving trading intervals from 2018 through 2025 to the published Friday trade date and the 2023–2025 Memorial Day intervals to Tuesday.
+- Assign 24 additional CFE and VIX holiday arrangements in 2022–2026 to their
+  published next business day ([#420](https://github.com/SharurTrading/exchange-hours-rs/issues/420)).
 - Apply the published B3 cash-market after-hours timetable on 71 stock-option
   exercise dates through March 12, 2027, including 19:25–19:40 São Paulo time
   on December 30, 2026
   ([#419](https://github.com/SharurTrading/exchange-hours-rs/issues/419)).
-- Preserve Nasdaq extended matching until 17:00 ET on 15 historical abbreviated
+- Classify B3's published holiday closing calls as order entry before the
+  auction uncross.
+- Preserve Nasdaq extended matching until 17:00 ET on 30 historical abbreviated
   trading dates and on December 24, 2026 and November 26, 2027. The latter two
   trade dates include their preceding Night Sessions (#418).
 

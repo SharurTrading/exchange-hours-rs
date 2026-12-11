@@ -1,8 +1,8 @@
 // SPDX-License-Identifier: MIT-0
 
 //! Cboe Futures Exchange holiday rows shared by the CFE venue and VIX futures.
-//! Audited windows: 2014-12-24..2015-01-02, 2015-02-15..2016-01-20,
-//! 2016-11-24..2016-11-25, and 2017-04-10..2027-12-31.
+//! Audited windows cover the end of 2014, supported spans of 2015 and 2016,
+//! and 2016-12-30 through 2027-12-31.
 //!
 //! Evidence: [CFE](../../../../../docs/evidence/cfe.md) and
 //! [CFE VIX](../../../../../docs/evidence/cfe_vix.md) (LAW-EVIDENCE-FILES).
@@ -59,6 +59,13 @@ static SUNDAY_HOLIDAY_PRE_MIGRATION_BLOCKS: [ExceptionBlock; 5] = [
     ExceptionBlock::order_entry(-2, 16 * 3_600 + 15 * 60, 17 * 3_600),
     ExceptionBlock::extended(-2, 17 * 3_600, 10 * 3_600 + 30 * 60),
     ExceptionBlock::order_entry(-1, 10 * 3_600 + 30 * 60, 17 * 3_600),
+    ExceptionBlock::extended(-1, 17 * 3_600, 8 * 3_600 + 30 * 60),
+    ExceptionBlock::regular(0, 8 * 3_600 + 30 * 60, 15 * 3_600 + 15 * 60),
+];
+
+// Evidence: docs/evidence/cfe.md, docs/evidence/cfe_vix.md
+static YEAR_END_2016_TUESDAY_BLOCKS: [ExceptionBlock; 3] = [
+    ExceptionBlock::order_entry(-1, 16 * 3_600 + 15 * 60, 17 * 3_600),
     ExceptionBlock::extended(-1, 17 * 3_600, 8 * 3_600 + 30 * 60),
     ExceptionBlock::regular(0, 8 * 3_600 + 30 * 60, 15 * 3_600 + 15 * 60),
 ];
@@ -173,9 +180,16 @@ static GOOD_FRIDAY_MONDAY_BLOCKS: [ExceptionBlock; 6] = [
 pub(crate) static TABLE: &HolidayTable = holidays! {
     coverage: [
         (2014, 12, 24) ..= (2015, 1, 2),
+        (2015, 1, 18) ..= (2015, 1, 20),
         (2015, 2, 15) ..= (2016, 1, 20),
+        (2016, 2, 14) ..= (2016, 2, 16),
+        (2016, 3, 24) ..= (2016, 3, 28),
+        (2016, 5, 29) ..= (2016, 5, 31),
+        (2016, 7, 3) ..= (2016, 7, 5),
+        (2016, 9, 4) ..= (2016, 9, 6),
         (2016, 11, 24) ..= (2016, 11, 25),
-        (2017, 4, 10) ..= (2027, 12, 31),
+        (2016, 12, 23) ..= (2016, 12, 27),
+        (2016, 12, 30) ..= (2027, 12, 31),
     ],
     rows: [
         // 2014-12-24 - T1 - CBOE-PR-2014-CHRISTMAS-NEW-YEAR - Christmas Eve:
@@ -203,13 +217,14 @@ pub(crate) static TABLE: &HolidayTable = holidays! {
         // on Fri, 1/2`, so the day's first open moves to 17:00 CT on the
         // holiday.
         (2015, 1, 2, late_open(17 * 3_600), T1, "CBOE-PR-2014-CHRISTMAS-NEW-YEAR"),
-        // 2015-02-16 - T1 - CBOE-PR-2015-PRESIDENTS - Presidents' Day: the
-        // release halts VX at 10:30 a.m. CT (Regular `None`).
-        (2015, 2, 16, early_close(10 * 3_600 + 30 * 60), T1, "CBOE-PR-2015-PRESIDENTS"),
-        // 2015-02-17 - T1 - CBOE-PR-2015-PRESIDENTS - the release prints the
-        // Tuesday leg as resuming 5:00 p.m. CT on the holiday for business day
-        // Tuesday, so the day's first open moves from 15:30 CT to 17:00 CT.
-        (2015, 2, 17, late_open(17 * 3_600), T1, "CBOE-PR-2015-PRESIDENTS"),
+        // 2015-01-19 - T1 - CFE-IC15-001 - No separate MLK Day trade date.
+        (2015, 1, 19, Closed, T1, "CFE-IC15-001"),
+        // 2015-01-20 - T1 - CFE-IC15-001 - Next business day and its order-entry phases.
+        (2015, 1, 20, ReplacementBlocks(&SUNDAY_HOLIDAY_PRE_MIGRATION_BLOCKS), T1, "CFE-IC15-001"),
+        // 2015-02-16 - T1 - CFE-IC15-004 - No separate Presidents' Day trade date.
+        (2015, 2, 16, Closed, T1, "CFE-IC15-004"),
+        // 2015-02-17 - T1 - CFE-IC15-004 - Next business day and its order-entry phases.
+        (2015, 2, 17, ReplacementBlocks(&SUNDAY_HOLIDAY_PRE_MIGRATION_BLOCKS), T1, "CFE-IC15-004"),
         // 2015-04-03 - T1 - CFE-IC15-011 - No separate Good Friday trade date.
         (2015, 4, 3, Closed, T1, "CFE-IC15-011"),
         // 2015-04-06 - T1 - CFE-IC15-011 - Good Friday VX and Monday sessions.
@@ -243,17 +258,48 @@ pub(crate) static TABLE: &HolidayTable = holidays! {
         // no holiday-day session; the release deletes the wrap (`closed from
         // 3:15 p.m. CT on Thursday, 12/31 until 5:00 p.m. CT on Sunday, 1/3`).
         (2016, 1, 1, Closed, T1, "CBOE-PR-2015-CHRISTMAS-NEW-YEAR"),
-        // 2016-01-18 - T1 - CBOE-PR-2016-MLK - MLK Jr. Day: the release halts
-        // VX at 10:30 a.m. CT (Regular `None`).
-        (2016, 1, 18, early_close(10 * 3_600 + 30 * 60), T1, "CBOE-PR-2016-MLK"),
-        // 2016-01-19 - T1 - CBOE-PR-2016-MLK - the release prints the Tuesday
-        // leg as resuming 5:00 p.m. CT on the holiday for business day
-        // Tuesday, so the day's first open moves from 15:30 CT to 17:00 CT.
-        (2016, 1, 19, late_open(17 * 3_600), T1, "CBOE-PR-2016-MLK"),
+        // 2016-01-18 - T1 - CFE-IC16-001 - No separate MLK Day trade date.
+        (2016, 1, 18, Closed, T1, "CFE-IC16-001"),
+        // 2016-01-19 - T1 - CFE-IC16-001 - Next business day and its order-entry phases.
+        (2016, 1, 19, ReplacementBlocks(&SUNDAY_HOLIDAY_PRE_MIGRATION_BLOCKS), T1, "CFE-IC16-001"),
+        // 2016-02-15 - T1 - CFE-IC16-005 - No separate Presidents' Day trade date.
+        (2016, 2, 15, Closed, T1, "CFE-IC16-005"),
+        // 2016-02-16 - T1 - CFE-IC16-005 - Next business day and its order-entry phases.
+        (2016, 2, 16, ReplacementBlocks(&SUNDAY_HOLIDAY_PRE_MIGRATION_BLOCKS), T1, "CFE-IC16-005"),
+        // 2016-03-25 - T1 - CFE-IC16-008 - Good Friday closure.
+        (2016, 3, 25, Closed, T1, "CFE-IC16-008"),
+        // 2016-05-30 - T1 - CFE-IC16-018 - No separate Memorial Day trade date.
+        (2016, 5, 30, Closed, T1, "CFE-IC16-018"),
+        // 2016-05-31 - T1 - CFE-IC16-018 - Next business day and its order-entry phases.
+        (2016, 5, 31, ReplacementBlocks(&SUNDAY_HOLIDAY_PRE_MIGRATION_BLOCKS), T1, "CFE-IC16-018"),
+        // 2016-07-04 - T1 - CFE-IC16-022 - No separate Independence Day trade date.
+        (2016, 7, 4, Closed, T1, "CFE-IC16-022"),
+        // 2016-07-05 - T1 - CFE-IC16-022 - Next business day and its order-entry phases.
+        (2016, 7, 5, ReplacementBlocks(&SUNDAY_HOLIDAY_PRE_MIGRATION_BLOCKS), T1, "CFE-IC16-022"),
+        // 2016-09-05 - T1 - CFE-IC16-029 - No separate Labor Day trade date.
+        (2016, 9, 5, Closed, T1, "CFE-IC16-029"),
+        // 2016-09-06 - T1 - CFE-IC16-029 - Next business day and its order-entry phases.
+        (2016, 9, 6, ReplacementBlocks(&SUNDAY_HOLIDAY_PRE_MIGRATION_BLOCKS), T1, "CFE-IC16-029"),
         // 2016-11-24 - T1 - CBOE-CFEIC16-041 - No Thursday trade date.
         (2016, 11, 24, Closed, T1, "CBOE-CFEIC16-041"),
         // 2016-11-25 - T1 - CBOE-CFEIC16-041 - Both extended legs and the shortened Friday regular session.
         (2016, 11, 25, ReplacementBlocks(&THANKSGIVING_PRE_MIGRATION_FRIDAY_BLOCKS), T1, "CBOE-CFEIC16-041"),
+        // 2016-12-26 - T1 - CFE-IC16-043 - Observed Christmas has no Monday trade date.
+        (2016, 12, 26, Closed, T1, "CFE-IC16-043"),
+        // 2016-12-27 - T1 - CFE-IC16-043 - Next business day and its order-entry phases.
+        (2016, 12, 27, ReplacementBlocks(&YEAR_END_2016_TUESDAY_BLOCKS), T1, "CFE-IC16-043"),
+        // 2017-01-02 - T1 - CFE-IC16-045 - Observed New Year has no Monday trade date.
+        (2017, 1, 2, Closed, T1, "CFE-IC16-045"),
+        // 2017-01-03 - T1 - CFE-IC16-045 - Next business day and its order-entry phases.
+        (2017, 1, 3, ReplacementBlocks(&YEAR_END_2016_TUESDAY_BLOCKS), T1, "CFE-IC16-045"),
+        // 2017-01-16 - T1 - CFE-IC17-001 - No separate MLK Day trade date.
+        (2017, 1, 16, Closed, T1, "CFE-IC17-001"),
+        // 2017-01-17 - T1 - CFE-IC17-001 - Next business day and its order-entry phases.
+        (2017, 1, 17, ReplacementBlocks(&SUNDAY_HOLIDAY_PRE_MIGRATION_BLOCKS), T1, "CFE-IC17-001"),
+        // 2017-02-20 - T1 - CFE-IC17-004 - No separate Presidents' Day trade date.
+        (2017, 2, 20, Closed, T1, "CFE-IC17-004"),
+        // 2017-02-21 - T1 - CFE-IC17-004 - Next business day and its order-entry phases.
+        (2017, 2, 21, ReplacementBlocks(&SUNDAY_HOLIDAY_PRE_MIGRATION_BLOCKS), T1, "CFE-IC17-004"),
         // 2017-04-14 - T1 - cfe-holiday-calendar @2017-04-10T21:04:29Z - Good
         // Friday: the Friday-holiday chart prints Extended `None` and Regular
         // `None`, so the day is deleted outright.

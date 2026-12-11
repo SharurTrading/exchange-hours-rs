@@ -617,6 +617,12 @@ fn b3_closures_per_year_match_the_operators_printed_calendars() {
 fn b3_cash_after_market_follows_the_stock_option_exercise_dates() {
     let calendar = calendar_for(Exchange::B3);
     for date in [
+        (2024, 11, 8),
+        (2024, 11, 14),
+        (2024, 12, 27),
+        (2025, 1, 3),
+        (2025, 2, 21),
+        (2025, 3, 7),
         (2025, 11, 7),
         (2025, 11, 21),
         (2025, 12, 19),
@@ -991,7 +997,7 @@ fn b3_window_counts_closures_late_opens_and_replacements() {
     }
     assert_eq!(
         (closed, late_opens, replacements, unsourced),
-        (220, 16, 106, 0),
+        (220, 16, 124, 0),
         "closure, late-open, replacement and unsourced counts, B3 2011–2027"
     );
     // Every late open is the year's Ash Wednesday: one per calendar year of

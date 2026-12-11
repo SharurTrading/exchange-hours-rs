@@ -17,6 +17,8 @@
 
 ### Fixed
 
+- Correct ASX cash order-entry and auction phases and preserve the published shortened sessions for 2018, 2020, 2021, 2024 and 2025 (#422).
+
 - End Xetra Extended Retail trading at 20:00 CEST on three May 2027 trading holidays.
 
 - Preserve the TSX Christmas Eve 2026 Last Sale Trading session through 13:30 Toronto time.

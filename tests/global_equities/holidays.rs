@@ -2477,59 +2477,66 @@ mod asx {
     }
 
     #[test]
-    fn the_close_early_days_clip_at_the_sheets_own_1410() {
+    fn the_annual_sheet_scalar_ends_at_1410_when_full_phases_are_missing() {
         let calendar = asx();
-        let cutoff = syd((2025, 12, 24), (14, 10, 0));
+        let date = (2027, 12, 24);
         assert_eq!(
-            calendar.holiday_on(day(2025, 12, 24)).map(Holiday::kind),
+            calendar.holiday_on(day(2027, 12, 24)).map(Holiday::kind),
             Some(HolidayKind::EarlyClose {
                 close_ssm: 14 * 3_600 + 10 * 60
             })
         );
-        // Open to the last instant before the printed cessation ...
         assert!(
             calendar
-                .is_open(before(&SYDNEY, (2025, 12, 24), (14, 10, 0)))
-                .expect("covered")
+                .is_open(before(&SYDNEY, date, (14, 10, 0)))
+                .unwrap()
         );
-        // ... and closed at it: closes are end-exclusive.
-        assert!(!calendar.is_open(cutoff).expect("covered"));
-        assert_eq!(
-            calendar
-                .session_bounds(syd((2025, 12, 24), (13, 0, 0)))
-                .expect("covered"),
-            Some((syd((2025, 12, 24), (10, 0, 0)), cutoff))
-        );
-        assert_eq!(
-            calendar
-                .candle_end(
-                    syd((2025, 12, 24), (13, 0, 0)),
-                    exchange_hours::CalendarResolution::Daily
-                )
-                .expect("covered"),
-            Some(cutoff)
-        );
-        // The afternoon blocks start after the clip and are gone with it.
-        assert!(
-            !calendar
-                .is_open(syd((2025, 12, 24), (16, 15, 0)))
-                .expect("covered")
-        );
-        assert_eq!(
-            calendar
-                .trade_date(syd((2025, 12, 24), (13, 0, 0)))
-                .expect("covered"),
-            Some(day(2025, 12, 24)),
-            "the shortened day keeps its trade date"
-        );
+        assert!(!calendar.is_open(syd(date, (14, 10, 0))).unwrap());
     }
 
     #[test]
-    fn year_end_2026_answers_the_shortened_phases_and_auction_gaps() {
+    fn the_legacy_attachments_preserve_the_abbreviated_auction() {
+        use exchange_hours::SessionState;
+        let calendar = asx();
+        for year in [2018, 2020, 2021, 2024] {
+            for date in [(year, 12, 24), (year, 12, 31)] {
+                assert!(matches!(
+                    calendar
+                        .holiday_on(day(year, 12, date.2))
+                        .map(Holiday::kind),
+                    Some(HolidayKind::ReplacementBlocks(_))
+                ));
+                for (time, expected) in [
+                    ((7, 0, 0), SessionState::OrderEntry),
+                    ((9, 59, 45), SessionState::OpenExtended),
+                    ((13, 59, 59), SessionState::OpenRegular),
+                    ((14, 0, 0), SessionState::OrderEntry),
+                    ((14, 10, 0), SessionState::OpenExtended),
+                    ((14, 10, 59), SessionState::OpenExtended),
+                    ((14, 11, 0), SessionState::Closed),
+                    ((14, 20, 0), SessionState::Closed),
+                ] {
+                    assert_eq!(
+                        calendar.session_state(syd(date, time)),
+                        Ok(expected),
+                        "{date:?} {time:?}"
+                    );
+                }
+            }
+        }
+    }
+
+    #[test]
+    fn sr15_year_end_schedules_answer_the_shortened_phases_and_auction_gaps() {
         use exchange_hours::SessionState;
 
         let calendar = asx();
-        for date in [(2026, 12, 24), (2026, 12, 31)] {
+        for date in [
+            (2025, 12, 24),
+            (2025, 12, 31),
+            (2026, 12, 24),
+            (2026, 12, 31),
+        ] {
             let trade_date = day(date.0, date.1, date.2);
             assert!(matches!(
                 calendar.holiday_on(trade_date).map(Holiday::kind),
@@ -2657,7 +2664,7 @@ mod asx {
         assert_eq!(
             rows.len(),
             174,
-            "121 pre-2025 closures + 24 pre-2025 early closes, 23 closures and \
+            "121 pre-2025 closures + 24 pre-2025 shortened sessions, 23 closures and \
              six half days across 2025-2027"
         );
         // 2010-2024, read off each year's own operator sheet.
@@ -2681,16 +2688,16 @@ mod asx {
             (8, 0, 0),
             "2017: the sheet prints no Last Business Day rows, so no early close"
         );
-        assert_eq!(tally(&rows, 2018), (8, 2, 0), "2018");
+        assert_eq!(tally(&rows, 2018), (8, 0, 2), "2018");
         assert_eq!(tally(&rows, 2019), (8, 2, 0), "2019");
         assert_eq!(
             tally(&rows, 2020),
-            (8, 2, 0),
+            (8, 0, 2),
             "2020: the Saturday ANZAC (no substitute) included"
         );
         assert_eq!(
             tally(&rows, 2021),
-            (8, 2, 0),
+            (8, 0, 2),
             "2021: the Sunday ANZAC included"
         );
         assert_eq!(
@@ -2703,10 +2710,10 @@ mod asx {
             (8, 0, 0),
             "2023: both year-end rows print OPEN, so no early close"
         );
-        assert_eq!(tally(&rows, 2024), (8, 2, 0), "2024");
+        assert_eq!(tally(&rows, 2024), (8, 0, 2), "2024");
         assert_eq!(
             tally(&rows, 2025),
-            (8, 2, 0),
+            (8, 0, 2),
             "2025: eight closures, two half days"
         );
         assert_eq!(
@@ -2732,21 +2739,8 @@ mod asx {
                 assert!(
                     matches!(
                         date,
-                        (
-                            2010 | 2012
-                                | 2013
-                                | 2014
-                                | 2015
-                                | 2018
-                                | 2019
-                                | 2020
-                                | 2021
-                                | 2024
-                                | 2025
-                                | 2027,
-                            12,
-                            24 | 31
-                        ) | (2011 | 2016, 12, 23 | 30)
+                        (2010 | 2012 | 2013 | 2014 | 2015 | 2019 | 2027, 12, 24 | 31)
+                            | (2011 | 2016, 12, 23 | 30)
                     ),
                     "the early closes are exactly the sheets' own: {date:?}"
                 );

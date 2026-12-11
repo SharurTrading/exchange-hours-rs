@@ -1,8 +1,8 @@
 // SPDX-License-Identifier: MIT-0
 
 //! Cboe Futures Exchange holiday rows shared by the CFE venue and VIX futures.
-//! Audited windows: 2014-12-24..2015-01-02, 2015-02-15..2016-01-20, and
-//! 2017-04-10..2027-12-31.
+//! Audited windows: 2014-12-24..2015-01-02, 2015-02-15..2016-01-20,
+//! 2016-11-24..2016-11-25, and 2017-04-10..2027-12-31.
 //!
 //! Evidence: [CFE](../../../../../docs/evidence/cfe.md) and
 //! [CFE VIX](../../../../../docs/evidence/cfe_vix.md) (LAW-EVIDENCE-FILES).
@@ -108,6 +108,7 @@ pub(crate) static TABLE: &HolidayTable = holidays! {
     coverage: [
         (2014, 12, 24) ..= (2015, 1, 2),
         (2015, 2, 15) ..= (2016, 1, 20),
+        (2016, 11, 24) ..= (2016, 11, 25),
         (2017, 4, 10) ..= (2027, 12, 31),
     ],
     rows: [
@@ -191,6 +192,10 @@ pub(crate) static TABLE: &HolidayTable = holidays! {
         // leg as resuming 5:00 p.m. CT on the holiday for business day
         // Tuesday, so the day's first open moves from 15:30 CT to 17:00 CT.
         (2016, 1, 19, late_open(17 * 3_600), T1, "CBOE-PR-2016-MLK"),
+        // 2016-11-24 - T1 - CBOE-CFEIC16-041 - No Thursday trade date.
+        (2016, 11, 24, Closed, T1, "CBOE-CFEIC16-041"),
+        // 2016-11-25 - T1 - CBOE-CFEIC16-041 - Both extended legs and the shortened Friday regular session.
+        (2016, 11, 25, ReplacementBlocks(&THANKSGIVING_PRE_MIGRATION_FRIDAY_BLOCKS), T1, "CBOE-CFEIC16-041"),
         // 2017-04-14 - T1 - cfe-holiday-calendar @2017-04-10T21:04:29Z - Good
         // Friday: the Friday-holiday chart prints Extended `None` and Regular
         // `None`, so the day is deleted outright.

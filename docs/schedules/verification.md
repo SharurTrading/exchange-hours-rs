@@ -122,12 +122,13 @@ alongside an earlier `Reviewed on`, both are correct: the earlier date is when
 the row was last fully reviewed, the later one is when that particular question
 was worked.
 
-**Classification complete, 2026-09-01; revised 2026-09-02, 2026-09-05, 2026-09-06, 2026-09-09, 2026-09-12 and 2026-09-30.**
+**Classification complete, 2026-09-01; revised 2026-09-02, 2026-09-05, 2026-09-06, 2026-09-09, 2026-09-12, 2026-09-30 and 2026-12-11.**
 Every `Partial` row states its gap kind in its Basis cell.
-Of the 73, **37 are order-entry** — the trading session
+Of the 74, **37 are order-entry** — the trading session
 is sourced and what is undated is a queue or post-close phase in which no trade
-can print — and **36 are executable**, where the uncertainty touches a window
-where trades print. The executable thirty-six are the six ICE Futures U.S. keys
+can print — and **37 are executable**, where the uncertainty touches a window
+where trades print. The executable thirty-seven are `b3`, whose December 30, 2026
+exercise session is unresolved (#419), the six ICE Futures U.S. keys
 (their pre-August-2011 grid is carried back, bounded by document availability),
 the five SGX equity-index keys (a sourced intersection, sessionless
 before the first surviving calendar edition), `nyse` and `nyse_american`,
@@ -160,7 +161,7 @@ sourced intersections and disclosed, and, added 2026-10-14, `asx_spi_200`,
 whose 2016 night-open witness is confined to two holiday rows of one capture,
 and `hkex_index_futures`, whose after-hours cutovers are bracketed by the
 operator's own page stamps.
-None of the thirty-six serves hours it cannot support; each is conservative in
+None of the thirty-seven serves hours it cannot support; each is conservative in
 the direction of `Closed`. The counts fell from 47/35/12 on 2026-09-02, when `nyse_arca`
 closed its gap and left the `Partial` set, and from 57/35/22 to 56/35/21 on
 2026-09-30 (UTC), when `globex_nikkei_225_dollar`'s floor-era 2010 grid shipped

@@ -775,10 +775,10 @@ bme_ibex | tz Europe/Madrid | week_open_seconds 252000
 bme_ibex | regular  | MoTuWeThFr---- | 08:00:00-22:00:00
 bme_ibex | extended | (none)
 bme_ibex | order-en | MoTuWeThFr---- | 07:55:00-08:00:00
-hkex_index_futures | tz Asia/Hong_Kong | week_open_seconds 229500
+hkex_index_futures | tz Asia/Hong_Kong | week_open_seconds 292500
 hkex_index_futures | regular  | MoTuWeThFr---- | 09:15:00-12:00:00
 hkex_index_futures | regular  | MoTuWeThFr---- | 13:00:00-16:30:00
-hkex_index_futures | extended | MoTuWeThFr---- | 17:15:00-23:45:00
+hkex_index_futures | extended | MoTuWeThFr---- | 17:00:00-03:00:00 +1d
 hkex_index_futures | order-en | MoTuWeThFr---- | 08:45:00-09:15:00
 hkex_index_futures | order-en | MoTuWeThFr---- | 12:30:00-13:00:00
 ice_europe_gilts | tz Europe/London | week_open_seconds 360000

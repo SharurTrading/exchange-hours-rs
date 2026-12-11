@@ -302,7 +302,7 @@ column agrees with the existing five weekday closures.
 | 2028-12-25 | closed | `Christmas Day — Monday Dec 25, 2028` | `DB-TC-PAGE-2028-2032` | T1 | the page table's 2028 column |
 | 2028-12-26 | closed | `Boxing Day — Tuesday Dec 26, 2028` | `DB-TC-PAGE-2028-2032` | T1 | the page table's 2028 column |
 
-**Gaps, 2028:** none in the closure set. The table's weekend entries — `Saturday Jan 01, 2028` (New Year's Day), `Sunday Dec 24, 2028` (Christmas Eve\*\*) and `Sunday Dec 31, 2028` (New Year's Eve\*\*) — key no weekday row. Ascension (25 May), Whit Monday (5 June) and Corpus Christi (15 June) are named by no 2028 artifact — the trading-holiday note is scoped to 2026 — so they ship as ordinary days (see the readings above and #200).
+**Gaps, 2028:** none in the closure set. The table's weekend entries — `Saturday Jan 01, 2028` (New Year's Day), `Sunday Dec 24, 2028` (Christmas Eve\*\*) and `Sunday Dec 31, 2028` (New Year's Eve\*\*) — key no weekday row. Ascension (25 May), Whit Monday (5 June) and Corpus Christi (15 June) are named by no 2028 artifact — the published trading-holiday notes cover 2026 and 2027 — so they ship as ordinary days (see the readings above and #200).
 
 ### 2029
 
@@ -360,6 +360,11 @@ column agrees with the existing five weekday closures.
 | 2032-12-31 | closed | `New Year's Eve** — Friday Dec 31, 2032` — `**` = "No trading but settlement is open" (a weekday) | `DB-TC-PAGE-2028-2032` | T1 | the page table's 2032 column |
 
 **Gaps, 2032:** none in the closure set. The table's weekend entries — `Saturday May 01, 2032` (Labor Day), `Saturday Dec 25, 2032` (Christmas Day) and `Sunday Dec 26, 2032` (Boxing Day) — key no weekday row. The 2032 trading holidays (Ascension 6 May, Whit Monday 17 May, Corpus Christi 27 May) are named by no artifact and ship as ordinary days.
+
+**Confirmation of forward dates.** The grouped confirm-by dates are
+2027-05-05 for the three trading holidays and 2033-04-14 for the new closure
+column. An independent live check on 2026-12-11 UTC reproduced the date and
+hours statements. Monthly monitoring continues under LAW-WATCH.
 
 ### 2033
 

@@ -1,8 +1,8 @@
 // SPDX-License-Identifier: MIT-0
 
 //! Xetra holiday rows, 2025-2033: the FWB non-trading-days closure set, with
-//! 20:00 early closes only on the trading holidays the operator names (2026
-//! only) and weekend-falling table entries keying no row.
+//! 20:00 early closes on the published 2026 and 2027 trading holidays.
+//! Weekend entries have no row.
 
 use super::prelude::*;
 use crate::support::date_opt;

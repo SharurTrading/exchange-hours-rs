@@ -383,6 +383,33 @@ fn every_printed_2027_closure_ships() {
 }
 
 #[test]
+fn retail_holiday_closes_matching_and_keeps_the_fixed_post_trading_queue() {
+    let calendar = calendar();
+    for date in [
+        (2026, 5, 14),
+        (2026, 5, 25),
+        (2026, 6, 4),
+        (2027, 5, 6),
+        (2027, 5, 17),
+        (2027, 5, 27),
+    ] {
+        assert_eq!(calendar.is_order_entry_only(de(date, (7, 0, 0))), Ok(true));
+        assert_eq!(calendar.is_open_regular(de(date, (10, 0, 0))), Ok(true));
+        assert_eq!(calendar.is_open_extended(de(date, (19, 59, 59))), Ok(true));
+        assert_eq!(calendar.is_open(de(date, (20, 0, 0))), Ok(false));
+        assert_eq!(
+            calendar.is_accepting_orders(de(date, (20, 2, 0))),
+            Ok(false)
+        );
+        assert_eq!(calendar.is_order_entry_only(de(date, (22, 2, 0))), Ok(true));
+        assert_eq!(
+            calendar.is_accepting_orders(de(date, (22, 5, 0))),
+            Ok(false)
+        );
+    }
+}
+
+#[test]
 fn every_printed_2033_weekday_closure_ships() {
     let calendar = calendar();
     let closures = [day(2033, 4, 15), day(2033, 4, 18), day(2033, 12, 26)];

@@ -23,9 +23,9 @@
 ### Fixed
 
 - Correct ASX cash order-entry and auction phases and preserve the published shortened sessions for 2018, 2020, 2021, 2024 and 2025 (#422).
-- Assign the CFE and VIX Memorial Day sessions in 2017, 2019–2022 and 2026
-  to the exchange’s Tuesday trade dates, including the published order-entry
-  phases ([#420](https://github.com/SharurTrading/exchange-hours-rs/issues/420)).
+- Assign the CFE and VIX Memorial Day sessions in 2017–2022 and 2026
+  to the exchange’s Tuesday trade dates and the 2017 Thanksgiving session
+  to Friday, including the published order-entry phases ([#420](https://github.com/SharurTrading/exchange-hours-rs/issues/420)).
 
 - End Xetra Extended Retail trading at 20:00 CEST on three May 2027 trading holidays.
 

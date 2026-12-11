@@ -19,6 +19,15 @@ static MOURNING_2025_01_09_BLOCKS: [ExceptionBlock; 1] =
     [ExceptionBlock::extended(-1, 17 * 3_600, 8 * 3_600 + 30 * 60)];
 
 // Evidence: docs/evidence/cfe.md, docs/evidence/cfe_vix.md
+static THANKSGIVING_2017_FRIDAY_BLOCKS: [ExceptionBlock; 5] = [
+    ExceptionBlock::order_entry(-2, 15 * 3_600 + 29 * 60, 15 * 3_600 + 30 * 60),
+    ExceptionBlock::extended(-2, 15 * 3_600 + 30 * 60, 10 * 3_600 + 30 * 60),
+    ExceptionBlock::order_entry(-1, 10 * 3_600 + 30 * 60, 17 * 3_600),
+    ExceptionBlock::extended(-1, 17 * 3_600, 8 * 3_600 + 30 * 60),
+    ExceptionBlock::regular(0, 8 * 3_600 + 30 * 60, 12 * 3_600 + 15 * 60),
+];
+
+// Evidence: docs/evidence/cfe.md, docs/evidence/cfe_vix.md
 static THANKSGIVING_2018_2020_FRIDAY_BLOCKS: [ExceptionBlock; 5] = [
     ExceptionBlock::order_entry(-2, 16 * 3_600 + 45 * 60 + 6, 17 * 3_600),
     ExceptionBlock::extended(-2, 17 * 3_600, 10 * 3_600 + 30 * 60),
@@ -43,6 +52,16 @@ static MEMORIAL_2017_TUESDAY_BLOCKS: [ExceptionBlock; 5] = [
     ExceptionBlock::order_entry(-1, 10 * 3_600 + 30 * 60, 17 * 3_600),
     ExceptionBlock::extended(-1, 17 * 3_600, 8 * 3_600 + 30 * 60),
     ExceptionBlock::regular(0, 8 * 3_600 + 30 * 60, 15 * 3_600 + 15 * 60),
+];
+
+static MEMORIAL_2018_TUESDAY_BLOCKS: [ExceptionBlock; 7] = [
+    ExceptionBlock::order_entry(-2, 16 * 3_600 + 3, 17 * 3_600),
+    ExceptionBlock::extended(-2, 17 * 3_600, 10 * 3_600 + 30 * 60),
+    ExceptionBlock::order_entry(-1, 16 * 3_600 + 45 * 60, 17 * 3_600),
+    ExceptionBlock::extended(-1, 17 * 3_600, 8 * 3_600 + 30 * 60),
+    ExceptionBlock::regular(0, 8 * 3_600 + 30 * 60, 15 * 3_600 + 15 * 60),
+    ExceptionBlock::order_entry(0, 15 * 3_600 + 15 * 60, 15 * 3_600 + 30 * 60),
+    ExceptionBlock::extended(0, 15 * 3_600 + 30 * 60, 16 * 3_600),
 ];
 
 static MEMORIAL_2019_2020_TUESDAY_BLOCKS: [ExceptionBlock; 7] = [
@@ -208,15 +227,10 @@ pub(crate) static TABLE: &HolidayTable = holidays! {
         // a.m.`, so the day's first open moves from 15:30 CT to 17:00 CT on
         // the holiday.
         (2017, 9, 5, late_open(17 * 3_600), T1, "cfe-holiday-calendar @2017-06-26T00:36:49Z"),
-        // 2017-11-23 - T1 - cfe-holiday-calendar @2017-11-13T01:40:35Z -
-        // Thanksgiving Day, 10:30 CT (the Thanksgiving chart).
-        (2017, 11, 23, early_close(10 * 3_600 + 30 * 60), T1, "cfe-holiday-calendar @2017-11-13T01:40:35Z"),
-        // 2017-11-24 - T1 - cfe-holiday-calendar @2017-11-13T01:40:35Z -
-        // Thanksgiving half day: the chart's Friday column prints Extended
-        // `5:00 p.m. (Thursday) to 8:30 a.m.` and Regular `8:30 a.m. to 12:15
-        // p.m.`, so the first open moves to 17:00 CT on the holiday and the
-        // close to 12:15 CT.
-        (2017, 11, 24, late_open_and_early_close(17 * 3_600, 12 * 3_600 + 15 * 60), T1, "cfe-holiday-calendar @2017-11-13T01:40:35Z"),
+        // 2017-11-23 - T1 - CBOE-CFEIC17-045 - No Thursday trade date.
+        (2017, 11, 23, Closed, T1, "CBOE-CFEIC17-045"),
+        // 2017-11-24 - T1 - CBOE-CFEIC17-045 - Both extended legs and the shortened Friday regular session.
+        (2017, 11, 24, ReplacementBlocks(&THANKSGIVING_2017_FRIDAY_BLOCKS), T1, "CBOE-CFEIC17-045"),
         // 2017-12-25 - T1 - cfe-holiday-calendar @2017-11-13T01:40:35Z -
         // Christmas on a Monday: the Monday-Thursday chart prints no
         // holiday-day session and a 5:00 p.m. reopen on the holiday itself.
@@ -250,8 +264,10 @@ pub(crate) static TABLE: &HolidayTable = holidays! {
         // 2018-03-30 - T1 - CBOE-SU-2018-GOOD-FRIDAY - Good Friday: the notice
         // states trading will be closed for all CFE products.
         (2018, 3, 30, Closed, T1, "CBOE-SU-2018-GOOD-FRIDAY"),
-        // 2018-05-28 - T1 - CBOE-SU-2018-MEMORIAL - Memorial Day, 10:30 CT.
-        (2018, 5, 28, early_close(10 * 3_600 + 30 * 60), T1, "CBOE-SU-2018-MEMORIAL"),
+        // 2018-05-28 - T1 - CBOE-SU-2018-MEMORIAL - No Memorial Day trade date.
+        (2018, 5, 28, Closed, T1, "CBOE-SU-2018-MEMORIAL"),
+        // 2018-05-29 - T1 - CBOE-SU-2018-MEMORIAL - Holiday ETH and Tuesday session.
+        (2018, 5, 29, ReplacementBlocks(&MEMORIAL_2018_TUESDAY_BLOCKS), T1, "CBOE-SU-2018-MEMORIAL"),
         // 2018-07-04 - T1 - CBOE-SU-2018-INDEPENDENCE - Independence Day on a
         // Wednesday, 10:30 CT; the notice's holiday leg opens 5:00 p.m.
         // Tuesday, so 2018-07-03 traded normally.

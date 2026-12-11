@@ -183,14 +183,14 @@ fn inventory_windows_and_date_counts_match_the_shipped_tables() {
         assert_eq!(row[4], windows, "Holidays cell for {name}");
         let (dated, unsourced) = count_from_floor(calendar, coverage.last());
         assert_eq!(
-            leading(&row[5]).expect("a 2025+ dates cell"),
+            leading(&row[5]).expect("a floor+ dates cell"),
             dated,
-            "2025+ trade dates carrying a holiday row, for {name}"
+            "trade dates at or above the floor carrying a holiday row, for {name}"
         );
         assert_eq!(
             leading(&row[6]).expect("an Unsourced cell"),
             unsourced,
-            "2025+ trade dates withheld as Unsourced, for {name}"
+            "trade dates at or above the floor withheld as Unsourced, for {name}"
         );
     }
 }

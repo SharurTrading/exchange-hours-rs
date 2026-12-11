@@ -1271,21 +1271,51 @@ fn tadawul_trading_resumes_on_the_printed_days() {
                 .expect("a covered date answers"),
             "{date:?} trades through the regular close"
         );
-        assert!(
-            !calendar
-                .is_open(riyadh(date, (15, 20, 0)))
-                .expect("a covered date answers"),
-            "{date:?} closes end-exclusive after trade at last"
-        );
+        let close = if date < (2025, 3, 23) {
+            (15, 20, 0)
+        } else {
+            (16, 0, 0)
+        };
+        assert_eq!(calendar.is_open(riyadh(date, close)), Ok(false));
     }
+}
+
+#[test]
+fn tadawul_negotiated_deals_extend_the_ordinary_trading_day() {
+    let calendar = calendar_for(Exchange::Tadawul);
+    let previous = (2025, 3, 20);
+    let effective = (2025, 3, 23);
+    assert!(calendar.holiday_on(day(2025, 3, 23)).is_none());
+    assert_eq!(calendar.is_open(riyadh(previous, (15, 19, 59))), Ok(true));
+    assert_eq!(calendar.is_open(riyadh(previous, (15, 20, 0))), Ok(false));
+    assert_eq!(calendar.is_open(riyadh(effective, (15, 20, 0))), Ok(true));
+    assert_eq!(calendar.is_open(riyadh(effective, (15, 59, 59))), Ok(true));
+    assert_eq!(calendar.is_open(riyadh(effective, (16, 0, 0))), Ok(false));
+    assert_eq!(
+        calendar.session_bounds_with(riyadh(effective, (15, 19, 59)), SessionKind::Extended),
+        Ok(Some((
+            riyadh(effective, (15, 0, 0)),
+            riyadh(effective, (15, 20, 0))
+        )))
+    );
+    assert_eq!(
+        calendar.session_bounds_with(riyadh(effective, (15, 20, 0)), SessionKind::Extended),
+        Ok(Some((
+            riyadh(effective, (15, 20, 0)),
+            riyadh(effective, (16, 0, 0))
+        )))
+    );
+    assert_eq!(calendar.is_open(riyadh(effective, (5, 0, 0))), Ok(false));
+    assert_eq!(
+        calendar.is_open(riyadh((2025, 9, 23), (15, 30, 0))),
+        Ok(false)
+    );
 }
 
 #[test]
 fn tadawul_window_ordinary_weekday_and_coverage_endpoints() {
     let calendar = calendar_for(Exchange::Tadawul);
-    // An ordinary Tuesday inside the window: regular 10:00-15:00, extended to
-    // 15:20, closes end-exclusive.
-    assert_ordinary_weekday(calendar, (2025, 7, 8), (10, 0), (15, 20), &riyadh);
+    assert_ordinary_weekday(calendar, (2025, 7, 8), (10, 0), (16, 0), &riyadh);
     let coverage = calendar
         .holiday_coverage()
         .expect("Tadawul ships a built-in table");

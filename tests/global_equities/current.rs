@@ -61,7 +61,8 @@ fn tadawul_current_baseline_and_workweek() {
     assert!(h.is_order_entry_only(local(&tz, date, (9, 30, 0))));
     assert!(h.is_open_regular(local(&tz, date, (10, 0, 0))));
     assert!(h.is_open_extended(local(&tz, date, (15, 0, 0))));
-    assert!(!h.is_open(local(&tz, date, (15, 20, 0))));
+    assert!(h.is_open(local(&tz, date, (15, 20, 0))));
+    assert!(!h.is_open(local(&tz, date, (16, 0, 0))));
     assert!(!h.is_open(local(&tz, (2026, 8, 21), (11, 0, 0))));
     assert!(h.is_open_regular(local(&tz, (2026, 8, 23), (11, 0, 0))));
 }

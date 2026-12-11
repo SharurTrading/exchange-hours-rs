@@ -218,10 +218,8 @@ order entry 07:50–08:00, opening uncross 08:00–08:00:30, regular trading
 order entry during Closing Price Publication 12:35:30–12:35:31, and
 Closing Price Crossing 12:35:31–12:40. This applies the deterministic latest
 uncross convention to the workbook's 30-second random window. Orders
-accepted during Closing Price Publication are parked until crossing starts,
-as stated in the operator's [MIT201 issue 12.4+](https://web.archive.org/web/20150905112609id_/http://www.londonstockexchange.com/products-and-services/technical-library/millennium-exchange-technical-specifications/mit201010715.doc)
-(retrieved 2026-12-11 UTC, SHA-256
-`102b939eb742f32ecf405e82db3315f238e53841d79a40cefc423d8c70b71aeb`).
+accepted during Closing Price Publication are parked until crossing starts
+(`LSE-MIT201-12.4+`).
 The workbook labels 12:40 onward Post Close.
 
 ### 2016
@@ -467,6 +465,7 @@ scalar 12:30 close from their own calendar captures.
 |---|---|---|---|---|---|
 | `LSE-TIS105-INDEX` | January 2010 edition identification | <https://web.archive.org/web/20100913071303id_/http://www.londonstockexchange.com:80/products-and-services/technical-library/technical-specifications/technical-specifications.htm> | Wayback capture 2010-09-13 07:13:03 UTC, `id_` replay retrieved 2026-12-11 UTC | T1 | `7a3de5e42186bdb3b39da31bb7c3fc102bc25b694716fb623344727e32dcb5ab` |
 | `LSE-TIS105-JAN-2010` | TradElect SETS schedule and new-order eligibility | <https://web.archive.org/web/20101007112905id_/http://www.londonstockexchange.com/products-and-services/technical-library/technical-specifications/mifidoctmarketconfigmatrix.xls> | Wayback capture 2010-10-07 11:29:05 UTC, `id_` replay retrieved 2026-12-11 UTC | T1 | `9d72699d5371c5046fcbf403a0b05e16ee496298a3416914319a72741d3c6c54` |
+| `LSE-MIT201-12.4+` | July 2015 Closing Price Publication order handling | <https://web.archive.org/web/20150905112609id_/http://www.londonstockexchange.com/products-and-services/technical-library/millennium-exchange-technical-specifications/mit201010715.doc> | Wayback capture 2015-09-05 11:26:09 UTC, `id_` replay retrieved 2026-12-11 UTC | T1 | `102b939eb742f32ecf405e82db3315f238e53841d79a40cefc423d8c70b71aeb` |
 | `LSE-MIT201-7.1` | Early Millennium trading phases | <https://web.archive.org/web/20110201193513id_/http://www.londonstockexchange.com/products-and-services/millennium-exchange/millennium-exchange-migration/mit201v71.pdf> | Wayback capture 2011-02-01 19:35:13 UTC, `id_` replay retrieved 2026-12-11 UTC | T1 | `65439b43f4a252d534203b1c71c2ddee0d1fd33d39b42a8470424ff4dd3f3c91` |
 | `LSE-MIT203-7` | Early Millennium order management | <https://web.archive.org/web/20110201193516id_/http://www.londonstockexchange.com/products-and-services/millennium-exchange/millennium-exchange-migration/mit203v7.pdf> | Wayback capture 2011-02-01 19:35:16 UTC, `id_` replay retrieved 2026-12-11 UTC | T1 | `93c62ade7b9654900bd495c12c8cdb4924ed15907c20715dcb587c6f33ea2654` |
 | `LSE-MIT-PARAMETERS-V3` | Millennium launch SETS cycle | <https://web.archive.org/web/20110201193500id_/http://www.londonstockexchange.com/products-and-services/millennium-exchange/millennium-exchange-migration/mitparametersversion3.xls> | Wayback capture 2011-02-01 19:35:00 UTC, `id_` replay retrieved 2026-12-11 UTC | T1 | `4c70fdb9f5cc4aac9e5740213d9e8a52bd7bd5c5a0ced1e4842d30fd067a80c0` |

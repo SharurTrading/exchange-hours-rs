@@ -16,8 +16,6 @@ static OPTION_EXERCISE_2026: [ExceptionBlock; 4] = [
     ExceptionBlock::extended(0, 19 * 3_600 + 25 * 60, 19 * 3_600 + 40 * 60),
 ];
 
-use crate::calendar::exceptions::ExceptionBlock;
-
 static ASH_WEDNESDAY_2027_BLOCKS: [ExceptionBlock; 3] = [
     ExceptionBlock::order_entry(0, 12 * 3_600 + 45 * 60, 13 * 3_600),
     ExceptionBlock::regular(0, 13 * 3_600, 17 * 3_600 + 55 * 60),

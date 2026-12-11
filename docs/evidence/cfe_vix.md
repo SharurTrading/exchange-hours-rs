@@ -27,13 +27,32 @@ same eight:
 
 ## Holidays
 
-**Coverage:** 2014-12-24..2015-01-02, 2015-02-15..2016-01-20, 2016-11-24..2016-11-25, 2017-04-10..2027-12-31 (inclusive trade dates). Tier: T1 throughout.
+**Coverage:** 2014-12-24..2015-01-02, 2015-01-18..2015-01-20, 2015-02-15..2016-01-20, 2016-02-14..2016-02-16, 2016-03-24..2016-03-28, 2016-05-29..2016-05-31, 2016-07-03..2016-07-05, 2016-09-04..2016-09-06, 2016-11-24..2016-11-25, 2016-12-23..2016-12-27, 2016-12-30..2027-12-31 (inclusive trade dates). Tier: T1 throughout.
 
 One table serves the `cfe` venue and the `cfe_vix` key: Cboe publishes one holiday schedule for all CFE futures, and VIX futures are the only family the crate routes to the venue, so the venue intersection is that one family's own table.
 
 Four document families key the windows — the rules-page captures, the 2018-2025 per-holiday notices, the Cboe US-futures hours page and CSV twin that key 2026-2027 (`CBOE-HOURS-USFUT-2026` retrieved 2026-09-12, `CBOE-HOURS-USFUT-2027` retrieved 2026-11-03 UTC), and the pre-2017 press releases and information circulars recovered 2026-10-06 UTC; the fuller narrative, the sweep record and every interpretive step are in [`cfe.md`](cfe.md). The key and the venue resolve the same `holidays/cfe.rs` table, so every row, quotation, URL, retrieval date and interpretive step below is also the `cfe` row's. The two files are kept in step by the fence that checks each shipped row against the evidence file the module declares.
 
-**Gaps, the four remaining unaudited spans.** 2010-01-01..2014-12-23 is below the first window and 2015-01-03..2015-02-14, 2016-01-21..2016-11-23 and 2016-11-26..2017-04-09 sit between two audited windows each, so all four answer their session questions as the charter's bridged residual (the interior two-flank spans 2026-10-06 and the below-first one-flank span since the 2026-10-07 ruling, #296) while the holiday layer stays honestly absent — on the one-flank span the holiday-table classification refuses a typed `UnresolvedGap` beside the served sessions; the full sweep record and closing conditions are in [`cfe.md`](cfe.md). The spans are **unaudited**, not audited normal, and 2017-01-02 (New Year's Day observed), 2017-01-16 and 2017-02-20 (both named by the 2017 calendar but before the first capture) ship no row. **Closing condition:** the operator's own holiday documents for the era — a 2010-2014 CFE holiday circular or notice set, a January-2015 or January-2016 rules-page capture, or the missing 2015 MLK/2016-early releases.
+**Unaudited spans.** Trade dates below the first window (2010-01-01 through
+2014-12-23) and dates between the windows remain unaudited. Within those
+spans, the sourced normal week can answer session questions under #296. The
+holiday layer has no audited verdict, and holiday classification in the
+below-first span returns a typed coverage error. [#420](https://github.com/SharurTrading/exchange-hours-rs/issues/420)
+tracks finding operator evidence for the remaining historical spans.
+
+**Recovered CFE circulars, 2026-12-11 UTC.** The operator's document CDN
+supplied twelve original information circulars. IC15-004 and IC16-001
+supersede the scalar rows previously derived from the shorter issuer releases.
+Nine Monday-holiday circulars assign both matching legs to the next Tuesday
+and allow new orders through the Monday halt and pre-open. The crate's
+order-entry phase describes new order admission. Quote admission differs at
+the 16:15 CT transition without interrupting order admission. The 2016 Good
+Friday and the 2016–2017 year-end circulars separately specify their closures
+and reopening times. The bytes are in
+`holidays/raw/cfe-2015-2017-circulars-2026-12-11/` in the evidence store.
+The 2017 rules-page calendar covers the full year, and the recovered New
+Year's Day, MLK Day and Presidents' Day circulars now supply each omitted
+early-2017 arrangement.
 
 ### 2014
 
@@ -47,13 +66,6 @@ Keyed to the operator's press release of December 16, 2014 (`CBOE, C2 and CFE Tr
 
 **Gaps, 2014:** none in this window. Every date the release modifies ships a row, and the dates between the printed arrangements are audited normal by the release's own regular-hours cells. The release's New Year arrangement keys two rows of trade dates in 2015, recorded under their own year below.
 
-**Remaining pre-migration holiday phases.** The 2015 Presidents' Day and 2016
-MLK press releases assign both holiday matching legs to Tuesday, but do
-not state which order actions the halt permits or when queues begin.
-The closing sources for these phases are IC15-004 and IC16-001. These
-residuals are tracked in
-[#420](https://github.com/SharurTrading/exchange-hours-rs/issues/420).
-
 ### 2015
 
 Keyed to the operator's 2015 press releases and the CFE information circulars IC15-011, IC15-023, IC15-028 and IC15-039 the releases name, all recovered 2026-10-06 UTC; the circular is the row's key where both survive, and each pair agrees date-for-instant. The fuller derivation is in [`cfe.md`](cfe.md); the 2014 release's New Year table keys the first two rows.
@@ -62,8 +74,10 @@ Keyed to the operator's 2015 press releases and the CFE information circulars IC
 |---|---|---|---|---|---|
 | 2015-01-01 | closed | `Closed` (the release's January 1 column) with `Trading in VX and VXT closed from 3:15 p.m. CT on Wed, 12/31 until 5:00 p.m. CT on Thur, 1/1` | `CBOE-PR-2014-CHRISTMAS-NEW-YEAR` | T1 | Cboe event date 2015-01-01; no holiday-day session is printed, the 2014-12-31 evening wrap is deleted by the printed closure, and the 17:00 CT resume on the holiday opens trade date 2015-01-02 |
 | 2015-01-02 | late open | `5:00 p.m. CT on Thur, 1/1 to 8:30 a.m. CT on Fri, 1/2 – Extended trading hours*` — `* For business day Friday, 1/2` | `CBOE-PR-2014-CHRISTMAS-NEW-YEAR` | T1 | Cboe trade date named verbatim; the leg begins 5:00 p.m. CT on the holiday |
-| 2015-02-16 | early close | `Trading halt at 10:30 a.m. CT (VX & VXT futures)` — the release's Sunday column prints `Regular open* at 5:00 p.m. CT (VX & VXT futures)` `* For business day Tuesday, 2/17/15` | `CBOE-PR-2015-PRESIDENTS` | T1 | Cboe event date 2015-02-16; the Sunday-evening leg is trade date 2015-02-16's own and stops at 10:30 with Regular `None`, and the window opens 2015-02-15 because the release itself names that Sunday wrap |
-| 2015-02-17 | late open | `Trading resumes* at 5:00 p.m. CT (VX & VXT futures)` — `* For business day Tuesday, 2/17/15` | `CBOE-PR-2015-PRESIDENTS` | T1 | Cboe trade date named verbatim; the Tuesday leg begins 5:00 p.m. CT on the holiday, so the day's first open moves from 15:30 CT to 17:00 CT |
+| 2015-01-19 | closed | Holiday session is part of the next Business Day | `CFE-IC15-001` | T1 | The clearing footnote assigns the holiday trading session to the following Tuesday. |
+| 2015-01-20 | replacement blocks | Sun 16:15–17:00 order entry and Sun 17:00–Mon 10:30 ETH; Mon 10:30–17:00 order entry, Mon 17:00–Tue 08:30 ETH, Tue 08:30–15:15 RTH (CT) | `CFE-IC15-001` | T1 | The submission table permits orders during the Monday halt and pre-open, and the hours table assigns both matching legs to the Tuesday business day. |
+| 2015-02-16 | closed | Holiday session is part of the next Business Day | `CFE-IC15-004` | T1 | The clearing footnote assigns the holiday trading session to the following Tuesday. |
+| 2015-02-17 | replacement blocks | Sun 16:15–17:00 order entry and Sun 17:00–Mon 10:30 ETH; Mon 10:30–17:00 order entry, Mon 17:00–Tue 08:30 ETH, Tue 08:30–15:15 RTH (CT) | `CFE-IC15-004` | T1 | The submission table permits orders during the Monday halt and pre-open, and the hours table assigns both matching legs to the Tuesday business day. |
 | 2015-04-03 | closed | VX holiday session clears on Monday, April 6 | `CFE-IC15-011` | T1 | `CBOE-PR-2015-GOOD-FRIDAY` assigns the holiday trading outright to Monday, April 6. |
 | 2015-04-06 | replacement blocks | Thu 15:29–15:30 queue and Thu 15:30–Fri 08:15 ETH; Sun 16:15–17:00 queue, Sun 17:00–Mon 08:30 ETH, Mon 08:30–15:15 RTH (CT) | `CFE-IC15-011` | T1 | The VX submission table specifies Friday's close, Sunday's queue and resumption, and Monday's regular session. The first interval starts at the ordinary weekday 15:30 CT matching open and retains the 15:29 CT queue from IC13-041. Only cancels may have been accepted between Friday’s close and Sunday’s queue. |
 | 2015-05-25 | closed | Holiday session is part of the next Business Day | `CFE-IC15-023` | T1 | The circular’s footnote excludes a separate holiday trade date. |
@@ -76,24 +90,41 @@ Keyed to the operator's 2015 press releases and the CFE information circulars IC
 | 2015-12-24 | early close | `12:15 p.m. CT – Early close for VX futures and all other CFE products*` — `Trading in VX and VXT futures closed from 12:15 p.m. CT on Thursday, 12/24 until 5:00 p.m. CT on Sunday, 12/27` | `CBOE-PR-2015-CHRISTMAS-NEW-YEAR` | T1 | Cboe event date 2015-12-24; the 12:15 cell is the VX row (12:12 is VXT's), so the leg that opened 15:30 CT on 2015-12-23 stops there |
 | 2015-12-25 | closed | `Closed` (the release's December 25 column); trading `resumes at 5:00 p.m. CT (VX & VXT futures)*` `*Trading for business day, 12/28/15` | `CBOE-PR-2015-CHRISTMAS-NEW-YEAR` | T1 | Cboe event date 2015-12-25; no holiday-day session is printed and the first open is the printed Sunday 17:00 CT resume, so the trade date is deleted and its prior-evening wrap with it |
 
-**Gaps, 2015:** none inside the window. Every date the recovered documents modify ships a row; the window opens 2015-02-15 because the Presidents' release itself names the Sunday-evening wrap, and closes 2016-01-20, one day past the MLK release's Tuesday resume — the 2016 rows are recorded under their own year below. The operator CDN supplied IC15-053 on 2026-12-11 UTC. It keys both Thanksgiving rows.
+The separately recovered January MLK Day circular opens a narrow coverage window. The February-through-January window and its sourced rows remain covered.
 
 ### 2016
 
 | Trade date | Kind | Instant as printed | Document | Tier | Derived from |
 |---|---|---|---|---|---|
 | 2016-01-01 | closed | `Closed` (the release's January 1 column) with the CFE New Year row printing `Trading in VX and VXT futures closed from 3:15 p.m. CT on Thursday, 12/31 until 5:00 p.m. CT on Sunday, 1/3` | `CBOE-PR-2015-CHRISTMAS-NEW-YEAR` | T1 | Cboe event date 2016-01-01; no holiday-day session is printed, the 2015-12-31 evening wrap is deleted by the printed closure, and the Sunday 17:00 CT resume opens trade date 2016-01-04 |
-| 2016-01-18 | early close | `Trading halts at 10:30 a.m. CT (VX and VXT futures)` | `CBOE-PR-2016-MLK` | T1 | Cboe event date 2016-01-18; the Monday-holiday shape — the Sunday-evening leg is trade date 2016-01-18's own and stops at 10:30 |
-| 2016-01-19 | late open | `Trading resumes* at 5:00 p.m. CT (VX and VXT futures)` — `* For business day Tuesday, 1/19/16` | `CBOE-PR-2016-MLK` | T1 | Cboe trade date named verbatim; the Tuesday leg begins 5:00 p.m. CT on the holiday |
+| 2016-01-18 | closed | Holiday session is part of the next Business Day | `CFE-IC16-001` | T1 | The clearing footnote assigns the holiday trading session to the following Tuesday. |
+| 2016-01-19 | replacement blocks | Sun 16:15–17:00 order entry and Sun 17:00–Mon 10:30 ETH; Mon 10:30–17:00 order entry, Mon 17:00–Tue 08:30 ETH, Tue 08:30–15:15 RTH (CT) | `CFE-IC16-001` | T1 | The submission table permits orders during the Monday halt and pre-open, and the hours table assigns both matching legs to the Tuesday business day. |
+| 2016-02-15 | closed | Holiday session is part of the next Business Day | `CFE-IC16-005` | T1 | The clearing footnote assigns the holiday trading session to the following Tuesday. |
+| 2016-02-16 | replacement blocks | Sun 16:15–17:00 order entry and Sun 17:00–Mon 10:30 ETH; Mon 10:30–17:00 order entry, Mon 17:00–Tue 08:30 ETH, Tue 08:30–15:15 RTH (CT) | `CFE-IC16-005` | T1 | The submission table permits orders during the Monday halt and pre-open, and the hours table assigns both matching legs to the Tuesday business day. |
+| 2016-03-25 | closed | Trading will be closed for all CFE products on Friday, March 25, 2016 | `CFE-IC16-008` | T1 | Thursday ends at 15:15 CT. The circular states the next matching open at 17:00 CT on Sunday, March 27. |
+| 2016-05-30 | closed | Holiday session is part of the next Business Day | `CFE-IC16-018` | T1 | The clearing footnote assigns the holiday trading session to the following Tuesday. |
+| 2016-05-31 | replacement blocks | Sun 16:15–17:00 order entry and Sun 17:00–Mon 10:30 ETH; Mon 10:30–17:00 order entry, Mon 17:00–Tue 08:30 ETH, Tue 08:30–15:15 RTH (CT) | `CFE-IC16-018` | T1 | The submission table permits orders during the Monday halt and pre-open, and the hours table assigns both matching legs to the Tuesday business day. |
+| 2016-07-04 | closed | Holiday session is part of the next Business Day | `CFE-IC16-022` | T1 | The clearing footnote assigns the holiday trading session to the following Tuesday. |
+| 2016-07-05 | replacement blocks | Sun 16:15–17:00 order entry and Sun 17:00–Mon 10:30 ETH; Mon 10:30–17:00 order entry, Mon 17:00–Tue 08:30 ETH, Tue 08:30–15:15 RTH (CT) | `CFE-IC16-022` | T1 | The submission table permits orders during the Monday halt and pre-open, and the hours table assigns both matching legs to the Tuesday business day. |
+| 2016-09-05 | closed | Holiday session is part of the next Business Day | `CFE-IC16-029` | T1 | The clearing footnote assigns the holiday trading session to the following Tuesday. |
+| 2016-09-06 | replacement blocks | Sun 16:15–17:00 order entry and Sun 17:00–Mon 10:30 ETH; Mon 10:30–17:00 order entry, Mon 17:00–Tue 08:30 ETH, Tue 08:30–15:15 RTH (CT) | `CFE-IC16-029` | T1 | The submission table permits orders during the Monday halt and pre-open, and the hours table assigns both matching legs to the Tuesday business day. |
 | 2016-11-24 | closed | No separate Thursday trade date | `CBOE-CFEIC16-041` | T1 | The holiday session is part of the next business day, Friday, November 25. |
 | 2016-11-25 | replacement blocks | Wed 15:30–Thu 10:30 ETH; Thu 17:00–Fri 08:30 ETH; Fri 08:30–12:15 RTH (CT) | `CBOE-CFEIC16-041` | T1 | Wednesday pre-open is 15:29–15:30 CT. Thursday accepts orders throughout its 10:30–16:15 halt and 16:15–17:00 pre-open. This two-trade-date window covers Thanksgiving only. |
+| 2016-12-26 | closed | CFE reopens at 17:00 CT after the holiday | `CFE-IC16-043` | T1 | The Friday close through the Monday pre-open leaves no separate Monday trade date. |
+| 2016-12-27 | replacement blocks | Mon 16:15–17:00 order entry, Mon 17:00–Tue 08:30 ETH, Tue 08:30–15:15 RTH (CT) | `CFE-IC16-043` | T1 | The circular states the Monday queue and matching reopen, and Tuesday’s own day session is normal under the standing grid. |
 
 ### 2017
 
-The 2017 calendar context comes from the operator's own `CFE Holiday Schedule` page, whose captures print the complete **2017 CFE Holiday Calendar** — `New Year's Day – Monday, January 2 (observed)` through `Christmas Day – Monday, December 25`, nine dates — and the per-holiday-type hours tables. Each rules-page row below cites the latest capture that precedes its holiday; the five captures used here (2017-04-10, 2017-06-26, 2017-11-13, 2017-12-29 and, as corroboration, 2019-12-15) print the same 2017 calendar, and their hours tables agree except the Independence Day Extended leg — the April edition prints `5:00 p.m. (July 3)` where the June edition prints `3:30 p.m. (July 3)`; the row below keys on the June printing, and the shipped 10:30 close holds under both.
+The 2017 calendar context comes from the operator's own `CFE Holiday Schedule` page, whose captures print the complete **2017 CFE Holiday Calendar** — `New Year's Day – Monday, January 2 (observed)` through `Christmas Day – Monday, December 25`, nine dates — and the per-holiday-type hours tables. Each rules-page row below cites the latest capture that precedes its holiday; the five captures used here (2017-04-10, 2017-06-26, 2017-11-13, 2017-12-29 and, as corroboration, 2019-12-15) print the same 2017 calendar, and their hours tables agree except the Independence Day Extended leg — the April edition prints `5:00 p.m. (July 3)` where the June edition prints `3:30 p.m. (July 3)`; both editions state the July 4 halt at 10:30 CT. The dated IC17-022 circular supplies the July 3 timing.
 
 | Trade date | Kind | Instant as printed | Document | Tier | Derived from |
 |---|---|---|---|---|---|
+| 2017-01-02 | closed | CFE reopens at 17:00 CT after the holiday | `CFE-IC16-045` | T1 | The Friday close through the Monday pre-open leaves no separate Monday trade date. |
+| 2017-01-03 | replacement blocks | Mon 16:15–17:00 order entry, Mon 17:00–Tue 08:30 ETH, Tue 08:30–15:15 RTH (CT) | `CFE-IC16-045` | T1 | The circular states the Monday queue and matching reopen, and Tuesday’s own day session is normal under the standing grid. |
+| 2017-01-16 | closed | Holiday session is part of the next Business Day | `CFE-IC17-001` | T1 | The clearing footnote assigns the holiday trading session to the following Tuesday. |
+| 2017-01-17 | replacement blocks | Sun 16:15–17:00 order entry and Sun 17:00–Mon 10:30 ETH; Mon 10:30–17:00 order entry, Mon 17:00–Tue 08:30 ETH, Tue 08:30–15:15 RTH (CT) | `CFE-IC17-001` | T1 | The submission table permits orders during the Monday halt and pre-open, and the hours table assigns both matching legs to the Tuesday business day. |
+| 2017-02-20 | closed | Holiday session is part of the next Business Day | `CFE-IC17-004` | T1 | The clearing footnote assigns the holiday trading session to the following Tuesday. |
+| 2017-02-21 | replacement blocks | Sun 16:15–17:00 order entry and Sun 17:00–Mon 10:30 ETH; Mon 10:30–17:00 order entry, Mon 17:00–Tue 08:30 ETH, Tue 08:30–15:15 RTH (CT) | `CFE-IC17-004` | T1 | The submission table permits orders during the Monday halt and pre-open, and the hours table assigns both matching legs to the Tuesday business day. |
 | 2017-04-14 | closed | `If the holiday is on a Friday: New Year's Day, Good Friday, Independence Day and Christmas — Extended None / Regular None` | `cfe-holiday-calendar @2017-04-10T21:04:29Z` | T1 | The 2017 calendar names `Good Friday – Friday, April 14`; the Friday chart prints no session at all for the day, so the Thursday-evening leg is deleted with it |
 | 2017-05-29 | closed | No separate Memorial Day trade date | `CBOE-CFEIC17-020` | T1 | The notice assigns the holiday session to Tuesday. |
 | 2017-05-30 | replacement blocks | Sun 17:00–Mon 10:30 ETH; Mon 17:00–Tue 08:30 ETH; Tue 08:30–15:15 RTH (CT) | `CBOE-CFEIC17-020` | T1 | Sunday pre-open is 16:15–17:00 CT. Monday accepts new orders throughout the 10:30–16:15 halt and 16:15–17:00 pre-open, so the adjacent states form one order-entry block. The circular assigns each matching interval to Tuesday. |
@@ -299,6 +330,18 @@ The table carries the same ids and digests as [`cfe.md`](cfe.md#documents): the 
 
 | Document | Window | Replay or service URL | Capture or retrieval, UTC | Tier | sha256 |
 |---|---|---|---|---|---|
+| `CFE-IC15-001` | 2015-01-18 .. 2015-01-20 | <https://cdn.cboe.com/resources/regulation/circulars/general/CFE-IC-2015-001.pdf> | retrieved 2026-12-11 UTC | T1 | `7ef4d014292ad50115f678e8f1b9924a7f44b47e15d09972b6f087c9dced5880` |
+| `CFE-IC15-004` | 2015-02-15 .. 2015-02-17 | <https://cdn.cboe.com/resources/regulation/circulars/general/CFE-IC-2015-004.pdf> | retrieved 2026-12-11 UTC | T1 | `7825077d529dc8876424317f4d2d6a78be38b59a20934e5bcbeddc3b8f24e395` |
+| `CFE-IC16-001` | 2016-01-17 .. 2016-01-19 | <https://cdn.cboe.com/resources/regulation/circulars/general/CFE-IC-2016-001.pdf> | retrieved 2026-12-11 UTC | T1 | `4d3059b00f3740edcef2dab4c9c0ca2eab332afe3c18591a3638c81393fcdcbb` |
+| `CFE-IC16-005` | 2016-02-14 .. 2016-02-16 | <https://cdn.cboe.com/resources/regulation/circulars/general/CFE-IC-2016-005.pdf> | retrieved 2026-12-11 UTC | T1 | `bbb63ea66bc4b17c16dc46395d01826ba4f1577056024f3fe0784ddd4ec69108` |
+| `CFE-IC16-008` | 2016-03-24 .. 2016-03-28 | <https://cdn.cboe.com/resources/regulation/circulars/general/CFE-IC-2016-008.pdf> | retrieved 2026-12-11 UTC | T1 | `43f48238bafd7b648734aec2304dc39c2be40be182bfe699141f1b24e2ff6f29` |
+| `CFE-IC16-018` | 2016-05-29 .. 2016-05-31 | <https://cdn.cboe.com/resources/regulation/circulars/general/CFE-IC-2016-018.pdf> | retrieved 2026-12-11 UTC | T1 | `3521d8deefc76c89331f9a26a57cf4724a55998aef12a7e87ce16ac21833a146` |
+| `CFE-IC16-022` | 2016-07-03 .. 2016-07-05 | <https://cdn.cboe.com/resources/regulation/circulars/general/CFE-IC-2016-022.pdf> | retrieved 2026-12-11 UTC | T1 | `1261a5179440a59b9961018157dd94c34c8f9a2c29fe13ee236329c6b438f212` |
+| `CFE-IC16-029` | 2016-09-04 .. 2016-09-06 | <https://cdn.cboe.com/resources/regulation/circulars/general/CFE-IC-2016-029.pdf> | retrieved 2026-12-11 UTC | T1 | `3fd45cf58c142c7d6d06a3a54bcaa229365abfcae32ce79f159a01c4b24d9c92` |
+| `CFE-IC16-043` | 2016-12-23 .. 2016-12-27 | <https://cdn.cboe.com/resources/regulation/circulars/general/CFE-IC-2016-043.pdf> | retrieved 2026-12-11 UTC | T1 | `696117444c3b788777319e6a461285098120ac11d692dafea56d375e5a47ca39` |
+| `CFE-IC16-045` | 2016-12-30 .. 2017-01-03 | <https://cdn.cboe.com/resources/regulation/circulars/general/CFE-IC-2016-045.pdf> | retrieved 2026-12-11 UTC | T1 | `54b9b62f84e7d3d7983f29d2f10f6d95b149c363b213f47ee20945efeb2c1b7e` |
+| `CFE-IC17-001` | 2017-01-15 .. 2017-01-17 | <https://cdn.cboe.com/resources/regulation/circulars/general/CFE-IC-2017-001.pdf> | retrieved 2026-12-11 UTC | T1 | `82da88b5c4d08c4d9f80433d7df6996609a19982e93e1b2401061a05a447b331` |
+| `CFE-IC17-004` | 2017-02-19 .. 2017-02-21 | <https://cdn.cboe.com/resources/regulation/circulars/general/CFE-IC-2017-004.pdf> | retrieved 2026-12-11 UTC | T1 | `0a10b4297548195322ccf8297e8d9704631a0cf2e92da72543b088fca1d6cef6` |
 | `CBOE-PR-2014-CHRISTMAS-NEW-YEAR` | 2014-12-24 .. 2015-01-02 | <https://web.archive.org/web/20150906051018id_/http://ir.cboe.com/~/media/Files/C/CBOE-IR-V2/press-release/2014/CBOE%20Holdings%20Holiday%20Schedule%20-%20Christmas%20and%20New%20Years.pdf> | Wayback `id_` replay of capture `20150906051018`, retrieved 2026-10-06 UTC | T1 | `728c6a78684177261b3e27f7a2567f5875de4a4287272467ce5872154e7baab1` |
 | `CBOE-PR-2015-PRESIDENTS` | 2015-02-15 .. 2016-01-20 | <https://web.archive.org/web/20150406221225id_/http://ir.cboe.com/~/media/Files/C/CBOE-IR-V2/press-release/2015/holiday-schedule-presidents-day.pdf> | Wayback `id_` replay of capture `20150406221225`, retrieved 2026-10-06 UTC | T1 | `a82761f3fa0967c7a895ed99e9d2934bb6a462482e267f2b48bb152877597e8f` |
 | `CBOE-PR-2015-GOOD-FRIDAY` | 2015-02-15 .. 2016-01-20 | <https://web.archive.org/web/20150905235922id_/http://ir.cboe.com/~/media/Files/C/CBOE-IR-V2/press-release/2015/holiday-schedule-good-friday4-3-15.pdf> | Wayback `id_` replay of capture `20150905235922`, retrieved 2026-10-06 UTC | T1 | `8a40010892d70ccae26afc58e4f8f6a04881e319a156ab9aa170a21b8dde277b` |

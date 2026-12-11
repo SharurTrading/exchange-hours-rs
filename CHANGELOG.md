@@ -4,6 +4,13 @@
 
 ## [Unreleased]
 
+### Fixed
+
+- Correct CFE and VIX holiday trade dates and order-entry phases using the
+  recovered 2015–2017 Cboe circulars, including Presidents’ Day 2015 and
+  Martin Luther King Jr. Day 2016. Add the published Good Friday 2016 and
+  2016–17 year-end closures and reopenings (#420).
+
 ## [2.0.1] - 2026-12-11
 
 ### Added

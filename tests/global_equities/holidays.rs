@@ -679,7 +679,16 @@ fn b3_cash_after_market_follows_the_stock_option_exercise_dates() {
             Ok(false)
         );
     }
-    for date in [(2026, 3, 13), (2026, 4, 2), (2026, 4, 30), (2026, 10, 30)] {
+    for date in [
+        (2025, 3, 14),
+        (2025, 4, 17),
+        (2025, 6, 20),
+        (2025, 10, 31),
+        (2026, 3, 13),
+        (2026, 4, 2),
+        (2026, 4, 30),
+        (2026, 10, 30),
+    ] {
         let open = sao_paulo(date, (18, 25, 0));
         let close = sao_paulo(date, (18, 40, 0));
         assert_eq!(
@@ -982,7 +991,7 @@ fn b3_window_counts_closures_late_opens_and_replacements() {
     }
     assert_eq!(
         (closed, late_opens, replacements, unsourced),
-        (220, 16, 72, 0),
+        (220, 16, 106, 0),
         "closure, late-open, replacement and unsourced counts, B3 2011–2027"
     );
     // Every late open is the year's Ash Wednesday: one per calendar year of

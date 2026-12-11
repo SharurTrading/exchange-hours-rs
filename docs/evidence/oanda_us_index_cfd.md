@@ -44,7 +44,7 @@ context, not exact holiday routing permission (#332).
 
 ## Holidays
 
-**Coverage:** 2024-01-01..2024-12-31, 2025-01-01..2026-10-30 (inclusive trade dates; the operator's
+**Coverage:** 2024-01-01..2024-12-31, 2025-01-01..2027-01-26 (inclusive trade dates; the operator's
 own holiday page's dated sections, all times Eastern). Tier: T1 throughout.
 
 The key's exact scope is the four named US indices, not Treasury CFDs or
@@ -127,6 +127,22 @@ consumer routing can claim it is native/exact (#332).
 | 2026-06-19 | early close | `Early close at 12:59` | `OANDA-UK-HOLIDAYS` | T1 | Juneteenth |
 | 2026-07-03 | early close | `Early close at 12:59` | `OANDA-UK-HOLIDAYS` | T1 | Independence Day |
 | 2026-09-07 | early close | `Early close at 12:59 and reopening at 18:01` | `OANDA-UK-HOLIDAYS` | T1 | Labor Day |
+| 2026-11-26 | early close | `US indices and bonds: Close early at 12:59 PM, reopen at 6:01 PM` | `OANDA-UK-HOLIDAYS-CURRENT-2026-12-11` | T1 | The ordinary Friday open is 18:01 ET. |
+| 2026-11-27 | early close | `US indices and bonds: Close early at 1:14 PM` | `OANDA-UK-HOLIDAYS-CURRENT-2026-12-11` | T1 | The stated Friday close. |
+| 2026-12-24 | early close | `US indices, JP225/USD, JP225/JPY: Early close at 13:14` | `OANDA-UK-HOLIDAYS-CURRENT-2026-12-11` | T1 | The stated Christmas Eve close. |
+| 2026-12-25 | closed | `US indices, JP225/USD, JP225/JPY: Closed` | `OANDA-UK-HOLIDAYS-CURRENT-2026-12-11` | T1 | Christmas Day. |
+
+### 2027
+
+| Trade date | Kind | Instant as printed | Document | Tier | Derived from |
+|---|---|---|---|---|---|
+| 2027-01-01 | closed | `US indices, JP225/USD, JP225/JPY: Closed` | `OANDA-UK-HOLIDAYS-CURRENT-2026-12-11` | T1 | New Year’s Day. |
+| 2027-01-18 | early close | `US indices: Early close at 12:59 and reopening at 18:01` | `OANDA-UK-HOLIDAYS-CURRENT-2026-12-11` | T1 | The ordinary Tuesday open is 18:01 ET. |
+
+The December 11 UTC capture extends the audit through January 26, 2027.
+The December 31 publication gives 16:59 ET for this group, the ordinary
+close. Confirm the year-end arrangements by December 23, 2026 and the
+MLK arrangement by January 15, 2027 (LAW-WATCH).
 
 ## Dated selectors
 
@@ -225,6 +241,7 @@ manifest), retrieval 2026-10-16 UTC, corrected 2026-10-17 UTC.
 | `OANDA-UK-HOURS-2021-AUG-WAYBACK` | 2021-08-04 observation; not a cutover | <https://web.archive.org/web/20210804085600id_/https://www.oanda.com/uk-en/trading/hours-of-operation/> | capture 2021-08-04; retrieved 2026-10-12 UTC | T1 | `a4962cdf91f4acd0c2149a2bb1a6d6bfdc81bcfd0523eb3fdb72dcee381d8256` |
 | `OANDA-UK-HOURS-2023-JUN-WAYBACK` | 2023-06-05 observation; not a cutover | <https://web.archive.org/web/20230605093523id_/https://www.oanda.com/uk-en/trading/hours-of-operation/> | capture 2023-06-05; retrieved 2026-10-11 UTC | T1 | `98ddc07cf38727b2a861fd1f48c503b1b597054cbec9d1dde4b3dde1801ffb56` |
 | `OANDA-UK-CARTER-2026-WAYBACK` | 2025-01-09 | <https://web.archive.org/web/20260217213704id_/https://www.oanda.com/uk-en/trading/holiday-trading-hours/> | Wayback `id_` replay of capture `20260217213704`, retrieved 2026-10-11 UTC | T1 | `33988f4e6cd9603250923da1660ce71dc3ee1e1a66610b7734b1ad0cbfbaa0c9` |
+| `OANDA-UK-HOLIDAYS-CURRENT-2026-12-11` | 2026-11-25 .. 2027-01-26 | <https://www.oanda.com/uk-en/trading/holiday-trading-hours/> | retrieved 2026-12-11 00:16 UTC | T1 | `a1cf4f368d970d19abad4221fe3d628298111cd1a43e46644245bd58264ccd10` |
 
 Store paths: see [`oanda_fx.md`](oanda_fx.md). The additional Carter replays are
 `normal-weeks/oanda-uk-wayback-audit-2026-10-11/holiday-captures/20250326184653.html`

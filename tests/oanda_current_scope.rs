@@ -227,3 +227,39 @@ fn uk_us_commodity_cfds_keep_the_published_holiday_bounds() {
         );
     }
 }
+
+#[test]
+fn uk_spot_metals_and_us_indices_have_distinct_holiday_sessions() {
+    let metals = ExchangeCalendar::for_market_hours_key(MarketHoursKey::OandaMetals);
+    let indices = ExchangeCalendar::for_market_hours_key(MarketHoursKey::OandaUsIndexCfd);
+    for (calendar, open, close) in [
+        (metals, "2026-11-25T23:05:00Z", "2026-11-26T19:29:00Z"),
+        (metals, "2026-11-26T23:01:00Z", "2026-11-27T19:44:00Z"),
+        (metals, "2026-12-23T23:05:00Z", "2026-12-24T18:44:00Z"),
+        (metals, "2027-01-17T23:05:00Z", "2027-01-18T19:29:00Z"),
+        (metals, "2027-01-18T23:01:00Z", "2027-01-19T21:59:00Z"),
+        (indices, "2026-11-25T23:01:00Z", "2026-11-26T17:59:00Z"),
+        (indices, "2026-11-26T23:01:00Z", "2026-11-27T18:14:00Z"),
+        (indices, "2026-12-23T23:01:00Z", "2026-12-24T18:14:00Z"),
+        (indices, "2027-01-17T23:01:00Z", "2027-01-18T17:59:00Z"),
+    ] {
+        assert_eq!(
+            calendar.session_bounds(utc(open)),
+            Ok(Some((utc(open), utc(close))))
+        );
+        assert_eq!(
+            calendar.is_open(utc(close) - SignedDuration::from_secs(1)),
+            Ok(true)
+        );
+        assert_eq!(calendar.is_open(utc(close)), Ok(false));
+    }
+    for calendar in [metals, indices] {
+        for (year, month, day) in [(2026, 12, 25), (2027, 1, 1)] {
+            let date = date_opt(year, month, day).expect("valid trade date");
+            assert_eq!(
+                calendar.is_closed_trade_date(date, SessionKind::Both),
+                Ok(true)
+            );
+        }
+    }
+}

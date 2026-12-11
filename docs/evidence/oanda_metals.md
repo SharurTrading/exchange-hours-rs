@@ -41,7 +41,7 @@ grid.
 
 ## Holidays
 
-**Coverage:** 2024-02-21..2026-10-30 (inclusive trade dates; the operator's
+**Coverage:** 2024-02-21..2027-01-26 (inclusive trade dates; the operator's
 own holiday page's dated sections, all times Eastern). Tier: T1 throughout.
 
 The page's `US energies and metals` group covers this book as well as the
@@ -130,6 +130,23 @@ Artifact: `normal-weeks/oanda-history-audit-2026-10-11/oanda-uk-holidays-2025032
 | 2026-09-07 | early close | `Early close at 14:29 and reopening at 18:01` | `OANDA-UK-HOLIDAYS` | T1 | Labor Day |
 
 | 2026-09-08 | replacement blocks | `18:01; 16:59` | `OANDA-UK-HOLIDAYS` | T1 | Previous holiday's stated group reopen; this trade date's printed or normal close retained. |
+| 2026-11-26 | early close | `US energies and metals: Close early at 2:29 PM, reopen at 6:01 PM` | `OANDA-UK-HOLIDAYS-CURRENT-2026-12-11` | T1 | Thanksgiving closes 14:29 ET. |
+| 2026-11-27 | replacement blocks | `US energies and metals: Close early at 2:44 PM` | `OANDA-UK-HOLIDAYS-CURRENT-2026-12-11` | T1 | The stated Thursday reopen at 18:01 ET combines with Friday’s stated 14:44 close. |
+| 2026-12-24 | early close | `Copper, Platinum, Palladium, Gold, Silver (including crosses): Early close at 13:44` | `OANDA-UK-HOLIDAYS-CURRENT-2026-12-11` | T1 | The individually named gold and silver scopes close at 13:44 ET. |
+| 2026-12-25 | closed | `Copper, Platinum, Palladium, Gold, Silver (including crosses): Closed` | `OANDA-UK-HOLIDAYS-CURRENT-2026-12-11` | T1 | Gold and silver including crosses are closed. |
+
+### 2027
+
+| Trade date | Kind | Instant as printed | Document | Tier | Derived from |
+|---|---|---|---|---|---|
+| 2027-01-01 | closed | `Copper, Platinum, Palladium, Gold, Silver (including crosses): Closed` | `OANDA-UK-HOLIDAYS-CURRENT-2026-12-11` | T1 | Gold and silver including crosses are closed. |
+| 2027-01-18 | early close | `US energies and metals: Early close at 14:29 and reopening at 18:01` | `OANDA-UK-HOLIDAYS-CURRENT-2026-12-11` | T1 | MLK Day closes at 14:29 ET. |
+| 2027-01-19 | replacement blocks | `US energies and metals: Early close at 14:29 and reopening at 18:01` | `OANDA-UK-HOLIDAYS-CURRENT-2026-12-11` | T1 | The stated Monday evening reopen at 18:01 ET combines with the ordinary Tuesday 16:59 ET close. |
+
+The December 11 UTC capture extends the audit through January 26, 2027.
+The December 31 publication gives 16:59 ET for this group, the ordinary
+close. Confirm the year-end arrangements by December 23, 2026 and the
+MLK arrangement by January 15, 2027 (LAW-WATCH).
 
 ## Dated selectors
 
@@ -189,6 +206,7 @@ The spans, and what each rests on:
 | `OANDA-UK-CARTER-2025-WAYBACK` | 2025-01-09 | <https://web.archive.org/web/20250326184653id_/https://www.oanda.com/uk-en/trading/holiday-trading-hours/> | capture 2025-03-26; retrieved 2026-10-11 UTC | T1 | `467313685d4d64a4b95e5112a58d0fa04583f0abe988b1478d41fddf8b04cf1c` |
 | `OANDA-UK-HOURS-2021-DEC-WAYBACK` | 2021-12-08 observation; not a cutover | <https://web.archive.org/web/20211208123011id_/https://www.oanda.com/uk-en/trading/hours-of-operation/> | capture 2021-12-08; retrieved 2026-10-11 UTC | T1 | `63e6d54029b72e0ef1ec32f92b8c3412bd24edf05df9fda9fa2b4dce98cb78fb` |
 | `OANDA-UK-HOURS-2023-JUN-WAYBACK` | 2023-06-05 observation; not a cutover | <https://web.archive.org/web/20230605093523id_/https://www.oanda.com/uk-en/trading/hours-of-operation/> | capture 2023-06-05; retrieved 2026-10-11 UTC | T1 | `98ddc07cf38727b2a861fd1f48c503b1b597054cbec9d1dde4b3dde1801ffb56` |
+| `OANDA-UK-HOLIDAYS-CURRENT-2026-12-11` | 2026-11-25 .. 2027-01-26 | <https://www.oanda.com/uk-en/trading/holiday-trading-hours/> | retrieved 2026-12-11 00:16 UTC | T1 | `a1cf4f368d970d19abad4221fe3d628298111cd1a43e46644245bd58264ccd10` |
 
 Store paths: see [`oanda_fx.md`](oanda_fx.md).
 

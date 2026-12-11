@@ -100,11 +100,18 @@ fn every_fixed_venue_calendar_matches_the_current_market_hours_surface() {
                 | Exchange::SetThailand
         );
 
+        // Nasdaq's current fixed grid includes the December 2026 rollout,
+        // which is later than the shared baseline fixture.
+        let current_reference = if exchange == Exchange::Nasdaq {
+            local_opt(&UTC, (2026, 12, 7), (2, 0, 0)).expect("Nasdaq launch instant")
+        } else {
+            PROFILE_INSTANT
+        };
         for instant in instants {
             if !current_snapshot_may_differ {
                 assert_eq!(
                     hours_for_exchange(exchange, instant),
-                    hours_for_exchange(exchange, PROFILE_INSTANT),
+                    hours_for_exchange(exchange, current_reference),
                     "{exchange:?}: current and as-of snapshots diverge at {instant}"
                 );
             }

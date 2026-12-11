@@ -205,44 +205,85 @@ fn nasdaq_psx_launch_and_0800_expansion_use_sourced_dates() {
     );
 }
 
-// Nasdaq's announced Night Session remains conditional on data-plan readiness
-// and a later Nasdaq filing. Until that confirmation exists, even future-dated
-// lookups deliberately retain the current 04:00–20:00 profile.
-// https://www.nasdaqtrader.com/TraderNews.aspx?id=ETA2026-46
-// https://listingcenter.nasdaq.com/assets/RuleBook/Nasdaq/rules/Nasdaq%20Equity%201.html
-
 #[test]
-fn nasdaq_unconfirmed_night_session_is_not_encoded() {
-    let current = hours_for_exchange(Exchange::Nasdaq, PROFILE_INSTANT);
-    let future = hours_for_exchange(Exchange::Nasdaq, et((2026, 12, 7), (12, 0, 0)));
-
-    for hours in [&current, &future] {
-        assert!(!hours.is_open(et((2026, 12, 6), (21, 0, 0))));
-        assert!(hours.is_open_extended(et((2026, 12, 7), (4, 0, 0))));
-        assert!(hours.is_open_regular(et((2026, 12, 7), (9, 30, 0))));
-        assert!(hours.is_open_extended(et((2026, 12, 7), (16, 0, 0))));
-        assert!(!hours.is_open(et((2026, 12, 7), (20, 0, 0))));
-        assert!(!hours.is_open(et((2026, 12, 7), (21, 0, 0))));
-    }
-    // The 2026-09-27 holiday activation gave `Nasdaq` a complete audited
-    // window, so the date-aware calendar now answers the probe instead of
-    // refusing it — and the answer is "closed": Sunday 2026-12-06 21:00 ET
-    // carries no session, which is the date-aware form of the "no Night
-    // Session is encoded" claim. The fixed snapshot in the loop above states
-    // the same fact for the static profile, and the calendar's `hours_at`
-    // still reports it.
+fn nasdaq_night_session_starts_at_the_exact_production_launch() {
     let calendar = calendar_for_exchange(Exchange::Nasdaq);
+    let sunday = (2026, 12, 6);
+    let monday = (2026, 12, 7);
+    let open = et(sunday, (21, 0, 0));
+    let close = et(monday, (3, 55, 0));
+    let just_before = open - SignedDuration::from_secs(1);
+
+    assert!(!calendar.hours_at(just_before).is_open(open));
+    assert!(calendar.hours_at(open).is_open_extended(open));
+    assert!(!calendar.is_open(just_before).unwrap());
+    assert_eq!(
+        calendar.next_session_open_after(just_before).unwrap(),
+        Some(open)
+    );
+    assert_eq!(calendar.session_bounds(open).unwrap(), Some((open, close)));
+    assert_eq!(
+        calendar.trade_date(open).unwrap(),
+        Some(jiff::civil::date(2026, 12, 7))
+    );
+    assert_eq!(
+        calendar.trade_date(et(monday, (0, 0, 0))).unwrap(),
+        Some(jiff::civil::date(2026, 12, 7))
+    );
     assert!(
-        !calendar
-            .is_open(et((2026, 12, 6), (21, 0, 0)))
-            .expect("2026-12-06 is inside the audited window"),
-        "the Night Session is not encoded: Sunday evening answers closed"
+        calendar
+            .is_open_extended(close - SignedDuration::from_secs(1))
+            .unwrap()
+    );
+    assert!(!calendar.is_accepting_orders(close).unwrap());
+    assert_eq!(calendar.session_state(close).unwrap(), SessionState::Closed);
+    assert!(calendar.is_open_extended(et(monday, (4, 0, 0))).unwrap());
+    assert!(calendar.is_open_regular(et(monday, (9, 30, 0))).unwrap());
+    assert!(calendar.is_open_extended(et(monday, (16, 0, 0))).unwrap());
+    assert_eq!(
+        calendar.session_state(et(monday, (20, 0, 0))).unwrap(),
+        SessionState::Maintenance
     );
     assert!(
         !calendar
-            .hours_at(et((2026, 12, 6), (21, 0, 0)))
-            .is_open(et((2026, 12, 6), (21, 0, 0))),
-        "the selected profile still holds the current 04:00-20:00 ET envelope, \
-         so the conditional Night Session is not encoded"
+            .is_accepting_orders(et(monday, (20, 59, 59)))
+            .unwrap()
+    );
+    assert!(calendar.is_open_extended(et(monday, (21, 0, 0))).unwrap());
+    assert!(!calendar.is_open(et((2026, 12, 11), (21, 0, 0))).unwrap());
+}
+
+#[test]
+fn nasdaq_night_session_obeys_the_next_trade_dates_holiday_status() {
+    let calendar = calendar_for_exchange(Exchange::Nasdaq);
+    let new_years_eve = (2026, 12, 31);
+
+    assert!(
+        calendar
+            .is_open_extended(et(new_years_eve, (19, 59, 59)))
+            .unwrap()
+    );
+    assert!(!calendar.is_open(et(new_years_eve, (21, 0, 0))).unwrap());
+    assert!(!calendar.is_open(et((2027, 1, 1), (3, 54, 59))).unwrap());
+    assert_eq!(
+        calendar
+            .next_session_open_after(et(new_years_eve, (20, 0, 0)))
+            .unwrap(),
+        Some(et((2027, 1, 3), (21, 0, 0)))
+    );
+    // The Sunday night leg for the Monday MLK Day closure is absent. The
+    // Monday evening leg for Tuesday still opens.
+    assert!(!calendar.is_open(et((2027, 1, 17), (21, 0, 0))).unwrap());
+    assert!(
+        calendar
+            .is_open_extended(et((2027, 1, 18), (21, 0, 0)))
+            .unwrap()
+    );
+    assert_eq!(calendar.is_open(et((2026, 12, 25), (3, 0, 0))), Ok(false));
+    // A 13:00 core close alone cannot establish a complete Christmas Eve schedule.
+    assert_refused_variant(
+        &calendar.is_open(et((2026, 12, 23), (21, 0, 0))),
+        DateCoverage::UnresolvedGap,
+        "Christmas Eve night leg",
     );
 }

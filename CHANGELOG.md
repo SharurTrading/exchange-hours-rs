@@ -8,6 +8,13 @@
 
 - Add a README demo from Sharur showing market sessions and upcoming exchange holidays.
 
+### Fixed
+
+- Model the Nasdaq Stock Market Night Session from its December 6, 2026
+  launch. It matches 21:00–03:55 New York time on evenings preceding a
+  business day and belongs to the following trade date
+  ([#396](https://github.com/SharurTrading/exchange-hours-rs/issues/396)).
+
 ## [2.0.0] - 2026-11-27
 
 ### Changed

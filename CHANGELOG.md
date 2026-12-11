@@ -30,6 +30,7 @@
 - Assign the CFE and VIX Memorial Day sessions in 2017–2022 and 2026
   to the exchange’s Tuesday trade dates and the 2015–2017 Thanksgiving
   sessions to Friday, including the published order-entry phases ([#420](https://github.com/SharurTrading/exchange-hours-rs/issues/420)).
+- Apply CFE and VIX’s published next-business-day trade dates and order-entry phases for the 2015 Memorial and Labor Day holidays and Independence Day 2017 (#420).
 - Apply the HKEX index futures 17:00–03:00 after-hours schedule from its
   July 20, 2026 effective date.
 - End Xetra Extended Retail trading at 20:00 CEST on three May 2027 trading holidays.

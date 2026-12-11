@@ -1005,21 +1005,6 @@ fn the_2017_july_3_eve_closes_at_1215_central_per_circular_ic17_022() {
             .expect("the coverage contract must answer a covered date"),
         "the 12:15 close is end-exclusive"
     );
-    // The July 4 and July 5 rows stand beside it from the same circular's
-    // chart: the holiday's extended leg runs to 10:30 a.m. with no regular
-    // session, and July 5 opens 5:00 p.m. on the holiday.
-    assert_eq!(
-        calendar.holiday_on(day(2017, 7, 4)).map(Holiday::kind),
-        Some(HolidayKind::EarlyClose {
-            close_ssm: 10 * 3_600 + 30 * 60
-        }),
-    );
-    assert_eq!(
-        calendar.holiday_on(day(2017, 7, 5)).map(Holiday::kind),
-        Some(HolidayKind::LateOpen {
-            open_ssm: 17 * 3_600
-        }),
-    );
     // With the eve sourced, the whole span answers — the withholding that used
     // to refuse 2017-07-04 (whose overnight leg opened on it), 2017-07-05 noon
     // and the July 5 trade date is gone.
@@ -1235,6 +1220,63 @@ fn the_2015_spring_rows_answer_from_the_releases_and_circulars() {
     );
 }
 
+#[test]
+fn pre_migration_circulars_assign_holiday_matching_and_queues_to_the_next_business_day() {
+    let calendar = cfe();
+    for (prior, holiday, business, first_queue, first_open) in [
+        (
+            (2015, 5, 24),
+            (2015, 5, 25),
+            (2015, 5, 26),
+            (16, 15, 0),
+            (17, 0, 0),
+        ),
+        (
+            (2015, 9, 6),
+            (2015, 9, 7),
+            (2015, 9, 8),
+            (16, 15, 0),
+            (17, 0, 0),
+        ),
+        (
+            (2017, 7, 3),
+            (2017, 7, 4),
+            (2017, 7, 5),
+            (15, 29, 0),
+            (15, 30, 0),
+        ),
+    ] {
+        assert_eq!(
+            calendar.is_closed_trade_date(date_of(holiday), SessionKind::Both),
+            Ok(true)
+        );
+        let first_queue = ct(prior, first_queue);
+        assert_eq!(
+            calendar.is_accepting_orders(first_queue - SignedDuration::from_nanos(1)),
+            Ok(false)
+        );
+        for timestamp in [
+            first_queue,
+            ct(holiday, (10, 30, 0)),
+            ct(holiday, (16, 59, 59)),
+        ] {
+            assert_eq!(calendar.is_order_entry_only(timestamp), Ok(true));
+            assert_eq!(calendar.is_open(timestamp), Ok(false));
+        }
+        for timestamp in [
+            ct(prior, first_open),
+            ct(holiday, (10, 29, 59)),
+            ct(holiday, (17, 0, 0)),
+            ct(business, (8, 30, 0)),
+            ct(business, (15, 14, 59)),
+        ] {
+            assert_eq!(calendar.is_open(timestamp), Ok(true));
+            assert_eq!(calendar.trade_date(timestamp), Ok(Some(date_of(business))));
+        }
+        assert_eq!(calendar.is_open(ct(business, (15, 15, 0))), Ok(false));
+    }
+}
+
 /// The autumn-2015 rows and the 2015-12/2016-01 closures, from the IC15-039
 /// information circular and the per-holiday releases: the Monday-holiday
 /// shape, the combined Thanksgiving half day and the year-end deletions whose
@@ -1242,34 +1284,6 @@ fn the_2015_spring_rows_answer_from_the_releases_and_circulars() {
 #[test]
 fn the_2015_autumn_rows_and_the_2016_new_year_delete_their_dates() {
     let calendar = cfe();
-    // Memorial Day and Labor Day 2015: the circulars print the Monday-holiday
-    // shape (Sunday-evening leg to 10:30 a.m., Regular None) and the Tuesday
-    // column beginning 5:00 p.m. CT on the holiday.
-    for cell in [(2015, 5, 25), (2015, 9, 7)] {
-        assert_early_close_pre_migration(cell, 10 * 60 + 30, "2015 Monday-holiday circular");
-        assert_pre_migration_morning(cell, "2015 Monday-holiday circular");
-    }
-    for (cell, holiday) in [((2015, 5, 26), (2015, 5, 25)), ((2015, 9, 8), (2015, 9, 7))] {
-        assert_eq!(
-            calendar.holiday_on(date_of(cell)).map(Holiday::kind),
-            Some(HolidayKind::LateOpen {
-                open_ssm: 17 * 3_600
-            }),
-            "{cell:?} carries the circular's Tuesday column"
-        );
-        assert!(
-            !calendar
-                .is_open(ct(holiday, (16, 0, 0)))
-                .expect("the coverage contract must answer a covered date"),
-            "{holiday:?} must be shut inside the 15:30-17:00 stretch"
-        );
-        assert!(
-            calendar
-                .is_open(ct(holiday, (17, 0, 0)))
-                .expect("the coverage contract must answer a covered date"),
-            "{holiday:?}'s 17:00 CT resume opens the Tuesday leg"
-        );
-    }
     // Thanksgiving 2015: the Thursday row is the pre-migration 10:30 shape;
     // the Friday row is asserted with the other combined half days.
     // Christmas Eve 2015-12-24 closes 12:15 CT; Christmas Day 2015-12-25 and
@@ -1842,9 +1856,9 @@ fn the_window_ships_only_sourced_holiday_kinds() {
             replacements,
             unsourced
         ),
-        (106, 6, 13, 0, 1, 10, 0, 74, 0),
+        (109, 3, 13, 0, 1, 7, 0, 77, 0),
         "closures, 10:30/12:15/08:30/08:15 CT early closes, 17:00 late opens, combined \
-         half-day rows, 74 replacements and zero withheld dates (2017-07-03 is \
+         half-day rows, 77 replacements and zero withheld dates (2017-07-03 is \
          CFEIC17-022's own 12:15 row since 2026-10-10 UTC), across the four windows"
     );
 }

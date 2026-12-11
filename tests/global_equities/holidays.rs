@@ -617,6 +617,10 @@ fn b3_closures_per_year_match_the_operators_printed_calendars() {
 fn b3_cash_after_market_follows_the_stock_option_exercise_dates() {
     let calendar = calendar_for(Exchange::B3);
     for date in [
+        (2026, 1, 16),
+        (2026, 2, 6),
+        (2026, 2, 20),
+        (2026, 3, 6),
         (2026, 11, 6),
         (2026, 11, 13),
         (2026, 11, 19),
@@ -625,7 +629,16 @@ fn b3_cash_after_market_follows_the_stock_option_exercise_dates() {
         (2026, 12, 11),
         (2026, 12, 18),
         (2026, 12, 23),
-        (2026, 12, 30),
+        (2027, 1, 8),
+        (2027, 1, 15),
+        (2027, 1, 22),
+        (2027, 1, 29),
+        (2027, 2, 5),
+        (2027, 2, 12),
+        (2027, 2, 19),
+        (2027, 2, 26),
+        (2027, 3, 5),
+        (2027, 3, 12),
     ] {
         let open = sao_paulo(date, (19, 25, 0));
         let close = sao_paulo(date, (19, 40, 0));
@@ -655,6 +668,33 @@ fn b3_cash_after_market_follows_the_stock_option_exercise_dates() {
             Ok(false)
         );
     }
+    for date in [(2026, 3, 13), (2026, 4, 2), (2026, 4, 30), (2026, 10, 30)] {
+        let open = sao_paulo(date, (18, 25, 0));
+        let close = sao_paulo(date, (18, 40, 0));
+        assert_eq!(
+            calendar.is_open_regular(sao_paulo(date, (16, 54, 59))),
+            Ok(true)
+        );
+        assert_eq!(
+            calendar.is_open_extended(sao_paulo(date, (16, 55, 0))),
+            Ok(true)
+        );
+        assert_eq!(calendar.is_open(sao_paulo(date, (18, 24, 59))), Ok(false));
+        assert_eq!(calendar.session_bounds(open), Ok(Some((open, close))));
+        assert_eq!(calendar.is_open(close), Ok(false));
+    }
+
+    let disputed = day(2026, 12, 30);
+    assert!(matches!(
+        calendar
+            .is_open_extended(sao_paulo((2026, 12, 30), (19, 25, 0)))
+            .map_err(|error| error.kind()),
+        Err(CalendarQueryErrorKind::UnresolvedGap { date, .. }) if date == disputed
+    ));
+    assert_eq!(
+        calendar.is_open(sao_paulo((2027, 1, 7), (19, 25, 0))),
+        Ok(false)
+    );
     assert_eq!(
         calendar.is_open(sao_paulo((2026, 12, 16), (19, 25, 0))),
         Ok(false)
@@ -912,6 +952,7 @@ fn b3_window_counts_closures_late_opens_and_replacements() {
     let mut closed = 0_usize;
     let mut late_opens = 0_usize;
     let mut replacements = 0_usize;
+    let mut unsourced = 0_usize;
     let mut date = coverage.first();
     while date <= coverage.last() {
         match calendar.holiday_on(date).map(Holiday::kind) {
@@ -919,6 +960,7 @@ fn b3_window_counts_closures_late_opens_and_replacements() {
             Some(HolidayKind::Closed) => closed += 1,
             Some(HolidayKind::LateOpen { open_ssm }) if open_ssm == 13 * 3_600 => late_opens += 1,
             Some(HolidayKind::ReplacementBlocks(_)) => replacements += 1,
+            Some(HolidayKind::Unsourced) => unsourced += 1,
             Some(other) => {
                 panic!("{date} ships a kind B3's calendars do not state: {other:?}")
             }
@@ -926,9 +968,9 @@ fn b3_window_counts_closures_late_opens_and_replacements() {
         date = date.tomorrow().expect("the window stays representable");
     }
     assert_eq!(
-        (closed, late_opens, replacements),
-        (220, 16, 10),
-        "closure, late-open and replacement counts, B3 2011–2027"
+        (closed, late_opens, replacements, unsourced),
+        (220, 16, 59, 1),
+        "closure, late-open, replacement and unsourced counts, B3 2011–2027"
     );
     // Every late open is the year's Ash Wednesday: one per calendar year of
     // the audited windows, so a duplicated or shifted row breaks this.

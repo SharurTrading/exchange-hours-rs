@@ -48,8 +48,9 @@ Thursday `2026-12-24` and `2026-12-31`, the page prints
 matching the normal night-block close), and `CN50, SG30: Closed` for
 `2026-12-25` and `2027-01-01`. Under this key's closing-day trade-date rule,
 both Friday rows use `ReplacementBlocks` preserving only the Thursday-night
-leg (`17:01-04:44` SGT) while closing Friday day and night. No post-`2027-01-26`
-dates are published yet.
+leg (`17:01-04:44` SGT) while closing Friday day, and Saturday trade dates
+`2026-12-26` and `2027-01-02` ship `Closed` to close the Friday-night legs. No
+post-`2027-01-26` dates are published yet.
 
 ### 2026
 

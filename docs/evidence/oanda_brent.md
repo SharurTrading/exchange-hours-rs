@@ -61,7 +61,8 @@ cluster on 2025-05-26, 06-19, 07-04, 09-01, 11-27/28, 12-24/25/31 and their
 `Regular trading hours` / `has regular hours` vocabulary for this book (MLK
 and Presidents Day 2025 and 2026 print it), so a section that prints other
 groups' rows and nothing for Brent **withholds** rather than affirms — six
-2025 dates and four 2026 dates ship `Unsourced` on that rule; the 2024 audit below retains seven additional withholdings.
+2025 dates, six 2026 dates and one 2027 date ship `Unsourced` on that rule; the
+2024 audit below retains seven additional withholdings.
 
 ### 2024
 

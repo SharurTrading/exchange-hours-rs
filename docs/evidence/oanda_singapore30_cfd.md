@@ -55,8 +55,9 @@ page (`OANDA-UK-HOLIDAYS-CURRENT-2026-12-19`) prints
 `SG30: Early close at 16:14` ET (= `05:14` SGT next day, matching the *prior*
 night close), and `CN50, SG30: Closed` on `2026-12-25` and `2027-01-01`. Both
 Friday rows serve the sourced intersection (`17:51-04:44` SGT prior-night leg,
-Friday day and night closed); the `04:44` vs `05:14` half-hour conflict is
-disclosed here and in #332.
+Friday day closed) and Saturday trade dates `2026-12-26` and `2027-01-02` ship
+`Closed` to close the Friday-night legs; the `04:44` vs `05:14` half-hour
+conflict is disclosed here and in #332.
 
 ### 2026
 

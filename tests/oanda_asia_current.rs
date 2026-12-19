@@ -55,7 +55,15 @@ fn broker_day_night_boundaries_and_friday_wrap_are_exact() {
             assert_eq!(c.is_open(close), Ok(false));
         }
         let friday_open = utc(night_open) + elapsed_days(4);
-        let saturday_close = utc(night_close) + elapsed_days(4);
+        // Singapore 30 switches from 05:14 SGT (21:14Z) on Monday 2026-10-12 to
+        // the 04:44 SGT (20:44Z) sourced intersection starting opening day
+        // 2026-10-13, so Friday 2026-10-16 wraps to 20:44Z Saturday.
+        let friday_close = if key == K::OandaSingapore30Cfd {
+            utc("2026-10-12T20:44:00Z")
+        } else {
+            utc(night_close)
+        };
+        let saturday_close = friday_close + elapsed_days(4);
         assert_eq!(c.is_open(friday_open), Ok(true));
         assert_eq!(
             c.trade_date(friday_open),
@@ -132,8 +140,9 @@ fn only_the_witnessed_current_publication_window_claims_coverage() {
                 .map_err(|error| error.kind()),
             Err(CalendarQueryErrorKind::OutsideCoveredRange { .. })
         ));
+        assert!(matches!(c.is_open(utc("2026-11-02T02:00:00Z")), Ok(true)));
         assert!(matches!(
-            c.is_open(utc("2026-11-02T02:00:00Z"))
+            c.is_open(utc("2027-01-27T02:00:00Z"))
                 .map_err(|error| error.kind()),
             Err(CalendarQueryErrorKind::OutsideCoveredRange { .. })
         ));
@@ -145,48 +154,42 @@ fn only_the_witnessed_current_publication_window_claims_coverage() {
 }
 
 #[test]
-fn last_audited_friday_returns_complete_bounds_but_saturday_queries_refuse() {
+fn last_audited_tuesday_returns_complete_bounds_but_wednesday_queries_refuse() {
     for (key, open, close) in [
         (
             K::OandaChina50Cfd,
-            "2026-10-30T09:01:00Z",
-            "2026-10-30T20:44:00Z",
+            "2027-01-26T09:01:00Z",
+            "2027-01-26T20:44:00Z",
         ),
         (
             K::OandaSingapore30Cfd,
-            "2026-10-30T09:51:00Z",
-            "2026-10-30T21:14:00Z",
+            "2027-01-26T09:51:00Z",
+            "2027-01-26T20:44:00Z",
         ),
     ] {
         let c = ExchangeCalendar::for_market_hours_key(key);
-        let saturday = date_opt(2026, 10, 31).expect("closing civil date");
-        for instant in [utc(open), utc("2026-10-30T15:59:59Z")] {
+        let past = date_opt(2027, 1, 27).expect("closing civil date past horizon");
+        for instant in [utc(open), utc("2027-01-26T15:59:59Z")] {
             assert_eq!(c.is_open(instant), Ok(true));
             assert_eq!(c.session_bounds(instant), Ok(Some((utc(open), utc(close)))));
             assert!(
-                matches!(c.trade_date(instant).map_err(|error| error.kind()), Err(CalendarQueryErrorKind::OutsideCoveredRange { date, .. }) if date == saturday)
+                matches!(c.trade_date(instant).map_err(|error| error.kind()), Err(CalendarQueryErrorKind::OutsideCoveredRange { date, .. }) if date == past)
             );
         }
         for instant in [
-            utc("2026-10-30T16:00:00Z"),
+            utc("2027-01-26T16:00:00Z"),
             utc(close) - SignedDuration::from_secs(1),
             utc(close),
         ] {
             assert!(
-                matches!(c.is_open(instant).map_err(|error| error.kind()), Err(CalendarQueryErrorKind::OutsideCoveredRange { date, .. }) if date == saturday)
+                matches!(c.is_open(instant).map_err(|error| error.kind()), Err(CalendarQueryErrorKind::OutsideCoveredRange { date, .. }) if date == past)
             );
             assert!(
-                matches!(c.session_bounds(instant).map_err(|error| error.kind()), Err(CalendarQueryErrorKind::OutsideCoveredRange { date, .. }) if date == saturday)
+                matches!(c.session_bounds(instant).map_err(|error| error.kind()), Err(CalendarQueryErrorKind::OutsideCoveredRange { date, .. }) if date == past)
             );
         }
         assert!(
-            matches!(c.is_open(utc(close)).map_err(|error| error.kind()), Err(CalendarQueryErrorKind::OutsideCoveredRange { date, .. }) if date == saturday)
-        );
-        assert!(
-            matches!(c.session_bounds(utc(close)).map_err(|error| error.kind()), Err(CalendarQueryErrorKind::OutsideCoveredRange { date, .. }) if date == saturday)
-        );
-        assert!(
-            matches!(c.candle_end(utc("2026-10-12T02:00:00Z"), CalendarResolution::Monthly).map_err(|error| error.kind()), Err(CalendarQueryErrorKind::OutsideCoveredRange { date, .. }) if date == saturday)
+            matches!(c.candle_end(utc("2027-01-12T02:00:00Z"), CalendarResolution::Monthly).map_err(|error| error.kind()), Err(CalendarQueryErrorKind::OutsideCoveredRange { date, .. }) if date == past)
         );
     }
 }

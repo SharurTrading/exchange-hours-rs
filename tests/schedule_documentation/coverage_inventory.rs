@@ -868,7 +868,7 @@ fn date_level_incompleteness() -> &'static [(&'static str, usize)] {
         ("hkex_index_futures", 0),
         ("oanda_us_index_cfd", 4),
         ("oanda_us_bond_cfd", 5),
-        ("oanda_brent", 17),
+        ("oanda_brent", 20),
         // 43 since the 2026-10-23 Christmas notice (42 at HEAD): the notice
         // resolved the 2026-12-28 `open1` withholding onto family rows and
         // shipped 2026-12-24 as one new disagreement date to the intersection.

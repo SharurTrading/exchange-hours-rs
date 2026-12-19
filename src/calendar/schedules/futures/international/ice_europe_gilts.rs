@@ -39,19 +39,10 @@ static GILTS_0800: StaticHoursProfile = StaticHoursProfile {
 };
 
 // From 2026-07-06 the Long Gilt and Medium Gilt clock: circular 26/063 of
-// 23 April 2026 states "Effective from Monday 06 July 2026 the revised daily
-// trading hours for the Contracts will be as follows: Long Gilt Futures
-// 00:45 | 01:00 | 21:00" (Pre Open, Open, Close, UK Time), and the operator's
-// October-2026 temporary-trading-times document reprints 01:00-21:00 for
-
-// "Medium and Long Gilt Futures" while Short and Ultra Long Gilt stay
-// 08:00-18:00. This key therefore narrows to the Long and Medium scope on
-// that day: the operator's live product page prints Pre-Open 00:35, so the
-// order-entry window holds the circular's 00:45 — the bound every source
-// states — and the disputed 00:35-00:45 quarter-hour is disclosed in the
-// evidence file. Short and Ultra Long Gilt are outside this key's scope from
-
-// the cutover: their unchanged grid is a different clock, not this one.
+// 23 April 2026 moves trading to 01:00-21:00 UK Time, and circular 26/087 of
+// 02 June 2026 revises Pre-Open from 00:45 to 00:35 UK Time on the same
+// effective day ("Effective from Monday 06 July 2026"). Short and Ultra Long
+// Gilt stay 08:00-18:00 and are outside this key's scope from that day.
 // Narrative: docs/evidence/ice_europe_gilts.md
 pub(crate) static ICE_EUROPE_GILTS_REGULAR_CURRENT: &[SessionRule] = &[SessionRule {
     days: MON_FRI,
@@ -60,7 +51,7 @@ pub(crate) static ICE_EUROPE_GILTS_REGULAR_CURRENT: &[SessionRule] = &[SessionRu
 }];
 pub(crate) static ICE_EUROPE_GILTS_ORDER_ENTRY_CURRENT: &[SessionRule] = &[SessionRule {
     days: MON_FRI,
-    open_ssm: 45 * 60,
+    open_ssm: 35 * 60,
     close_ssm: 3600,
 }];
 pub(crate) static ICE_EUROPE_GILTS_CURRENT: StaticHoursProfile = StaticHoursProfile {
@@ -78,7 +69,7 @@ static ICE_EUROPE_GILTS_REVISIONS: &[Revision] = revisions![(
     7,
     6,
     &ICE_EUROPE_GILTS_CURRENT,
-    "ICE Futures Europe circular 26/063"
+    "ICE Futures Europe circulars 26/063 and 26/087"
 )];
 
 /// Selects the gilt-family profile in force at `as_of` (London local day).

@@ -2131,6 +2131,7 @@ fn the_window_counts_are_the_printed_lists_counts() {
             // 2019 notice's 12-31 元旦 leg; 2019 carries the 2019 notice's
             // 15 weekday legs (its own 元旦 leg is 2019-01-01); 2020 carries
             // the annual notice's 18 plus the COVID extension's 01-31.
+            (2010, 19, 0, 0),
             (2011, 16, 0, 0),
             (2012, 18, 0, 0),
             (2013, 23, 0, 0),
@@ -2252,7 +2253,7 @@ fn coverage_runs_exactly_over_each_operators_published_window() {
     // SSE coverage ends after the statutory New Year closure and weekend.
     let sse = calendar_for_exchange(Exchange::Sse);
     let sse_coverage = sse.holiday_coverage().expect("SSE ships a table");
-    assert_eq!(sse_coverage.first(), day(2011, 1, 1));
+    assert_eq!(sse_coverage.first(), day(2010, 1, 1));
     assert_eq!(sse_coverage.last(), day(2027, 1, 3));
     assert_eq!(
         sse.holiday_on(day(2027, 1, 1)).map(Holiday::kind),
@@ -2269,21 +2270,18 @@ fn coverage_runs_exactly_over_each_operators_published_window() {
         ),
         "the first weekday after the audited New Year weekend must be refused"
     );
-    // 2010 is the unrecovered-notice gap, below the first audited window: the
-    // session questions answer from the sourced normal week (the 2026-10-07
-    // bridged-residual ruling, #296) while the holiday-table classification
-    // refuses, because nothing witnesses the 2010 holiday layer.
+    // 2010 is backfilled from `SSE-NOTICE-2010` (retrieved 2026-12-19 UTC),
+    // so 2010-12-31 is audited normal (Friday, open) inside the unbroken
+    // 2010-01-01..2027-01-03 window.
     assert_eq!(
         sse.is_open(zoned(&SHANGHAI, (2010, 12, 31), (10, 0, 0))),
         Ok(true),
-        "the 2010-12-31 Thursday answers the sourced normal week beside the          one-flank bridged residual"
+        "2010-12-31 is an audited-normal weekday"
     );
-    assert!(
-        matches!(
-            sse.is_closed_trade_date(day(2010, 12, 31), SessionKind::Both).map_err(|error| error.kind()),
-            Err(CalendarQueryErrorKind::UnresolvedGap { date, .. }) if date == day(2010, 12, 31)
-        ),
-        "the 2010 classification refuses: no audited window brackets the date"
+    assert_eq!(
+        sse.is_closed_trade_date(day(2010, 12, 31), SessionKind::Both),
+        Ok(false),
+        "2010-12-31 is audited normal inside the backfilled 2010 window"
     );
 
     // NSE has one audited window from 2010 through 2026.

@@ -410,13 +410,17 @@ pub(crate) static SMI: &HolidayTable = holidays! {
         // 2026-12-31 - T1 - EUREX-HOLREG-2026 - New Year's Eve, a full trading closure.
         (2026, 12, 31, Closed, T1, "EUREX-HOLREG-2026"),
 
-        // 2027-2030: `EUREX-HOLREG-2027-2030`, the page table's Eurex-wide set; no Swiss-scope channel publishes those years.
+        // 2027-2030: `EUREX-HOLREG-2027-2030` gives the Eurex-wide set; `EUREX-TC-2027` adds the 2027 Swiss-scope rows.
         // 2027-01-01 - T1 - EUREX-HOLREG-2027-2030 - New Year's Day.
         (2027, 1, 1, Closed, T1, "EUREX-HOLREG-2027-2030"),
         // 2027-03-26 - T1 - EUREX-HOLREG-2027-2030 - Good Friday.
         (2027, 3, 26, Closed, T1, "EUREX-HOLREG-2027-2030"),
         // 2027-03-29 - T1 - EUREX-HOLREG-2027-2030 - Easter Monday.
         (2027, 3, 29, Closed, T1, "EUREX-HOLREG-2027-2030"),
+        // 2027-05-06 - T1 - EUREX-TC-2027 - Ascension Day, Swiss scope: closed in Swiss fixed income, equity and equity index derivatives.
+        (2027, 5, 6, Closed, T1, "EUREX-TC-2027"),
+        // 2027-05-17 - T1 - EUREX-TC-2027 - Whit Monday, Swiss scope: closed in Swiss fixed income, equity and equity index derivatives.
+        (2027, 5, 17, Closed, T1, "EUREX-TC-2027"),
         // 2027-12-24 - T1 - EUREX-HOLREG-2027-2030 - Christmas Eve, a full trading closure.
         (2027, 12, 24, Closed, T1, "EUREX-HOLREG-2027-2030"),
         // 2027-12-31 - T1 - EUREX-HOLREG-2027-2030 - New Year's Eve, a full trading closure.

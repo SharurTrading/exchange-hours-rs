@@ -222,6 +222,8 @@ fn the_smi_table_closes_the_swiss_and_all_derivatives_dates_and_keeps_the_german
         (2021, 5, 24),
         (2025, 8, 1),
         (2026, 5, 14),
+        (2027, 5, 6),
+        (2027, 5, 17),
     ] {
         let d = day(date.0, date.1, date.2);
         assert_eq!(
@@ -301,17 +303,18 @@ fn the_smi_table_closes_the_swiss_and_all_derivatives_dates_and_keeps_the_german
             .expect("the coverage contract must answer a covered date")
     );
 
-    // The Swiss clause has no 2027-2030 dates: the page publishes a day-by-day
-    // section for 2026 only, so the extension years carry the Eurex-wide set
-    // alone and the recurring Swiss candidates answer ordinary — 1 August 2028
-    // (a Tuesday), Ascension 2029-05-10 and Whit Monday 2030-06-10, the shapes
-    // whose 2011-2026 predecessors keyed rows whenever a section printed them.
+    // The Swiss clause has no 2028-2030 dates (2027 is supplied by
+    // `EUREX-TC-2027` above): no 2028-2030 day-by-day section or edition panel
+    // exists yet, so those extension years carry the Eurex-wide set alone and
+    // the recurring Swiss candidates answer ordinary — 1 August 2028 (a
+    // Tuesday), Ascension 2029-05-10 and Whit Monday 2030-06-10, the shapes
+    // whose 2011-2027 predecessors keyed rows whenever a section printed them.
     for swiss_candidate in [(2028, 8, 1), (2029, 5, 10), (2030, 6, 10)] {
         let d = day(swiss_candidate.0, swiss_candidate.1, swiss_candidate.2);
         assert_eq!(
             calendar.holiday_on(d),
             None,
-            "no channel states a Swiss-scope 2027-2030 date: {d} is audited normal"
+            "no channel states a Swiss-scope 2028-2030 date: {d} is audited normal"
         );
         assert!(
             calendar

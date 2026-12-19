@@ -198,8 +198,27 @@ static OANDA_US_COMMODITY_LEGACY: StaticHoursProfile = StaticHoursProfile {
     has_weekend_close: true,
 };
 
-// Evidence: docs/evidence/oanda_brent.md
+// 2026-10-13 — T1 — OANDA-UK-HOURS-CURRENT-2026-10-12 / OANDA-UK-HOURS-2026-12-19 —
+// first opening day after the last two-break Brent print; the undated span
+// serves the single-break sourced intersection; docs/evidence/oanda_brent.md.
+const BRENT_INTERSECTION_FIRST_OPEN_DAY: Date = effective_date(2026, 10, 13);
+
+// Evidence: docs/evidence/oanda_brent.md (OANDA-UK-HOURS-2026-12-19, T1).
 pub(crate) static OANDA_BRENT_REGULAR: &[SessionRule] = &[
+    SessionRule {
+        days: SUN_ONLY,
+        open_ssm: 23 * 3_600 + 60,
+        close_ssm: 21 * 3_600 + 59 * 60,
+    },
+    SessionRule {
+        days: TUE_FRI,
+        open_ssm: 3_600 + 60,
+        close_ssm: 21 * 3_600 + 59 * 60,
+    },
+];
+
+// Evidence: docs/evidence/oanda_brent.md (prior two-break grid witnessed through 2026-10-12).
+pub(crate) static OANDA_BRENT_LEGACY_REGULAR: &[SessionRule] = &[
     SessionRule {
         days: SUN_ONLY,
         open_ssm: 23 * 3_600 + 60,
@@ -220,6 +239,15 @@ pub(crate) static OANDA_BRENT_REGULAR: &[SessionRule] = &[
 static OANDA_BRENT: StaticHoursProfile = StaticHoursProfile {
     tz: London,
     regular: OANDA_BRENT_REGULAR,
+    extended: &[],
+    order_entry: &[],
+    has_daily_close: true,
+    has_weekend_close: true,
+};
+
+static OANDA_BRENT_LEGACY: StaticHoursProfile = StaticHoursProfile {
+    tz: London,
+    regular: OANDA_BRENT_LEGACY_REGULAR,
     extended: &[],
     order_entry: &[],
     has_daily_close: true,
@@ -281,6 +309,11 @@ pub(crate) fn oanda_us_commodity_profile_at(
     )
 }
 
-pub(crate) fn oanda_brent_profile_at(_as_of: SelectionInstant<'_>) -> &'static StaticHoursProfile {
-    &OANDA_BRENT
+pub(crate) fn oanda_brent_profile_at(as_of: SelectionInstant<'_>) -> &'static StaticHoursProfile {
+    let day = local_date(as_of, London);
+    if day >= BRENT_INTERSECTION_FIRST_OPEN_DAY {
+        &OANDA_BRENT
+    } else {
+        &OANDA_BRENT_LEGACY
+    }
 }

@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: MIT-0
 
-//! OANDA holiday data, 2024-02-21..2026-10-30. Evidence: `docs/evidence/oanda_brent.md`.
+//! OANDA holiday data, 2024-02-21..2027-01-26. Evidence: `docs/evidence/oanda_brent.md`.
 
 use super::fences::early_close;
 use crate::calendar::ExceptionBlock;
@@ -24,10 +24,14 @@ static FRIDAY_REOPEN: [ExceptionBlock; 1] = [ExceptionBlock::regular(0, 3_600, 2
 #[rustfmt::skip]
 static THANKSGIVING_REOPEN: [ExceptionBlock; 1] = [ExceptionBlock::regular(0, 3_600, 20 * 3_600)];
 
+// 2026-11-27: reopens 20:01 ET (01:01 London) and closes 14:59 ET (19:59 London).
+#[rustfmt::skip]
+static THANKSGIVING_2026_REOPEN: [ExceptionBlock; 1] = [ExceptionBlock::regular(0, 3_600 + 60, 19 * 3_600 + 59 * 60)];
+
 /// The book's built-in holiday rows and the window they were audited over.
 // Evidence: docs/evidence/oanda_brent.md
 pub(crate) static TABLE: &HolidayTable = holidays! {
-    coverage: [(2024, 2, 21) ..= (2026, 10, 30)],
+    coverage: [(2024, 2, 21) ..= (2027, 1, 26)],
     rows: [
         // 2024-03-29 - T1 - OANDA-UK-CARTER-2025-WAYBACK - Good Friday
         (2024, 3, 29, Closed, T1, "OANDA-UK-CARTER-2025-WAYBACK"),
@@ -125,5 +129,23 @@ pub(crate) static TABLE: &HolidayTable = holidays! {
         (2026, 8, 31, Unsourced, T1, "OANDA-UK-HOLIDAYS"),
         // 2026-09-07 - T1 - OANDA-UK-HOLIDAYS - Labor Day: closes 13:29 ET
         (2026, 9, 7, early_close(18 * 3_600 + 29 * 60), T1, "OANDA-UK-HOLIDAYS"),
+        // 2026-11-25 - T1 - OANDA-UK-HOLIDAYS-CURRENT-2026-12-19 - Thanksgiving eve: Agricultural row printed; Brent silent (#332)
+        (2026, 11, 25, Unsourced, T1, "OANDA-UK-HOLIDAYS-CURRENT-2026-12-19"),
+        // 2026-11-26 - T1 - OANDA-UK-HOLIDAYS-CURRENT-2026-12-19 - Thanksgiving: closes 1:29 PM ET (18:29 London), reopens 8:01 PM ET
+        (2026, 11, 26, early_close(18 * 3_600 + 29 * 60), T1, "OANDA-UK-HOLIDAYS-CURRENT-2026-12-19"),
+        // 2026-11-27 - T1 - OANDA-UK-HOLIDAYS-CURRENT-2026-12-19 - Thanksgiving Friday: reopens 20:01 ET (01:01 London), closes 2:59 PM ET (19:59 London)
+        (2026, 11, 27, ReplacementBlocks(&THANKSGIVING_2026_REOPEN), T1, "OANDA-UK-HOLIDAYS-CURRENT-2026-12-19"),
+        // 2026-12-24 - T1 - OANDA-UK-HOLIDAYS-CURRENT-2026-12-19 - Christmas Eve: closes 13:59 ET (18:59 London)
+        (2026, 12, 24, early_close(18 * 3_600 + 59 * 60), T1, "OANDA-UK-HOLIDAYS-CURRENT-2026-12-19"),
+        // 2026-12-25 - T1 - OANDA-UK-HOLIDAYS-CURRENT-2026-12-19 - Christmas Day: closed
+        (2026, 12, 25, Closed, T1, "OANDA-UK-HOLIDAYS-CURRENT-2026-12-19"),
+        // 2026-12-28 - T1 - OANDA-UK-HOLIDAYS-CURRENT-2026-12-19 - Boxing Day (Observed): other books named; Brent silent (#332)
+        (2026, 12, 28, Unsourced, T1, "OANDA-UK-HOLIDAYS-CURRENT-2026-12-19"),
+        // 2026-12-31 - T1 - OANDA-UK-HOLIDAYS-CURRENT-2026-12-19 - New Year's Eve: closes 14:59 ET (19:59 London)
+        (2026, 12, 31, early_close(19 * 3_600 + 59 * 60), T1, "OANDA-UK-HOLIDAYS-CURRENT-2026-12-19"),
+        // 2027-01-01 - T1 - OANDA-UK-HOLIDAYS-CURRENT-2026-12-19 - New Year's Day: closed
+        (2027, 1, 1, Closed, T1, "OANDA-UK-HOLIDAYS-CURRENT-2026-12-19"),
+        // 2027-01-18 - T1 - OANDA-UK-HOLIDAYS-CURRENT-2026-12-19 - MLK Day: other books named; Brent silent (#332)
+        (2027, 1, 18, Unsourced, T1, "OANDA-UK-HOLIDAYS-CURRENT-2026-12-19"),
     ],
 };

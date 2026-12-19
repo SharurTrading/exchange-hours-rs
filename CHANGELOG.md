@@ -4,9 +4,34 @@
 
 ## [Unreleased]
 
+### Added
+
+- Extend Coinbase Derivatives 23x5 holiday coverage through December 28, 2026
+  from Market Notice 26-44.1 (updated 2026 Christmas schedule, identical to
+  26-44 on the 23x5 grid): December 24 closes early at 12:00 CT, December 25 is
+  closed, and December 28 is audited normal (#388).
+- Add the published 2027 Swiss-scope closures (`2027-05-06` Ascension Day and
+  `2027-05-17` Whit Monday) to `eurex_smi` from the Eurex 2027 Trading Calendar.
+- Backfill all 19 verified 2010 weekday closures for SSE from the operator's
+  2010 holiday notice, extending `sse` coverage to `2010-01-01..2027-01-03`.
+- Extend `oanda_brent`, `oanda_china50_cfd` and `oanda_singapore30_cfd` holiday
+  coverage through January 26, 2027 from the live OANDA UK holiday page,
+  including Thanksgiving 2026, Christmas 2026 and New Year's 2027 arrangements.
+
 ### Fixed
 
 - Exclude the README demo animation from the crate archive.
+- Update `ice_europe_gilts` pre-open order-entry start from `00:45` to `00:35`
+  London effective July 6, 2026 per ICE Futures Europe Circular 26/087.
+- Re-key ICE Futures U.S. `2027-01-01`, `2027-01-04`, `2027-01-18` and
+  `2027-01-19` holiday rows to the published 2027 New Year and MLK Exchange
+  Notices, resolving MLK Day 2027 for FCOJ (closed), NYSE Stock Indexes / FANG+
+  (13:00 NY early close) and U.S. Dollar Index (audited normal).
+- Serve the observation-bounded sourced intersection from opening day
+  `2026-10-13` onward for `oanda_brent` (single daily `21:59–01:01` London
+  break, removing the `22:05–22:59` block) and `oanda_singapore30_cfd` (`04:44`
+  SGT night close, disclosing the half-hour conflict with the holiday page's
+  `05:14` SGT text).
 
 ## [2.0.1] - 2026-12-11
 

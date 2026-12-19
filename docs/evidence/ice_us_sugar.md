@@ -45,6 +45,8 @@ Every artifact below is saved in the research store, and each row's own section 
 | `IFUS-NOTICE-2025-LBMA-AUG25` | 2025-01-01 .. 2025-12-31 | <https://web.archive.org/web/20250816054649id_/https://www.ice.com/publicdocs/futures_us/exchange_notices/ICE_Futures_US_ExNotDelayedOpensAug25_20250728.pdf> | Wayback `id_` replay of capture `20250816054649`, 2026-09-26 07:28:04 UTC | T1 | `2efe0b39ad99c1a0aa6abfcfa9db2f44bd1157564e73ec7cf6476d5ae65f3cc8` |
 | `IFUS-CAL-2026` | 2026-01-01 .. 2026-12-31 | <https://www.ice.com/publicdocs/futures_us/exchange_notices/ICE_Futures_US_Exchange_Notice_2026_Holiday_Calendar_20260609.pdf> | retrieved 2026-09-12 07:47 UTC | T1 | `b9723d9afa1c20a0792b628de36c7d3726add58ea3d94972a1e7cefd3e50bf4e` |
 | `IFUS-CAL-2027` | 2027-01-01 .. 2028-01-03 | <https://www.ice.com/publicdocs/futures_us/exchange_notices/ICE_Futures_US_Exchange_Notice-2027_Holiday_Calendar_20260604.pdf> | retrieved 2026-09-12 04:20 UTC | T1 | `d2e39a2db2a26e0578ad0d09b36f51dfdad8502635020fe79d66303c09c1a040` |
+| `IFUS-NOTICE-2027-NEWYEAR` | 2026-12-31 .. 2027-01-04 | <https://www.ice.com/publicdocs/futures_us/exchange_notices/ICE_Futures_US_2027_NewYearHoliday_20261124.pdf> | retrieved 2026-12-19 UTC (`reviews/2026-12-19-sweep/ice/`) | T1 | `f774a37a5385d3def864e53326777058561e0535a66cc7359605ad16a90f2c0a` |
+| `IFUS-NOTICE-2027-MLK` | 2027-01-15 .. 2027-01-19 | <https://www.ice.com/publicdocs/futures_us/exchange_notices/ICE_Futures_US_2027_MLKDay_Holiday_20261210.pdf> | retrieved 2026-12-19 UTC (`reviews/2026-12-19-sweep/ice/`) | T1 | `222df75e30b703894b68182c9100b6b2a1615a0a882e7288d13e37bb99aa1421` |
 | `IFUS-NOTICE-2026-GOODFRIDAY` | 2026-01-01 .. 2026-12-31 | <https://www.ice.com/publicdocs/futures_us/exchange_notices/ICE_Futures_US_2026_GoodFridayHoliday_20260202.pdf> | retrieved 2026-09-12 04:20 UTC | T1 | `0a38abd0c9c8b0f904e9701999ac56466610c46437bdfe0109f88e67da35d181` |
 | `IFUS-NOTICE-2026-MEMORIAL` | 2026-01-01 .. 2026-12-31 | <https://www.ice.com/publicdocs/futures_us/exchange_notices/ICE_Futures_US_2026_Memorial_DayHoliday_20260310.pdf> | retrieved 2026-09-12 04:20 UTC | T1 | `3dfe2a49babece024ce3cd91948e4fb27740abe31282fd9121097bd8433298f9` |
 | `IFUS-NOTICE-2026-JUNETEENTH` | 2026-01-01 .. 2026-12-31 | <https://www.ice.com/publicdocs/futures_us/exchange_notices/ICE_Futures_US_2026_JuneteenthHoliday_20260320.pdf> | retrieved 2026-09-12 04:20 UTC | T1 | `34a21ef6facf3dafd72d444ea352fc60e9b2dbf4fc674c1f4f8c199936169edd` |
@@ -134,8 +136,8 @@ The 2025 block is the `July 5, 2024` — `2025 Trading Holiday Calendar`'s own d
 
 | Trade date | Kind | Instant as printed | Document | Tier | Derived from |
 |---|---|---|---|---|---|
-| 2027-01-01 | closed | `closed` — no instant printed | `IFUS-CAL-2027` | T1 | ICE calendar date 2027-01-01 |
-| 2027-01-18 | closed | `closed` — no instant printed | `IFUS-CAL-2027` | T1 | ICE calendar date 2027-01-18 |
+| 2027-01-01 | closed | `closed` — no instant printed | `IFUS-NOTICE-2027-NEWYEAR` | T1 | ICE 2027 New Year notice dated 2026-11-24 |
+| 2027-01-18 | closed | `closed` — no instant printed | `IFUS-NOTICE-2027-MLK` | T1 | ICE 2027 MLK notice dated 2026-12-10 |
 | 2027-02-15 | closed | `closed` — no instant printed | `IFUS-CAL-2027` | T1 | ICE calendar date 2027-02-15 |
 | 2027-03-26 | closed | `closed` — no instant printed | `IFUS-CAL-2027` | T1 | ICE calendar date 2027-03-26 |
 | 2027-05-31 | closed | `closed` — no instant printed | `IFUS-CAL-2027` | T1 | ICE calendar date 2027-05-31 |

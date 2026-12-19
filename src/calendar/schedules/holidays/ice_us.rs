@@ -163,10 +163,10 @@ pub(crate) static SUGAR: &HolidayTable = holidays! {
         // 2026-12-28 - T1 - IFUS-NOTICE-2026-CHRISTMAS - Monday matching and
         // the shortened Thursday queue, dated by the following session it feeds.
         (2026, 12, 28, ReplacementBlocks(&SUGAR_CHRISTMAS_REOPEN_BLOCKS), T1, "IFUS-NOTICE-2026-CHRISTMAS"),
-        // 2027-01-01 - T1 - IFUS-CAL-2027 - New Year's Day.
-        (2027, 1, 1, Closed, T1, "IFUS-CAL-2027"),
-        // 2027-01-18 - T1 - IFUS-CAL-2027 - Martin Luther King Day.
-        (2027, 1, 18, Closed, T1, "IFUS-CAL-2027"),
+        // 2027-01-01 - T1 - IFUS-NOTICE-2027-NEWYEAR - New Year's Day.
+        (2027, 1, 1, Closed, T1, "IFUS-NOTICE-2027-NEWYEAR"),
+        // 2027-01-18 - T1 - IFUS-NOTICE-2027-MLK - Martin Luther King Day.
+        (2027, 1, 18, Closed, T1, "IFUS-NOTICE-2027-MLK"),
         // 2027-02-15 - T1 - IFUS-CAL-2027 - Presidents Day.
         (2027, 2, 15, Closed, T1, "IFUS-CAL-2027"),
         // 2027-03-26 - T1 - IFUS-CAL-2027 - Good Friday.
@@ -273,10 +273,10 @@ pub(crate) static COFFEE: &HolidayTable = holidays! {
         // 2026-12-28 - T1 - IFUS-NOTICE-2026-CHRISTMAS - Monday matching and
         // the shortened Thursday queue, dated by the following session it feeds.
         (2026, 12, 28, ReplacementBlocks(&COFFEE_COCOA_CHRISTMAS_REOPEN_BLOCKS), T1, "IFUS-NOTICE-2026-CHRISTMAS"),
-        // 2027-01-01 - T1 - IFUS-CAL-2027 - New Year's Day.
-        (2027, 1, 1, Closed, T1, "IFUS-CAL-2027"),
-        // 2027-01-18 - T1 - IFUS-CAL-2027 - Martin Luther King Day.
-        (2027, 1, 18, Closed, T1, "IFUS-CAL-2027"),
+        // 2027-01-01 - T1 - IFUS-NOTICE-2027-NEWYEAR - New Year's Day.
+        (2027, 1, 1, Closed, T1, "IFUS-NOTICE-2027-NEWYEAR"),
+        // 2027-01-18 - T1 - IFUS-NOTICE-2027-MLK - Martin Luther King Day.
+        (2027, 1, 18, Closed, T1, "IFUS-NOTICE-2027-MLK"),
         // 2027-02-15 - T1 - IFUS-CAL-2027 - Presidents Day.
         (2027, 2, 15, Closed, T1, "IFUS-CAL-2027"),
         // 2027-03-26 - T1 - IFUS-CAL-2027 - Good Friday.
@@ -382,10 +382,10 @@ pub(crate) static COCOA: &HolidayTable = holidays! {
         // 2026-12-28 - T1 - IFUS-NOTICE-2026-CHRISTMAS - Monday matching and
         // the shortened Thursday queue, dated by the following session it feeds.
         (2026, 12, 28, ReplacementBlocks(&COFFEE_COCOA_CHRISTMAS_REOPEN_BLOCKS), T1, "IFUS-NOTICE-2026-CHRISTMAS"),
-        // 2027-01-01 - T1 - IFUS-CAL-2027 - New Year's Day.
-        (2027, 1, 1, Closed, T1, "IFUS-CAL-2027"),
-        // 2027-01-18 - T1 - IFUS-CAL-2027 - Martin Luther King Day.
-        (2027, 1, 18, Closed, T1, "IFUS-CAL-2027"),
+        // 2027-01-01 - T1 - IFUS-NOTICE-2027-NEWYEAR - New Year's Day.
+        (2027, 1, 1, Closed, T1, "IFUS-NOTICE-2027-NEWYEAR"),
+        // 2027-01-18 - T1 - IFUS-NOTICE-2027-MLK - Martin Luther King Day.
+        (2027, 1, 18, Closed, T1, "IFUS-NOTICE-2027-MLK"),
         // 2027-02-15 - T1 - IFUS-CAL-2027 - Presidents Day.
         (2027, 2, 15, Closed, T1, "IFUS-CAL-2027"),
         // 2027-03-26 - T1 - IFUS-CAL-2027 - Good Friday.
@@ -470,10 +470,10 @@ pub(crate) static ORANGE_JUICE: &HolidayTable = holidays! {
         // 2026-12-28 - T1 - IFUS-NOTICE-2026-CHRISTMAS - Monday matching and
         // the shortened Thursday queue, dated by the following session it feeds.
         (2026, 12, 28, ReplacementBlocks(&FCOJ_CHRISTMAS_REOPEN_BLOCKS), T1, "IFUS-NOTICE-2026-CHRISTMAS"),
-        // 2027-01-01 - T1 - IFUS-CAL-2027 - New Year's Day.
-        (2027, 1, 1, Closed, T1, "IFUS-CAL-2027"),
-        // 2027-01-18 - T1 - IFUS-CAL-2027 - MLK Day `open1`.
-        (2027, 1, 18, Unsourced, T1, "IFUS-CAL-2027"),
+        // 2027-01-01 - T1 - IFUS-NOTICE-2027-NEWYEAR - New Year's Day.
+        (2027, 1, 1, Closed, T1, "IFUS-NOTICE-2027-NEWYEAR"),
+        // 2027-01-18 - T1 - IFUS-NOTICE-2027-MLK - FCOJ closed on MLK Day.
+        (2027, 1, 18, Closed, T1, "IFUS-NOTICE-2027-MLK"),
         // 2027-02-15 - T1 - IFUS-CAL-2027 - Presidents Day `open1`.
         (2027, 2, 15, Unsourced, T1, "IFUS-CAL-2027"),
         // 2027-03-26 - T1 - IFUS-CAL-2027 - Good Friday `open1`.
@@ -599,14 +599,14 @@ pub(crate) static COTTON: &HolidayTable = holidays! {
         // 2026-12-28 - T1 - IFUS-NOTICE-2026-CHRISTMAS - Monday matching and
         // the shortened Thursday queue, dated by the following session it feeds.
         (2026, 12, 28, ReplacementBlocks(&COTTON_CHRISTMAS_REOPEN_BLOCKS), T1, "IFUS-NOTICE-2026-CHRISTMAS"),
-        // 2027-01-01 - T1 - IFUS-CAL-2027 - New Year's Day.
-        (2027, 1, 1, Closed, T1, "IFUS-CAL-2027"),
-        // 2027-01-04 - T1 - IFUS-CAL-2027 - prior business day’s post-close queue.
-        (2027, 1, 4, ReplacementBlocks(&COTTON_HOLIDAY_WEEKEND_BLOCKS), T1, "IFUS-CAL-2027"),
-        // 2027-01-18 - T1 - IFUS-CAL-2027 - Martin Luther King Day.
-        (2027, 1, 18, Closed, T1, "IFUS-CAL-2027"),
-        // 2027-01-19 - T1 - IFUS-CAL-2027 - prior business day’s post-close queue.
-        (2027, 1, 19, ReplacementBlocks(&COTTON_HOLIDAY_WEEKEND_BLOCKS), T1, "IFUS-CAL-2027"),
+        // 2027-01-01 - T1 - IFUS-NOTICE-2027-NEWYEAR - New Year's Day.
+        (2027, 1, 1, Closed, T1, "IFUS-NOTICE-2027-NEWYEAR"),
+        // 2027-01-04 - T1 - IFUS-NOTICE-2027-NEWYEAR - prior business day’s post-close queue (Dec 31 & Jan 4 Regular Hours).
+        (2027, 1, 4, ReplacementBlocks(&COTTON_HOLIDAY_WEEKEND_BLOCKS), T1, "IFUS-NOTICE-2027-NEWYEAR"),
+        // 2027-01-18 - T1 - IFUS-NOTICE-2027-MLK - Martin Luther King Day.
+        (2027, 1, 18, Closed, T1, "IFUS-NOTICE-2027-MLK"),
+        // 2027-01-19 - T1 - IFUS-NOTICE-2027-MLK - prior business day’s post-close queue (Jan 15 & Jan 19 Regular Hours).
+        (2027, 1, 19, ReplacementBlocks(&COTTON_HOLIDAY_WEEKEND_BLOCKS), T1, "IFUS-NOTICE-2027-MLK"),
         // 2027-02-15 - T1 - IFUS-CAL-2027 - Presidents Day.
         (2027, 2, 15, Closed, T1, "IFUS-CAL-2027"),
         // 2027-02-16 - T1 - IFUS-CAL-2027 - prior business day’s post-close queue.
@@ -741,10 +741,10 @@ pub(crate) static FANG: &HolidayTable = holidays! {
         // 2026-12-28 - T1 - IFUS-NOTICE-2026-CHRISTMAS - the notice prints
         // Regular Hours for the stock-index bullet, so Boxing Day is audited
         // normal and carries no row.
-        // 2027-01-01 - T1 - IFUS-CAL-2027 - New Year's Day.
-        (2027, 1, 1, Closed, T1, "IFUS-CAL-2027"),
-        // 2027-01-18 - T1 - IFUS-CAL-2027 - MLK Day `open1`.
-        (2027, 1, 18, Unsourced, T1, "IFUS-CAL-2027"),
+        // 2027-01-01 - T1 - IFUS-NOTICE-2027-NEWYEAR - New Year's Day.
+        (2027, 1, 1, Closed, T1, "IFUS-NOTICE-2027-NEWYEAR"),
+        // 2027-01-18 - T1 - IFUS-NOTICE-2027-MLK - NYSE Stock Indexes early close 1:00 pm NY (TAS not held).
+        (2027, 1, 18, early_close(13 * 3_600), T1, "IFUS-NOTICE-2027-MLK"),
         // 2027-02-15 - T1 - IFUS-CAL-2027 - Presidents Day `open1`.
         (2027, 2, 15, Unsourced, T1, "IFUS-CAL-2027"),
         // 2027-03-26 - T1 - IFUS-CAL-2027 - Good Friday `open1`.
@@ -832,10 +832,9 @@ pub(crate) static DOLLAR_INDEX: &HolidayTable = holidays! {
         // 2026-12-28 - T1 - IFUS-NOTICE-2026-CHRISTMAS - the notice prints
         // Regular Hours for the U.S. Dollar Index bullet, so Boxing Day is
         // audited normal and carries no row.
-        // 2027-01-01 - T1 - IFUS-CAL-2027 - New Year's Day.
-        (2027, 1, 1, Closed, T1, "IFUS-CAL-2027"),
-        // 2027-01-18 - T1 - IFUS-CAL-2027 - MLK Day `open1`.
-        (2027, 1, 18, Unsourced, T1, "IFUS-CAL-2027"),
+        // 2027-01-01 - T1 - IFUS-NOTICE-2027-NEWYEAR - New Year's Day.
+        (2027, 1, 1, Closed, T1, "IFUS-NOTICE-2027-NEWYEAR"),
+        // 2027-01-18 - T1 - IFUS-NOTICE-2027-MLK - U.S. Dollar Index prints "Regular Hours, TAS trading will not be held"; audited normal.
         // 2027-02-15 - T1 - IFUS-CAL-2027 - Presidents Day `open1`.
         (2027, 2, 15, Unsourced, T1, "IFUS-CAL-2027"),
         // 2027-03-26 - T1 - IFUS-CAL-2027 - Good Friday `open1`.
@@ -1003,14 +1002,14 @@ pub(crate) static VENUE: &HolidayTable = holidays! {
         // Cotton and Sugar 11 open late at 08:00, FCOJ, Sugar 16 and the
         // index families regular.
         (2026, 12, 28, Unsourced, T1, "IFUS-NOTICE-2026-CHRISTMAS"),
-        // 2027-01-01 - T1 - IFUS-CAL-2027 - New Year's Day, every family closed.
-        (2027, 1, 1, Closed, T1, "IFUS-CAL-2027"),
-        // 2027-01-04 - T1 - IFUS-CAL-2027 - Cotton carries its prior business day’s queue.
-        (2027, 1, 4, Unsourced, T1, "IFUS-CAL-2027"),
-        // 2027-01-18 - T1 - IFUS-CAL-2027 - softs closed, index families `open1`.
-        (2027, 1, 18, Unsourced, T1, "IFUS-CAL-2027"),
-        // 2027-01-19 - T1 - IFUS-CAL-2027 - Cotton carries its prior business day’s queue.
-        (2027, 1, 19, Unsourced, T1, "IFUS-CAL-2027"),
+        // 2027-01-01 - T1 - IFUS-NOTICE-2027-NEWYEAR - New Year's Day, every family closed.
+        (2027, 1, 1, Closed, T1, "IFUS-NOTICE-2027-NEWYEAR"),
+        // 2027-01-04 - T1 - IFUS-NOTICE-2027-NEWYEAR - Cotton carries its prior business day’s queue.
+        (2027, 1, 4, Unsourced, T1, "IFUS-NOTICE-2027-NEWYEAR"),
+        // 2027-01-18 - T1 - IFUS-NOTICE-2027-MLK - softs closed, NYSE Stock Indexes early close 13:00 NY, Dollar Index regular.
+        (2027, 1, 18, Unsourced, T1, "IFUS-NOTICE-2027-MLK"),
+        // 2027-01-19 - T1 - IFUS-NOTICE-2027-MLK - Cotton carries its prior business day’s queue.
+        (2027, 1, 19, Unsourced, T1, "IFUS-NOTICE-2027-MLK"),
         // 2027-02-15 - T1 - IFUS-CAL-2027 - softs closed, index families `open1`.
         (2027, 2, 15, Unsourced, T1, "IFUS-CAL-2027"),
         // 2027-02-16 - T1 - IFUS-CAL-2027 - Cotton carries its prior business day’s queue.

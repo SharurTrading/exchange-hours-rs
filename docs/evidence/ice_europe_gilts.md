@@ -19,7 +19,7 @@ the 2010 full-year notice (the 2009 zip) and the IFEU schedule editions
 
 ## Revision rows
 
-- 2026-07-06 — T1 — ICE Futures Europe circular 26/063 — the circular of 23 April 2026 states "Effective from Monday 06 July 2026 the revised daily trading hours for the Contracts will be as follows" and prints Long Gilt Futures and Medium Gilt Futures at Pre Open 00:45, Open 01:00, Close 21:00 UK time; Short and Ultra Long Gilt are not among "the Contracts".
+- 2026-07-06 — T1 — ICE Futures Europe circulars 26/063 and 26/087 — circular 26/063 of 23 April 2026 moves Long Gilt Futures and Medium Gilt Futures to 01:00–21:00 UK time; circular 26/087 of 2 June 2026 revises Pre-Open from 00:45 to 00:35 UK time on the same effective date ("Effective from Monday 06 July 2026"). Short and Ultra Long Gilt are not among "the Contracts".
 
 ## The normal week
 
@@ -41,19 +41,23 @@ circular's "Pre Open (UK Time)" column both precede the printed Open, and
 nothing matches before it. `regular` carries the trading window; `extended`
 is empty; the sessions are same-day and never wrap.
 
-**The 2026-07-06 split and the disputed pre-open quarter-hour.** Circular
-26/063 covers exactly four contract families — Three Month SONIA Indexed
-Futures, MPC Dated SONIA Futures, Long Gilt Futures and Medium Gilt Futures —
-and states "there will be no change to the current settlement windows for any
-of the Contracts; and the time at which trading ceases on the Last Trading Day
-remains unchanged". This key therefore narrows to the Long and Medium scope on
-the cutover day; Short and Ultra Long Gilt stay on 08:00–18:00 and are a
-different clock from that day, outside this key. On the pre-open the
-circular's own table prints 00:45 while the operator's live product page
-prints Pre-Open 00:35; the timeline holds the window both state — 00:45–01:00 —
-and withholds the disputed 00:35–00:45 quarter-hour as a residual. Closing
-condition: a desk answer or the operator's next spec-page revision stating one
-instant.
+**The 2026-07-06 split and Pre-Open resolution (Circular 26/087).** Circular
+26/063 covers four contract families — Three Month SONIA Indexed Futures, MPC
+Dated SONIA Futures, Long Gilt Futures and Medium Gilt Futures — and states
+"there will be no change to the current settlement windows for any of the
+Contracts; and the time at which trading ceases on the Last Trading Day remains
+unchanged". This key therefore narrows to the Long and Medium scope on the
+cutover day; Short and Ultra Long Gilt stay on 08:00–18:00 and are a different
+clock from that day, outside this key. On 2026-12-19 UTC, **Circular 26/087**
+(dated 2 June 2026, sha256
+`6536a4a811e322a9fdd45c1c9af11ecf3e4147bf855a84f8337e8e152316c994`, archived in
+`reviews/2026-12-19-sweep/ice/circular_26087.pdf`) resolved the earlier 00:35 vs
+00:45 Pre-Open discrepancy: *"Effective from Monday 06 July 2026, the Pre-Open
+time for all Contracts listed below will change from 00:45 to 00:35 (UK Time)."*
+The live Long Gilt product page (`4a07bab024f0bbaef7549b72f9d0433e10bf1b916f1a42aa2345b05074b9f9fc`,
+retrieved 2026-12-19 UTC) agrees (`"preOpen":"00:35"`). The 2027 rows in
+`Excel_Trading_Schedule_2026-12-03.xlsx` (`3d50f760…`) are expressly marked
+preliminary beyond PDF schedules (Information tab row 27) and are not encoded.
 
 **LAW-SESSION-NOT-EXPIRY.** The circular's unchanged "settlement windows" and
 the Last-Trading-Day cessation are fixing and expiry instants, never session
@@ -538,6 +542,9 @@ PDFs inside the named zip.
 | `ICE-CIRC-26-063` | the 2026-07-06 cutover | <https://www.ice.com/publicdocs/circulars/26063.pdf> | retrieved 2026-10-11 UTC | T1 | `385479b77d7c78467006909dafb69d8691edd507e94eb1c305c5b0f909d1c6f7` |
 | `ICE-EU-DST-2026` | the 2026 split restated | <https://www.ice.com/publicdocs/futures/Trading_Schedule_Temporary_Trading_Hours_for_DST.pdf> | retrieved 2026-10-11 UTC | T1 | `c9ffb649c802465a7f5ceedef403140c36a3575966cd619e3d4a1526fe6d9579` |
 | `ICE-GILT-PAGE-LIVE` | current Long Gilt grid | <https://www.ice.com/products/37650336/Long-Gilt-Future> | retrieved 2026-10-11 UTC | T1 | `01c6371a9e3211dd4ecb43b6d5d100250a99a9823600d5a2f247657213de481a` |
+| `ICE-CIRC-26-087` | 2026-07-06 (Pre-Open `00:45` → `00:35` UK Time) | <https://www.ice.com/publicdocs/circulars/26087.pdf> | retrieved 2026-12-19 UTC (`reviews/2026-12-19-sweep/ice/`) | T1 | `6536a4a811e322a9fdd45c1c9af11ecf3e4147bf855a84f8337e8e152316c994` |
+| `ICE-GILT-PAGE-2026-12-19` | current Long Gilt grid corroboration (`00:35` pre-open) | <https://www.ice.com/products/37650336/Long-Gilt-Future> | retrieved 2026-12-19 UTC (`reviews/2026-12-19-sweep/ice/`) | T1 | `4a07bab024f0bbaef7549b72f9d0433e10bf1b916f1a42aa2345b05074b9f9fc` |
+| `ICE-EU-EXCEL-2026-12-03` | preliminary 2027 rows (not encoded) | <https://www.ice.com/publicdocs/futures/Excel_Trading_Schedule.xlsx> | retrieved 2026-12-19 UTC (`reviews/2026-12-19-sweep/ice/`) | T2 | `3d50f76099153c8c9b2cef4f9d1f445c6edbb240bf4bc1a8ba62e248d193a0b0` |
 | `ICE-GILT-PAGE-20260311` | the pre-change grid | <https://web.archive.org/web/20260311095734id_/https://www.ice.com/products/37650336/Long-Gilt-Future> | Wayback `id_` replay of capture `20260311095734`, retrieved 2026-10-11 UTC | T1 | `9795400c3e148d7fea202e7ceb70c781d41eaf6df2a9c18b963b6e98c5c26759` |
 | `ICE-GILT-PAGE-20260509` | the pre-change grid | <https://web.archive.org/web/20260509id_/https://www.ice.com/products/37650336> | Wayback replay of capture 2026-05-09, retrieved 2026-10-11 UTC | T1 | `59f523fff54e830a2473a8a0616dedada156849207def21b73cbe15e3969dad9` |
 | `ICE-EU-XLSX-2026` | the T2 change tracker | <https://www.ice.com/publicdocs/futures/Excel_Trading_Schedule.xlsx> | retrieved 2026-10-11 UTC | T2 | `33afaf80680739bb20686af842e62f21f9af2e394abd0c49ee293a804e844d1b` |

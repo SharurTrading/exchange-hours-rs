@@ -177,7 +177,6 @@ const BELOW_FIRST_SPANS: &[BelowFirstSpan] = &[
     ("sgx_securities", (2010, 1, 1), (2013, 12, 31), (2014, 1, 1)),
     ("cfe", (2010, 1, 1), (2011, 11, 22), (2011, 11, 23)),
     ("cfe_vix", (2010, 1, 1), (2011, 11, 22), (2011, 11, 23)),
-    ("sse", (2010, 1, 1), (2010, 12, 31), (2011, 1, 1)),
     ("b3", (2010, 1, 1), (2010, 12, 31), (2011, 1, 1)),
     ("tadawul", (2010, 1, 1), (2020, 12, 31), (2021, 1, 1)),
     ("borsa_istanbul", (2010, 1, 1), (2012, 3, 1), (2012, 3, 2)),
@@ -314,7 +313,7 @@ const BELOW_FIRST_PROBES: &[(&str, (i16, i8, i8))] = &[
     ("sgx_securities", (2011, 6, 15)),
     ("cfe", (2011, 6, 15)),
     ("cfe_vix", (2011, 6, 15)),
-    ("sse", (2010, 6, 16)),
+    // `sse` was removed after `SSE-NOTICE-2010` backfilled 2010.
     ("b3", (2010, 6, 16)),
     ("tadawul", (2015, 6, 10)),
     ("borsa_istanbul", (2011, 6, 15)),
@@ -465,7 +464,7 @@ fn a_below_first_date_holiday_classification_refuses_with_the_baseline() {
     for (name, probe) in [
         ("cfe", (2011, 6, 15)),
         ("cfe_vix", (2011, 6, 15)),
-        ("sse", (2010, 6, 16)),
+        // `sse` was removed after `SSE-NOTICE-2010` backfilled 2010.
         ("b3", (2010, 6, 16)),
         ("tadawul", (2015, 6, 10)),
         ("borsa_istanbul", (2011, 6, 15)),

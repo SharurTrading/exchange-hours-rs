@@ -52,7 +52,7 @@ const P_13_45: u32 = 13 * 3_600 + 45 * 60;
 /// Read row by row off the operator's own Market Notices; the research store
 /// keeps the bytes and `docs/evidence/coinbase_derivatives.md` quotes them.
 #[rustfmt::skip]
-const ERA_ROWS: [(i16, i8, i8, HolidayKind); 60] = [
+const ERA_ROWS: [(i16, i8, i8, HolidayKind); 62] = [
     (2021,  7,  5, HolidayKind::Closed),
     (2021,  9,  6, HolidayKind::Closed),
     (2021, 11, 25, HolidayKind::Closed),
@@ -113,6 +113,8 @@ const ERA_ROWS: [(i16, i8, i8, HolidayKind); 60] = [
     (2026,  9,  7, HolidayKind::Closed),
     (2026, 11, 26, HolidayKind::Closed),
     (2026, 11, 27, HolidayKind::EarlyClose { close_ssm: P_12_00 }),
+    (2026, 12, 24, HolidayKind::EarlyClose { close_ssm: P_12_00 }),
+    (2026, 12, 25, HolidayKind::Closed),
 ];
 
 /// Every date in the audited window that carries a row, in ascending order.
@@ -157,10 +159,10 @@ fn coverage_runs_from_the_launch_day_to_the_last_notice() {
 
     // The venue's first trade date is FairX's launch Monday; the table starts
     // there because no earlier trade date exists to carry a holiday, and its
-    // end is the last trade date notice 26-41 (the 2026 Thanksgiving schedule,
-    // posted 11/17/2026, retrieved 2026-11-18) publishes.
+    // end is the last trade date notice 26-44.1 (the updated 2026 Christmas
+    // schedule, posted 12/17/2026, retrieved 2026-12-19) publishes.
     assert_eq!(coverage.first(), day(2021, 6, 28));
-    assert_eq!(coverage.last(), day(2026, 11, 27));
+    assert_eq!(coverage.last(), day(2026, 12, 28));
     // 2021-06-27, the Sunday before the launch, sits one day below the window:
     // since the 2026-10-07 bridged-residual ruling (#296) it is a one-flank
     // bridged date whose session questions answer from the sourced normal
@@ -188,11 +190,10 @@ fn coverage_runs_from_the_launch_day_to_the_last_notice() {
         "the pre-launch classification refuses: nothing witnesses the holiday layer"
     );
     for (outside, instant) in [
-        (day(2026, 11, 28), ct((2026, 11, 28), (10, 0, 0))),
-        // Christmas Eve 2026 is a holiday CDE will likely observe — the 2025
-        // notice was posted 11/25 — but no notice had issued at retrieval, so
-        // the table must not reach it.
-        (day(2026, 12, 24), ct((2026, 12, 24), (10, 0, 0))),
+        (day(2026, 12, 29), ct((2026, 12, 29), (10, 0, 0))),
+        // New Year's Day 2027 has no published CDE notice yet (#388), so the
+        // table must not reach it.
+        (day(2027, 1, 1), ct((2027, 1, 1), (10, 0, 0))),
     ] {
         assert_eq!(
             calendar.holiday_on(outside),
@@ -543,12 +544,11 @@ fn detaching_the_table_restores_the_normal_week() {
     let calendar = cde();
     let labor_day = ct((2026, 9, 7), (10, 0, 0));
     let half_day = ct((2021, 11, 26), (13, 0, 0));
-    // The Saturday after the half day is the first date past the audited
-    // window, which notice 26-41 extended to 2026-11-27: the publication
-    // horizon governs there, so the whole date refuses as
-    // `OutsideCoveredRange`. The 2021 half day is pre-floor. Both refusals
-    // are the coverage contract, never a `false`.
-    let past_the_horizon = ct((2026, 11, 28), (10, 0, 0));
+    // The Saturday past the audited window (extended to 2026-12-28 by notice
+    // 26-44.1): the publication horizon governs there, so the whole date
+    // refuses as `OutsideCoveredRange`. The 2021 half day is pre-floor. Both
+    // refusals are the coverage contract, never a `false`.
+    let past_the_horizon = ct((2027, 1, 2), (10, 0, 0));
 
     let mlk_day = ct((2026, 1, 19), (10, 0, 0));
     assert!(

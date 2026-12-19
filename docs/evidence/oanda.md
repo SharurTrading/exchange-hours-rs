@@ -28,6 +28,12 @@ adds only what the venue row adds.
   day: the Sunday-opened session's Monday close minute contains S5 starts
   inside the earlier grid's break (artifacts retained privately; see
   [`oanda_fx.md`](oanda_fx.md)).
+- 2026-10-13 — T1 — `OANDA-UK-HOURS-2026-12-19` — observation bound, **not**
+  a cutover (`BRENT_INTERSECTION_FIRST_OPEN_DAY` in `oanda.rs`, serving the
+  `oanda_brent` family rather than the venue clock): the first opening day
+  after the last committed two-break capture (`2026-10-12`), from which
+  `oanda_brent` serves the single-break sourced intersection
+  (`21:59 - 01:01` London daily break); see [`oanda_brent.md`](oanda_brent.md).
 
 No `revisions!` block: the module selects eras on the dated constant; a
 dormant identity owes its current schedule rather than a worked-up history

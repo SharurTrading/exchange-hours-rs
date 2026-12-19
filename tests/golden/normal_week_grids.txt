@@ -786,7 +786,7 @@ hkex_index_futures | order-en | MoTuWeThFr---- | 12:30:00-13:00:00
 ice_europe_gilts | tz Europe/London | week_open_seconds 360000
 ice_europe_gilts | regular  | MoTuWeThFr---- | 01:00:00-21:00:00
 ice_europe_gilts | extended | (none)
-ice_europe_gilts | order-en | MoTuWeThFr---- | 00:45:00-01:00:00
+ice_europe_gilts | order-en | MoTuWeThFr---- | 00:35:00-01:00:00
 sgx | tz Asia/Singapore | week_open_seconds 388500
 sgx | regular  | MoTuWeThFr---- | 07:25:00-17:55:00
 sgx | regular  | MoTuWeThFr---- | 18:15:00-05:15:00 +1d

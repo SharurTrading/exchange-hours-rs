@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: MIT-0
 
-//! Shanghai Stock Exchange holidays, 2011-01-01..2027-01-03.
+//! Shanghai Stock Exchange holidays, 2010-01-01..2027-01-03.
 //! Evidence: [SSE](../../../../../docs/evidence/sse.md).
 
 use super::EvidenceTier::T1;
@@ -9,8 +9,46 @@ use super::{HolidayTable, holidays};
 
 // Evidence: docs/evidence/sse.md
 pub(crate) static TABLE: &HolidayTable = holidays! {
-    coverage: [(2011, 1, 1) ..= (2027, 1, 3)],
+    coverage: [(2010, 1, 1) ..= (2027, 1, 3)],
     rows: [
+        // 2010-01-01 - T1 - SSE-NOTICE-2010 - 元旦: "1月1日（星期五）—1月3日（星期日）为节假日休市"; only weekday.
+        (2010, 1, 1, Closed, T1, "SSE-NOTICE-2010"),
+        // 2010-02-15 - T1 - SSE-NOTICE-2010 - 春节: "2月13日（星期六）—2月19日（星期五）为节假日休市"; weekday legs.
+        (2010, 2, 15, Closed, T1, "SSE-NOTICE-2010"),
+        // 2010-02-16 - T1 - SSE-NOTICE-2010 - 春节 (weekday leg).
+        (2010, 2, 16, Closed, T1, "SSE-NOTICE-2010"),
+        // 2010-02-17 - T1 - SSE-NOTICE-2010 - 春节 (weekday leg).
+        (2010, 2, 17, Closed, T1, "SSE-NOTICE-2010"),
+        // 2010-02-18 - T1 - SSE-NOTICE-2010 - 春节 (weekday leg).
+        (2010, 2, 18, Closed, T1, "SSE-NOTICE-2010"),
+        // 2010-02-19 - T1 - SSE-NOTICE-2010 - 春节: the range's own last day.
+        (2010, 2, 19, Closed, T1, "SSE-NOTICE-2010"),
+        // 2010-04-05 - T1 - SSE-NOTICE-2010 - 清明节: "4月3日（星期六）—4月5日（星期一）为节假日休市"; only weekday.
+        (2010, 4, 5, Closed, T1, "SSE-NOTICE-2010"),
+        // 2010-05-03 - T1 - SSE-NOTICE-2010 - 劳动节: "5月1日（星期六）—5月3日（星期一）为节假日休市"; only weekday.
+        (2010, 5, 3, Closed, T1, "SSE-NOTICE-2010"),
+        // 2010-06-14 - T1 - SSE-NOTICE-2010 - 端午节: "6月14日（星期一）—6月16日（星期三）为节假日休市"; weekday legs.
+        (2010, 6, 14, Closed, T1, "SSE-NOTICE-2010"),
+        // 2010-06-15 - T1 - SSE-NOTICE-2010 - 端午节 (weekday leg).
+        (2010, 6, 15, Closed, T1, "SSE-NOTICE-2010"),
+        // 2010-06-16 - T1 - SSE-NOTICE-2010 - 端午节: the range's own last day.
+        (2010, 6, 16, Closed, T1, "SSE-NOTICE-2010"),
+        // 2010-09-22 - T1 - SSE-NOTICE-2010 - 中秋节: "9月22日（星期三）—9月24日（星期五）为节假日休市"; weekday legs.
+        (2010, 9, 22, Closed, T1, "SSE-NOTICE-2010"),
+        // 2010-09-23 - T1 - SSE-NOTICE-2010 - 中秋节 (weekday leg).
+        (2010, 9, 23, Closed, T1, "SSE-NOTICE-2010"),
+        // 2010-09-24 - T1 - SSE-NOTICE-2010 - 中秋节: the range's own last day.
+        (2010, 9, 24, Closed, T1, "SSE-NOTICE-2010"),
+        // 2010-10-01 - T1 - SSE-NOTICE-2010 - 国庆节: "10月1日（星期五）—10月7日（星期四）为节假日休市"; weekday legs.
+        (2010, 10, 1, Closed, T1, "SSE-NOTICE-2010"),
+        // 2010-10-04 - T1 - SSE-NOTICE-2010 - 国庆节 (weekday leg).
+        (2010, 10, 4, Closed, T1, "SSE-NOTICE-2010"),
+        // 2010-10-05 - T1 - SSE-NOTICE-2010 - 国庆节 (weekday leg).
+        (2010, 10, 5, Closed, T1, "SSE-NOTICE-2010"),
+        // 2010-10-06 - T1 - SSE-NOTICE-2010 - 国庆节 (weekday leg).
+        (2010, 10, 6, Closed, T1, "SSE-NOTICE-2010"),
+        // 2010-10-07 - T1 - SSE-NOTICE-2010 - 国庆节: the range's own last day.
+        (2010, 10, 7, Closed, T1, "SSE-NOTICE-2010"),
         // 2011-01-03 - T1 - SSE-NOTICE-2011 - 元旦: "元旦：1月1日（星期六）至1月3日（星期一）为节假日休市"; the range's only weekday.
         (2011, 1, 3, Closed, T1, "SSE-NOTICE-2011"),
         // 2011-02-02 - T1 - SSE-NOTICE-2011 - 春节: "春节：2月2日（星期三）至2月8日（星期二）为节假日休市"; weekday legs.

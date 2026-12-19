@@ -17,7 +17,39 @@ Venue union includes the 15:00–15:30 block-order/trading phase already operati
 
 ## Holidays
 
-**Coverage:** 2011-01-01..2027-01-03 (inclusive trade dates; T1 throughout)
+**Coverage:** 2010-01-01..2027-01-03 (inclusive trade dates; T1 throughout)
+
+On 2026-12-19 UTC, the official live media-center reprint of SSE's 2010 annual
+notice (`SSE-NOTICE-2010`, `关于2010年全年休市安排的通知`, dated `2009-12-23`,
+ref `证监办发[2009]121号`, sha256
+`99737c752818958cdc210bac134e3be8f29cb807c114ae0abd569f5945f1871b`, archived in
+`reviews/2026-12-19-sweep/sse/sse_2010_notice_c_20150912_3988350.shtml`) was
+recovered, adding all 19 weekday closures of 2010 and closing the pre-2011
+`HolidayWindowsBridged` span.
+
+### 2010
+
+| Trade date | Kind | Instant as printed | Document | Tier | Derived from |
+|---|---|---|---|---|---|
+| 2010-01-01 | closed | `元旦：1月1日（星期五）—1月3日（星期日）为节假日休市` | `SSE-NOTICE-2010` | T1 | Range 1月1日（星期五）—1月3日（星期日）; only weekday |
+| 2010-02-15 | closed | `春节：2月13日（星期六）—2月19日（星期五）为节假日休市` | `SSE-NOTICE-2010` | T1 | Range 2月13日（星期六）—2月19日（星期五）; weekday leg |
+| 2010-02-16 | closed | `春节：2月13日（星期六）—2月19日（星期五）为节假日休市` | `SSE-NOTICE-2010` | T1 | Weekday leg |
+| 2010-02-17 | closed | `春节：2月13日（星期六）—2月19日（星期五）为节假日休市` | `SSE-NOTICE-2010` | T1 | Weekday leg |
+| 2010-02-18 | closed | `春节：2月13日（星期六）—2月19日（星期五）为节假日休市` | `SSE-NOTICE-2010` | T1 | Weekday leg |
+| 2010-02-19 | closed | `春节：2月13日（星期六）—2月19日（星期五）为节假日休市` | `SSE-NOTICE-2010` | T1 | Last day of range (Friday) |
+| 2010-04-05 | closed | `清明节：4月3日（星期六）—4月5日（星期一）为节假日休市` | `SSE-NOTICE-2010` | T1 | Only weekday |
+| 2010-05-03 | closed | `劳动节：5月1日（星期六）—5月3日（星期一）为节假日休市` | `SSE-NOTICE-2010` | T1 | Only weekday |
+| 2010-06-14 | closed | `端午节：6月14日（星期一）—6月16日（星期三）为节假日休市` | `SSE-NOTICE-2010` | T1 | Weekday leg |
+| 2010-06-15 | closed | `端午节：6月14日（星期一）—6月16日（星期三）为节假日休市` | `SSE-NOTICE-2010` | T1 | Weekday leg |
+| 2010-06-16 | closed | `端午节：6月14日（星期一）—6月16日（星期三）为节假日休市` | `SSE-NOTICE-2010` | T1 | Last day of range (Wednesday) |
+| 2010-09-22 | closed | `中秋节：9月22日（星期三）—9月24日（星期五）为节假日休市` | `SSE-NOTICE-2010` | T1 | Weekday leg |
+| 2010-09-23 | closed | `中秋节：9月22日（星期三）—9月24日（星期五）为节假日休市` | `SSE-NOTICE-2010` | T1 | Weekday leg |
+| 2010-09-24 | closed | `中秋节：9月22日（星期三）—9月24日（星期五）为节假日休市` | `SSE-NOTICE-2010` | T1 | Last day of range (Friday) |
+| 2010-10-01 | closed | `国庆节：10月1日（星期五）—10月7日（星期四）为节假日休市` | `SSE-NOTICE-2010` | T1 | Weekday leg |
+| 2010-10-04 | closed | `国庆节：10月1日（星期五）—10月7日（星期四）为节假日休市` | `SSE-NOTICE-2010` | T1 | Weekday leg |
+| 2010-10-05 | closed | `国庆节：10月1日（星期五）—10月7日（星期四）为节假日休市` | `SSE-NOTICE-2010` | T1 | Weekday leg |
+| 2010-10-06 | closed | `国庆节：10月1日（星期五）—10月7日（星期四）为节假日休市` | `SSE-NOTICE-2010` | T1 | Weekday leg |
+| 2010-10-07 | closed | `国庆节：10月1日（星期五）—10月7日（星期四）为节假日休市` | `SSE-NOTICE-2010` | T1 | Last day of range (Thursday) |
 
 Fourteen notices key the historical block, all the operator's own annual
 closure-arrangement notices: 关于2011年全年休市安排的通知 (dated 2010-12-27)
@@ -452,6 +484,7 @@ off and working weekends do not themselves establish SSE arrangements.
 
 | Document | Window | Replay or service URL | Capture or retrieval, UTC | Tier | sha256 |
 |---|---|---|---|---|---|
+| `SSE-NOTICE-2010` | 2010-01-01..2010-12-31 | <https://www.sse.com.cn/aboutus/mediacenter/hotandd/c/c_20150912_3988350.shtml> | retrieved 2026-12-19 UTC (`reviews/2026-12-19-sweep/sse/`) | T1 | `99737c752818958cdc210bac134e3be8f29cb807c114ae0abd569f5945f1871b` |
 | `SSE-NOTICE-2011` | 2011-01-01..2026-12-31 | <https://www.sse.com.cn/aboutus/mediacenter/hotandd/c/c_20150912_3988440.shtml> | retrieved 2026-09-29 UTC | T1 | `0b497d63c091daedb1e843dc98dec4efaf4fd770397971489e3f06f9b982e5c3` |
 | `SSE-NOTICE-2012` | 2011-01-01..2026-12-31 | <https://www.sse.com.cn/aboutus/mediacenter/hotandd/c/c_20150912_3988508.shtml> | retrieved 2026-09-29 UTC | T1 | `b5133c270876754f1be91f78ae725919387c919beee667e59d845bd3d6080071` |
 | `SSE-NOTICE-2013` | 2011-01-01..2026-12-31 | <https://www.sse.com.cn/aboutus/mediacenter/hotandd/c/c_20150912_3988635.shtml> | retrieved 2026-09-29 UTC | T1 | `35fc93671853b08297396868d80cfb335f806753b52130283efd2cb1cb3a0388` |

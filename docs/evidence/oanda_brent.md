@@ -15,9 +15,11 @@ opens Sunday 23:01 and closes Friday 21:59 London time, with the six-minute
 
 ## Revision rows
 
-None. The module carries one sourced grid and no `revisions!` block; there is
-no dated, day-level change to record, and no unconditional changeover day is asserted. Historical completion
-remains tracked in #332 under the dated current OANDA scope exception.
+None. The module selects between the two-break grid witnessed through
+2026-10-12 and the single-break sourced intersection / live grid from opening
+day 2026-10-13 onward (see Dated selectors); no unconditional changeover day
+is asserted. Historical completion remains tracked in #332 under the dated
+current OANDA scope exception.
 
 ## The normal week
 
@@ -45,7 +47,7 @@ OANDA's printed blocks or key an operator-verified OANDA holiday row.
 
 ## Holidays
 
-**Coverage:** 2024-02-21..2026-10-30 (inclusive trade dates; the operator's
+**Coverage:** 2024-02-21..2027-01-26 (inclusive trade dates; the operator's
 own holiday page's dated sections, all times Eastern; converted to this
 book's London clock at each date's own ET-London offset). Tier: T1
 throughout.
@@ -122,6 +124,30 @@ groups' rows and nothing for Brent **withholds** rather than affirms — six
 | 2026-07-03 | early close | `Early close at 13:29` | `OANDA-UK-HOLIDAYS` | T1 | Independence Day, 18:29 London |
 | 2026-08-31 | unsourced | — | `OANDA-UK-HOLIDAYS` | T1 | UK Summer Bank Holiday: section names other books but no Brent arrangement; regular-hours vocabulary makes silence a withholding (#332) |
 | 2026-09-07 | early close | `Early close at 13:29` | `OANDA-UK-HOLIDAYS` | T1 | Labor Day, 18:29 London |
+| 2026-11-26 | early close | `Close early at 1:29 PM, reopen at 8:01 PM` | `OANDA-UK-HOLIDAYS-CURRENT-2026-12-19` | T1 | Thanksgiving, 13:29 ET = 18:29 London; reopen 20:01 ET = 01:01 London next day |
+| 2026-11-27 | replacement blocks | `01:01; 19:59` | `OANDA-UK-HOLIDAYS-CURRENT-2026-12-19` | T1 | Complete replacement: Thanksgiving reopen 20:01 ET (01:01 London) through Friday close 2:59 PM ET (19:59 London) |
+| 2026-12-24 | early close | `Early close at 13:59` | `OANDA-UK-HOLIDAYS-CURRENT-2026-12-19` | T1 | Christmas Eve, 13:59 ET = 18:59 London |
+| 2026-12-25 | closed | `Closed` | `OANDA-UK-HOLIDAYS-CURRENT-2026-12-19` | T1 | Christmas Day |
+| 2026-12-31 | early close | `Early close at 14:59` | `OANDA-UK-HOLIDAYS-CURRENT-2026-12-19` | T1 | New Year's Eve, 14:59 ET = 19:59 London |
+
+### 2027
+
+| Trade date | Kind | Instant as printed | Document | Tier | Derived from |
+|---|---|---|---|---|---|
+| 2027-01-01 | closed | `Closed` | `OANDA-UK-HOLIDAYS-CURRENT-2026-12-19` | T1 | New Year's Day |
+
+### Live hours update (2026-12-19 UTC)
+
+The live UK hours page (`OANDA-UK-HOURS-2026-12-19`, sha256
+`db1e20b8acea4599330744860e690b6835dde62585b5250da3c5674d5502c66d`, corroborated
+by `ca-en` and `sg-en`) now prints one daily Mon-Thu break instead of two:
+
+> `†Brent Crude Oil starts at 23:01 London time on Sunday and closes at 21:59 London time on Friday. There is a daily break from 21:59 to 01:01 London time Mon-Thu.`
+
+The 54-minute `22:05-22:59` London block is removed. Because the changeover is
+undated between the last committed two-break capture (`2026-10-12`) and the
+`2026-12-19` capture, `oanda_brent_profile_at` serves the two-rule sourced
+intersection from opening day `2026-10-13` onward (holding under both states).
 
 ## Dated selectors
 
@@ -142,6 +168,11 @@ rule does not serve it.
   operator's UK holiday page, captured 2026-10-10 22:44 UTC.
 
 ### Documents
+
+| Document | Window | Replay or service URL | Capture or retrieval, UTC | Tier | sha256 |
+|---|---|---|---|---|---|
+| `OANDA-UK-HOURS-2026-12-19` | current observation 2026-12-19 | <https://www.oanda.com/uk-en/trading/hours-of-operation/> | retrieved 2026-12-19 UTC (`reviews/2026-12-19-sweep/oanda/`) | T1 | `db1e20b8acea4599330744860e690b6835dde62585b5250da3c5674d5502c66d` |
+| `OANDA-UK-HOLIDAYS-CURRENT-2026-12-19` | 2026-11-26 .. 2027-01-26 | <https://www.oanda.com/uk-en/trading/holiday-trading-hours/> | retrieved 2026-12-19 UTC (`reviews/2026-12-19-sweep/oanda/`) | T1 | `8a47caa1687c1c23d51594dbfc9e8da4a4e120c852beea17ba8144701dcbeaa9` |
 
 The shared OANDA artifacts below retain the canonical document rows from
 [`oanda_fx.md`](oanda_fx.md) and

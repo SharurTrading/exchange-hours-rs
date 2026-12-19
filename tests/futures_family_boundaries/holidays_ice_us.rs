@@ -610,14 +610,20 @@ fn a_shortened_index_day_keeps_its_trade_date() {
 #[test]
 fn an_unsourced_row_is_reported_and_changes_no_answer() {
     let fang = key(MarketHoursKey::IceUs);
-    // A 2027 `open1` date: the 2027 calendar marks it modified, no per-holiday
-    // notice has issued by construction, and the 2026 Christmas notice that
-    // used to make 2026-12-28 this test's example resolved that date onto
-    // regular hours instead.
+    // 2027-01-18 (MLK Day) was resolved by `IFUS-NOTICE-2027-MLK` (13:00 NY
+    // early close); check that resolution and use 2027-02-15 (Presidents Day,
+    // still `open1` without a notice) as the `Unsourced` example.
     let mlk_2027 = day(2027, 1, 18);
-
     assert_eq!(
         fang.holiday_on(mlk_2027).map(Holiday::kind),
+        Some(HolidayKind::EarlyClose {
+            close_ssm: 13 * 3_600
+        })
+    );
+    let presidents_2027 = day(2027, 2, 15);
+
+    assert_eq!(
+        fang.holiday_on(presidents_2027).map(Holiday::kind),
         Some(HolidayKind::Unsourced)
     );
     // The row's whole point is that the identity has no answer for the date:
@@ -626,12 +632,12 @@ fn an_unsourced_row_is_reported_and_changes_no_answer() {
     // changes no answer — is exactly what the refusal replaces, so the
     // neutrality half is restated on the detached snapshot below.
     assert_declared_refusal(
-        fang.is_closed_trade_date(mlk_2027, SessionKind::Both),
+        fang.is_closed_trade_date(presidents_2027, SessionKind::Both),
         DateCoverage::UnresolvedGap,
         fang,
         "an `Unsourced` trade date is withheld, not answered",
     );
-    let probe = ny((2027, 1, 18), (12, 0, 0));
+    let probe = ny((2027, 2, 15), (12, 0, 0));
     assert_declared_refusal(
         fang.is_open(probe),
         DateCoverage::UnresolvedGap,

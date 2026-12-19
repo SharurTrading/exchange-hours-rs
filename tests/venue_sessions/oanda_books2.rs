@@ -393,6 +393,85 @@ fn oanda_brent_withholds_its_silent_dates() {
     }
 }
 
+#[test]
+fn oanda_brent_2026_intersection_removes_the_evening_block_and_answers_year_end() {
+    let h = hours_for_market_hours_key(MarketHoursKey::OandaBrent, lon((2026, 11, 18), (9, 0, 0)));
+    assert!(!h.is_open(lon((2026, 11, 18), (21, 59, 0))));
+    assert!(!h.is_open(lon((2026, 11, 18), (22, 5, 0))));
+    assert!(!h.is_open(lon((2026, 11, 18), (22, 30, 0))));
+    assert!(!h.is_open(lon((2026, 11, 19), (1, 0, 59))));
+    assert!(h.is_open(lon((2026, 11, 19), (1, 1, 0))));
+
+    let calendar = calendar_for_market_hours_key(MarketHoursKey::OandaBrent);
+    for (day, ssm) in [
+        ((2026, 11, 26), 18 * 3_600 + 29 * 60),
+        ((2026, 11, 27), 19 * 3_600 + 59 * 60),
+        ((2026, 12, 24), 18 * 3_600 + 59 * 60),
+        ((2026, 12, 31), 19 * 3_600 + 59 * 60),
+    ] {
+        let date = date_opt(day.0, day.1, day.2).expect("valid date");
+        let instant = lon((day.0, day.1, day.2), (0, 0, 0)) + SignedDuration::from_secs(ssm - 1);
+        assert!(
+            calendar.is_open(instant).expect("audited date"),
+            "{date} open one second before close"
+        );
+        assert!(
+            !calendar
+                .is_open(instant + SignedDuration::from_secs(1))
+                .expect("audited date"),
+            "{date} closed at close instant"
+        );
+    }
+    assert!(
+        calendar
+            .is_open(lon((2026, 11, 27), (1, 1, 0)))
+            .expect("reopen")
+    );
+    assert!(
+        !calendar
+            .is_open(lon((2026, 11, 27), (1, 0, 59)))
+            .expect("before reopen")
+    );
+    for day in [(2026, 12, 25), (2027, 1, 1)] {
+        let date = date_opt(day.0, day.1, day.2).expect("valid date");
+        assert_eq!(
+            calendar.is_closed_trade_date(date, SessionKind::Both),
+            Ok(true)
+        );
+    }
+}
+
+#[test]
+fn oanda_asia_year_end_preserves_prior_night_and_sg30_intersection() {
+    let sg_legacy = hours_for_market_hours_key(
+        MarketHoursKey::OandaSingapore30Cfd,
+        sgt((2026, 10, 12), (9, 0, 0)),
+    );
+    assert!(sg_legacy.is_open(sgt((2026, 10, 13), (5, 0, 0))));
+    let sg_new = hours_for_market_hours_key(
+        MarketHoursKey::OandaSingapore30Cfd,
+        sgt((2026, 10, 13), (9, 0, 0)),
+    );
+    assert!(sg_new.is_open(sgt((2026, 10, 14), (4, 43, 59))));
+    assert!(!sg_new.is_open(sgt((2026, 10, 14), (4, 44, 0))));
+
+    let cn50 = calendar_for_market_hours_key(MarketHoursKey::OandaChina50Cfd);
+    let sg30 = calendar_for_market_hours_key(MarketHoursKey::OandaSingapore30Cfd);
+    for cal in [cn50, sg30] {
+        for day in [(2026, 12, 25), (2027, 1, 1)] {
+            assert!(cal.is_open(sgt(day, (4, 43, 59))).expect("prior night leg"));
+            assert!(
+                !cal.is_open(sgt(day, (4, 44, 0)))
+                    .expect("prior night close")
+            );
+            assert!(
+                !cal.is_open(sgt(day, (10, 0, 0)))
+                    .expect("Friday day closed")
+            );
+        }
+    }
+}
+
 // ---------------------------------------------------------------------------
 // Wire forms.
 // ---------------------------------------------------------------------------

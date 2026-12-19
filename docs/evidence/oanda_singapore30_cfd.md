@@ -39,15 +39,34 @@ maintenance time is copied into the broker profile.
 
 ## Holidays
 
-**Coverage:** 2026-10-10..2026-10-30 (inclusive trade dates).
+**Coverage:** 2026-10-10..2027-01-26 (inclusive trade dates).
 
-Reviewed 2026-10-12 UTC, with **zero exception rows**. The operator's UK holiday changes list names CN50 and SG30
-when it changes these scopes (for example New Year's Day 2026), so these
-names are audited directly rather than inferred from a generic SGX calendar.
-Within the current window the only listed future changes are CHINAH/HK33 on
-2026-10-19 and Swedish share CFDs on 2026-10-30; neither names this book.
-The witnessed ordinary grid therefore supplies the audited current sessions.
-No blank year-end publication is treated as normal beyond October 30.
+Reviewed 2026-12-19 UTC. The live UK hours page (`OANDA-UK-HOURS-2026-12-19`,
+sha256 `db1e20b8acea4599330744860e690b6835dde62585b5250da3c5674d5502c66d`,
+corroborated by `ca-en` and `sg-en`) now prints
+`Mon - Fri 08:31 - 17:19; 17:51 - 04:44` (night close moved from `05:14` to
+`04:44` SGT). Because the changeover is undated between the committed
+`2026-10-12` capture (`05:14`) and `2026-12-19` (`04:44`),
+`oanda_singapore30_profile_at` serves the `04:44` sourced intersection from
+opening day `2026-10-13` onward. On `2026-12-24` and `2026-12-31`, the holiday
+page (`OANDA-UK-HOLIDAYS-CURRENT-2026-12-19`) prints
+`SG30: Early close at 16:14` ET (= `05:14` SGT next day, matching the *prior*
+night close), and `CN50, SG30: Closed` on `2026-12-25` and `2027-01-01`. Both
+Friday rows serve the sourced intersection (`17:51-04:44` SGT prior-night leg,
+Friday day and night closed); the `04:44` vs `05:14` half-hour conflict is
+disclosed here and in #332.
+
+### 2026
+
+| Trade date | Kind | Instant as printed | Document | Tier | Derived from |
+|---|---|---|---|---|---|
+| 2026-12-25 | replacement blocks | `17:51; 04:44` (SGT; prior night leg only, intersection) | `OANDA-UK-HOLIDAYS-CURRENT-2026-12-19` | T1 | SG30: 12/24 `Early close at 16:14` ET (= `05:14` SGT on 2026-12-25) conflicts with the live hours page's `04:44` SGT night close; intersection serves the Thursday-night leg `17:51`–`04:44` SGT while Friday day and night are closed (12/25 `Closed`). |
+
+### 2027
+
+| Trade date | Kind | Instant as printed | Document | Tier | Derived from |
+|---|---|---|---|---|---|
+| 2027-01-01 | replacement blocks | `17:51; 04:44` (SGT; prior night leg only, intersection) | `OANDA-UK-HOLIDAYS-CURRENT-2026-12-19` | T1 | SG30: 12/31 `Early close at 16:14` ET (= `05:14` SGT on 2027-01-01) conflicts with the live hours page's `04:44` SGT night close; intersection serves the Thursday-night leg `17:51`–`04:44` SGT while Friday day and night are closed (01/01 `Closed`). |
 
 ## Dated selectors
 
@@ -61,6 +80,7 @@ keyed observations, not effective days — LAW-NO-FABRICATED-DATES):
 
 - 2023-06-06 — T1 — the 2023-06-05 05:35 UTC page print (`OANDA-UK-HOURS-2023-JUN-WAYBACK`) is the last earlier-grid observation, taken 13:35 Singapore inside that day's day session; the era-bound constant keys the following opening day.
 - 2024-02-21 — T1 — the 2024-02-21 00:55 UTC page print (`OANDA-UK-HOURS-2024-WAYBACK`) is the first current-grid observation, taken 08:55 Singapore inside that day's day session; the era-bound constant keys this opening day.
+- 2026-10-13 — T1 — `OANDA-UK-HOURS-2026-12-19` — observation bound, **not** a cutover (`SINGAPORE30_INTERSECTION_2026_FIRST_OPEN_DAY` in `oanda_asia.rs`): the first opening day after the last committed `05:14` SGT capture (`2026-10-12`), from which the module serves the `04:44` SGT night-close sourced intersection.
 - **Opening days 2021-03-03 through 2023-06-05 — the earlier grid
   `Mon - Fri 08:30 - 17:20; 17:50 - 04:45`.** The 2021-03-03 capture prints
   it (`OANDA-UK-HOURS-2021-WAYBACK`); the 2023-06-05 capture — taken 13:35
@@ -116,6 +136,8 @@ The operator UK normal-hours and holiday pages are the monitoring entry points.
 | `OANDA-UK-HOURS-PDF` | current | <https://www.oanda.com/uk-en/trading/hours-of-operation/> | rendered 2026-10-10 (maintainer-saved page-to-PDF) | T1 | `d8a853cd621313feec96eb1ee0f45b81b7674dea2e0e6cb50b175e78347153d7` |
 | `OANDA-UK-HOURS-CURRENT-2026-10-12` | current observation 2026-10-12; no cutover asserted | <https://www.oanda.com/uk-en/trading/hours-of-operation/> | retrieved 2026-10-12 00:39 UTC | T1 | `1c986aee21fdd7b76d04cabc2a8846fe00e08bb28257a27cfada828291c7e063` |
 | `OANDA-UK-HOLIDAYS-CURRENT-2026-10-12` | published changes through 2026-10-30; current observation 2026-10-12 | <https://www.oanda.com/uk-en/trading/holiday-trading-hours/> | retrieved 2026-10-12 00:39 UTC | T1 | `ce7cd4c3d4db0e32ec629715ee321bdd4d48455845894bee1eb8df768d066eff` |
+| `OANDA-UK-HOURS-2026-12-19` | current observation 2026-12-19 | <https://www.oanda.com/uk-en/trading/hours-of-operation/> | retrieved 2026-12-19 UTC (`reviews/2026-12-19-sweep/oanda/`) | T1 | `db1e20b8acea4599330744860e690b6835dde62585b5250da3c5674d5502c66d` |
+| `OANDA-UK-HOLIDAYS-CURRENT-2026-12-19` | 2026-11-26 .. 2027-01-26 | <https://www.oanda.com/uk-en/trading/holiday-trading-hours/> | retrieved 2026-12-19 UTC (`reviews/2026-12-19-sweep/oanda/`) | T1 | `8a47caa1687c1c23d51594dbfc9e8da4a4e120c852beea17ba8144701dcbeaa9` |
 
 Store paths: `normal-weeks/oanda-uk-hours-2026-10-10/` for the original HTML/PDF and
 `oanda-uk-hours-of-operation@2024-02-21-wayback.html` historical corroboration;

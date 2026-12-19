@@ -39,15 +39,29 @@ maintenance time is copied into the broker profile.
 
 ## Holidays
 
-**Coverage:** 2026-10-10..2026-10-30 (inclusive trade dates).
+**Coverage:** 2026-10-10..2027-01-26 (inclusive trade dates).
 
-Reviewed 2026-10-12 UTC, with **zero exception rows**. The operator's UK holiday changes list names CN50 and SG30
-when it changes these scopes (for example New Year's Day 2026), so these
-names are audited directly rather than inferred from a generic SGX calendar.
-Within the current window the only listed future changes are CHINAH/HK33 on
-2026-10-19 and Swedish share CFDs on 2026-10-30; neither names this book.
-The witnessed ordinary grid therefore supplies the audited current sessions.
-No blank year-end publication is treated as normal beyond October 30.
+Reviewed 2026-12-19 UTC (`OANDA-UK-HOLIDAYS-CURRENT-2026-12-19`, sha256
+`8a47caa1687c1c23d51594dbfc9e8da4a4e120c852beea17ba8144701dcbeaa9`). On
+Thursday `2026-12-24` and `2026-12-31`, the page prints
+`CN50: Early close at 15:44` ET (= `04:44` SGT on `2026-12-25` and `2027-01-01`,
+matching the normal night-block close), and `CN50, SG30: Closed` for
+`2026-12-25` and `2027-01-01`. Under this key's closing-day trade-date rule,
+both Friday rows use `ReplacementBlocks` preserving only the Thursday-night
+leg (`17:01-04:44` SGT) while closing Friday day and night. No post-`2027-01-26`
+dates are published yet.
+
+### 2026
+
+| Trade date | Kind | Instant as printed | Document | Tier | Derived from |
+|---|---|---|---|---|---|
+| 2026-12-25 | replacement blocks | `17:01; 04:44` (SGT; prior night leg only) | `OANDA-UK-HOLIDAYS-CURRENT-2026-12-19` | T1 | CN50: 12/24 `Early close at 15:44` ET (= `04:44` SGT on 2026-12-25); 12/25 `Closed`. Under this key's closing-day trade-date rule, the Thursday-night leg (`17:01`–`04:44` SGT) carries trade date `2026-12-25` while Friday day and night are closed. |
+
+### 2027
+
+| Trade date | Kind | Instant as printed | Document | Tier | Derived from |
+|---|---|---|---|---|---|
+| 2027-01-01 | replacement blocks | `17:01; 04:44` (SGT; prior night leg only) | `OANDA-UK-HOLIDAYS-CURRENT-2026-12-19` | T1 | CN50: 12/31 `Early close at 15:44` ET (= `04:44` SGT on 2027-01-01); 01/01 `Closed`. Under this key's closing-day trade-date rule, the Thursday-night leg (`17:01`–`04:44` SGT) carries trade date `2027-01-01` while Friday day and night are closed. |
 
 ## Dated selectors
 
@@ -116,6 +130,7 @@ The operator UK normal-hours and holiday pages are the monitoring entry points.
 | `OANDA-UK-HOURS-PDF` | current | <https://www.oanda.com/uk-en/trading/hours-of-operation/> | rendered 2026-10-10 (maintainer-saved page-to-PDF) | T1 | `d8a853cd621313feec96eb1ee0f45b81b7674dea2e0e6cb50b175e78347153d7` |
 | `OANDA-UK-HOURS-CURRENT-2026-10-12` | current observation 2026-10-12; no cutover asserted | <https://www.oanda.com/uk-en/trading/hours-of-operation/> | retrieved 2026-10-12 00:39 UTC | T1 | `1c986aee21fdd7b76d04cabc2a8846fe00e08bb28257a27cfada828291c7e063` |
 | `OANDA-UK-HOLIDAYS-CURRENT-2026-10-12` | published changes through 2026-10-30; current observation 2026-10-12 | <https://www.oanda.com/uk-en/trading/holiday-trading-hours/> | retrieved 2026-10-12 00:39 UTC | T1 | `ce7cd4c3d4db0e32ec629715ee321bdd4d48455845894bee1eb8df768d066eff` |
+| `OANDA-UK-HOLIDAYS-CURRENT-2026-12-19` | 2026-11-26 .. 2027-01-26 | <https://www.oanda.com/uk-en/trading/holiday-trading-hours/> | retrieved 2026-12-19 UTC (`reviews/2026-12-19-sweep/oanda/`) | T1 | `8a47caa1687c1c23d51594dbfc9e8da4a4e120c852beea17ba8144701dcbeaa9` |
 
 Store paths: `normal-weeks/oanda-uk-hours-2026-10-10/` for the original HTML/PDF and
 `oanda-uk-hours-of-operation@2024-02-21-wayback.html` historical corroboration;

@@ -59,7 +59,8 @@ fn the_shared_grid_serves_the_product_page_print() {
 
 /// Circular 26/063's unconditional Monday 2026-07-06 flips at London local
 /// midnight: the last instant of 2026-07-05 still serves 08:00-18:00 and the
-/// cutover day serves 01:00-21:00 with the circular's 00:45 pre-open.
+/// cutover day serves 01:00-21:00 with the 00:35 pre-open restated by
+/// circular 26/087.
 #[test]
 fn the_2026_split_flips_at_london_local_midnight() {
     let last_shared =
@@ -70,11 +71,12 @@ fn the_2026_split_flips_at_london_local_midnight() {
     assert_eq!(regular_bounds(last_shared), (8 * 3600, 18 * 3600));
     assert_eq!(regular_bounds(first_split), (3600, 21 * 3600));
 
-    // On the cutover day itself: nothing accepts before the circular's 00:45,
-    // the pre-open runs to the 01:00 open, and the session closes end-exclusively.
+    // On the cutover day itself: nothing accepts before the 00:35 pre-open
+    // (circular 26/087), which runs to the 01:00 open, and the session closes
+    // end-exclusively.
     let split_day = hours_for_market_hours_key(GILTS, london((2026, 7, 6), (12, 0, 0)));
-    assert!(!split_day.is_accepting_orders(london((2026, 7, 6), (0, 44, 59))));
-    assert!(split_day.is_order_entry_only(london((2026, 7, 6), (0, 45, 0))));
+    assert!(!split_day.is_accepting_orders(london((2026, 7, 6), (0, 34, 59))));
+    assert!(split_day.is_order_entry_only(london((2026, 7, 6), (0, 35, 0))));
     assert!(!split_day.is_open(london((2026, 7, 6), (0, 59, 59))));
     assert!(split_day.is_open(london((2026, 7, 6), (1, 0, 0))));
     assert!(split_day.is_open(london((2026, 7, 6), (20, 59, 59))));

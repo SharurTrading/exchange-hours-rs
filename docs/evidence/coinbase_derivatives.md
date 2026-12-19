@@ -422,14 +422,15 @@ the 24x7 commencement the second prose paragraph states.
 - **Notice 24-27 keys no row.** It states that the 2025-01-09 session (a National Day of Mourning)
   "will observe a normal trading day", so 2025-01-09 is an audited-normal date.
 - **The half-day rows under-report the later-closing groups.** See the `## Holidays` preamble: the
-  venue row carries the earliest instant on 2021-11-26, 2023-11-24, 2024-12-24, 2025-11-28,
-  2025-12-24 and 2026-11-27, six of the seven early closes. The seventh, 2024-11-29, is not a
-  disagreement: all three groups then printed 13:45 CT, so nothing is under-reported there. On
-  2026-11-27 the row carries Equity's 12:00 CT while Energy, Copper & Platinum printed 13:45 CT;
-  the off-grid Equity Index PSF group printed the same 12:00 CT close, and the 24x7 tier traded
-  through the holiday to 16:00 CT. A caller trading a group that prints a later close on those dates
-  should use its own key; no key is claimed for the 24x7 crypto tier or the 24x5 equity-index PSF
-  group.
+  venue row carries the earliest instant on 2021-11-26, 2022-11-25, 2023-11-24, 2024-12-24,
+  2025-11-28, 2025-12-24, 2026-11-27 and 2026-12-24, eight of the nine early closes. The one
+  exception, 2024-11-29, is not a disagreement: all three groups then printed 13:45 CT, so nothing
+  is under-reported there. On 2026-11-27 the row carries Equity's 12:00 CT while Energy, Copper &
+  Platinum printed 13:45 CT; on 2026-12-24 the row carries Equity's 12:00 CT while Energy, Copper &
+  Platinum printed 12:45 CT; the off-grid Equity Index PSF group printed the same 12:00 CT close, and
+  the 24x7 tier traded through the holiday to 16:00 CT. A caller trading a group that prints a later
+  close on those dates should use its own key; no key is claimed for the 24x7 crypto tier or the
+  24x5 equity-index PSF group.
 - **Notices 26-37, 26-38, 26-39, 26-40 and 26-40.1 key no row.** All five were retrieved
   2026-11-18 UTC beside 26-41 (`holidays/raw/cde-thanksgiving-2026/`, one quoted line each below)
   so the out-of-scope decision is auditable; none states an arrangement for a trade date on the
@@ -465,7 +466,8 @@ the 24x7 commencement the second prose paragraph states.
   affected trade date is 2021-09-06, which ships `closed`.
 - **The 2026-09-08 onward notices were not retrieved in the original window shipment.** They
   belonged to the published-future refresh, not to this window, whose last row stayed 2026-09-07
-  until the 2026-11-18 retrieval of notice 26-41 extended the audited window to 2026-11-27.
+  until the 2026-11-18 retrieval of notice 26-41 extended the audited window to 2026-11-27 and the
+  2026-12-19 retrieval of notices 26-44 / 26-44.1 extended it to 2026-12-28.
   Re-checked 2026-10-02
   UTC through the exchange's notices listing, rendered through the public reader because the
   direct channel answers HTTP 403 (artifacts and `INDEX-recheck-2026-10-02.md` under
@@ -494,8 +496,10 @@ the 24x7 commencement the second prose paragraph states.
   11/17/2026, effective 11/26/2026) was fetched direct — `www.coinbase.com` answered the
   Windows-Chrome-UA `--http1.1` request with HTTP 200, the first session where the listing
   needed neither the public reader nor an archive — and its two trade dates are encoded above,
-  extending the window to 2026-11-27 (`holidays/raw/cde-thanksgiving-2026/`). The Christmas
-  2026 notice remains outstanding with the same closing condition, tracked in #388.
+  extending the window to 2026-11-27 (`holidays/raw/cde-thanksgiving-2026/`). The 2026-12-19
+  retrieval of notice 26-44 and its amendment 26-44.1 (identical on the 23x5 grid) closed the
+  Christmas 2026 part and extended the window to 2026-12-28; New Year 2027 remains outstanding,
+  tracked in #388.
 
 ## Sources
 
@@ -588,7 +592,7 @@ Re-checked 2026-11-03 UTC: the operator's trading-resources page listed the
 without a linked Market Notice or a stated session instant. The Thanksgiving
 half of that gap closed on 2026-11-18 UTC: notice 26-41 (posted 11/17/2026)
 issued with its own session grid, and the module ships its rows for trade
-dates 2026-11-26 and 2026-11-27. The Christmas 2026 notice remains the
-tracked closing condition of #388; by the 2025 pattern (the Thanksgiving
-notice posted 10/30, the Christmas notice 11/25) it is expected around late
-November, and the listing is re-checked monthly per LAW-WATCH.
+dates 2026-11-26 and 2026-11-27. The Christmas 2026 part closed on 2026-12-19
+UTC with notices 26-44 and 26-44.1 (2026-12-24 early close 12:00 CT, 2026-12-25
+closed, 2026-12-28 audited normal). New Year 2027 remains the tracked closing
+condition of #388, and the listing is re-checked monthly per LAW-WATCH.

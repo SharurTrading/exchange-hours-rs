@@ -55,13 +55,15 @@ dates are published yet.
 
 | Trade date | Kind | Instant as printed | Document | Tier | Derived from |
 |---|---|---|---|---|---|
-| 2026-12-25 | replacement blocks | `17:01; 04:44` (SGT; prior night leg only) | `OANDA-UK-HOLIDAYS-CURRENT-2026-12-19` | T1 | CN50: 12/24 `Early close at 15:44` ET (= `04:44` SGT on 2026-12-25); 12/25 `Closed`. Under this key's closing-day trade-date rule, the Thursday-night leg (`17:01`–`04:44` SGT) carries trade date `2026-12-25` while Friday day and night are closed. |
+| 2026-12-25 | replacement blocks | `17:01; 04:44` (SGT; prior night leg only) | `OANDA-UK-HOLIDAYS-CURRENT-2026-12-19` | T1 | CN50: 12/24 `Early close at 15:44` ET (= `04:44` SGT on 2026-12-25); 12/25 `Closed`. Under this key's closing-day trade-date rule, the Thursday-night leg (`17:01`–`04:44` SGT) carries trade date `2026-12-25` while Friday day is closed; Friday night is closed by the `2026-12-26` row. |
+| 2026-12-26 | closed | `Closed` (Friday night leg) | `OANDA-UK-HOLIDAYS-CURRENT-2026-12-19` | T1 | CN50: 12/25 `Closed` ET. Under the closing-day trade-date rule, Friday night (`17:01` SGT 2026-12-25 to `04:44` SGT 2026-12-26 = `04:01`–`15:44` ET 2026-12-25) carries Saturday trade date `2026-12-26` and is closed here. |
 
 ### 2027
 
 | Trade date | Kind | Instant as printed | Document | Tier | Derived from |
 |---|---|---|---|---|---|
-| 2027-01-01 | replacement blocks | `17:01; 04:44` (SGT; prior night leg only) | `OANDA-UK-HOLIDAYS-CURRENT-2026-12-19` | T1 | CN50: 12/31 `Early close at 15:44` ET (= `04:44` SGT on 2027-01-01); 01/01 `Closed`. Under this key's closing-day trade-date rule, the Thursday-night leg (`17:01`–`04:44` SGT) carries trade date `2027-01-01` while Friday day and night are closed. |
+| 2027-01-01 | replacement blocks | `17:01; 04:44` (SGT; prior night leg only) | `OANDA-UK-HOLIDAYS-CURRENT-2026-12-19` | T1 | CN50: 12/31 `Early close at 15:44` ET (= `04:44` SGT on 2027-01-01); 01/01 `Closed`. Under this key's closing-day trade-date rule, the Thursday-night leg (`17:01`–`04:44` SGT) carries trade date `2027-01-01` while Friday day is closed; Friday night is closed by the `2027-01-02` row. |
+| 2027-01-02 | closed | `Closed` (Friday night leg) | `OANDA-UK-HOLIDAYS-CURRENT-2026-12-19` | T1 | CN50: 01/01 `Closed` ET. Under the closing-day trade-date rule, Friday night (`17:01` SGT 2027-01-01 to `04:44` SGT 2027-01-02 = `04:01`–`15:44` ET 2027-01-01) carries Saturday trade date `2027-01-02` and is closed here. |
 
 ## Dated selectors
 
@@ -100,15 +102,15 @@ keyed observations, not effective days — LAW-NO-FABRICATED-DATES):
   the 2021-03-03 witness and holiday history remain disclosed in #332;
   closing evidence is a UK-scoped broker artifact establishing the missing
   earlier sessions.
-The last audited Friday night opens on 2026-10-30 and closes on the local
-Saturday 2026-10-31. On the audited Friday, `is_open` answers and `session_bounds` returns the
-complete running block through its Saturday end-exclusive close. Instant
-queries at and after Singapore midnight on the unaudited Saturday refuse,
-even while that returned Friday block is still running.
-`trade_date` refuses its October 31 closing-date classification because that
+The last audited Tuesday night opens on 2027-01-26 and closes on the local
+Wednesday 2027-01-27. On the audited Tuesday, `is_open` answers and `session_bounds` returns the
+complete running block through its Wednesday end-exclusive close. Instant
+queries at and after Singapore midnight on the unaudited Wednesday refuse,
+even while that returned Tuesday block is still running.
+`trade_date` refuses its January 27 closing-date classification because that
 date is beyond the holiday audit. The night close and later instant queries likewise refuse rather than
-certify the unaudited Saturday or next opening;
-a monthly candle begun in October also refuses when it needs October 31.
+certify the unaudited Wednesday or next opening;
+a monthly candle begun in January also refuses when it needs January 27.
 A sufficiently specified UK holiday publication must extend the audited
 window before those classifications or later sessions can answer. This scope
 is served and reviewed monthly after current-scope activation on 2026-10-12 UTC

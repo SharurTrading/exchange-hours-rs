@@ -124,10 +124,12 @@ groups' rows and nothing for Brent **withholds** rather than affirms — six
 | 2026-07-03 | early close | `Early close at 13:29` | `OANDA-UK-HOLIDAYS` | T1 | Independence Day, 18:29 London |
 | 2026-08-31 | unsourced | — | `OANDA-UK-HOLIDAYS` | T1 | UK Summer Bank Holiday: section names other books but no Brent arrangement; regular-hours vocabulary makes silence a withholding (#332) |
 | 2026-09-07 | early close | `Early close at 13:29` | `OANDA-UK-HOLIDAYS` | T1 | Labor Day, 18:29 London |
+| 2026-11-25 | unsourced | — | `OANDA-UK-HOLIDAYS-CURRENT-2026-12-19` | T1 | Thanksgiving eve: the section prints one Agricultural row (`Close at 2:19 PM ET`), Brent silent (#332) |
 | 2026-11-26 | early close | `Close early at 1:29 PM, reopen at 8:01 PM` | `OANDA-UK-HOLIDAYS-CURRENT-2026-12-19` | T1 | Thanksgiving, 13:29 ET = 18:29 London; reopen 20:01 ET = 01:01 London next day |
 | 2026-11-27 | replacement blocks | `01:01; 19:59` | `OANDA-UK-HOLIDAYS-CURRENT-2026-12-19` | T1 | Complete replacement: Thanksgiving reopen 20:01 ET (01:01 London) through Friday close 2:59 PM ET (19:59 London) |
 | 2026-12-24 | early close | `Early close at 13:59` | `OANDA-UK-HOLIDAYS-CURRENT-2026-12-19` | T1 | Christmas Eve, 13:59 ET = 18:59 London |
 | 2026-12-25 | closed | `Closed` | `OANDA-UK-HOLIDAYS-CURRENT-2026-12-19` | T1 | Christmas Day |
+| 2026-12-28 | unsourced | — | `OANDA-UK-HOLIDAYS-CURRENT-2026-12-19` | T1 | Boxing Day (Observed): section names AU200, UK100, Sugar and UK Share CFDs, Brent silent (#332) |
 | 2026-12-31 | early close | `Early close at 14:59` | `OANDA-UK-HOLIDAYS-CURRENT-2026-12-19` | T1 | New Year's Eve, 14:59 ET = 19:59 London |
 
 ### 2027
@@ -135,6 +137,7 @@ groups' rows and nothing for Brent **withholds** rather than affirms — six
 | Trade date | Kind | Instant as printed | Document | Tier | Derived from |
 |---|---|---|---|---|---|
 | 2027-01-01 | closed | `Closed` | `OANDA-UK-HOLIDAYS-CURRENT-2026-12-19` | T1 | New Year's Day |
+| 2027-01-18 | unsourced | — | `OANDA-UK-HOLIDAYS-CURRENT-2026-12-19` | T1 | Martin Luther King, Jr. Day: section names other books, omitting the `Regular trading hours` line printed in 2025–2026 (#332) |
 
 ### Live hours update (2026-12-19 UTC)
 
@@ -151,13 +154,16 @@ intersection from opening day `2026-10-13` onward (holding under both states).
 
 ## Dated selectors
 
-One sourced grid; `sourcing.rs` declares the normal week witnessed from
+Two sourced London grids; `sourcing.rs` declares the normal week witnessed from
 **2024-02-21**, the operator's archived page print whose footnote states the
-current London grid. The 2021-03-03 through 2023-06-05 captures print the
-earlier `20:00 - 18:00` New-York regime with its Friday-early-close
-asterisk, so the changeover is undated and the span below the 2024 witness
-stays carried — see the residual below for why the 2026-10-04 intersection
-rule does not serve it.
+two-break London grid (corroborated through `2026-10-12`). From observation
+bound `2026-10-13` (`BRENT_INTERSECTION_FIRST_OPEN_DAY` in `oanda.rs`, **not**
+a cutover), the module serves the single-break sourced intersection matching
+the live `2026-12-19` hours page (`OANDA-UK-HOURS-2026-12-19`). The 2021-03-03
+through 2023-06-05 captures print the earlier `20:00 - 18:00` New-York regime
+with its Friday-early-close asterisk, so the changeover is undated and the span
+below the 2024 witness stays carried — see the residual below for why the
+2026-10-04 intersection rule does not serve it.
 
 ## Sources
 
@@ -211,7 +217,7 @@ in the research store. It establishes ICE contract hours, not OANDA hours.
   [`oanda_fx.md`](oanda_fx.md)); named closers: a dated OANDA UK operator
   artifact stating the changeover, or a separately reviewed per-era
   cross-zone selector build for the intersection.
-- The seventeen `Unsourced` dates close with UK-scoped operator artifacts
+- The twenty `Unsourced` dates close with UK-scoped operator artifacts
   printing the book's arrangements (#332); the page's own regular-hours
   vocabulary is the affirmative form to look for.
 - The ET-to-London conversion rests on every row being a five-offset date;
@@ -238,4 +244,4 @@ The March 2025 UK archive explicitly names Brent/BCO in the 2024 Good Friday, Me
 
 ## Consistent UK holiday scope — 2026-10-11 UTC
 
-The same silence rule applies to Easter Monday 2025-04-21 and 2026-04-06, UK Summer Bank Holiday 2025-08-25 and 2026-08-31, Labour Day 2026-05-01 and Early May Bank Holiday 2026-05-04. These six sections name other books but do not affirm Brent trading. The corresponding May 2024 and May 2025 sections explicitly name BCO/USD as open, so those dates remain audited normal. The 2026-09-07 Brent statement prints only the 13:29 ET close; the section's 20:01 reopen is Agricultural wording and does not provide this book's reopening. No Brent reopen is attributed to that statement. Seven 2024, six 2025 and four 2026 dates are withheld; UK-scoped operator arrangements close those gaps (#332).
+The same silence rule applies to Easter Monday 2025-04-21 and 2026-04-06, UK Summer Bank Holiday 2025-08-25 and 2026-08-31, Labour Day 2026-05-01, Early May Bank Holiday 2026-05-04, Thanksgiving eve 2026-11-25, Boxing Day (Observed) 2026-12-28 and MLK Day 2027-01-18. These nine sections name other books but do not affirm Brent trading. The corresponding May 2024 and May 2025 sections explicitly name BCO/USD as open, so those dates remain audited normal. The 2026-09-07 Brent statement prints only the 13:29 ET close; the section's 20:01 reopen is Agricultural wording and does not provide this book's reopening. No Brent reopen is attributed to that statement. Seven 2024, six 2025, six 2026 and one 2027 dates (20 total) are withheld; UK-scoped operator arrangements close those gaps (#332).

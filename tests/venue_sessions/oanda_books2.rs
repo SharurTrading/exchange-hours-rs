@@ -403,8 +403,26 @@ fn oanda_brent_2026_intersection_removes_the_evening_block_and_answers_year_end(
     assert!(h.is_open(lon((2026, 11, 19), (1, 1, 0))));
 
     let calendar = calendar_for_market_hours_key(MarketHoursKey::OandaBrent);
+    // 2026-11-26 closes at 18:29 London; its preceding date 2026-11-25 is
+    // `Unsourced`, so at the close edge `is_open` refuses with that gap while
+    // one second earlier it is still open and `holiday_on` reports 18:29.
+    let thanksgiving = date_opt(2026, 11, 26).expect("valid date");
+    assert_eq!(
+        calendar.holiday_on(thanksgiving).map(Holiday::kind),
+        Some(HolidayKind::EarlyClose {
+            close_ssm: 18 * 3_600 + 29 * 60
+        })
+    );
+    assert_eq!(
+        calendar.is_open(lon((2026, 11, 26), (18, 28, 59))),
+        Ok(true)
+    );
+    assert_refused_variant(
+        &calendar.is_open(lon((2026, 11, 26), (18, 29, 0))),
+        DateCoverage::UnresolvedGap,
+        "at the close edge the preceding Unsourced 2026-11-25 refuses",
+    );
     for (day, ssm) in [
-        ((2026, 11, 26), 18 * 3_600 + 29 * 60),
         ((2026, 11, 27), 19 * 3_600 + 59 * 60),
         ((2026, 12, 24), 18 * 3_600 + 59 * 60),
         ((2026, 12, 31), 19 * 3_600 + 59 * 60),
@@ -439,6 +457,14 @@ fn oanda_brent_2026_intersection_removes_the_evening_block_and_answers_year_end(
             Ok(true)
         );
     }
+    for day in [(2026, 11, 25), (2026, 12, 28), (2027, 1, 18)] {
+        let date = date_opt(day.0, day.1, day.2).expect("valid date");
+        assert_refused_variant(
+            &calendar.is_closed_trade_date(date, SessionKind::Both),
+            DateCoverage::UnresolvedGap,
+            "the page's Brent silence on a page with a regular-hours vocabulary withholds",
+        );
+    }
 }
 
 #[test]
@@ -467,6 +493,10 @@ fn oanda_asia_year_end_preserves_prior_night_and_sg30_intersection() {
             assert!(
                 !cal.is_open(sgt(day, (10, 0, 0)))
                     .expect("Friday day closed")
+            );
+            assert!(
+                !cal.is_open(sgt(day, (18, 0, 0)))
+                    .expect("Friday night closed under Saturday trade date")
             );
         }
     }

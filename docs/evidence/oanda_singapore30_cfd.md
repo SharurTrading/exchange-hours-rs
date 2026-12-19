@@ -20,10 +20,12 @@ module's era bounds are the archived page-print observations listed under
 
 ## The normal week
 
-OANDA Europe Limited's UK hours page lists `Singapore 30`, timezone `Singapore`,
-with `Mon - Fri 08:31 - 17:19; 17:51 - 05:14`. The archived 2024-02-21 UK hours page already prints this exact grid. The
-2026-10-10 captured HTML and maintainer-rendered PDF, and fresh 2026-10-12
-HTML, corroborate it. Singapore is UTC+08:00 with no seasonal offset.
+OANDA Europe Limited's UK hours page listed `Singapore 30`, timezone `Singapore`,
+with `Mon - Fri 08:31 - 17:19; 17:51 - 05:14` through the 2026-10-12 capture
+(`OANDA-UK-HOURS-2024-WAYBACK`, `OANDA-UK-HOURS-HTML`, `OANDA-UK-HOURS-PDF`,
+`OANDA-UK-HOURS-CURRENT-2026-10-12`); the live 2026-12-19 capture prints
+`Mon - Fri 08:31 - 17:19; 17:51 - 04:44` (`OANDA-UK-HOURS-2026-12-19`, see
+Holidays below). Singapore is UTC+08:00 with no seasonal offset.
 The first block is daytime and the second opens on each Monday–Friday and
 wraps into the next civil day. Friday night therefore ends on Saturday.
 The containing block's closing civil day supplies its trade date; Monday night and Tuesday daytime both carry Tuesday's
@@ -60,13 +62,15 @@ disclosed here and in #332.
 
 | Trade date | Kind | Instant as printed | Document | Tier | Derived from |
 |---|---|---|---|---|---|
-| 2026-12-25 | replacement blocks | `17:51; 04:44` (SGT; prior night leg only, intersection) | `OANDA-UK-HOLIDAYS-CURRENT-2026-12-19` | T1 | SG30: 12/24 `Early close at 16:14` ET (= `05:14` SGT on 2026-12-25) conflicts with the live hours page's `04:44` SGT night close; intersection serves the Thursday-night leg `17:51`–`04:44` SGT while Friday day and night are closed (12/25 `Closed`). |
+| 2026-12-25 | replacement blocks | `17:51; 04:44` (SGT; prior night leg only, intersection) | `OANDA-UK-HOLIDAYS-CURRENT-2026-12-19` | T1 | SG30: 12/24 `Early close at 16:14` ET (= `05:14` SGT on 2026-12-25) conflicts with the live hours page's `04:44` SGT night close; intersection serves the Thursday-night leg `17:51`–`04:44` SGT while Friday day is closed (12/25 `Closed`); Friday night is closed by the `2026-12-26` row. |
+| 2026-12-26 | closed | `Closed` (Friday night leg) | `OANDA-UK-HOLIDAYS-CURRENT-2026-12-19` | T1 | SG30: 12/25 `Closed` ET. Under the closing-day trade-date rule, Friday night (`17:51` SGT 2026-12-25 to `04:44` SGT 2026-12-26 = `04:51`–`15:44` ET 2026-12-25) carries Saturday trade date `2026-12-26` and is closed here. |
 
 ### 2027
 
 | Trade date | Kind | Instant as printed | Document | Tier | Derived from |
 |---|---|---|---|---|---|
-| 2027-01-01 | replacement blocks | `17:51; 04:44` (SGT; prior night leg only, intersection) | `OANDA-UK-HOLIDAYS-CURRENT-2026-12-19` | T1 | SG30: 12/31 `Early close at 16:14` ET (= `05:14` SGT on 2027-01-01) conflicts with the live hours page's `04:44` SGT night close; intersection serves the Thursday-night leg `17:51`–`04:44` SGT while Friday day and night are closed (01/01 `Closed`). |
+| 2027-01-01 | replacement blocks | `17:51; 04:44` (SGT; prior night leg only, intersection) | `OANDA-UK-HOLIDAYS-CURRENT-2026-12-19` | T1 | SG30: 12/31 `Early close at 16:14` ET (= `05:14` SGT on 2027-01-01) conflicts with the live hours page's `04:44` SGT night close; intersection serves the Thursday-night leg `17:51`–`04:44` SGT while Friday day is closed (01/01 `Closed`); Friday night is closed by the `2027-01-02` row. |
+| 2027-01-02 | closed | `Closed` (Friday night leg) | `OANDA-UK-HOLIDAYS-CURRENT-2026-12-19` | T1 | SG30: 01/01 `Closed` ET. Under the closing-day trade-date rule, Friday night (`17:51` SGT 2027-01-01 to `04:44` SGT 2027-01-02 = `04:51`–`15:44` ET 2027-01-01) carries Saturday trade date `2027-01-02` and is closed here. |
 
 ## Dated selectors
 
@@ -97,24 +101,29 @@ keyed observations, not effective days — LAW-NO-FABRICATED-DATES):
   witnessing includes an earlier-day-grid observation in
   the retained February 9 day-close sample but cannot date the current
   day state; the night leg has its own record below.
-- **Opening days from 2024-02-21 — the current grid
+- **Opening days 2024-02-21 through 2026-10-12 — the prior grid
   `08:31 - 17:19; 17:51 - 05:14`** (the 2024-02-21 capture,
-  `OANDA-UK-HOURS-2024-WAYBACK`; the 2026-10-10 capture corroborates).
+  `OANDA-UK-HOURS-2024-WAYBACK`; the 2026-10-10 and 2026-10-12 captures
+  corroborate).
+- **Opening days from 2026-10-13 — the `04:44` night-close sourced intersection**
+  (`08:31 - 17:19; 17:51 - 04:44`, matching the live 2026-12-19 hours page
+  `OANDA-UK-HOURS-2026-12-19`; the holiday page's `16:14 ET = 05:14 SGT`
+  conflict is disclosed above and in #332).
 - **Holiday dates below the current audited window remain unclassified**;
   the coverage bridge answers their session questions from the served week
   while the classification refuses typed. Historical normal-week proof below
   the 2021-03-03 witness and holiday history remain disclosed in #332;
   closing evidence is a UK-scoped broker artifact establishing the missing
   earlier sessions.
-The last audited Friday night opens on 2026-10-30 and closes on the local
-Saturday 2026-10-31. On the audited Friday, `is_open` answers and `session_bounds` returns the
-complete running block through its Saturday end-exclusive close. Instant
-queries at and after Singapore midnight on the unaudited Saturday refuse,
-even while that returned Friday block is still running.
-`trade_date` refuses its October 31 closing-date classification because that
+The last audited Tuesday night opens on 2027-01-26 and closes on the local
+Wednesday 2027-01-27. On the audited Tuesday, `is_open` answers and `session_bounds` returns the
+complete running block through its Wednesday end-exclusive close. Instant
+queries at and after Singapore midnight on the unaudited Wednesday refuse,
+even while that returned Tuesday block is still running.
+`trade_date` refuses its January 27 closing-date classification because that
 date is beyond the holiday audit. The night close and later instant queries likewise refuse rather than
-certify the unaudited Saturday or next opening;
-a monthly candle begun in October also refuses when it needs October 31.
+certify the unaudited Wednesday or next opening;
+a monthly candle begun in January also refuses when it needs January 27.
 A sufficiently specified UK holiday publication must extend the audited
 window before those classifications or later sessions can answer. This scope
 is served and reviewed monthly after current-scope activation on 2026-10-12 UTC

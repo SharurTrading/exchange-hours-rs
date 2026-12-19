@@ -581,10 +581,11 @@ PDFs inside the named zip.
 - **2022-01-01 through 2022-12-22 and 2023-01-03 through 2023-12-21.**
   The Christmas circulars audit the two year-end spans. Closing condition
   for the intervening dates: the 2022 and 2023 Fixed Income editions.
-- **The 00:35 vs 00:45 pre-open.** The live product page prints Pre-Open
-  00:35; circular 26/063 prints 00:45. The timeline serves 00:45–01:00 — the
-  window both state — and the disputed 00:35–00:45 quarter-hour is withheld.
-  Closing condition: a desk answer or the operator's next spec-page revision.
+- **The 00:35 vs 00:45 pre-open — resolved 2026-12-19 UTC.** Circular `26/087`
+  (`ICE-CIRC-26-087`) amended circular `26/063`'s pre-open from `00:45` to
+  `00:35` UK Time effective `Monday 06 July 2026`, matching the live Long Gilt
+  product page (`ICE-GILT-PAGE-2026-12-19`). The timeline now serves
+  `00:35–01:00` from `2026-07-06` onward.
 - **Announced eves with unpublished instants** (2014-12-24, 2014-12-31,
   2015-12-24 and 2015-12-31) are `Unsourced` rows. Closing condition per
   year: the operator's Christmas circular.

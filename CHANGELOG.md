@@ -16,7 +16,11 @@
   2010 holiday notice, extending `sse` coverage to `2010-01-01..2027-01-03`.
 - Extend `oanda_brent`, `oanda_china50_cfd` and `oanda_singapore30_cfd` holiday
   coverage through January 26, 2027 from the live OANDA UK holiday page,
-  including Thanksgiving 2026, Christmas 2026 and New Year's 2027 arrangements.
+  including Thanksgiving 2026, Christmas 2026 and New Year's 2027 arrangements:
+  `oanda_brent` adds `2026-11-25`, `2026-12-28` and `2027-01-18` as `Unsourced`
+  under its regular-hours vocabulary silence rule, and `oanda_china50_cfd` and
+  `oanda_singapore30_cfd` close Saturday trade dates `2026-12-26` and
+  `2027-01-02` for the Christmas Day and New Year's Day Friday-night legs.
 
 ### Fixed
 

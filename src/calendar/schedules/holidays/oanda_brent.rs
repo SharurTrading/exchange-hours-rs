@@ -129,6 +129,8 @@ pub(crate) static TABLE: &HolidayTable = holidays! {
         (2026, 8, 31, Unsourced, T1, "OANDA-UK-HOLIDAYS"),
         // 2026-09-07 - T1 - OANDA-UK-HOLIDAYS - Labor Day: closes 13:29 ET
         (2026, 9, 7, early_close(18 * 3_600 + 29 * 60), T1, "OANDA-UK-HOLIDAYS"),
+        // 2026-11-25 - T1 - OANDA-UK-HOLIDAYS-CURRENT-2026-12-19 - Thanksgiving eve: Agricultural row printed; Brent silent (#332)
+        (2026, 11, 25, Unsourced, T1, "OANDA-UK-HOLIDAYS-CURRENT-2026-12-19"),
         // 2026-11-26 - T1 - OANDA-UK-HOLIDAYS-CURRENT-2026-12-19 - Thanksgiving: closes 1:29 PM ET (18:29 London), reopens 8:01 PM ET
         (2026, 11, 26, early_close(18 * 3_600 + 29 * 60), T1, "OANDA-UK-HOLIDAYS-CURRENT-2026-12-19"),
         // 2026-11-27 - T1 - OANDA-UK-HOLIDAYS-CURRENT-2026-12-19 - Thanksgiving Friday: reopens 20:01 ET (01:01 London), closes 2:59 PM ET (19:59 London)
@@ -137,9 +139,13 @@ pub(crate) static TABLE: &HolidayTable = holidays! {
         (2026, 12, 24, early_close(18 * 3_600 + 59 * 60), T1, "OANDA-UK-HOLIDAYS-CURRENT-2026-12-19"),
         // 2026-12-25 - T1 - OANDA-UK-HOLIDAYS-CURRENT-2026-12-19 - Christmas Day: closed
         (2026, 12, 25, Closed, T1, "OANDA-UK-HOLIDAYS-CURRENT-2026-12-19"),
+        // 2026-12-28 - T1 - OANDA-UK-HOLIDAYS-CURRENT-2026-12-19 - Boxing Day (Observed): other books named; Brent silent (#332)
+        (2026, 12, 28, Unsourced, T1, "OANDA-UK-HOLIDAYS-CURRENT-2026-12-19"),
         // 2026-12-31 - T1 - OANDA-UK-HOLIDAYS-CURRENT-2026-12-19 - New Year's Eve: closes 14:59 ET (19:59 London)
         (2026, 12, 31, early_close(19 * 3_600 + 59 * 60), T1, "OANDA-UK-HOLIDAYS-CURRENT-2026-12-19"),
         // 2027-01-01 - T1 - OANDA-UK-HOLIDAYS-CURRENT-2026-12-19 - New Year's Day: closed
         (2027, 1, 1, Closed, T1, "OANDA-UK-HOLIDAYS-CURRENT-2026-12-19"),
+        // 2027-01-18 - T1 - OANDA-UK-HOLIDAYS-CURRENT-2026-12-19 - MLK Day: other books named; Brent silent (#332)
+        (2027, 1, 18, Unsourced, T1, "OANDA-UK-HOLIDAYS-CURRENT-2026-12-19"),
     ],
 };

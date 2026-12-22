@@ -4,6 +4,22 @@
 
 ## [Unreleased]
 
+### Added
+
+- `MarketHoursKey::OandaMetalCrosses` (`oanda_metal_crosses`): OANDA's gold and
+  silver against any currency but USD, and `XAU/XAG`. It answers as
+  `oanda_metals` does from opening day 2024-02-11 and starts at 2021-12-14, the
+  first page that prints the crosses.
+
+### Fixed
+
+- Serve the 18:10 New York open OANDA's gold and silver crosses had through
+  opening day 2024-02-08; only the USD pairs opened at 18:03. The change to the
+  current grid is dated to opening day 2024-02-11 from the operator's own
+  candles (#332). `oanda_metals` answers exactly as before and is now documented
+  as the two USD pairs: callers that route a cross to it must move that cross to
+  `oanda_metal_crosses` to get the earlier hours.
+
 ## [2.0.2] - 2026-12-19
 
 ### Added

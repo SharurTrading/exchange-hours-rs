@@ -22,6 +22,7 @@ mod named_profiles;
 mod nasdaq;
 mod oanda_book;
 mod oanda_books2;
+mod oanda_metal_crosses;
 mod sgx_cfe;
 mod sunday_wraps;
 mod us_equity_history;

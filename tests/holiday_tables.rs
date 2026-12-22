@@ -1114,12 +1114,12 @@ fn every_shipped_session_occurrence_is_dated_by_its_own_open_or_the_next_day() {
     // `ALL_EXCHANGES` / `EXCHANGE_VARIANT_COUNT`
     // (`tests/contract/session_invariants/identity_expectations.rs`), every
     // `MarketHoursKey` the ledger names must resolve, and the verification
-    // ledger states one row per identity. This count is that ledger's 149 rows
+    // ledger states one row per identity. This count is that ledger's 150 rows
     // less the five sourced trade-date conventions the sweep excludes.
     assert_eq!(
         close_dated_calendars().len(),
-        144,
-        "149 ledger identities less this fence's five excluded conventions"
+        145,
+        "150 ledger identities less this fence's five excluded conventions"
     );
     assert_eq!(
         swept_identities,

@@ -9,8 +9,10 @@
 
 ## Ledger basis (moved from docs/schedules/verification.md on 2026-10-10 UTC)
 
-OANDA's spot-metals book, the XAU and XAG instrument families and their
-crosses: Sunday 18:05 through Friday 16:59 New York time, with the printed
+OANDA's spot-metals USD pairs, `XAU/USD` and `XAG/USD`. Their crosses have
+their own key, [`oanda_metal_crosses`](oanda_metal_crosses.md), because they
+opened later before 2024-02-11; the current grid and the holidays below are
+common to both. Sunday 18:05 through Friday 16:59 New York time, with the printed
 16:59-18:05 daily gap and no other maintenance. The printed pair implies the
 daily gap exactly as the FX row's footnote states its own six-minute one.
 Holiday boundaries below are the operator's literal dated statements,
@@ -37,7 +39,7 @@ The row prints no `***` daylight-saving marker, so the endpoints track New
 York local time and `America/New_York` carries the transitions. The NZD-pair
 Auckland break is stated per instrument and stays caller catalog data. The
 rows cover XAU and XAG crosses against ten quote currencies; all share one
-grid.
+grid today. This key serves the USD rows.
 
 ## Holidays
 
@@ -163,9 +165,8 @@ The spans, and what each rests on:
   (`OANDA-UK-HOURS-2021-DEC-WAYBACK`); the 2023-06-05 capture still prints
   `XAU/USD ... 18:03 - 16:58` (`OANDA-UK-HOURS-2023-JUN-WAYBACK`), and the
   audit's intervening replays print the identical pair grid. The era's cross
-  rows print an `18:10` open (XAU/NZD with its Auckland break): those
-  per-instrument minutes stay caller instrument data, disclosed here as the
-  era's residual.
+  rows print an `18:10` open; [`oanda_metal_crosses`](oanda_metal_crosses.md)
+  serves them.
   The page prints witness the grid through 2023-06-05, and the operator's own
   machine channel witnesses it positively per day to the 2024-02-08
   opening day: every classified opening day carries an 18:03 New York
@@ -207,6 +208,7 @@ The spans, and what each rests on:
 | `OANDA-UK-HOURS-2021-DEC-WAYBACK` | 2021-12-08 observation; not a cutover | <https://web.archive.org/web/20211208123011id_/https://www.oanda.com/uk-en/trading/hours-of-operation/> | capture 2021-12-08; retrieved 2026-10-11 UTC | T1 | `63e6d54029b72e0ef1ec32f92b8c3412bd24edf05df9fda9fa2b4dce98cb78fb` |
 | `OANDA-UK-HOURS-2023-JUN-WAYBACK` | 2023-06-05 observation; not a cutover | <https://web.archive.org/web/20230605093523id_/https://www.oanda.com/uk-en/trading/hours-of-operation/> | capture 2023-06-05; retrieved 2026-10-11 UTC | T1 | `98ddc07cf38727b2a861fd1f48c503b1b597054cbec9d1dde4b3dde1801ffb56` |
 | `OANDA-UK-HOLIDAYS-CURRENT-2026-12-11` | 2026-11-25 .. 2027-01-26 | <https://www.oanda.com/uk-en/trading/holiday-trading-hours/> | retrieved 2026-12-11 00:16 UTC | T1 | `a1cf4f368d970d19abad4221fe3d628298111cd1a43e46644245bd58264ccd10` |
+| `OANDA-CANDLES-METALS-FINDINGS` | 2021-12-01 .. 2024-03-31 | <https://api-fxpractice.oanda.com/v3/instruments/> | retrieved 2026-12-22 UTC | T2 | `b93fc52d19b5042adaed9338ea40469879a8f0c906c2c238d6a4c5940484752f` |
 
 Store paths: see [`oanda_fx.md`](oanda_fx.md).
 
@@ -219,8 +221,9 @@ Store paths: see [`oanda_fx.md`](oanda_fx.md).
   2024-02-08, and the Sunday 2024-02-11-opened session's Monday close
   minute quotes inside the earlier grid's break, dating the current era
   from 2024-02-11 (section below, `MARKET-DATA`). The
-  2021-03-03..2021-08-18 coarse gold/silver rows and the era's cross opens
-  stay #332 residuals.
+  2021-03-03..2021-08-18 coarse gold/silver rows stay a #332
+  residual. The era's cross opens were dated on 2026-12-22 (UTC) and are served
+  by [`oanda_metal_crosses`](oanda_metal_crosses.md).
 - Dates where the page prints no US-group row at all are audited normal for
   this book: the page's US vocabulary is rows-only, so its silence affirms no
   change.
@@ -267,9 +270,14 @@ and corrected 2026-10-17 UTC. Retention root:
 `SHA256SUMS.txt`. The per-day input is `witness.jsonl`; original S5 inputs
 are `raw/XAU_USD_S5_*.json`. Full independent responses are
 `raw/validation-2026-10-17/era-XAU_USD-2024-02-{08,09,12}.json`.
-These observations date the USD-pair candidate grid; they do not remove
-the historical cross-pair residual or establish live-host equivalence.
-Those checks remain in #332.
+These observations date the USD-pair candidate grid. They do not establish
+live-host equivalence, which remains in #332.
+
+On 2026-12-22 (UTC) `XAU_USD` and `XAG_USD` were read again beside the crosses.
+Those replies are retained privately too, and the results are published in
+`OANDA-CANDLES-METALS-FINDINGS`. They agree with the reading above: both
+first quote at 18:03:00 on 2024-02-08 and at 18:04:55 on 2024-02-11, and both
+quote after 16:58:00 on 2024-02-12.
 
 ## Publication audit — 2026-10-11 UTC
 

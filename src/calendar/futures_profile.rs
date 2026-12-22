@@ -33,11 +33,11 @@ use super::schedules::futures::international::{
     asx_spi_200_profile_at, bme_ibex_profile_at, eurex_fixed_income_profile_at, eurex_profile_at,
     eurex_smi_profile_at, euronext_index_futures_profile_at, hkex_index_futures_profile_at,
     ice_europe_gilts_profile_at, oanda_brent_profile_at, oanda_china50_profile_at,
-    oanda_fx_profile_at, oanda_metals_profile_at, oanda_singapore30_profile_at,
-    oanda_try_fx_profile_at, oanda_us_commodity_profile_at, oanda_us_index_profile_at,
-    sgx_equity_index_china_profile_at, sgx_equity_index_japan_profile_at,
-    sgx_equity_index_ntr_usd_profile_at, sgx_equity_index_singapore_profile_at,
-    sgx_equity_index_taiwan_profile_at, sgx_profile_at,
+    oanda_fx_profile_at, oanda_metal_crosses_profile_at, oanda_metals_profile_at,
+    oanda_singapore30_profile_at, oanda_try_fx_profile_at, oanda_us_commodity_profile_at,
+    oanda_us_index_profile_at, sgx_equity_index_china_profile_at,
+    sgx_equity_index_japan_profile_at, sgx_equity_index_ntr_usd_profile_at,
+    sgx_equity_index_singapore_profile_at, sgx_equity_index_taiwan_profile_at, sgx_profile_at,
 };
 use super::schedules::futures::us::{
     bitcoin_event_contracts_profile_at, cbot_profile_at, cfe_profile_at, cme_profile_at,
@@ -478,12 +478,22 @@ market_hours_keys! {
         /// Central European session with an overnight gap and no stated
         /// maintenance.
         OandaTryFx => "oanda_try_fx",
-        /// OANDA's own spot-metals book (`XAU`/`XAG` and their crosses):
+        /// OANDA's own spot-metals USD pairs (`XAU/USD` and `XAG/USD`):
         /// Sunday 18:05 to Friday 16:59 New York time, with the printed
-        /// 16:59-18:05 daily gap and no other maintenance. NZD pairs carry
-        /// an additional 06:59-07:05 Auckland break that is caller catalog
-        /// data: no rule in this grid states it.
+        /// 16:59-18:05 daily gap and no other maintenance. The grid was
+        /// 18:03 to 16:58 before opening day 2024-02-11. Gold and silver
+        /// against any other currency, and `XAU/XAG`, use
+        /// [`OandaMetalCrosses`](Self::OandaMetalCrosses): both keys answer
+        /// alike from that day, but the crosses opened later before it.
         OandaMetals => "oanda_metals",
+        /// OANDA's gold and silver crosses: `XAU` or `XAG` against any
+        /// currency except USD, and `XAU/XAG`. Sunday 18:05 to Friday 16:59
+        /// New York time, exactly as [`OandaMetals`](Self::OandaMetals),
+        /// from opening day 2024-02-11; 18:10 to 16:58 before it. NZD
+        /// crosses carry an additional break, 06:59-07:05 Auckland time
+        /// today, that is caller catalog data: no rule in this grid states
+        /// it.
+        OandaMetalCrosses => "oanda_metal_crosses",
         /// OANDA's US-anchored index book — US SPX 500, US Nas 100,
         /// US Russ 2000 and US Wall St 30 —
         /// on one continuous Sunday-to-Friday clock:
@@ -661,6 +671,7 @@ pub(super) fn key_profile_at(
         MarketHoursKey::OandaFx => oanda_fx_profile_at(as_of),
         MarketHoursKey::OandaTryFx => oanda_try_fx_profile_at(as_of),
         MarketHoursKey::OandaMetals => oanda_metals_profile_at(as_of),
+        MarketHoursKey::OandaMetalCrosses => oanda_metal_crosses_profile_at(as_of),
         MarketHoursKey::OandaUsIndexCfd | MarketHoursKey::OandaUsBondCfd => {
             oanda_us_index_profile_at(as_of)
         }

@@ -481,6 +481,10 @@ const fn for_market_hours_key(key: MarketHoursKey) -> DeclaredSourcing {
         // Per-book first normal-week witnesses; docs/evidence/oanda_metals.md,
         // oanda_us_index_cfd.md, oanda_us_bond_cfd.md, oanda_us_commodity_cfd.md, oanda_brent.md.
         MarketHoursKey::OandaMetals => DeclaredSourcing::carried_below(horizon!(2021, 12, 8)),
+        // The first page to print the crosses; docs/evidence/oanda_metal_crosses.md.
+        MarketHoursKey::OandaMetalCrosses => {
+            DeclaredSourcing::carried_below(horizon!(2021, 12, 14))
+        }
         MarketHoursKey::OandaUsIndexCfd => DeclaredSourcing::carried_below(horizon!(2021, 8, 4)),
         MarketHoursKey::OandaUsBondCfd => DeclaredSourcing::carried_below(horizon!(2021, 3, 3)),
         MarketHoursKey::OandaUsCommodityCfd => {

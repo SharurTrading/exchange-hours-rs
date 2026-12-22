@@ -20,6 +20,10 @@ use crate::calendar::schedules::timeline::{effective_date, local_date};
 
 const FX_METALS_CURRENT_FIRST_OPEN_DAY: Date = effective_date(2024, 2, 11);
 
+// 2024-02-11 — T2 — OANDA-CANDLES-METALS-FINDINGS — crosses first open on the current grid; docs/evidence/oanda_metal_crosses.md.
+
+const METAL_CROSSES_CURRENT_FIRST_OPEN_DAY: Date = effective_date(2024, 2, 11);
+
 /// Selects the witnessed normal-week era for a New York-anchored book:
 /// opening days before `first_current` answer from the earlier grid and
 /// opening days from `first_current` answer from the current grid. An
@@ -129,6 +133,14 @@ pub(crate) static OANDA_METALS_LEGACY_REGULAR: &[SessionRule] = &[SessionRule {
     close_ssm: 16 * 3_600 + 58 * 60,
 }];
 
+// Evidence: docs/evidence/oanda_metal_crosses.md (OANDA-UK-HOURS-2023-JUN-WAYBACK, T1).
+
+pub(crate) static OANDA_METAL_CROSSES_LEGACY_REGULAR: &[SessionRule] = &[SessionRule {
+    days: SUN_PLUS_MON_THU,
+    open_ssm: 18 * 3_600 + 10 * 60,
+    close_ssm: 16 * 3_600 + 58 * 60,
+}];
+
 static OANDA_METALS: StaticHoursProfile = StaticHoursProfile {
     tz: New_York,
     regular: OANDA_METALS_REGULAR,
@@ -141,6 +153,15 @@ static OANDA_METALS: StaticHoursProfile = StaticHoursProfile {
 static OANDA_METALS_LEGACY: StaticHoursProfile = StaticHoursProfile {
     tz: New_York,
     regular: OANDA_METALS_LEGACY_REGULAR,
+    extended: &[],
+    order_entry: &[],
+    has_daily_close: true,
+    has_weekend_close: true,
+};
+
+static OANDA_METAL_CROSSES_LEGACY: StaticHoursProfile = StaticHoursProfile {
+    tz: New_York,
+    regular: OANDA_METAL_CROSSES_LEGACY_REGULAR,
     extended: &[],
     order_entry: &[],
     has_daily_close: true,
@@ -274,6 +295,18 @@ pub(crate) fn oanda_metals_profile_at(as_of: SelectionInstant<'_>) -> &'static S
         day,
         FX_METALS_CURRENT_FIRST_OPEN_DAY,
         &OANDA_METALS_LEGACY,
+        &OANDA_METALS,
+    )
+}
+
+pub(crate) fn oanda_metal_crosses_profile_at(
+    as_of: SelectionInstant<'_>,
+) -> &'static StaticHoursProfile {
+    let day = local_date(as_of, New_York);
+    new_york_era_select(
+        day,
+        METAL_CROSSES_CURRENT_FIRST_OPEN_DAY,
+        &OANDA_METAL_CROSSES_LEGACY,
         &OANDA_METALS,
     )
 }

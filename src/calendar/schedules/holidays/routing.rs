@@ -212,7 +212,10 @@ const fn for_market_hours_key(key: MarketHoursKey) -> Option<&'static HolidayTab
         MarketHoursKey::GlobexPalladiumTas => None,
         MarketHoursKey::OandaFx => Some(super::oanda_fx::TABLE),
         MarketHoursKey::OandaTryFx => Some(super::oanda_try_fx::TABLE),
-        MarketHoursKey::OandaMetals => Some(super::oanda_metals::TABLE),
+        // One operator statement covers gold, silver and their crosses.
+        MarketHoursKey::OandaMetals | MarketHoursKey::OandaMetalCrosses => {
+            Some(super::oanda_metals::TABLE)
+        }
         MarketHoursKey::OandaUsIndexCfd => Some(super::oanda_us_index_cfd::TABLE),
         MarketHoursKey::OandaUsBondCfd => Some(super::oanda_us_bond_cfd::TABLE),
         MarketHoursKey::OandaUsCommodityCfd => Some(super::oanda_us_commodity_cfd::TABLE),

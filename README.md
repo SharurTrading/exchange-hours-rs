@@ -337,11 +337,8 @@ same pass and carry their own basis labels in the ledger.
 
 The broker-native `oanda_china50_cfd` and `oanda_singapore30_cfd` keys expose
 the published Singapore day/night grids, witnessed from 2024-02-21, with
-current holiday coverage from 2026-10-10 through 2026-10-30; earlier history
-remains disclosed in #332. The last Friday night session retains its full
-running bounds into local October 31, when queried on Friday. Its closing
-trade-date classification and instant queries from Singapore midnight on the
-unaudited Saturday refuse beyond the holiday horizon.
+current holiday coverage from 2026-10-10 through 2027-01-26; earlier history
+remains disclosed in #332. Queries beyond the holiday horizon refuse.
 
 OANDA's gold and silver have two keys. `oanda_metals` is `XAU/USD` and
 `XAG/USD`; `oanda_metal_crosses` is gold or silver against any other currency,
@@ -357,10 +354,10 @@ facility or the availability of its order-placement API. The NZD-specific
 06:59–07:05 Auckland break requires a caller overlay. The OANDA rows remain
 partial. The nine reached book keys are served and reviewed monthly; the
 broad OANDA venue remains dormant. Native holiday coverage extends through
-2027-01-26 for FX, TRY pairs, spot metals, US index CFDs, and US commodity
-CFDs. US Treasury CFDs extend through 2026-12-23. Brent, China 50, and
-Singapore 30 retain the 2026-10-30 horizon. The calendar returns typed errors
-for later unpublished arrangements.
+2027-01-26 for FX, TRY pairs, spot metals and their crosses, US index CFDs,
+US commodity CFDs, Brent, China 50, and Singapore 30. US Treasury CFDs extend
+through 2026-12-23. The calendar returns typed errors for later unpublished
+arrangements.
 Equivalent-calendar inheritance is disclosed consumer user policy, with
 explicit OANDA exceptions taking precedence. These keys do not certify
 complete coverage of every OANDA listing or the six planned derivatives

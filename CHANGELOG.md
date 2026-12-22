@@ -4,6 +4,8 @@
 
 ## [Unreleased]
 
+## [2.1.0] - 2026-12-22
+
 ### Added
 
 - `MarketHoursKey::OandaMetalCrosses` (`oanda_metal_crosses`): OANDA's gold and
@@ -781,7 +783,8 @@
 
 Initial release.
 
-[Unreleased]: https://github.com/SharurTrading/exchange-hours-rs/compare/2.0.2...HEAD
+[Unreleased]: https://github.com/SharurTrading/exchange-hours-rs/compare/2.1.0...HEAD
+[2.1.0]: https://github.com/SharurTrading/exchange-hours-rs/compare/2.0.2...2.1.0
 [2.0.2]: https://github.com/SharurTrading/exchange-hours-rs/compare/2.0.1...2.0.2
 [2.0.1]: https://github.com/SharurTrading/exchange-hours-rs/compare/2.0.0...2.0.1
 [2.0.0]: https://github.com/SharurTrading/exchange-hours-rs/compare/v1.4.0...2.0.0

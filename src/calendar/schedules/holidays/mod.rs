@@ -82,6 +82,7 @@ mod oanda_brent;
 mod oanda_china50_cfd;
 mod oanda_fx;
 mod oanda_metals;
+mod oanda_platinum_palladium;
 mod oanda_singapore30_cfd;
 mod oanda_try_fx;
 mod oanda_us_bond_cfd;

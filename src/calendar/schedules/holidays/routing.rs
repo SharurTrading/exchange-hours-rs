@@ -218,6 +218,7 @@ const fn for_market_hours_key(key: MarketHoursKey) -> Option<&'static HolidayTab
         }
         MarketHoursKey::OandaUsIndexCfd => Some(super::oanda_us_index_cfd::TABLE),
         MarketHoursKey::OandaUsBondCfd => Some(super::oanda_us_bond_cfd::TABLE),
+        MarketHoursKey::OandaPlatinumPalladium => Some(super::oanda_platinum_palladium::TABLE),
         MarketHoursKey::OandaUsCommodityCfd => Some(super::oanda_us_commodity_cfd::TABLE),
         MarketHoursKey::OandaBrent => Some(super::oanda_brent::TABLE),
         MarketHoursKey::OandaChina50Cfd => Some(super::oanda_china50_cfd::TABLE),

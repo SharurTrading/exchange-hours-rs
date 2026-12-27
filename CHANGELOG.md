@@ -8,6 +8,11 @@
 
 ### Added
 
+- Add `MarketHoursKey::OandaPlatinumPalladium` for XPT/USD and XPD/USD.
+  Route both instruments here from `OandaUsCommodityCfd` to pick up the
+  later 18:05 New York open and 48 dated exceptions from February 2024
+  through January 2027. The December 8 and 9, 2026 openings use the
+  overlap of the old and new hours (#332).
 - Add holiday and abbreviated sessions for Cboe BZX (2010–2027), NYSE
   Arca and American (2010–2029), and IEX equities (August 2016–2028).
   The BZX November 26, 2027 timetable remains withheld (#455).
@@ -21,14 +26,11 @@
   `oanda_metals` does from opening day 2024-02-11 and starts at 2021-12-14, the
   first page that prints the crosses.
 
-### Changed
-
-- Document the limits of `oanda_us_commodity_cfd` for UK platinum and
-  palladium. Their published 18:05 New York open differs from the 18:01
-  commodity clock. The effective day remains unknown (#332).
-
 ### Fixed
 
+- Preserve the earlier Singapore 30 night close and Brent evening
+  session through opening day December 8, 2026. The UK operator archive
+  confirms both were still in effect then (#332).
 - Apply the December 6, 2026 overnight starts on EDGX, NYSE Arca, MEMX,
   24X and the three FINRA reporting facilities. Preserve the entry-only
   phases before 21:00 ET on EDGX and Arca (#448).

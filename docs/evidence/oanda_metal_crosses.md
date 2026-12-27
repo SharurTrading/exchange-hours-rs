@@ -15,10 +15,9 @@ the USD pairs in [`oanda_metals`](oanda_metals.md) from opening day
 2024-02-11. Before it they opened seven minutes later than the USD pairs. One
 calendar can hold only one normal week per day, so they need their own key.
 
-The key is dormant. The planned market is OANDA's 19 spot gold and silver
-crosses, whose hours were read from `oanda_metals` until this key. It becomes
-served, with the review cadence that brings, when a consumer routes a cross to
-it.
+The key is served. SharurMinus routes the 19 gold and silver crosses
+separately from the two USD pairs in its OANDA resolver. Earlier holiday
+and weekly gaps remain tracked in #332.
 
 ## Revision rows
 

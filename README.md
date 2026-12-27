@@ -57,7 +57,7 @@ certify those gaps as ordinary trading.
   fenced point-in-time revisions wherever primary evidence states an
   unconditional day-level boundary.
 - **Session queries** — open/closed by regular/extended/both, session bounds, next open, gaps.
-- **Product-family calendars** — all 52 operator-derived `MarketHoursKey`
+- **Product-family calendars** — all 53 operator-derived `MarketHoursKey`
   values have fixed, point-in-time, and date-aware query surfaces.
 - **Caller-supplied day policy** — whole trade-date closures, early final
   closes, and late first opens can be overlaid on any built-in profile, for the
@@ -237,7 +237,7 @@ non-`Unknown` identities. See the checked
 labels, stable enum variants, canonical wire names, and each ledger basis.
 
 Futures hours track the *product family*, not merely the listing venue.
-`MarketHoursKey` has 53 variants—52 operator-derived product-family keys plus
+`MarketHoursKey` has 54 variants—53 operator-derived product-family keys plus
 the synthetic `AlwaysOpen` key. They reuse profiles and are not additional
 venues. `session_profile` exposes each family's fixed-current static table;
 `hours_for_market_hours_key` selects the sourced snapshot at the caller's
@@ -347,12 +347,12 @@ answer alike from then on. Before it the USD pairs opened at 18:03 and the
 crosses at 18:10, so a caller asking about that era must route each instrument
 to its own key.
 
-**OANDA UK scope warning.** `oanda_us_commodity_cfd` opens at 18:01
-New York time for natural gas, West Texas oil and copper. The
-[UK hours page](https://www.oanda.com/uk-en/trading/hours-of-operation/)
-now lists platinum and palladium at 18:05. The change date and consumer
-routing remain unresolved [in #332](https://github.com/SharurTrading/exchange-hours-rs/issues/332).
-Do not rely on this key for those two instruments.
+Use `oanda_platinum_palladium` for XPT/USD and XPD/USD. Their opening
+moved from 18:01 to 18:05 New York time. Only the December 8 and 9, 2026
+evenings remain uncertain, so the calendar uses the shared hours starting
+at 18:05 on those dates. The January 18, 2027 holiday reopening is 18:01.
+Keep natural gas, West Texas oil and copper on `oanda_us_commodity_cfd`.
+The consumer migration is tracked in [#332](https://github.com/SharurTrading/exchange-hours-rs/issues/332).
 
 OANDA profiles describe the published trading windows and timed session
 phases. OANDA also permits customers to store or modify pending orders while
@@ -363,8 +363,9 @@ partial. The ten reached book keys are served and reviewed monthly; the
 broad OANDA venue remains dormant. Native holiday coverage extends through
 2027-01-26 for FX, TRY pairs, spot metals and their crosses, US index CFDs,
 US commodity CFDs, Brent, China 50, and Singapore 30. US Treasury CFDs extend
-through 2026-12-23. The calendar returns typed errors for later unpublished
-arrangements.
+through 2026-12-23. The UK hours page stopped listing Treasury CFDs
+between October 31 and December 8. No withdrawal date or later holiday
+arrangements have been verified. Weekly fallback remains available.
 Equivalent-calendar inheritance is disclosed consumer user policy, with
 explicit OANDA exceptions taking precedence. These keys do not certify
 complete coverage of every OANDA listing or the six planned derivatives
@@ -388,9 +389,9 @@ reports a market as tradeable. A gap in an order-entry window only changes
 whether orders could be *queued* ahead of an open that is itself modelled
 correctly; no trade can print in one of those windows on any venue in this crate.
 Every `Partial` row states which kind it is in its Basis cell, and the split is
-**39 order-entry to 39 executable** across the 78 rows in the ledger. The
+**39 order-entry to 40 executable** across the 79 rows in the ledger. The
 order-entry gaps concern older queues or post-close phases. The executable
-thirty-nine — `lse`, which withholds eight phase-incomplete 2016–2019 half days,
+forty — `lse`, which withholds eight phase-incomplete 2016–2019 half days,
 `b3`, whose historical and later 2027 exercise sessions are partial,
 the ICE Futures U.S. keys,
 the SGX equity-index keys, `nyse` and `nyse_american`,
@@ -403,8 +404,8 @@ intersection of two CME statements that disagree by an hour,
 `globex_silver_tas` and `globex_copper_tas`, whose closes are carried across the
 2015–2019 exhaustion of CME's metals hours page, and `globex_platinum_tas` and
 `globex_palladium_tas`, whose windows rest on one archived capture each between
-2021 and 2026 — plus `oanda_china50_cfd` and `oanda_singapore30_cfd`, whose current grids are witnessed from 2024-02-21 but whose holiday audit starts on 2026-10-10, `euronext_index_futures`, whose 08:00–22:00 grid is witnessed only by the 2026-10-11 contract pages so dates below the retrieval refuse as carried, and the nine other OANDA book rows — `oanda`, `oanda_fx`, `oanda_try_fx`,
-`oanda_metals`, `oanda_metal_crosses`, `oanda_us_index_cfd`, `oanda_us_bond_cfd`,
+2021 and 2026 — plus `oanda_china50_cfd` and `oanda_singapore30_cfd`, whose current grids are witnessed from 2024-02-21 but whose holiday audit starts on 2026-10-10, `euronext_index_futures`, whose 08:00–22:00 grid is witnessed only by the 2026-10-11 contract pages so dates below the retrieval refuse as carried, and the ten other OANDA book rows — `oanda`, `oanda_fx`, `oanda_try_fx`,
+`oanda_metals`, `oanda_metal_crosses`, `oanda_platinum_palladium`, `oanda_us_index_cfd`, `oanda_us_bond_cfd`,
 `oanda_us_commodity_cfd` and `oanda_brent`, whose pre-2024 history carries an earlier grid with an
 undated changeover — and `bme_ibex` and `ice_europe_gilts`, whose floor grids
 are carried below their earliest witnessing captures with the intervening
@@ -422,7 +423,7 @@ Where a residual uncertainty survives, it is **instant-level and disclosed**, no
 a withheld day: the ledger's Basis cell states what is uncertain (typically the
 exact day an operator system setting changed, where every other fact is sourced)
 and the crate serves the window that holds under every sourced state around it.
-Per-family holiday and early-close tables ship for 71 of the 150 ledger rows,
+Per-family holiday and early-close tables ship for 72 of the 151 ledger rows,
 each over its own audited trade-date window; scopes without a built-in table
 reach holidays through the caller's `DayPolicy`.
 
@@ -437,19 +438,19 @@ primary evidence cannot date. The basis vocabulary is closed at four values —
 defect to fix, not a weaker label to wear. `Exchange::Unknown` is synthetic and
 is not one of the 96 source-backed identities.
 
-Every row also states its **service tier** (LAW-SERVICE-TIERS): 63 of the 150
+Every row also states its **service tier** (LAW-SERVICE-TIERS): 63 of the 151
 rows are `served` — a consumer instrument can reach them, so they owe dated
 history to the January-2010 floor and a monthly or quarterly review, with
-the dated current OANDA scope exception retaining historical gaps in #332 — and 87 are `dormant`, kept correct as of their last review and re-reviewed on demand.
+the dated current OANDA scope exception retaining historical gaps in #332 — and 88 are `dormant`, kept correct as of their last review and re-reviewed on demand.
 Each row carries its evidence tier, the horizon below which its grid is carried
 rather than sourced, its review cadence, and a link to the evidence file holding
 the quotations and URLs behind it.
 
 The key surface was audited separately:
-**Hours verified at the review date for each product family:** `52 of 52` operator-derived
+**Hours verified at the review date for each product family:** `53 of 53` operator-derived
 `MarketHoursKey` values. The key API provides fixed-current snapshots, an
 `as_of` selector, and a date-aware calendar for sourced histories. Six key
-rows are **Primary** and forty-six are **Partial**, because a named historical
+rows are **Primary** and forty-seven are **Partial**, because a named historical
 queue, PCP amendment day, or undated venue transition cannot be dated from a
 primary source.
 
@@ -465,7 +466,7 @@ will remain unchanged after the review date. They cover recurring weekday
 phases, time zones, lunch and maintenance gaps, and weekend boundaries. They
 exclude holidays, half-days, one-off closures or halts, severe-weather
 exceptions, and product-specific variations outside a row's stated scope:
-per-family holiday and early-close tables ship for 71 of the 150 ledger rows,
+per-family holiday and early-close tables ship for 72 of the 151 ledger rows,
 each over the trade-date window its Holidays cell names, and none of that data
 is included in the counts above, which are about normal weeks. A change confined to a
 single trade date — an early final close, a late first open, or a full
@@ -881,7 +882,7 @@ that callers do not also get (see [Architecture: Tests](ARCHITECTURE.md#tests)).
   JSE, Tadawul, B3, and BMV.
 - `tests/schedule_documentation.rs` and `tests/schedule_documentation/` — a
   thin harness over contracts that keep all 97 `Exchange` rows (96
-  non-synthetic plus `Unknown`) and 53 `MarketHoursKey` rows (52
+  non-synthetic plus `Unknown`) and 54 `MarketHoursKey` rows (53
   operator-derived plus `AlwaysOpen`) in canonical order; validates their
   review metadata and owner/source links; requires both current and
   notice/evidence channels for every source set; rejects orphaned source sets;

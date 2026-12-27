@@ -25,6 +25,7 @@ mod nasdaq;
 mod oanda_book;
 mod oanda_books2;
 mod oanda_metal_crosses;
+mod oanda_platinum_palladium;
 mod sgx_cfe;
 mod sunday_wraps;
 mod us_equity_history;

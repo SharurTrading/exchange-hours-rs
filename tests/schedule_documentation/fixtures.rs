@@ -21,7 +21,7 @@ pub(super) const UNSUPPORTED_FAMILIES: &str =
     include_str!("../../docs/schedules/unsupported-families.md");
 pub(super) const DATABENTO_VENUES: &str = include_str!("../../docs/schedules/databento-venues.md");
 
-pub(super) const EXPECTED_MARKET_HOURS_KEY_NAMES: [&str; 53] = [
+pub(super) const EXPECTED_MARKET_HOURS_KEY_NAMES: [&str; 54] = [
     "globex_equity_index",
     "globex_energy",
     "globex_silver_100oz",
@@ -63,6 +63,7 @@ pub(super) const EXPECTED_MARKET_HOURS_KEY_NAMES: [&str; 53] = [
     "oanda_try_fx",
     "oanda_metals",
     "oanda_metal_crosses",
+    "oanda_platinum_palladium",
     "oanda_us_index_cfd",
     "oanda_us_bond_cfd",
     "oanda_us_commodity_cfd",

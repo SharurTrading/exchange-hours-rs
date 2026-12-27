@@ -219,10 +219,8 @@ static OANDA_US_COMMODITY_LEGACY: StaticHoursProfile = StaticHoursProfile {
     has_weekend_close: true,
 };
 
-// 2026-10-13 — T1 — OANDA-UK-HOURS-CURRENT-2026-10-12 / OANDA-UK-HOURS-2026-12-19 —
-// first opening day after the last two-break Brent print; the undated span
-// serves the single-break sourced intersection; docs/evidence/oanda_brent.md.
-const BRENT_INTERSECTION_FIRST_OPEN_DAY: Date = effective_date(2026, 10, 13);
+// 2026-12-09 — T1 — OANDA-UK-HOURS-2026-12-08 / OANDA-UK-HOURS-2026-12-11 — observation bound, docs/evidence/oanda_brent.md.
+const BRENT_INTERSECTION_FIRST_OPEN_DAY: Date = effective_date(2026, 12, 9);
 
 // Evidence: docs/evidence/oanda_brent.md (OANDA-UK-HOURS-2026-12-19, T1).
 pub(crate) static OANDA_BRENT_REGULAR: &[SessionRule] = &[
@@ -238,7 +236,7 @@ pub(crate) static OANDA_BRENT_REGULAR: &[SessionRule] = &[
     },
 ];
 
-// Evidence: docs/evidence/oanda_brent.md (prior two-break grid witnessed through 2026-10-12).
+// Evidence: docs/evidence/oanda_brent.md (OANDA-UK-HOURS-2026-12-08, T1).
 pub(crate) static OANDA_BRENT_LEGACY_REGULAR: &[SessionRule] = &[
     SessionRule {
         days: SUN_ONLY,
@@ -309,6 +307,21 @@ pub(crate) fn oanda_metal_crosses_profile_at(
         &OANDA_METAL_CROSSES_LEGACY,
         &OANDA_METALS,
     )
+}
+
+// 2026-12-08 — T1 — OANDA-UK-HOURS-2026-12-08 — first possible opening after the last 18:01 witness; docs/evidence/oanda_platinum_palladium.md.
+const PLATINUM_PALLADIUM_INTERSECTION_FIRST_OPEN_DAY: Date = effective_date(2026, 12, 8);
+
+pub(crate) fn oanda_platinum_palladium_profile_at(
+    as_of: SelectionInstant<'_>,
+) -> &'static StaticHoursProfile {
+    // The 18:05–16:59 grid is contained in the old 18:01–16:59 grid.
+    // It is also their intersection until the first current-grid witness.
+    if local_date(as_of, New_York) >= PLATINUM_PALLADIUM_INTERSECTION_FIRST_OPEN_DAY {
+        &OANDA_METALS
+    } else {
+        oanda_us_commodity_profile_at(as_of)
+    }
 }
 
 pub(crate) fn oanda_us_index_profile_at(

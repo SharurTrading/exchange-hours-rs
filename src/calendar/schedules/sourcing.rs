@@ -488,7 +488,8 @@ const fn for_market_hours_key(key: MarketHoursKey) -> DeclaredSourcing {
         }
         MarketHoursKey::OandaUsIndexCfd => DeclaredSourcing::carried_below(horizon!(2021, 8, 4)),
         MarketHoursKey::OandaUsBondCfd => DeclaredSourcing::carried_below(horizon!(2021, 3, 3)),
-        MarketHoursKey::OandaUsCommodityCfd => {
+        // The same 2021 witness prints XPT and XPD. See docs/evidence/oanda_platinum_palladium.md.
+        MarketHoursKey::OandaUsCommodityCfd | MarketHoursKey::OandaPlatinumPalladium => {
             DeclaredSourcing::carried_below(horizon!(2021, 3, 3))
         }
         MarketHoursKey::OandaBrent => DeclaredSourcing::carried_below(horizon!(2024, 2, 21)),

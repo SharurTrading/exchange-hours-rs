@@ -394,14 +394,33 @@ fn oanda_brent_withholds_its_silent_dates() {
 }
 
 #[test]
-fn oanda_brent_2026_intersection_removes_the_evening_block_and_answers_year_end() {
-    let h = hours_for_market_hours_key(MarketHoursKey::OandaBrent, lon((2026, 11, 18), (9, 0, 0)));
-    assert!(!h.is_open(lon((2026, 11, 18), (21, 59, 0))));
-    assert!(!h.is_open(lon((2026, 11, 18), (22, 5, 0))));
-    assert!(!h.is_open(lon((2026, 11, 18), (22, 30, 0))));
-    assert!(!h.is_open(lon((2026, 11, 19), (1, 0, 59))));
-    assert!(h.is_open(lon((2026, 11, 19), (1, 1, 0))));
+fn oanda_brent_intersection_follows_the_last_two_break_observation() {
+    let calendar = calendar_for_market_hours_key(MarketHoursKey::OandaBrent);
+    let midnight = lon((2026, 12, 9), (0, 0, 0));
+    let tick = SignedDuration::from_nanos(1);
+    let old_evening = lon((2026, 12, 8), (22, 5, 0));
+    let old_close = lon((2026, 12, 8), (22, 59, 0));
+    assert!(calendar.hours_at(midnight - tick).is_open(old_evening));
+    assert!(!calendar.hours_at(midnight).is_open(old_evening));
+    assert_eq!(calendar.is_open(lon((2026, 11, 18), (22, 30, 0))), Ok(true));
+    assert_eq!(calendar.is_open(old_evening - tick), Ok(false));
+    assert_eq!(
+        calendar.session_bounds(old_evening),
+        Ok(Some((old_evening, old_close)))
+    );
+    assert_eq!(calendar.is_open(old_close), Ok(false));
 
+    let pause = lon((2026, 12, 9), (21, 59, 0));
+    let reopen = lon((2026, 12, 10), (1, 1, 0));
+    assert_eq!(calendar.is_open(pause - tick), Ok(true));
+    assert_eq!(calendar.is_open(pause), Ok(false));
+    assert_eq!(calendar.next_session_open_after(pause), Ok(Some(reopen)));
+    assert_eq!(calendar.is_open(reopen - tick), Ok(false));
+    assert_eq!(calendar.is_open(reopen), Ok(true));
+}
+
+#[test]
+fn oanda_brent_2026_year_end_uses_the_published_holiday_hours() {
     let calendar = calendar_for_market_hours_key(MarketHoursKey::OandaBrent);
     // 2026-11-26 closes at 18:29 London; its preceding date 2026-11-25 is
     // `Unsourced`, so at the close edge `is_open` refuses with that gap while
@@ -468,19 +487,30 @@ fn oanda_brent_2026_intersection_removes_the_evening_block_and_answers_year_end(
 }
 
 #[test]
-fn oanda_asia_year_end_preserves_prior_night_and_sg30_intersection() {
-    let sg_legacy = hours_for_market_hours_key(
-        MarketHoursKey::OandaSingapore30Cfd,
-        sgt((2026, 10, 12), (9, 0, 0)),
-    );
-    assert!(sg_legacy.is_open(sgt((2026, 10, 13), (5, 0, 0))));
-    let sg_new = hours_for_market_hours_key(
-        MarketHoursKey::OandaSingapore30Cfd,
-        sgt((2026, 10, 13), (9, 0, 0)),
-    );
-    assert!(sg_new.is_open(sgt((2026, 10, 14), (4, 43, 59))));
-    assert!(!sg_new.is_open(sgt((2026, 10, 14), (4, 44, 0))));
+fn oanda_singapore_observation_bound_preserves_the_running_night_session() {
+    let calendar = calendar_for_market_hours_key(MarketHoursKey::OandaSingapore30Cfd);
+    let midnight = sgt((2026, 12, 9), (0, 0, 0));
+    let tick = SignedDuration::from_nanos(1);
+    let disputed = sgt((2026, 12, 9), (5, 0, 0));
+    assert!(calendar.hours_at(midnight - tick).is_open(disputed));
+    assert!(!calendar.hours_at(midnight).is_open(disputed));
+    for (evening, morning, hour, minute) in [
+        ((2026, 12, 8), (2026, 12, 9), 5, 14),
+        ((2026, 12, 9), (2026, 12, 10), 4, 44),
+    ] {
+        let open = sgt(evening, (17, 51, 0));
+        let close = sgt(morning, (hour, minute, 0));
+        assert_eq!(calendar.session_bounds(open), Ok(Some((open, close))));
+        assert_eq!(
+            calendar.session_bounds(close - tick),
+            Ok(Some((open, close)))
+        );
+        assert_eq!(calendar.is_open(close), Ok(false));
+    }
+}
 
+#[test]
+fn oanda_asia_year_end_preserves_prior_night_and_sg30_intersection() {
     let cn50 = calendar_for_market_hours_key(MarketHoursKey::OandaChina50Cfd);
     let sg30 = calendar_for_market_hours_key(MarketHoursKey::OandaSingapore30Cfd);
     for cal in [cn50, sg30] {
@@ -621,4 +651,17 @@ fn oanda_books_refuse_below_their_own_witnesses() {
         brent,
         et((2023, 6, 7), (12, 0, 0)),
     );
+}
+
+#[test]
+fn oanda_treasuries_do_not_inherit_the_published_index_holidays() {
+    let bonds = calendar_for_market_hours_key(MarketHoursKey::OandaUsBondCfd);
+    assert_eq!(bonds.is_open(et((2026, 12, 23), (16, 58, 59))), Ok(true));
+    for day in [(2026, 12, 24), (2026, 12, 25), (2027, 1, 1), (2027, 1, 18)] {
+        assert_refused_variant(
+            &bonds.is_open(et(day, (10, 0, 0))),
+            DateCoverage::OutsideCoveredRange,
+            "the UK page gives no US bond hours for this holiday",
+        );
+    }
 }

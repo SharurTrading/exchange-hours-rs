@@ -34,8 +34,8 @@ use super::schedules::futures::international::{
     eurex_smi_profile_at, euronext_index_futures_profile_at, hkex_index_futures_profile_at,
     ice_europe_gilts_profile_at, oanda_brent_profile_at, oanda_china50_profile_at,
     oanda_fx_profile_at, oanda_metal_crosses_profile_at, oanda_metals_profile_at,
-    oanda_singapore30_profile_at, oanda_try_fx_profile_at, oanda_us_commodity_profile_at,
-    oanda_us_index_profile_at, sgx_equity_index_china_profile_at,
+    oanda_platinum_palladium_profile_at, oanda_singapore30_profile_at, oanda_try_fx_profile_at,
+    oanda_us_commodity_profile_at, oanda_us_index_profile_at, sgx_equity_index_china_profile_at,
     sgx_equity_index_japan_profile_at, sgx_equity_index_ntr_usd_profile_at,
     sgx_equity_index_singapore_profile_at, sgx_equity_index_taiwan_profile_at, sgx_profile_at,
 };
@@ -494,6 +494,12 @@ market_hours_keys! {
         /// today, that is caller catalog data: no rule in this grid states
         /// it.
         OandaMetalCrosses => "oanda_metal_crosses",
+        /// OANDA UK platinum and palladium against USD. The current New York
+        /// week runs Sunday to Friday, 18:05–16:59. Earlier sessions followed
+        /// [`OandaUsCommodityCfd`](Self::OandaUsCommodityCfd), including its
+        /// 18:01 opening. The two schedules overlap from 18:05 while the
+        /// exact changeover remains undated. Holiday reopens can be earlier.
+        OandaPlatinumPalladium => "oanda_platinum_palladium",
         /// OANDA's US-anchored index book — US SPX 500, US Nas 100,
         /// US Russ 2000 and US Wall St 30 —
         /// on one continuous Sunday-to-Friday clock:
@@ -508,8 +514,9 @@ market_hours_keys! {
         OandaUsBondCfd => "oanda_us_bond_cfd",
         /// OANDA UK Natural Gas, West Texas Oil and Copper. These share the
         /// New York 18:01–16:59 week with [`OandaUsIndexCfd`](Self::OandaUsIndexCfd)
-        /// but have their own early closes. The current UK platinum and
-        /// palladium hours differ from this grid (see issue #332).
+        /// but have their own early closes. Use
+        /// [`OandaPlatinumPalladium`](Self::OandaPlatinumPalladium) for
+        /// platinum and palladium.
         OandaUsCommodityCfd => "oanda_us_commodity_cfd",
         /// OANDA's own Brent book, anchored to London by the page's own
         /// dagger note: opens Sunday 23:01 and closes Friday 21:59 London
@@ -669,6 +676,7 @@ pub(super) fn key_profile_at(
         MarketHoursKey::OandaTryFx => oanda_try_fx_profile_at(as_of),
         MarketHoursKey::OandaMetals => oanda_metals_profile_at(as_of),
         MarketHoursKey::OandaMetalCrosses => oanda_metal_crosses_profile_at(as_of),
+        MarketHoursKey::OandaPlatinumPalladium => oanda_platinum_palladium_profile_at(as_of),
         MarketHoursKey::OandaUsIndexCfd | MarketHoursKey::OandaUsBondCfd => {
             oanda_us_index_profile_at(as_of)
         }

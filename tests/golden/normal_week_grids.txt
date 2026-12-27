@@ -744,6 +744,10 @@ oanda_metal_crosses | tz America/New_York | week_open_seconds 412200
 oanda_metal_crosses | regular  | MoTuWeTh----Su | 18:05:00-16:59:00 +1d
 oanda_metal_crosses | extended | (none)
 oanda_metal_crosses | order-en | (none)
+oanda_platinum_palladium | tz America/New_York | week_open_seconds 413400
+oanda_platinum_palladium | regular  | MoTuWeTh----Su | 18:01:00-16:59:00 +1d
+oanda_platinum_palladium | extended | (none)
+oanda_platinum_palladium | order-en | (none)
 oanda_us_index_cfd | tz America/New_York | week_open_seconds 413400
 oanda_us_index_cfd | regular  | MoTuWeTh----Su | 18:01:00-16:59:00 +1d
 oanda_us_index_cfd | extended | (none)

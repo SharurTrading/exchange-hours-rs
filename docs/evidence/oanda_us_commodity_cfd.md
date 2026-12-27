@@ -11,7 +11,7 @@
 
 OANDA’s UK Natural Gas, West Texas Oil and Copper use the same
 Sunday-to-Friday clock as the index book, 18:01–16:59 New York time.
-This key cannot establish the current platinum and palladium open (#332).
+See [platinum and palladium](oanda_platinum_palladium.md) for the two instruments that now open at 18:05.
 
 ## Revision rows
 
@@ -27,15 +27,10 @@ completion remains tracked in #332 under the dated current OANDA scope exception
 both at `Sun-Fri: 18:05 - 16:59` New York time. Natural Gas and West Texas
 Oil still open at 18:01, and Copper opens at 17:01 in Chicago. The UK
 holiday page groups these instruments together on some dates, but that
-does not prove a common weekly open. The December 19 capture already
-shows the split. Neither capture establishes the effective opening day.
-
-SharurMinus currently routes all five products here. On an ordinary day
-this would expose the first four minutes to platinum and palladium before
-the published open. A dated change and the applicable exception history
-are needed for that route. Moving the whole family to 18:05 would remove
-four sourced minutes from the other products. Neither the gold and silver
-history nor the review date establishes the missing boundary.
+does not prove a common weekly open. The December 8 and 11
+captures bound the change. Use `oanda_platinum_palladium` for both
+instruments throughout the history, including their earlier common grid.
+The consumer migration is tracked in #332.
 
 The earlier UK print grouped the five products together:
 
@@ -70,20 +65,20 @@ rows agree.
 
 | Trade date | Kind | Instant as printed | Document | Tier | Derived from |
 |---|---|---|---|---|---|
-| 2024-03-29 | closed | `— (closed)` | `OANDA-UK-CARTER-2025-WAYBACK` | T1 | The dated UK section states US energies and metals; this key owns the five US commodity-CFD listings. Literal reopens combine with the normal close from OANDA-UK-HOURS-2024-WAYBACK after its witness; no spot-metals 18:05 opening is borrowed. |
-| 2024-05-27 | early close | `14:30 ET` | `OANDA-UK-CARTER-2025-WAYBACK` | T1 | The dated UK section states US energies and metals; this key owns the five US commodity-CFD listings. Literal reopens combine with the normal close from OANDA-UK-HOURS-2024-WAYBACK after its witness; no spot-metals 18:05 opening is borrowed. |
-| 2024-05-28 | replacement blocks | `18:00 ET reopen; normal 16:59 ET close` | `OANDA-UK-CARTER-2025-WAYBACK` | T1 | The dated UK section states US energies and metals; this key owns the five US commodity-CFD listings. Literal reopens combine with the normal close from OANDA-UK-HOURS-2024-WAYBACK after its witness; no spot-metals 18:05 opening is borrowed. |
-| 2024-06-19 | early close | `14:30 ET` | `OANDA-UK-CARTER-2025-WAYBACK` | T1 | The dated UK section states US energies and metals; this key owns the five US commodity-CFD listings. Literal reopens combine with the normal close from OANDA-UK-HOURS-2024-WAYBACK after its witness; no spot-metals 18:05 opening is borrowed. |
-| 2024-06-20 | replacement blocks | `18:00 ET reopen; normal 16:59 ET close` | `OANDA-UK-CARTER-2025-WAYBACK` | T1 | The dated UK section states US energies and metals; this key owns the five US commodity-CFD listings. Literal reopens combine with the normal close from OANDA-UK-HOURS-2024-WAYBACK after its witness; no spot-metals 18:05 opening is borrowed. |
-| 2024-07-04 | early close | `14:30 ET` | `OANDA-UK-CARTER-2025-WAYBACK` | T1 | The dated UK section states US energies and metals; this key owns the five US commodity-CFD listings. Literal reopens combine with the normal close from OANDA-UK-HOURS-2024-WAYBACK after its witness; no spot-metals 18:05 opening is borrowed. |
-| 2024-07-05 | replacement blocks | `18:00 ET reopen; normal 16:59 ET close` | `OANDA-UK-CARTER-2025-WAYBACK` | T1 | The dated UK section states US energies and metals; this key owns the five US commodity-CFD listings. Literal reopens combine with the normal close from OANDA-UK-HOURS-2024-WAYBACK after its witness; no spot-metals 18:05 opening is borrowed. |
-| 2024-09-02 | early close | `14:30 ET` | `OANDA-UK-CARTER-2025-WAYBACK` | T1 | The dated UK section states US energies and metals; this key owns the five US commodity-CFD listings. Literal reopens combine with the normal close from OANDA-UK-HOURS-2024-WAYBACK after its witness; no spot-metals 18:05 opening is borrowed. |
-| 2024-09-03 | replacement blocks | `18:00 ET reopen; normal 16:59 ET close` | `OANDA-UK-CARTER-2025-WAYBACK` | T1 | The dated UK section states US energies and metals; this key owns the five US commodity-CFD listings. Literal reopens combine with the normal close from OANDA-UK-HOURS-2024-WAYBACK after its witness; no spot-metals 18:05 opening is borrowed. |
-| 2024-11-28 | early close | `14:30 ET` | `OANDA-UK-CARTER-2025-WAYBACK` | T1 | The dated UK section states US energies and metals; this key owns the five US commodity-CFD listings. Literal reopens combine with the normal close from OANDA-UK-HOURS-2024-WAYBACK after its witness; no spot-metals 18:05 opening is borrowed. |
-| 2024-11-29 | replacement blocks | `18:00 ET reopen; 14:45 ET close` | `OANDA-UK-CARTER-2025-WAYBACK` | T1 | The dated UK section states US energies and metals; this key owns the five US commodity-CFD listings. Literal reopens combine with the normal close from OANDA-UK-HOURS-2024-WAYBACK after its witness; no spot-metals 18:05 opening is borrowed. |
-| 2024-12-24 | early close | `13:44 ET` | `OANDA-UK-CARTER-2025-WAYBACK` | T1 | The dated UK section states US energies and metals; this key owns the five US commodity-CFD listings. Literal reopens combine with the normal close from OANDA-UK-HOURS-2024-WAYBACK after its witness; no spot-metals 18:05 opening is borrowed. |
-| 2024-12-25 | closed | `— (closed)` | `OANDA-UK-CARTER-2025-WAYBACK` | T1 | The dated UK section states US energies and metals; this key owns the five US commodity-CFD listings. Literal reopens combine with the normal close from OANDA-UK-HOURS-2024-WAYBACK after its witness; no spot-metals 18:05 opening is borrowed. |
-| 2024-12-26 | late open | `18:04 ET` | `OANDA-UK-CARTER-2025-WAYBACK` | T1 | The dated UK section states US energies and metals; this key owns the five US commodity-CFD listings. Literal reopens combine with the normal close from OANDA-UK-HOURS-2024-WAYBACK after its witness; no spot-metals 18:05 opening is borrowed. |
+| 2024-03-29 | closed | `— (closed)` | `OANDA-UK-CARTER-2025-WAYBACK` | T1 | The dated UK section states US energies and metals; the earlier group included all five listings. Literal reopens combine with the normal close from OANDA-UK-HOURS-2024-WAYBACK after its witness; no spot-metals 18:05 opening is borrowed. |
+| 2024-05-27 | early close | `14:30 ET` | `OANDA-UK-CARTER-2025-WAYBACK` | T1 | The dated UK section states US energies and metals; the earlier group included all five listings. Literal reopens combine with the normal close from OANDA-UK-HOURS-2024-WAYBACK after its witness; no spot-metals 18:05 opening is borrowed. |
+| 2024-05-28 | replacement blocks | `18:00 ET reopen; normal 16:59 ET close` | `OANDA-UK-CARTER-2025-WAYBACK` | T1 | The dated UK section states US energies and metals; the earlier group included all five listings. Literal reopens combine with the normal close from OANDA-UK-HOURS-2024-WAYBACK after its witness; no spot-metals 18:05 opening is borrowed. |
+| 2024-06-19 | early close | `14:30 ET` | `OANDA-UK-CARTER-2025-WAYBACK` | T1 | The dated UK section states US energies and metals; the earlier group included all five listings. Literal reopens combine with the normal close from OANDA-UK-HOURS-2024-WAYBACK after its witness; no spot-metals 18:05 opening is borrowed. |
+| 2024-06-20 | replacement blocks | `18:00 ET reopen; normal 16:59 ET close` | `OANDA-UK-CARTER-2025-WAYBACK` | T1 | The dated UK section states US energies and metals; the earlier group included all five listings. Literal reopens combine with the normal close from OANDA-UK-HOURS-2024-WAYBACK after its witness; no spot-metals 18:05 opening is borrowed. |
+| 2024-07-04 | early close | `14:30 ET` | `OANDA-UK-CARTER-2025-WAYBACK` | T1 | The dated UK section states US energies and metals; the earlier group included all five listings. Literal reopens combine with the normal close from OANDA-UK-HOURS-2024-WAYBACK after its witness; no spot-metals 18:05 opening is borrowed. |
+| 2024-07-05 | replacement blocks | `18:00 ET reopen; normal 16:59 ET close` | `OANDA-UK-CARTER-2025-WAYBACK` | T1 | The dated UK section states US energies and metals; the earlier group included all five listings. Literal reopens combine with the normal close from OANDA-UK-HOURS-2024-WAYBACK after its witness; no spot-metals 18:05 opening is borrowed. |
+| 2024-09-02 | early close | `14:30 ET` | `OANDA-UK-CARTER-2025-WAYBACK` | T1 | The dated UK section states US energies and metals; the earlier group included all five listings. Literal reopens combine with the normal close from OANDA-UK-HOURS-2024-WAYBACK after its witness; no spot-metals 18:05 opening is borrowed. |
+| 2024-09-03 | replacement blocks | `18:00 ET reopen; normal 16:59 ET close` | `OANDA-UK-CARTER-2025-WAYBACK` | T1 | The dated UK section states US energies and metals; the earlier group included all five listings. Literal reopens combine with the normal close from OANDA-UK-HOURS-2024-WAYBACK after its witness; no spot-metals 18:05 opening is borrowed. |
+| 2024-11-28 | early close | `14:30 ET` | `OANDA-UK-CARTER-2025-WAYBACK` | T1 | The dated UK section states US energies and metals; the earlier group included all five listings. Literal reopens combine with the normal close from OANDA-UK-HOURS-2024-WAYBACK after its witness; no spot-metals 18:05 opening is borrowed. |
+| 2024-11-29 | replacement blocks | `18:00 ET reopen; 14:45 ET close` | `OANDA-UK-CARTER-2025-WAYBACK` | T1 | The dated UK section states US energies and metals; the earlier group included all five listings. Literal reopens combine with the normal close from OANDA-UK-HOURS-2024-WAYBACK after its witness; no spot-metals 18:05 opening is borrowed. |
+| 2024-12-24 | early close | `13:44 ET` | `OANDA-UK-CARTER-2025-WAYBACK` | T1 | The dated UK section states US energies and metals; the earlier group included all five listings. Literal reopens combine with the normal close from OANDA-UK-HOURS-2024-WAYBACK after its witness; no spot-metals 18:05 opening is borrowed. |
+| 2024-12-25 | closed | `— (closed)` | `OANDA-UK-CARTER-2025-WAYBACK` | T1 | The dated UK section states US energies and metals; the earlier group included all five listings. Literal reopens combine with the normal close from OANDA-UK-HOURS-2024-WAYBACK after its witness; no spot-metals 18:05 opening is borrowed. |
+| 2024-12-26 | late open | `18:04 ET` | `OANDA-UK-CARTER-2025-WAYBACK` | T1 | The dated UK section states US energies and metals; the earlier group included all five listings. Literal reopens combine with the normal close from OANDA-UK-HOURS-2024-WAYBACK after its witness; no spot-metals 18:05 opening is borrowed. |
 
 ### 2025
 
@@ -137,8 +132,8 @@ The December 11 UTC capture extends the audit through January 26, 2027.
 On December 31 both groups announce 16:59 ET, the ordinary close. Their
 next session is closed explicitly in the January 1 section. The November
 and January “US energies and metals” label applies to this book under the
-same scope as the earlier dates. Confirm the year-end arrangements by
-December 23, 2026 and the MLK arrangement by January 15, 2027 (LAW-WATCH).
+same scope as the earlier dates. The December 27 check confirmed the year-end arrangements. Recheck the
+MLK arrangement by January 15, 2027 (#332).
 
 ## Dated selectors
 
@@ -182,6 +177,9 @@ The spans, and what each rests on:
 
 | Document | Window | Replay or service URL | Capture or retrieval, UTC | Tier | sha256 |
 |---|---|---|---|---|---|
+| `OANDA-UK-CARTER-2025-WAYBACK` | 2025-01-09 | <https://web.archive.org/web/20250326184653id_/https://www.oanda.com/uk-en/trading/holiday-trading-hours/> | Wayback `id_` replay of capture `20250326184653`, retrieved 2026-10-11 UTC | T1 | `467313685d4d64a4b95e5112a58d0fa04583f0abe988b1478d41fddf8b04cf1c` |
+| `OANDA-UK-HOLIDAYS` | 2025-01-01 .. 2026-10-30 | <https://www.oanda.com/uk-en/trading/holiday-trading-hours> | captured 2026-10-10 22:44 | T1 | `c7137ce3da4cc19d0431955feedc10fb6b9731214ad3cfc7966160e72f8559da` |
+| `OANDA-UK-HOLIDAYS-CURRENT-2026-12-11` | 2026-11-25 .. 2027-01-26 | <https://www.oanda.com/uk-en/trading/holiday-trading-hours/> | retrieved 2026-12-11 00:16 UTC | T1 | `a1cf4f368d970d19abad4221fe3d628298111cd1a43e46644245bd58264ccd10` |
 | `OANDA-UK-HOURS-2026-12-27` | current scopes | <https://www.oanda.com/uk-en/trading/hours-of-operation/> | retrieved 2026-12-27 UTC (`reviews/2026-12-27-sweep/oanda/oanda-uk-hours.html`) | T1 | `d5ebd45a5851d450bd8b1b6adb8d80b67b5561bda847ada0d45d7e5641b39821` |
 | `OANDA-UK-HOLIDAYS-2026-12-27` | current exceptions | <https://www.oanda.com/uk-en/trading/holiday-trading-hours/> | retrieved 2026-12-27 UTC (`reviews/2026-12-27-sweep/oanda/oanda-uk-holidays.html`) | T1 | `698fb8cd3f8aa1c47e139a4d9df68520accc35f278f538f232bc92a653798019` |
 

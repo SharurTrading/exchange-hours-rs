@@ -277,6 +277,28 @@ fn nyse_arca_grid_is_supported_at_the_2010_audit_floor() {
 }
 
 #[test]
+fn nyse_amex_rule_51_covers_the_core_session_from_the_floor() {
+    // SR-NYSEAmex-2009-07 and SR-NYSEAmex-2010-60, note 5. Probe just
+    // the weekly profile so changes to the holiday window are independent.
+    let calendar = calendar_for_exchange(Exchange::NyseAmerican);
+    assert_eq!(
+        calendar.coverage().normal_week_sourced_from(),
+        Some(jiff::civil::date(2010, 1, 1))
+    );
+    let week = calendar.without_holidays();
+    let tick = SignedDuration::from_nanos(1);
+    for day in [(2010, 1, 4), (2017, 7, 21)] {
+        let open = et(day, (9, 30, 0));
+        let close = et(day, (16, 0, 0));
+        assert_eq!(week.is_open_regular(open - tick), Ok(false));
+        assert_eq!(week.is_open_regular(open), Ok(true));
+        assert_eq!(week.is_open_regular(close - tick), Ok(true));
+        assert_eq!(week.is_open_regular(close), Ok(false));
+        assert_eq!(week.session_bounds(open), Ok(Some((open, close))));
+    }
+}
+
+#[test]
 fn nyse_american_extended_trading_begins_with_pillar() {
     // NYSE's launch update dates all-NMS-stock Pillar production to
     // 2017-07-24; the functional update defines a 06:30 order-acceptance edge

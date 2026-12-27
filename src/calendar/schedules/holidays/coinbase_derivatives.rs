@@ -1,57 +1,7 @@
 // SPDX-License-Identifier: MIT-0
 
-//! Coinbase Derivatives holiday rows, from the venue's first trade date
-//! 2021-06-28 through 2026-12-28.
-//!
-//! Keyed by the crate's own venue-local trade date in `America/Chicago`
-//! (design memo D1). CDE's Market Notices are already keyed by **trade date**
-//! and print the open, close and roll instants of the neighbouring dates
-//! beside each one, so the conversion is the identity and the operator's own
-//! table corroborates it row for row.
-//!
-//! The venue default this table attaches to is CDE's recurring 23x5 futures
-//! grid - Sunday to Friday, 17:00-16:00 CT with the daily 16:00-17:00 break -
-//! so every row is the **intersection** of the product groups the notices list
-//! on that grid: where any group on it closes for the date the row is
-//! `Closed`, and where none closes but any ends early the row carries the
-//! **earliest** of those closes. Either way the venue never reports a window
-//! in which no product on the grid can print, and each group's own printed
-//! cell is quoted on the evidence row, so a session the venue row withholds
-//! stays visible.
-//!
-//! That intersection has teeth on three dates. On 2023-06-19 and 2024-06-19
-//! the notices close Equity and Energy - and Metal - while their `Crypto
-//! Products` row prints a full `06/18 17:00 CT 06/19 16:00 CT` session; crypto
-//! was still on this same 23x5 clock then, because CDE did not enable 24x7
-//! trading until 2025-05-09. On 2025-06-19 a `23x5 Crypto` row prints that same
-//! session beside the closed `Energy & Metal` row, with a separate `24x7
-//! Crypto` row open as well. All three ship `Closed` and withhold a session
-//! that did trade on this grid.
-//!
-//! The tiers off this grid - the 24x7 crypto tier from 2025-05-09, and a 24x5
-//! equity-index PSF group from 2026 - claim no key and add no row of their own.
-//! All of it is recorded in
-//! [`docs/evidence/coinbase_derivatives.md`](../../../../../docs/evidence/coinbase_derivatives.md).
-//!
-//! Eight dates carry an early close. The 2022 Thanksgiving pair
-//! (2022-11-24 closed, 2022-11-25 early close 12:15 CT) is the
-//! flanking-intersection closure of 2026-10-05 (the maintainer's recurring-
-//! arrangement principle, #296): notice 22-10 itself is unreachable on every
-//! channel, but the operator declared the arrangement every observed year and
-//! both flanking notices (21-06, 23-16) state the same shape — Thursday
-//! closed, Friday early-closed with Equity 12:15 CT the narrowest instant.
-//! The exact 2022 Friday instant is the disclosed residual; a desk copy of
-//! 22-10 replaces the interpolation with exact data.
-//! Trade date 2025-01-09 ships no row because notice 24-27 states it "will
-//! observe a normal trading day", and notice 24-26 records an unplanned
-//! technical early close rather than a published holiday schedule.
-//!
-//! Every row is **T1**, a numbered CDE Market Notice. Coverage runs from the
-//! `FairX` launch day to 2026-12-28, the end of the window notice 26-44.1 (the
-//! updated 2026 Christmas schedule, posted 12/17/2026, amending 26-44 for
-//! 24x7-enabled firms only) publishes; no New Year 2027 or 2027 holiday
-//! schedule has published yet (#388), and 26-40 and 26-40.1 are 24x7 Saturday
-//! maintenance windows outside this grid.
+//! Coinbase Derivatives 23x5 holiday exceptions, 2021-06-28 through 2027-01-04.
+//! [Evidence and product scope](../../../../../docs/evidence/coinbase_derivatives.md).
 
 use super::fences::early_close;
 use super::{EvidenceTier::T1, HolidayKind::Closed, HolidayTable, holidays};
@@ -59,7 +9,7 @@ use super::{EvidenceTier::T1, HolidayKind::Closed, HolidayTable, holidays};
 /// The venue's built-in holiday rows and the window they were audited over.
 // Evidence: docs/evidence/coinbase_derivatives.md
 pub(crate) static TABLE: &HolidayTable = holidays! {
-    coverage: [(2021, 6, 28) ..= (2026, 12, 28)],
+    coverage: [(2021, 6, 28) ..= (2027, 1, 4)],
     rows: [
         // 2021-07-05 - T1 - CDE-MN-21-03 - Independence Day observed
         (2021, 7, 5, Closed, T1, "CDE-MN-21-03"),
@@ -85,15 +35,9 @@ pub(crate) static TABLE: &HolidayTable = holidays! {
         (2022, 7, 4, Closed, T1, "CDE-MN-22-07"),
         // 2022-09-05 - T1 - CDE-MN-22-08 - Labor Day
         (2022, 9, 5, Closed, T1, "CDE-MN-22-08"),
-        // 2022-11-24 - T1 - CDE-MN-23-16 - Thanksgiving Day: the flanking-intersection closure of
-        // 2026-10-05 (maintainer directive, #296) — the operator declared the recurring arrangement
-        // every observed year (21-06, 23-16, 24-21, 25-37), every channel for notice 22-10 itself is
-        // exhausted, and Thursday closed holds under every flanking year; cited to the later flank
-        // with the derivation in the evidence file
+        // 2022-11-24 - T1 - CDE-MN-23-16 - Thanksgiving, recurring arrangement (#296)
         (2022, 11, 24, Closed, T1, "CDE-MN-23-16"),
-        // 2022-11-25 - T1 - CDE-MN-23-16 - Thanksgiving half day at the narrowest sourced Friday
-        // instant (Equity 12:15 CT in both flanking years; Energy's 12:45 is wider); the exact 2022
-        // instant is the disclosed residual the desk ask replaces
+        // 2022-11-25 - T1 - CDE-MN-23-16 - Thanksgiving half day, recurring arrangement (#296)
         (2022, 11, 25, early_close(12 * 3_600 + 15 * 60), T1, "CDE-MN-23-16"),
         // 2022-12-26 - T1 - CDE-MN-22-11 - Christmas Day observed
         (2022, 12, 26, Closed, T1, "CDE-MN-22-11"),
@@ -183,17 +127,15 @@ pub(crate) static TABLE: &HolidayTable = holidays! {
         (2026, 7, 3, Closed, T1, "CDE-MN-26-29"),
         // 2026-09-07 - T1 - CDE-MN-26-36 - Labor Day
         (2026, 9, 7, Closed, T1, "CDE-MN-26-36"),
-        // 2026-11-26 - T1 - CDE-MN-26-41 - Thanksgiving Day: Energy, Copper & Platinum and Equity
-        // each print "Closed for holiday" while the 24x7 tier prints "See Friday" and stays open
+        // 2026-11-26 - T1 - CDE-MN-26-41 - Thanksgiving Day
         (2026, 11, 26, Closed, T1, "CDE-MN-26-41"),
-        // 2026-11-27 - T1 - CDE-MN-26-41 - Thanksgiving half day: Equity 12:00 CT, Energy, Copper &
-        // Platinum 13:45 CT; the Friday trade date commences Thursday 11/26 17:00 CT per the grid
+        // 2026-11-27 - T1 - CDE-MN-26-41 - Thanksgiving half day
         (2026, 11, 27, early_close(12 * 3_600), T1, "CDE-MN-26-41"),
-        // 2026-12-24 - T1 - CDE-MN-26-44.1 - Christmas Eve half day: Equity 12:00 CT, Energy,
-        // Copper & Platinum 12:45 CT; both 23x5 groups open 12/23 17:00 CT
+        // 2026-12-24 - T1 - CDE-MN-26-44.1 - Christmas Eve
         (2026, 12, 24, early_close(12 * 3_600), T1, "CDE-MN-26-44.1"),
         // 2026-12-25 - T1 - CDE-MN-26-44.1 - Christmas Day: both 23x5 groups print "Closed for holiday"
         (2026, 12, 25, Closed, T1, "CDE-MN-26-44.1"),
-        // 2026-12-28 - T1 - CDE-MN-26-44.1 - audited normal (both 23x5 groups 12/27 17:00 - 12/28 16:00 CT)
+        // 2027-01-01 - T1 - CDE-MN-26-45 - New Year's Day
+        (2027, 1, 1, Closed, T1, "CDE-MN-26-45"),
     ],
 };

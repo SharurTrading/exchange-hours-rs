@@ -131,6 +131,15 @@ converted to the crate's trade dates.
 
 ## Gaps and residual risks
 
+- **Conditional after-hours extensions (#456).** HKFE circular MO/DT/255/26,
+  issued 2026-12-23 and reviewed 2026-12-27 UTC, retains 03:00 HKT as
+  the current close. Pages 1–2 propose 04:15 “as early as 15 March 2027”
+  subject to market readiness and regulatory approval. A further move to
+  05:15 on 2027-11-08 depends on market developments and regulatory approval.
+  The 2027-02-19 readiness declaration deadline does not authorize either
+  change. Retain 17:00–03:00 pending unconditional HKFE implementation
+  dates and rules, then review the wrapped holiday sessions too. The
+  archived circular is `reviews/2026-12-27-sweep/hkex/MO_DT_255_26_E.pdf`.
 - **Historical AHT cutovers (tracked in the crate's #332).** The runtime
   still uses the sourced intersection around the 2014 and 2016 page
   witnesses and serves 17:15–23:45 through the July 2026 cutover. HKEX
@@ -172,6 +181,7 @@ table's eve row removes.)
 
 | Document | Window | Replay or service URL | Capture or retrieval, UTC | Tier | sha256 |
 |---|---|---|---|---|---|
+| `HKEX-MO-DT-255-26` | after-hours extension proposals | <https://www.hkex.com.hk/-/media/HKEX-Market/Services/Circulars-and-Notices/Participant-and-Members-Circulars/HKFE/2026/MO_DT_255_26_E.pdf> | retrieved 2026-12-27 UTC | T1 | `0b2bc0b78bbe4d4d0316e7cf1cefe6d8d732e04fe5b7eae8906a005813c6a486` |
 | `HKEX-DMD-004-12` | circular DMD/004/12, 9 Jan 2012 (Phase 2 on 5 March 2012) | <https://www.hkex.com.hk/Services/Rules-and-Forms-and-Fees/Circulars-and-Notices> | retrieved 2026-10-11 UTC | T1 | `57822efb01ad7f010dad42bd58d223251e2a915ca1727f7a7c96b9e850928dd0` |
 | `HKEX-DMD-022-13` | circular DMD/022/13, 14 Feb 2013 (AHFT launch 8 April 2013) | <https://www.hkex.com.hk/Services/Rules-and-Forms-and-Fees/Circulars-and-Notices> | retrieved 2026-10-11 UTC | T1 | `88982ee895a7303221f5ad1a91f174440dd313e66b581bf96aff91cf7b29945b` |
 | `HKEX-HSIF-PAGE-2010-05` | HSI futures contract summary (floor grid) | <https://www.hkex.com.hk/eng/prod/drprod/hsif/Contract_Summary.htm> | retrieved 2026-10-11 UTC | T2 | `e4ad85abbee96e4693029baa2a716105da3025ae319839e2474c97c041f93817` |

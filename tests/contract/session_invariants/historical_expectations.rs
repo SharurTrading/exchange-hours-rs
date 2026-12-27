@@ -22,6 +22,14 @@ pub(super) type UtcYmdHms = (i16, i8, i8, i8, i8, i8);
 pub(super) const HISTORICAL_INSTANT_CUTOVERS: &[(Exchange, UtcYmdHms)] = &[
     (Exchange::BinanceFutures, (2019, 9, 13, 4, 0, 0)),
     (Exchange::Nasdaq, (2026, 12, 7, 2, 0, 0)),
+    // First order acceptance precedes matching at EDGX and Arca.
+    (Exchange::CboeEdgx, (2026, 12, 7, 1, 55, 0)),
+    (Exchange::NyseArca, (2026, 12, 7, 1, 59, 0)),
+    (Exchange::MemxEq, (2026, 12, 7, 2, 0, 0)),
+    (Exchange::TwentyFourX, (2026, 12, 7, 2, 0, 0)),
+    (Exchange::FinraTrfCarteret, (2026, 12, 7, 2, 0, 0)),
+    (Exchange::FinraTrfChicago, (2026, 12, 7, 2, 0, 0)),
+    (Exchange::FinraTrfNyse, (2026, 12, 7, 2, 0, 0)),
     // ICE Canada's 2011 pre-open/open move states 18:30/19:00 CT on the
     // 2011-02-28 civil day, whose midnight falls inside the running Sunday
     // session: the sourced boundary is the 18:30 CT pre-open instant.
@@ -170,6 +178,7 @@ pub(super) const HISTORICAL_CUTOVERS: &[(Exchange, Ymd, TimeZone)] = &[
     (Exchange::NseIndia, (2011, 10, 3), KOLKATA),
     (Exchange::NseIndia, (2018, 1, 1), KOLKATA),
     (Exchange::NseIndia, (2026, 8, 3), KOLKATA),
+    (Exchange::NseIndia, (2026, 9, 7), KOLKATA),
     (Exchange::NseIndia, (2026, 12, 7), KOLKATA),
     (Exchange::BseIndia, (2010, 1, 4), KOLKATA),
     (Exchange::BseIndia, (2010, 10, 18), KOLKATA),

@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: MIT-0
 
-//! Built-in holiday rows for the `nyse` venue, 2010-2028.
+//! Built-in holiday rows for the `nyse` venue, 2010-2029.
 //!
 //! Every case runs through `calendar_for_exchange`, the surface a consumer
 //! reaches. The table ships only `Closed` and `EarlyClose` scalars — the
@@ -268,6 +268,15 @@ fn the_2015_observed_independence_day_deletes_july_3() {
 }
 
 #[test]
+fn bush_mourning_day_closes_only_december_fifth() {
+    assert_closed((2018, 12, 5), "NYSE Group national day of mourning");
+    for cell in [(2018, 12, 3), (2018, 12, 4), (2018, 12, 6)] {
+        assert_eq!(row_of(cell), None);
+        assert_eq!(nyse().is_open(et(cell, (11, 0, 0))), Ok(true));
+    }
+}
+
+#[test]
 fn the_2021_2022_era_rows() {
     assert_closed((2021, 12, 24), "2021 Christmas observed Friday");
     assert_early_close((2021, 11, 26), "2021 day after Thanksgiving");
@@ -301,7 +310,7 @@ fn the_2025_2026_2027_rows() {
 
 #[test]
 fn every_early_close_in_the_table_is_the_printed_one_oclock() {
-    // The sheet prints 1:00 p.m. for every early close 2010-2028; walk the
+    // The sheet prints 1:00 p.m. for every early close 2010-2029; walk the
     // rows through the public accessor and confirm no other instant ships.
     let calendar = nyse();
     let coverage = calendar.holiday_coverage().expect("nyse ships a table");
@@ -323,28 +332,28 @@ fn every_early_close_in_the_table_is_the_printed_one_oclock() {
             .checked_add(elapsed_days(1))
             .expect("the walk stays representable");
     }
-    assert_eq!(closed + early, 217, "the table ships 217 rows");
-    assert_eq!(early, 39, "39 printed early closes, 2010-2028");
+    assert_eq!(closed + early, 231, "the table ships 231 rows");
+    assert_eq!(early, 42, "42 printed early closes, 2010-2029");
 }
 
 #[test]
-fn the_window_covers_to_2028_12_31_and_refuses_after_it() {
+fn the_window_covers_to_2029_12_31_and_refuses_after_it() {
     let calendar = nyse();
     let coverage = calendar.holiday_coverage().expect("nyse ships a table");
-    let last = day((2028, 12, 25));
+    let last = day((2029, 12, 25));
     assert!(coverage.contains(last));
-    assert_eq!(row_of((2028, 12, 25)), Some(HolidayKind::Closed));
+    assert_eq!(row_of((2029, 12, 25)), Some(HolidayKind::Closed));
     assert!(
-        coverage.contains(day((2028, 12, 31))),
-        "the window ends 2028-12-31"
+        coverage.contains(day((2029, 12, 31))),
+        "the window ends 2029-12-31"
     );
-    let after = day((2029, 1, 3));
+    let after = day((2030, 1, 1));
     assert!(
         !coverage.contains(after),
-        "2029-01-03 is outside the audited window"
+        "2030-01-01 is outside the audited window"
     );
     let error = calendar
-        .is_open(et((2029, 1, 3), (10, 0, 0)))
+        .is_open(et((2030, 1, 1), (10, 0, 0)))
         .expect_err("the day after the window is refused");
     assert!(
         matches!(
@@ -392,4 +401,31 @@ fn the_2028_rows() {
         None,
         "Christmas Eve 2028 (a Sunday) carries no footnote and no row"
     );
+}
+
+#[test]
+fn nyse_group_2029_calendar_and_early_close_notes() {
+    // NYSE Group, 22 December 2026. Its July weekdays and dates agree.
+    for cell in [
+        (2029, 1, 1),
+        (2029, 1, 15),
+        (2029, 2, 19),
+        (2029, 3, 30),
+        (2029, 5, 28),
+        (2029, 6, 19),
+        (2029, 7, 4),
+        (2029, 9, 3),
+        (2029, 11, 22),
+        (2029, 12, 25),
+    ] {
+        assert_closed(cell, "NYSE Group 2029 holiday");
+    }
+    assert_early_close((2029, 7, 3), "note 5, Independence Day eve");
+    assert_early_close((2029, 11, 23), "note 6, day after Thanksgiving");
+    assert_early_close((2029, 12, 24), "note 8, Christmas Eve");
+    // The website repeats the 2027 observed date under the next two years.
+    for cell in [(2028, 7, 5), (2029, 7, 5)] {
+        assert_eq!(row_of(cell), None);
+        assert_eq!(nyse().is_open(et(cell, (15, 30, 0))), Ok(true));
+    }
 }

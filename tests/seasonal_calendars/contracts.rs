@@ -43,8 +43,8 @@ fn every_fixed_venue_calendar_matches_the_current_market_hours_surface() {
         // has unresolved post-2012 queue and PCP onset dates. Coinbase
         // Derivatives' 16:50 Pre-Open onset is undated, so its dated routing
         // gains the queue only at the 2026-09-11 knowledge-bound row, after
-        // the 2026-08-22 fixture. NSE's revised closing auction also takes
-        // effect after that fixture, on 2026-12-07.
+        // the 2026-08-22 fixture. NSE's pre-open and closing auctions change
+        // after that fixture, on 2026-09-07 and 2026-12-07 respectively.
         let current_snapshot_may_differ = matches!(
             exchange,
             Exchange::B3
@@ -54,9 +54,7 @@ fn every_fixed_venue_calendar_matches_the_current_market_hours_surface() {
                 | Exchange::IceEndex
                 | Exchange::IceAbuDhabi
                 | Exchange::CboeEdga
-                | Exchange::CboeEdgx
                 | Exchange::Nyse
-                | Exchange::NyseArca
                 | Exchange::NyseAmerican
                 | Exchange::NyseNational
                 | Exchange::CboeOptionsC1
@@ -100,10 +98,19 @@ fn every_fixed_venue_calendar_matches_the_current_market_hours_surface() {
                 | Exchange::SetThailand
         );
 
-        // Nasdaq's current fixed grid includes the December 2026 rollout,
-        // which is later than the shared baseline fixture.
-        let current_reference = if exchange == Exchange::Nasdaq {
-            local_opt(&UTC, (2026, 12, 7), (2, 0, 0)).expect("Nasdaq launch instant")
+        // The overnight grids became current after the shared baseline fixture.
+        let current_reference = if matches!(
+            exchange,
+            Exchange::Nasdaq
+                | Exchange::CboeEdgx
+                | Exchange::NyseArca
+                | Exchange::MemxEq
+                | Exchange::TwentyFourX
+                | Exchange::FinraTrfCarteret
+                | Exchange::FinraTrfChicago
+                | Exchange::FinraTrfNyse
+        ) {
+            local_opt(&UTC, (2026, 12, 7), (2, 0, 0)).expect("US overnight matching starts")
         } else {
             PROFILE_INSTANT
         };

@@ -7,9 +7,10 @@ use crate::calendar::time_zones::{America, SelectionInstant};
 use super::StaticHoursProfile;
 use super::equities::{
     MEMX_EQ_PROFILE, MEMX_EQ_PROFILE_2020_10_05, MEMX_EQ_PROFILE_PRE_2025_05_19,
-    MIAX_PEARL_EQ_PROFILE, MIAX_PEARL_EQ_PROFILE_PRE_2025_02_20, NASDAQ_BX_PROFILE,
-    NASDAQ_BX_PROFILE_PRE_2011_04_18, NASDAQ_PROFILE, NASDAQ_PROFILE_PRE_2013_03_18,
-    NASDAQ_PROFILE_PRE_2026_12_06, NASDAQ_PSX_PROFILE, NASDAQ_PSX_PROFILE_AT_LAUNCH,
+    MEMX_EQ_PROFILE_PRE_2026_12_06, MIAX_PEARL_EQ_PROFILE, MIAX_PEARL_EQ_PROFILE_PRE_2025_02_20,
+    NASDAQ_BX_PROFILE, NASDAQ_BX_PROFILE_PRE_2011_04_18, NASDAQ_PROFILE,
+    NASDAQ_PROFILE_PRE_2013_03_18, NASDAQ_PROFILE_PRE_2026_12_06, NASDAQ_PSX_PROFILE,
+    NASDAQ_PSX_PROFILE_AT_LAUNCH,
 };
 use crate::calendar::schedules::CLOSED_NEW_YORK;
 use crate::calendar::schedules::timeline::{Revision, local_date, revisions, select_revision};
@@ -115,12 +116,19 @@ static MEMX_REVISIONS: &[Revision] = revisions![
         2025,
         5,
         19,
-        &MEMX_EQ_PROFILE,
+        &MEMX_EQ_PROFILE_PRE_2026_12_06,
         "MEMX retrospective 2025-06-06"
     ),
 ];
 
+// 2026-12-06 — T1 — MEMX-2026-12-11 — 21:00 ET first availability.
+// Dated boundary 2026-12-06: docs/evidence/memx_eq.md
+const MEMX_EQ_OVERNIGHT_START: i64 = 1_796_608_800;
+
 pub(crate) fn memx_profile_at(as_of: SelectionInstant<'_>) -> &'static StaticHoursProfile {
+    if as_of.instant.as_second() >= MEMX_EQ_OVERNIGHT_START {
+        return &MEMX_EQ_PROFILE;
+    }
     select_revision(
         local_date(as_of, America::New_York),
         &CLOSED_NEW_YORK,

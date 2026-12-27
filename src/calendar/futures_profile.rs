@@ -506,13 +506,10 @@ market_hours_keys! {
         /// clock as [`OandaUsIndexCfd`](Self::OandaUsIndexCfd), with their
         /// own holiday closes (including Good Friday 2026 at 11:14 ET).
         OandaUsBondCfd => "oanda_us_bond_cfd",
-        /// OANDA's US-anchored energy and commodity-metals book — Natural
-        /// Gas, West Texas Oil, Platinum, Palladium and Copper — on the same
-        /// continuous clock as [`OandaUsIndexCfd`](Self::OandaUsIndexCfd):
-        /// New York 18:01 to 16:59 Sunday-to-Friday, with the printed
-        /// 16:59-18:01 daily gap and no other maintenance. A separate key
-        /// because the operator's holiday page gives this group its own
-        /// early-close instants ("US energies and metals").
+        /// OANDA UK Natural Gas, West Texas Oil and Copper. These share the
+        /// New York 18:01–16:59 week with [`OandaUsIndexCfd`](Self::OandaUsIndexCfd)
+        /// but have their own early closes. The current UK platinum and
+        /// palladium hours differ from this grid (see issue #332).
         OandaUsCommodityCfd => "oanda_us_commodity_cfd",
         /// OANDA's own Brent book, anchored to London by the page's own
         /// dagger note: opens Sunday 23:01 and closes Friday 21:59 London

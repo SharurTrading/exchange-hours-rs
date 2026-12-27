@@ -5,9 +5,11 @@
 use crate::calendar::time_zones::{America, SelectionInstant};
 
 use super::StaticHoursProfile;
-use super::equities::{US_EQUITY_EXTENDED, equity_profile, equity_profile_with_entry};
+use super::equities::{
+    US_EQUITY_EXTENDED, US_EQUITY_OVERNIGHT, equity_profile, equity_profile_with_entry,
+};
 use crate::calendar::SessionRule;
-use crate::calendar::rule::MON_FRI;
+use crate::calendar::rule::{MON_FRI, SUN_PLUS_MON_THU};
 use crate::calendar::schedules::CLOSED_NEW_YORK;
 use crate::calendar::schedules::timeline::{Revision, local_date, revisions, select_revision};
 
@@ -26,10 +28,6 @@ static EXTENDED_0800_1700: &[SessionRule] = &[
     },
 ];
 
-// Cboe's hours table names these windows "Early Order Acceptance": orders are
-// accepted, amended and cancelled but nothing matches until the trading
-// session opens, so they are `order_entry` rather than `extended`.
-// See docs/evidence/cboe_bzx.md.
 static ENTRY_0230_0400: &[SessionRule] = &[SessionRule {
     days: MON_FRI,
     open_ssm: 2 * 3600 + 30 * 60,
@@ -48,19 +46,12 @@ static ENTRY_0600_0700: &[SessionRule] = &[SessionRule {
     close_ssm: 7 * 3600,
 }];
 
-// Direct Edge's launch-era acceptance window: orders accepted from 07:00,
-// nothing matching until the 08:00 Pre-Market Session.
-// See docs/evidence/cboe_edga.md and docs/evidence/cboe_edgx.md.
 static ENTRY_0700_0800: &[SessionRule] = &[SessionRule {
     days: MON_FRI,
     open_ssm: 7 * 3600,
     close_ssm: 8 * 3600,
 }];
 
-// From each exchange's 06:00 queue onset through its 2016 matching change,
-// orders were accepted from 06:00 but nothing matched until 08:00, so the
-// whole window is `order_entry`.
-// See docs/evidence/cboe_edga.md and docs/evidence/cboe_edgx.md.
 static ENTRY_0600_0800: &[SessionRule] = &[SessionRule {
     days: MON_FRI,
     open_ssm: 6 * 3600,
@@ -142,16 +133,23 @@ static EDGX_0600_2000: StaticHoursProfile =
     equity_profile_with_entry(EXTENDED_0700_2000, ENTRY_0600_0700);
 static EDGX_0330_2000: StaticHoursProfile =
     equity_profile_with_entry(US_EQUITY_EXTENDED, ENTRY_0330_0400);
+static CBOE_EDGX_ENTRY: &[SessionRule] = &[SessionRule {
+    days: SUN_PLUS_MON_THU,
+    open_ssm: 20 * 3600 + 55 * 60,
+    close_ssm: 21 * 3600,
+}];
 pub(crate) static CBOE_EDGX_PROFILE: StaticHoursProfile =
+    equity_profile_with_entry(US_EQUITY_OVERNIGHT, CBOE_EDGX_ENTRY);
+static CBOE_EDGX_DAYTIME: StaticHoursProfile =
     equity_profile_with_entry(US_EQUITY_EXTENDED, ENTRY_0230_0400);
 
-// 2014-12-02 — T1 — SEC 34-73745 — the 06:00 order-acceptance queue opens.
+// 2014-12-02 — T1 — BATS-QUEUE-2014 — the 06:00 order-acceptance queue opens.
 // 2016-05-25 — T1 — Bats release note 2016 7am matching — matching and routing start at 07:00, so the queue narrows to 06:00–07:00.
 // 2018-07-30 — T1 — Bats release note 2018 8pm post-market — the post-market close extends to 20:00.
-// 2025-05-01 — T1 — Cboe insights May 2025 — the queue moves to 02:30 and the active session to 04:00.
+// 2025-05-01 — T1 — CBOE-BZX-2025 — the queue moves to 02:30 and the active session to 04:00.
 // Evidence: docs/evidence/cboe_bzx.md
 static BZX_REVISIONS: &[Revision] = revisions![
-    (2014, 12, 2, &BZX_QUEUE_2014, "SEC 34-73745"),
+    (2014, 12, 2, &BZX_QUEUE_2014, "BATS-QUEUE-2014"),
     (
         2016,
         5,
@@ -166,7 +164,7 @@ static BZX_REVISIONS: &[Revision] = revisions![
         &BZX_0600_2000,
         "Bats release note 2018 8pm post-market"
     ),
-    (2025, 5, 1, &CBOE_BZX_PROFILE, "Cboe insights May 2025"),
+    (2025, 5, 1, &CBOE_BZX_PROFILE, "CBOE-BZX-2025"),
 ];
 
 pub(crate) fn bzx_profile_at(as_of: SelectionInstant<'_>) -> &'static StaticHoursProfile {
@@ -250,10 +248,17 @@ static EDGX_REVISIONS: &[Revision] = revisions![
         "Bats release note 2016 7am matching"
     ),
     (2021, 3, 8, &EDGX_0330_2000, "Cboe press release 2021-02-08"),
-    (2021, 9, 7, &CBOE_EDGX_PROFILE, "SEC 34-92914"),
+    (2021, 9, 7, &CBOE_EDGX_DAYTIME, "SEC 34-92914"),
 ];
 
+// 2026-12-06 — T1 — C2026063004 — 20:55 ET first availability.
+// Dated boundary 2026-12-06: docs/evidence/cboe_edgx.md
+const CBOE_EDGX_OVERNIGHT_START: i64 = 1_796_608_500;
+
 pub(crate) fn edgx_profile_at(as_of: SelectionInstant<'_>) -> &'static StaticHoursProfile {
+    if as_of.instant.as_second() >= CBOE_EDGX_OVERNIGHT_START {
+        return &CBOE_EDGX_PROFILE;
+    }
     select_revision(
         local_date(as_of, America::New_York),
         &CLOSED_NEW_YORK,

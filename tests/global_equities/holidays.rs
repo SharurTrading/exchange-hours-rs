@@ -3,7 +3,7 @@
 //! Built-in holiday rows for the served cash-equity venues whose tables
 //! shipped with the 2025-2027 wave: `b3` (2025-2026 extended back to 2011,
 //! the 2010 span unaudited), `tadawul` (2021-2029-04-26, the earlier span
-//! unaudited) and `borsa_istanbul` (2012-03-02..2027-01-03), the APAC venues `nzx` (2010-2024 backfilled beside the
+//! unaudited) and `borsa_istanbul` (2012-03-02..2027-12-31), the APAC venues `nzx` (2010-2024 backfilled beside the
 //! operator's rolling horizon through 2028-01-04; the 2016 mid-year span closed
 //! on 2026-10-03 UTC by the operator's own dairy-derivatives holiday
 //! memorandum of 20 November 2015), `asx` (2010-2024 backfilled
@@ -1450,7 +1450,7 @@ fn tadawul_page_gap_dates_refuse_rather_than_claim() {
 type BistYearClosures<'a> = (&'a [(i16, i8, i8)], &'a str);
 
 /// The weekday closure rows per calendar year, exactly as the operator's
-/// `Resmi Tatil Günleri` page (2025-2026: with the annex) prints them. A date
+/// `Resmi Tatil Günleri` page and the 2025–2027 market annexes print them. A date
 /// that changes or disappears breaks the per-year walk.
 const BIST_CLOSURES_PER_YEAR: &[BistYearClosures<'_>] = &[
     (
@@ -1673,6 +1673,22 @@ const BIST_CLOSURES_PER_YEAR: &[BistYearClosures<'_>] = &[
         ],
         "BIST 2026",
     ),
+    (
+        &[
+            (2027, 1, 1),
+            (2027, 3, 9),
+            (2027, 3, 10),
+            (2027, 3, 11),
+            (2027, 4, 23),
+            (2027, 5, 17),
+            (2027, 5, 18),
+            (2027, 5, 19),
+            (2027, 7, 15),
+            (2027, 8, 30),
+            (2027, 10, 29),
+        ],
+        "BIST 2027",
+    ),
 ];
 
 #[test]
@@ -1680,7 +1696,7 @@ fn borsa_istanbul_closures_per_year_match_the_operators_printed_tables() {
     let calendar = calendar_for(Exchange::BorsaIstanbul);
     // Every weekday closure of the operator's yearly tables, per year: the
     // `Resmi Tatil Günleri` page's year tabs (2012-2024) and the annex's
-    // no-session dates (2025-2026). Weekend legs are fenced below.
+    // no-session dates (2025-2027). Weekend legs are fenced below.
     for (dates, label) in BIST_CLOSURES_PER_YEAR {
         for date in *dates {
             assert_closed(calendar, *date, label, &|d, time| istanbul(d, time));
@@ -1702,6 +1718,9 @@ fn borsa_istanbul_closures_per_year_match_the_operators_printed_tables() {
         (2025, 3, 29),
         (2025, 8, 30),
         (2026, 8, 30),
+        (2027, 5, 1),
+        (2027, 5, 15),
+        (2027, 5, 16),
     ] {
         let date = day(date.0, date.1, date.2);
         assert_eq!(
@@ -1734,16 +1753,11 @@ fn borsa_istanbul_closures_per_year_match_the_operators_printed_tables() {
     }
 }
 
-/// The half days keep their session and end at the printed 13:00. The probes
-/// sit at second granularity, so a row that takes any other instant — or
-/// copies a neighbouring holiday's — fails.
+/// Calendar dates from the annual tables. The applicable half-day schedules
+/// are in circulars 394 and 430, BISTECH's `P_STANDRT_YG` and notice 13376.
 #[test]
-fn each_half_day_closes_at_the_printed_1300_istanbul() {
+fn borsa_istanbul_half_days_follow_the_equity_market_auction_phases() {
     let calendar = calendar_for(Exchange::BorsaIstanbul);
-    // Half days before the 2015-11-30 midday-call change: the normal day's
-    // morning session runs to 12:30 and the afternoon started at 14:00, so the
-    // half day is the morning plus the 12:30-13:00 tail and the 13:00 clip
-    // deletes the afternoon entirely.
     for date in [
         (2012, 10, 24),
         (2013, 8, 7),
@@ -1754,54 +1768,6 @@ fn each_half_day_closes_at_the_printed_1300_istanbul() {
         (2015, 7, 16),
         (2015, 9, 23),
         (2015, 10, 28),
-    ] {
-        assert_eq!(
-            calendar
-                .holiday_on(day(date.0, date.1, date.2))
-                .map(Holiday::kind),
-            Some(HolidayKind::EarlyClose {
-                close_ssm: 13 * 3_600
-            }),
-            "{date:?} carries the printed half-day close"
-        );
-        assert!(
-            calendar
-                .is_open(istanbul(date, (12, 29, 59)))
-                .expect("a covered date answers"),
-            "{date:?} trades to the end of the morning session"
-        );
-        assert!(
-            !calendar
-                .is_open(istanbul(date, (12, 45, 0)))
-                .expect("a covered date answers"),
-            "{date:?} has no lunch-hour session"
-        );
-        assert!(
-            !calendar
-                .is_open(istanbul(date, (13, 0, 0)))
-                .expect("a covered date answers"),
-            "{date:?} closes at 13:00, end-exclusive"
-        );
-        assert!(
-            !calendar
-                .is_open(istanbul(date, (14, 0, 0)))
-                .expect("a covered date answers"),
-            "{date:?} afternoon is gone"
-        );
-        // The candle ends at the morning session's own 12:30 end: the printed
-        // 13:00 is the day's formal close bound, and the executable morning
-        // ends half an hour before it.
-        assert_eq!(
-            calendar
-                .candle_end(istanbul(date, (11, 0, 0)), CalendarResolution::Daily)
-                .expect("a covered date answers"),
-            Some(istanbul(date, (12, 30, 0))),
-            "{date:?} candle edge is the morning session's end"
-        );
-    }
-    // Half days from 2016 on: the midday call session spans 13:00, so the day
-    // trades to one second before the printed close.
-    for date in [
         (2016, 7, 4),
         (2016, 10, 28),
         (2017, 8, 31),
@@ -1825,34 +1791,65 @@ fn each_half_day_closes_at_the_printed_1300_istanbul() {
         (2026, 3, 19),
         (2026, 5, 26),
         (2026, 10, 28),
+        (2027, 3, 8),
+        (2027, 10, 28),
     ] {
+        let trade_date = day(date.0, date.1, date.2);
+        assert!(matches!(
+            calendar.holiday_on(trade_date).map(Holiday::kind),
+            Some(HolidayKind::ReplacementBlocks(_))
+        ));
+        let at = |hour, minute| istanbul(date, (hour, minute, 0));
+        let (call, uncross, continuous) = match date.0 {
+            2012 => (at(9, 30), at(9, 45), at(9, 50)),
+            2013..=2016 => (at(9, 15), at(9, 30), at(9, 35)),
+            _ => (at(9, 40), at(9, 55), at(10, 0)),
+        };
+        let (closing_call, closing_print) = if date.0 < 2016 {
+            (at(12, 33), at(12, 36))
+        } else {
+            (at(12, 31), at(12, 35))
+        };
+        let second = SignedDuration::from_secs(1);
+        assert_eq!(calendar.is_accepting_orders(call - second), Ok(false));
+        for (start, end) in [(call, uncross), (closing_call, closing_print)] {
+            for t in [start, end - second] {
+                assert_eq!(calendar.is_order_entry_only(t), Ok(true), "{t}");
+                assert_eq!(calendar.is_open(t), Ok(false), "{t}");
+            }
+        }
+        for t in [continuous, at(12, 30) - second] {
+            assert_eq!(calendar.is_open_regular(t), Ok(true), "{t}");
+        }
+        for t in [at(12, 30), closing_call - second, at(12, 40), at(17, 0)] {
+            assert_eq!(calendar.is_accepting_orders(t), Ok(false), "{t}");
+        }
+        // BISTECH introduced a margin broadcast before trading at the closing price.
+        let print_end = if date.0 < 2016 {
+            at(12, 38)
+        } else {
+            at(12, 37)
+        };
+        if date.0 >= 2016 {
+            for t in [at(12, 37), at(12, 38) - second] {
+                assert_eq!(calendar.is_accepting_orders(t), Ok(false), "{t}");
+            }
+        }
+        for t in [
+            uncross,
+            continuous - second,
+            closing_print,
+            print_end - second,
+            at(12, 38),
+            at(12, 40) - second,
+        ] {
+            assert_eq!(calendar.is_open_extended(t), Ok(true), "{t}");
+            assert_eq!(calendar.trade_date(t), Ok(Some(trade_date)), "{t}");
+        }
         assert_eq!(
-            calendar
-                .holiday_on(day(date.0, date.1, date.2))
-                .map(Holiday::kind),
-            Some(HolidayKind::EarlyClose {
-                close_ssm: 13 * 3_600
-            }),
-            "{date:?} carries the printed half-day close"
-        );
-        assert!(
-            calendar
-                .is_open(istanbul(date, (12, 59, 59)))
-                .expect("a covered date answers"),
-            "{date:?} is open one second before the half-day close"
-        );
-        assert!(
-            !calendar
-                .is_open(istanbul(date, (13, 0, 0)))
-                .expect("a covered date answers"),
-            "{date:?} closes at 13:00, end-exclusive"
-        );
-        assert_eq!(
-            calendar
-                .candle_end(istanbul(date, (11, 0, 0)), CalendarResolution::Daily)
-                .expect("a covered date answers"),
-            Some(istanbul(date, (13, 0, 0))),
-            "{date:?} candle edge is the printed close"
+            calendar.candle_end(at(11, 0), CalendarResolution::Daily),
+            Ok(Some(at(12, 40))),
+            "{date:?} daily candle includes the last trade-at-close block"
         );
     }
 }
@@ -1875,7 +1872,7 @@ fn borsa_istanbul_window_ordinary_weekday_and_coverage_endpoints() {
         .holiday_coverage()
         .expect("Borsa Istanbul ships a built-in table");
     assert_eq!(coverage.first(), day(2012, 3, 2));
-    assert_eq!(coverage.last(), day(2027, 1, 3));
+    assert_eq!(coverage.last(), day(2027, 12, 31));
 
     let new_year = day(2027, 1, 1);
     assert_eq!(
@@ -1916,11 +1913,14 @@ fn borsa_istanbul_window_ordinary_weekday_and_coverage_endpoints() {
         ),
         "the 2012 classification refuses: no audited window brackets the date"
     );
-    // The first weekday beyond the audited New Year weekend still refuses.
-    let outside = istanbul((2027, 1, 4), (11, 0, 0));
+    for date in [(2027, 1, 4), (2027, 3, 12), (2027, 5, 20), (2027, 12, 31)] {
+        assert_ordinary_weekday(calendar, date, (10, 0), (18, 10), &istanbul);
+    }
+    // The first weekday of 2028 lies beyond the published calendar.
+    let outside = istanbul((2028, 1, 3), (11, 0, 0));
     assert!(matches!(
         calendar.is_open(outside).map_err(|error| error.kind()),
-        Err(CalendarQueryErrorKind::OutsideCoveredRange { date, .. }) if date == day(2027, 1, 4)
+        Err(CalendarQueryErrorKind::OutsideCoveredRange { date, .. }) if date == day(2028, 1, 3)
     ));
     // Pre-floor refusal.
     let ancient = istanbul((2009, 12, 31), (11, 0, 0));
@@ -1943,9 +1943,7 @@ fn borsa_istanbul_window_ships_only_closures_and_half_days() {
         match calendar.holiday_on(date).map(Holiday::kind) {
             None => {}
             Some(HolidayKind::Closed) => closed += 1,
-            Some(HolidayKind::EarlyClose { close_ssm }) if close_ssm == 13 * 3_600 => {
-                half_days += 1;
-            }
+            Some(HolidayKind::ReplacementBlocks(_)) => half_days += 1,
             Some(other) => {
                 panic!("{date} ships a kind Borsa Istanbul's tables do not state: {other:?}")
             }
@@ -1954,8 +1952,8 @@ fn borsa_istanbul_window_ships_only_closures_and_half_days() {
     }
     assert_eq!(
         (closed, half_days),
-        (146, 32),
-        "closures and 13:00 half days through January 3, 2027"
+        (156, 34),
+        "closures and half-day schedules through December 31, 2027"
     );
 }
 

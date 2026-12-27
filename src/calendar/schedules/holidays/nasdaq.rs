@@ -148,6 +148,7 @@ pub(crate) static TABLE: &HolidayTable = holidays! {
         (2018, 9, 3, Closed, T1, "NQ-HOL-2018"),
         (2018, 11, 22, Closed, T1, "NQ-HOL-2018"),
         (2018, 11, 23, ReplacementBlocks(&ABBREVIATED_DAY), T1, "NQ-ETA-2018-92"),
+        (2018, 12, 5, Closed, T1, "NQ-ETA-2018-98"),
         (2018, 12, 24, ReplacementBlocks(&ABBREVIATED_DAY), T1, "NQ-UTP-2018-17"),
         (2018, 12, 25, Closed, T1, "NQ-HOL-2018"),
         // 2019 - NQ-HOL-2019 (the December-2018 capture of the 2019 page).
@@ -205,6 +206,7 @@ pub(crate) static TABLE: &HolidayTable = holidays! {
         (2023, 4, 7, Closed, T1, "NQ-HOL-2023"),
         (2023, 5, 29, Closed, T1, "NQ-HOL-2023"),
         (2023, 6, 19, Closed, T1, "NQ-HOL-2023"),
+        (2023, 7, 3, ReplacementBlocks(&ABBREVIATED_DAY), T1, "NQ-UTP-2023-11"),
         (2023, 7, 4, Closed, T1, "NQ-HOL-2023"),
         (2023, 9, 4, Closed, T1, "NQ-HOL-2023"),
         (2023, 11, 23, Closed, T1, "NQ-HOL-2023"),

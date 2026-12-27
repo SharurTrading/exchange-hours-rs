@@ -217,8 +217,8 @@ assert_eq!(calendar.exchange(), None);
 
 | Family | Market identities | Local zone | Session shape |
 |---|---|---|---|
-| US equities and ATS | 19 | `America/New_York` | 09:30–16:00 regular on matching venues; modeled accepted-order envelopes differ by venue. The set includes LTSE (08:00–17:00), 24X's live daytime service (04:00–20:00), and TXSE (08:00–17:00), each closed before its sourced production launch. Announced overnight expansions remain monitored and unencoded until their readiness conditions and live days are confirmed. |
-| FINRA TRFs | 3 | `America/New_York` | 09:30–16:00 regular; outside-RTH reporting is extended under the sourced 04:00–20:00 system envelope from 2026-03-30. FINRA's announced overnight expansion remains unencoded while its date depends on the SIP rollout. |
+| US equities and ATS | 19 | `America/New_York` | Matching venues have a 09:30–16:00 regular session. Nasdaq, EDGX, Arca, MEMX and 24X open at 21:00 Sunday–Thursday from 2026-12-06. Nasdaq pauses at 03:55 and the other four trade through the 04:00 handoff. EDGX accepts orders from 20:55 and Arca from 20:59. |
+| FINRA TRFs | 3 | `America/New_York` | The 09:30–16:00 regular reporting period sits inside 04:00–20:00 from 2026-03-30. All three facilities added 21:00–04:00 Sunday–Thursday from 2026-12-06. |
 | US options | 18 | `America/New_York` | Ordinary individual-stock options trade 09:30–16:00 regular. Seventeen venues also expose their current generic order-acceptance queue as extended (06:00, 07:00, or 07:30 by operator); MEMX rejects orders before 09:30. Product-specific ETF, ETN, index, FLEX, floor-only, and designated sessions remain outside scope. Exact launch history is retained, while an unknown historical queue-onset day is disclosed as Partial rather than invented. |
 | CME Globex futures | 4 | `US/Central` | The count is four compatibility `Exchange` identities (CME, CBOT, COMEX, NYMEX); nineteen product-family keys cover scoped U.S. equity indexes, NYMEX energy/PGM and COMEX metals, standard-size CBOT grains, mini-sized CBOT grains, Rough Rice, standard-grid CME FX, CBOT/CME interest rates, CME livestock, Nikkei 225 Dollar, CME weather temperature-index futures, CME non-spot-quoted cryptocurrency futures, CME/CBOT Spot-Quoted Futures, CME Group event contracts, Event Contracts on Bitcoin Futures, and the five metals Trading at Settlement books (COMEX gold, silver and copper; NYMEX platinum and palladium). Fixed-current profiles include the published Pre-Open/order-entry and PCP phases. Dated selectors retain only source-dated phase changes, so eighteen of the nineteen key histories—and the four venue defaults that reuse the standard grids—are Partial where an older phase-onset day or a carried-back boundary is unavailable; `globex_spot_quoted` is the exception. Weather futures have no regular session and closed 15:15 CT until CME SER-9519 expanded them to 16:00 CT on 2025-04-13. Cryptocurrency moved from the five-day 17:00→16:00 grid to 24/7 trading on 2026-05-29. Its weekday maintenance is 16:00–16:02 with Pre-Open from 16:01; Saturday maintenance is 02:00–04:00 with Pre-Open from 03:45. Event Contracts on Bitcoin Futures moved to 24/7 the same day on the sourced intersection of two CME statements that disagree by an hour on the weekday close: open 16:02→15:00 CT, the 15:00–16:00 hour withheld, Saturday 02:00–04:00 with Pre-Open from 03:45. The five metals TAS keys run Sunday–Thursday 17:00 CT to their own closes (12:30, 12:25, 12:00, 12:05 and 12:00 CT) with no Friday-evening reopen and no regular session; none has an executable revision since its 2010–2018 launch, and the COMEX three withhold the Sunday 16:00–16:15 CT quarter-hour that the 2012 queue move leaves undated. |
 | Cboe Futures (CFE) | 1 | `US/Central` | RTH 08:30–15:00 flows into post-settlement 15:00–16:00; conservative latest queue-acceptance edges are Sunday 16:00:06 and Monday–Thursday 16:45:06 before the 17:00→08:30 overnight wrap. |
@@ -347,12 +347,19 @@ answer alike from then on. Before it the USD pairs opened at 18:03 and the
 crosses at 18:10, so a caller asking about that era must route each instrument
 to its own key.
 
+**OANDA UK scope warning.** `oanda_us_commodity_cfd` opens at 18:01
+New York time for natural gas, West Texas oil and copper. The
+[UK hours page](https://www.oanda.com/uk-en/trading/hours-of-operation/)
+now lists platinum and palladium at 18:05. The change date and consumer
+routing remain unresolved [in #332](https://github.com/SharurTrading/exchange-hours-rs/issues/332).
+Do not rely on this key for those two instruments.
+
 OANDA profiles describe the published trading windows and timed session
 phases. OANDA also permits customers to store or modify pending orders while
 markets are closed. `is_accepting_orders` does not describe that broker-side
 facility or the availability of its order-placement API. The NZD-specific
 06:59–07:05 Auckland break requires a caller overlay. The OANDA rows remain
-partial. The nine reached book keys are served and reviewed monthly; the
+partial. The ten reached book keys are served and reviewed monthly; the
 broad OANDA venue remains dormant. Native holiday coverage extends through
 2027-01-26 for FX, TRY pairs, spot metals and their crosses, US index CFDs,
 US commodity CFDs, Brent, China 50, and Singapore 30. US Treasury CFDs extend
@@ -372,7 +379,7 @@ evidence file). Where a phase's endpoints are sourced at two values and only
 the changeover day is undated, the crate serves the window that holds under
 every sourced state and discloses the disputed margin; where a scope's evidence
 runs out entirely, the crate refuses with an explicit typed error rather than
-claiming hours it cannot support. `31 of 96` exchange rows still name a Basis
+claiming hours it cannot support. `32 of 96` exchange rows still name a Basis
 gap in the ledger, each with its disclosed residual or external closer.
 
 **Which window a gap sits in decides what it costs you.** A gap in a phase where
@@ -381,7 +388,7 @@ reports a market as tradeable. A gap in an order-entry window only changes
 whether orders could be *queued* ahead of an open that is itself modelled
 correctly; no trade can print in one of those windows on any venue in this crate.
 Every `Partial` row states which kind it is in its Basis cell, and the split is
-**37 order-entry to 39 executable** across the 76 rows in the ledger. The
+**39 order-entry to 39 executable** across the 78 rows in the ledger. The
 order-entry gaps concern older queues or post-close phases. The executable
 thirty-nine — `lse`, which withholds eight phase-incomplete 2016–2019 half days,
 `b3`, whose historical and later 2027 exercise sessions are partial,
@@ -415,14 +422,14 @@ Where a residual uncertainty survives, it is **instant-level and disclosed**, no
 a withheld day: the ledger's Basis cell states what is uncertain (typically the
 exact day an operator system setting changed, where every other fact is sourced)
 and the crate serves the window that holds under every sourced state around it.
-Per-family holiday and early-close tables ship for 67 of the 150 ledger rows,
+Per-family holiday and early-close tables ship for 71 of the 150 ledger rows,
 each over its own audited trade-date window; scopes without a built-in table
 reach holidays through the caller's `DayPolicy`.
 
 Every non-synthetic identity was compared with its official current-hours or
 rulebook material and its notice/evidence channel. All 96 current profiles are
-primary-supported within their stated scope. The 65 **Primary** rows have no
-known modeled-history gap since January 2010 or their sourced launch; 31
+primary-supported within their stated scope. The 64 **Primary** rows have no
+known modeled-history gap since January 2010 or their sourced launch; 32
 **Partial** rows name an older queue, PCP phase, or exact onset that available
 primary evidence cannot date. The basis vocabulary is closed at four values —
 **Primary**, **Partial / executable**, **Partial / order-entry** and
@@ -430,10 +437,10 @@ primary evidence cannot date. The basis vocabulary is closed at four values —
 defect to fix, not a weaker label to wear. `Exchange::Unknown` is synthetic and
 is not one of the 96 source-backed identities.
 
-Every row also states its **service tier** (LAW-SERVICE-TIERS): 58 of the 150
+Every row also states its **service tier** (LAW-SERVICE-TIERS): 63 of the 150
 rows are `served` — a consumer instrument can reach them, so they owe dated
 history to the January-2010 floor and a monthly or quarterly review, with
-the dated current OANDA scope exception retaining historical gaps in #332 — and 92 are `dormant`, kept correct as of their last review and re-reviewed on demand.
+the dated current OANDA scope exception retaining historical gaps in #332 — and 87 are `dormant`, kept correct as of their last review and re-reviewed on demand.
 Each row carries its evidence tier, the horizon below which its grid is carried
 rather than sourced, its review cadence, and a link to the evidence file holding
 the quotations and URLs behind it.
@@ -441,8 +448,8 @@ the quotations and URLs behind it.
 The key surface was audited separately:
 **Hours verified at the review date for each product family:** `52 of 52` operator-derived
 `MarketHoursKey` values. The key API provides fixed-current snapshots, an
-`as_of` selector, and a date-aware calendar for sourced histories. Seven key
-rows are **Primary** and forty-five are **Partial**, because a named historical
+`as_of` selector, and a date-aware calendar for sourced histories. Six key
+rows are **Primary** and forty-six are **Partial**, because a named historical
 queue, PCP amendment day, or undated venue transition cannot be dated from a
 primary source.
 
@@ -458,7 +465,7 @@ will remain unchanged after the review date. They cover recurring weekday
 phases, time zones, lunch and maintenance gaps, and weekend boundaries. They
 exclude holidays, half-days, one-off closures or halts, severe-weather
 exceptions, and product-specific variations outside a row's stated scope:
-per-family holiday and early-close tables ship for 67 of the 150 ledger rows,
+per-family holiday and early-close tables ship for 71 of the 150 ledger rows,
 each over the trade-date window its Holidays cell names, and none of that data
 is included in the counts above, which are about normal weeks. A change confined to a
 single trade date — an early final close, a late first open, or a full
@@ -525,12 +532,10 @@ applicable profile again for every candidate trading day.
   preserves the exact venue-wide open/closed envelope. IEX and Blue Ocean have sourced
   production launch boundaries, and B3's explicit older grids are fully recorded to
   January 2010.
-- **Conditional future changes are not schedules yet.** Nasdaq, EDGX, NYSE
-  Arca, MEMX, 24X, and the three FINRA TRFs have official future-session plans
-  that still depend on readiness, SIP, clearing, or later filings. MX2 Options,
-  IEX Options, MRX's additional sessions, and GIX are also watched as future
-  identities/phases. They remain deliberately absent from runtime selectors
-  until every condition and actual production day is confirmed.
+- **Published changes.** The December 2026 US overnight sessions use the
+  operators’ production notices. The proposed 2027 HKFE after-hours extensions
+  still require readiness and regulatory approval (#456). They remain on the
+  [watch list](docs/schedules/updating.md#pending-effective-date-confirmations).
 - **Cutover semantics.** Date-only changes are compared in the venue's **own local zone**.
   The new profile applies from venue-local midnight on its session opening day—often Sunday
   for a Monday trade-date change. When a primary source states an exact intraday instant,
@@ -578,7 +583,13 @@ whose ledger rows name a Holidays window; read one with
 `ExchangeCalendar::holiday_coverage()`, or detach the layer entirely with the
 `const ExchangeCalendar::without_holidays()`.
 
-A consumer that must keep operating without a sourced answer selects
+**Using hours when holiday history is missing.** For a sourced week before
+the first holiday window or between windows, a calendar can already answer
+session queries. Check `coverage().is_complete_on(date)` before treating an
+answer as fully audited. The gap reason `HolidayWindowsBridged` identifies
+these spans. Holiday classification remains unavailable there.
+
+To keep using hours when holiday evidence runs out entirely, select
 `const ExchangeCalendar::with_last_known_week()`: the table still applies, and a
 date the default calendar would refuse (above the last audited window, any date
 of an identity with no table, a withheld date or a carried era) reads the weekly

@@ -17,7 +17,7 @@ Venue union includes the 15:00–15:30 block-order/trading phase already operati
 
 ## Holidays
 
-**Coverage:** 2010-01-01..2027-01-03 (inclusive trade dates; T1 throughout)
+**Coverage:** 2010-01-01..2027-12-31 (inclusive trade dates; T1 throughout)
 
 On 2026-12-19 UTC, the official live media-center reprint of SSE's 2010 annual
 notice (`SSE-NOTICE-2010`, `关于2010年全年休市安排的通知`, dated `2009-12-23`,
@@ -466,20 +466,38 @@ a full closure.
 
 | Trade date | Kind | Source statement | Document | Tier | Derived from |
 |---|---|---|---|---|---|
-| 2027-01-01 | closed | `国家法定假日和本所公告的休市日，本所市场休市。` | `SSE-RULES-2026` | T1 | Rule 2.4.1 closes the market on national statutory holidays. State Council Order 795, Article 2(1), identifies January 1 as the statutory New Year's Day. |
+| 2027-01-01 | closed | `元旦：1月1日（星期五）至1月3日（星期日）休市` | `SSE-NOTICE-2026-4229` | T1 | Friday |
+| 2027-02-05 | closed | `春节：2月5日（星期五）至2月13日（星期六）休市` | `SSE-NOTICE-2026-4229` | T1 | Friday |
+| 2027-02-08 | closed | `春节：2月5日（星期五）至2月13日（星期六）休市` | `SSE-NOTICE-2026-4229` | T1 | Monday |
+| 2027-02-09 | closed | `春节：2月5日（星期五）至2月13日（星期六）休市` | `SSE-NOTICE-2026-4229` | T1 | Tuesday |
+| 2027-02-10 | closed | `春节：2月5日（星期五）至2月13日（星期六）休市` | `SSE-NOTICE-2026-4229` | T1 | Wednesday |
+| 2027-02-11 | closed | `春节：2月5日（星期五）至2月13日（星期六）休市` | `SSE-NOTICE-2026-4229` | T1 | Thursday |
+| 2027-02-12 | closed | `春节：2月5日（星期五）至2月13日（星期六）休市` | `SSE-NOTICE-2026-4229` | T1 | Friday |
+| 2027-04-05 | closed | `清明节：4月3日（星期六）至4月5日（星期一）休市` | `SSE-NOTICE-2026-4229` | T1 | Monday |
+| 2027-05-03 | closed | `劳动节：5月1日（星期六）至5月5日（星期三）休市` | `SSE-NOTICE-2026-4229` | T1 | Monday |
+| 2027-05-04 | closed | `劳动节：5月1日（星期六）至5月5日（星期三）休市` | `SSE-NOTICE-2026-4229` | T1 | Tuesday |
+| 2027-05-05 | closed | `劳动节：5月1日（星期六）至5月5日（星期三）休市` | `SSE-NOTICE-2026-4229` | T1 | Wednesday |
+| 2027-06-09 | closed | `端午节：6月9日（星期三）休市` | `SSE-NOTICE-2026-4229` | T1 | Wednesday |
+| 2027-09-15 | closed | `中秋节：9月15日（星期三）休市` | `SSE-NOTICE-2026-4229` | T1 | Wednesday |
+| 2027-10-01 | closed | `国庆节：10月1日（星期五）至10月7日（星期四）休市` | `SSE-NOTICE-2026-4229` | T1 | Friday |
+| 2027-10-04 | closed | `国庆节：10月1日（星期五）至10月7日（星期四）休市` | `SSE-NOTICE-2026-4229` | T1 | Monday |
+| 2027-10-05 | closed | `国庆节：10月1日（星期五）至10月7日（星期四）休市` | `SSE-NOTICE-2026-4229` | T1 | Tuesday |
+| 2027-10-06 | closed | `国庆节：10月1日（星期五）至10月7日（星期四）休市` | `SSE-NOTICE-2026-4229` | T1 | Wednesday |
+| 2027-10-07 | closed | `国庆节：10月1日（星期五）至10月7日（星期四）休市` | `SSE-NOTICE-2026-4229` | T1 | Thursday |
 
-SSE's 2026 trading rules took effect on July 6, 2026. Rule 2.4.1
-limits trading days to Monday through Friday and closes the market on
-national statutory holidays and exchange-announced closure days.
-Article 2(1) of State Council Order 795 fixes January 1 as the statutory
-holiday. The 2027 civil calendar confirms that it falls on Friday.
-January 2 and 3 fall on Saturday and Sunday under the same SSE rule,
-so the normal week supplies their closures. The 2027 SSE annual notice
-and a separate 2027 New Year notice were absent from the exchange's
-closure index on 2026-11-27 UTC. January 4 and later remain outside the
-audited holiday window pending #402. Reconfirm the January 1 closure by
-2026-12-31 UTC under #402. The civil calendar's adjusted days
-off and working weekends do not themselves establish SSE arrangements.
+SSE published 上证函〔2026〕4229号 on 2026-12-23. Its seven intervals
+yield 18 weekday closures. The exchange explicitly keeps January 31,
+February 14, May 8, September 26 and October 9 closed as weekends despite
+the national workday adjustments. The normal week already closes those
+dates. The notice gives January 4, February 15, April 6, May 6, June 10,
+September 16 and October 8 as the respective resumptions. The announced
+system tests do not create additional sessions.
+
+The 2026-12-27 UTC check confirms the January 1 closure previously based on
+rule 2.4.1 and State Council Order 795, Article 2(1). The annual notice
+now supplies all 2027 rows (#402). The monthly recheck covers SSE amendments
+before the upcoming closure dates. Confirm January 1 by 2026-12-31 UTC
+(done 2026-12-27 UTC), then each later interval by the preceding day.
 
 ### Documents
 
@@ -505,18 +523,17 @@ off and working weekends do not themselves establish SSE arrangements.
 | `SSE-NOTICE-2024-38` | 2025-01-01..2026-12-31 | <https://www.sse.com.cn/disclosure/announcement/general/c/c_20241223_10767108.shtml> | retrieved 2026-09-28 UTC | T1 | `b88e5777d868192c156b85f7514fafcba8638a8bcec0cd80190b2e67769f5fff` |
 | `SSE-NOTICE-2025-36` | 2025-01-01..2026-12-31 | <https://www.sse.com.cn/disclosure/announcement/general/c/c_20250925_10792976.shtml> | retrieved 2026-09-28 UTC | T1 | `b587eadba8fc24d097028039278b5fa7a1fccb1ab6ed69ce619c8fb5d686ce54` |
 | `SSE-NOTICE-2025-45` | 2025-01-01..2026-12-31 | <https://www.sse.com.cn/disclosure/announcement/general/c/c_20251222_10802507.shtml> | retrieved 2026-09-28 UTC | T1 | `4e260b815ce1309175ed994e6490a4ccd51b998a5f92bcdc41cec00fc6823dc7` |
+| `SSE-NOTICE-2026-4229` | 2027-01-01..2027-12-31 | <https://www.sse.com.cn/disclosure/announcement/general/c/c_20261223_10841920.shtml> | retrieved 2026-12-27 UTC (`reviews/2026-12-27-sweep/sse/SSE-NOTICE-2027.html`) | T1 | `90ae1b77491a42aaa8054f477da772fa3a68843eff2c59b0e5b31f2de507418c` |
 | `SSE-RULES-2026` | 2027-01-01..2027-01-03 | <https://www.sse.com.cn/lawandrules/sselawsrules2025/stocks/exchange/c/10816482/files/e3a3b98e36894edca77841837936e006.docx> | retrieved 2026-11-27 UTC | T1 | `fc922c433438b2636cb631eab25cca405209712acbb6aaded768c45456ff8888` |
 | `CN-STATE-COUNCIL-795` | 2027-01-01 statutory date | <https://app.www.gov.cn/govdata/gov/202411/12/521605/article.html> | retrieved 2026-11-27 UTC | T1 | `131be90ed14f13512999b8de8c2fa4a0f567ec131d8f6ef0c15e829af4d598b9` |
 | `SSE-CLOSURE-INDEX-2026-11-27` | 2027 publication recheck | <https://www.sse.com.cn/disclosure/dealinstruc/closed/list/> | retrieved 2026-11-27 UTC | T1 | `aaebb9d5f7b6642c98596eb8e4d2bd5785339c9f09c6f5bd63774bbe20969396` |
 
-All twenty historical artifacts are saved in the research store — the 2025-2027 notices under `holidays/raw/equities/sse/2025-2027/`, the 2010 annual notice (`SSE-NOTICE-2010`) under `reviews/2026-12-19-sweep/sse/`, and the fourteen 2011-2024 annual notices (plus the English 2013 schedule page that corroborates `SSE-NOTICE-2013` and the 2020 extension notice `SSE-NOTICE-2020-6`) under `holidays/raw/equities/sse/2010-2024/`, each directory with an `INDEX.md` carrying the same digests.
+All twenty historical artifacts are saved in the research store — the 2025 and 2026 notices under `holidays/raw/equities/sse/2025-2027/`, the 2010 annual notice (`SSE-NOTICE-2010`) under `reviews/2026-12-19-sweep/sse/`, and the fourteen 2011-2024 annual notices (plus the English 2013 schedule page that corroborates `SSE-NOTICE-2013` and the 2020 extension notice `SSE-NOTICE-2020-6`) under `holidays/raw/equities/sse/2010-2024/`, each directory with an `INDEX.md` carrying the same digests.
 
-**Why the window runs 2010-01-01..2027-01-03.** On 2026-12-19 UTC, SSE's 2010
+**Why the window runs 2010-01-01..2027-12-31.** On 2026-12-19 UTC, SSE's 2010
 annual notice (`SSE-NOTICE-2010`, `c_20150912_3988350.shtml`) was retrieved
 live and backfilled all 19 weekday closures from 2010-01-01. The annual notices
-from 2010 through 2026 give the annual closures. SSE's standing rule and the
-national statutory holiday law supply the 2027 New Year weekend. The rest of
-the 2027 holiday audit waits for the exchange's annual notice, tracked in #402.
+from 2010 through 2027 give the annual closures.
 Historical rechecks and the 2027 civil arrangement (国办发明电〔2026〕10号)
 are in `holidays/raw/equities/sse/forward-2027/` and
 `holidays/raw/equities/sse/state-council-2027/`. The three November 27
@@ -536,9 +553,6 @@ as each source is re-verified.
 
 ## Gaps and residual risks
 
-- **2027-01-04 onward.** The published civil holidays inform
-  the research. The exchange's annual 2027 closure notice supplies the
-  remaining exact session treatment and extends the window (#402).
 - **2010 arrangement — closed 2026-12-19 UTC.** `SSE-NOTICE-2010` (`c_20150912_3988350.shtml`, dated 2009-12-23) was retrieved live from SSE and backfilled all 19 weekday closures of 2010, extending the audited window down to the `2010-01-01` support floor and removing the former one-flank bridge.
 - **National-schedule dependence.** Each notice states `根据中国证监会有关通知要求` — the closures follow the State Council's civil holiday arrangement. A later State Council adjustment would move a printed date; a slipped or cancelled date is corrected as a schedule fix (LAW-NO-FABRICATED-DATES). The notices also announce pre-holiday system tests (`有关春节、国庆节测试事宜，本所将另行通知`); a test is not a session and nothing is modelled for one.
 - **Retrieval channels.** The English trading-calendar page (`english.sse.com.cn/start/trading/schedule/calendar/`) refused twice with HTTP 403 on 2026-09-28 and the Internet Archive holds only 404 captures of it; the SSE announcement search API errored. The Chinese general-announcement notices above are the channel that works and is cited here.

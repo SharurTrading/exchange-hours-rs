@@ -226,6 +226,7 @@ pub(crate) static TABLE: &HolidayTable = holidays! {
     coverage: [
         (2011, 11, 23) ..= (2011, 11, 25),
         (2012, 7, 3) ..= (2012, 7, 4),
+        (2012, 10, 29) ..= (2012, 10, 31),
         (2012, 11, 21) ..= (2012, 11, 23),
         (2012, 12, 24) ..= (2012, 12, 25),
         (2012, 12, 31) ..= (2013, 1, 1),
@@ -261,6 +262,10 @@ pub(crate) static TABLE: &HolidayTable = holidays! {
         (2012, 7, 3, early_close(12 * 3_600 + 15 * 60), T1, "CFE-IC12-45"),
         // 2012-07-04 - T1 - CFE-IC12-45 - Independence Day.
         (2012, 7, 4, Closed, T1, "CFE-IC12-45"),
+        // 2012-10-29 - T1 - CFE-IC12-062 - Rule 418 closure.
+        (2012, 10, 29, Closed, T1, "CFE-IC12-062"),
+        // 2012-10-30 - T1 - CFE-IC12-063 - Rule 418 closure continued.
+        (2012, 10, 30, Closed, T1, "CFE-IC12-063"),
         // 2012-11-22 - T1 - CFE-IC12-067 - Thanksgiving.
         (2012, 11, 22, Closed, T1, "CFE-IC12-067"),
         // 2012-11-23 - T1 - CFE-IC12-067 - 12:15 CT VX close.

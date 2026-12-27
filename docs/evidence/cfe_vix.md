@@ -9,7 +9,9 @@
 
 ## Ledger basis (moved from docs/schedules/verification.md on 2026-09-12 UTC)
 
-Reuses the complete CFE VIX history, including exact old-system pre-open onsets and the sourced 2018-02-25 three-second / 2018-08-12 six-second conservative queue edges.
+The VIX matching schedule is sourced from January 2010. Historical morning
+order-entry coverage is partial (#420). The 2018-02-25 and 2018-08-12
+revisions use the conservative three- and six-second queue starts.
 
 ## Revision rows
 
@@ -27,7 +29,7 @@ same eight:
 
 ## Holidays
 
-**Coverage:** 2011-11-23..2011-11-25, 2012-07-03..2012-07-04, 2012-11-21..2012-11-23, 2012-12-24..2012-12-25, 2012-12-31..2013-01-01, 2013-07-03..2013-07-04, 2013-11-27..2013-11-29, 2013-12-23..2013-12-26, 2013-12-30..2014-01-02, 2014-01-20..2014-01-21, 2014-02-17..2014-02-18, 2014-04-17..2014-04-21, 2014-05-26..2014-05-27, 2014-07-03..2014-07-04, 2014-08-31..2014-09-02, 2014-11-26..2014-11-28, 2014-12-24..2015-01-02, 2015-01-18..2015-01-20, 2015-02-15..2016-01-20, 2016-02-14..2016-02-16, 2016-03-24..2016-03-28, 2016-05-29..2016-05-31, 2016-07-03..2016-07-05, 2016-09-04..2016-09-06, 2016-11-24..2016-11-25, 2016-12-23..2016-12-27, 2016-12-30..2027-12-31 (inclusive trade dates). Tier: T1 throughout.
+**Coverage:** 2011-11-23..2011-11-25, 2012-07-03..2012-07-04, 2012-10-29..2012-10-31, 2012-11-21..2012-11-23, 2012-12-24..2012-12-25, 2012-12-31..2013-01-01, 2013-07-03..2013-07-04, 2013-11-27..2013-11-29, 2013-12-23..2013-12-26, 2013-12-30..2014-01-02, 2014-01-20..2014-01-21, 2014-02-17..2014-02-18, 2014-04-17..2014-04-21, 2014-05-26..2014-05-27, 2014-07-03..2014-07-04, 2014-08-31..2014-09-02, 2014-11-26..2014-11-28, 2014-12-24..2015-01-02, 2015-01-18..2015-01-20, 2015-02-15..2016-01-20, 2016-02-14..2016-02-16, 2016-03-24..2016-03-28, 2016-05-29..2016-05-31, 2016-07-03..2016-07-05, 2016-09-04..2016-09-06, 2016-11-24..2016-11-25, 2016-12-23..2016-12-27, 2016-12-30..2027-12-31 (inclusive trade dates). Tier: T1 throughout.
 
 One table serves the `cfe` venue and the `cfe_vix` key: Cboe publishes one holiday schedule for all CFE futures, and VIX futures are the only family the crate routes to the venue, so the venue intersection is that one family's own table.
 
@@ -72,6 +74,18 @@ closure and Friday VX close.
 
 ### 2012
 
+**Rule 418 closures, verified 2026-12-27 UTC (#420).** The
+[2012 CFE information circular index](https://www.cboe.com/markets/us/futures/regulation/circulars/cfe/general/2012/)
+links the October 29 and 30 closure notices and the resumption notice.
+Both closures cover the whole market. IC12-064 states that CFE
+“will resume trading on Wednesday, October 31, 2012”. It specifies no
+special opening or closing time. The standing VX schedule (SR-CFE-2011-019
+and IC11-53) supplies the 07:00–08:30 extended and 08:30–15:15 regular
+sessions in Chicago time. Wednesday therefore has no holiday row.
+Trading and the local civil date coincide on this grid. The three-day
+window leaves the surrounding unaudited dates unchanged. The original
+PDFs are in `reviews/2026-12-27-sweep/cfe/`.
+
 IC12-45, IC12-067 and IC12-075 state the Independence Day, Thanksgiving,
 Christmas and New Year arrangements. IC12-067 expressly retains normal
 November 21 hours and IC12-075 expressly retains normal December 31 hours.
@@ -82,6 +96,8 @@ instructions without a full session grid.
 |---|---|---|---|---|---|
 | 2012-07-03 | early close | VX matching closes at 12:15 CT. | `CFE-IC12-45` | T1 | The VX market closes at the published time. The earlier TAS or other product cutoffs have a separate scope. |
 | 2012-07-04 | closed | CFE closed for Independence Day. | `CFE-IC12-45` | T1 | The closure removes the holiday trade date and any session that would lead into it. |
+| 2012-10-29 | closed | `closed for trading on October 29, 2012` | `CFE-IC12-062` | T1 | Rule 418 suspends the Monday session. |
+| 2012-10-30 | closed | `remain CLOSED for trading on Tuesday, October 30, 2012` | `CFE-IC12-063` | T1 | The suspension continues on Tuesday. |
 | 2012-11-22 | closed | CFE closed for Thanksgiving. | `CFE-IC12-067` | T1 | The closure removes the holiday trade date and any session that would lead into it. |
 | 2012-11-23 | early close | VX matching closes at 12:15 CT. | `CFE-IC12-067` | T1 | The VX market closes at the published time. The earlier TAS or other product cutoffs have a separate scope. |
 | 2012-12-24 | early close | VX matching closes at 12:15 CT. | `CFE-IC12-075` | T1 | The VX market closes at the published time. The earlier TAS or other product cutoffs have a separate scope. |
@@ -419,6 +435,12 @@ The table carries the same ids and digests as [`cfe.md`](cfe.md#documents): the 
 |---|---|---|---|---|---|
 | `CFE-IC11-69` | 2011-11-23 .. 2011-11-25 | <https://cdn.cboe.com/resources/regulation/circulars/general/CFE-IC-2011-069.pdf> | retrieved 2026-12-11 UTC | T1 | `49b4dd6b30580eecb2a49d2bb8e87c3d714940b83d1b76f16f35d754b4b45b7b` |
 | `CFE-IC12-45` | 2012-07-03 .. 2012-07-04 | <https://cdn.cboe.com/resources/regulation/circulars/general/CFE-IC-2012-045.pdf> | retrieved 2026-12-11 UTC | T1 | `5404ddba2b00ec298ef301023a8b5b9b6af71aa74ca1f7a3b4281173f858e56f` |
+| `CFE-IC11-53` | 2011-09-26 standing VX matching hours | <https://cdn.cboe.com/resources/regulation/circulars/general/CFE-IC-2011-053.pdf> | retrieved 2026-12-27 UTC | T1 | `264656934ef30be1ee6e2c428e6d57051f09d788609219882aaf2a8441553089` |
+| `CFE-IC12-59` | 2012-10-05 pre-open observation | <https://cdn.cboe.com/resources/regulation/circulars/general/CFE-IC-2012-059.pdf> | retrieved 2026-12-27 UTC | T1 | `1dec75cf0298761dbe8ba9367ef943b6cf818cfc19210694f9d67a273a67f332` |
+| `CFE-IC12-062` | 2012-10-29 | <https://cdn.cboe.com/resources/regulation/circulars/general/CFE-IC-2012-062.pdf> | retrieved 2026-12-27 UTC | T1 | `c7c3a54645fa453f7c608ecd0723ba47aa90ae82b14107ced6e6696d8e0e41c3` |
+| `CFE-IC12-063` | 2012-10-30 | <https://cdn.cboe.com/resources/regulation/circulars/general/CFE-IC-2012-063.pdf> | retrieved 2026-12-27 UTC | T1 | `43c152e52ddec8feda1c6810ba502b44b798fa66decf453cb504cd47230807a7` |
+| `CFE-IC12-064` | 2012-10-31 | <https://cdn.cboe.com/resources/regulation/circulars/general/CFE-IC-2012-064.pdf> | retrieved 2026-12-27 UTC | T1 | `cd92e51582f638ac0162fded83a0c0d4b31c317a8ce82f5f6173e7518d28c598` |
+| `CFE-IC13-034` | 2013-09-12 pre-open observation | <https://cdn.cboe.com/resources/regulation/circulars/general/CFE-IC-2013-034.pdf> | retrieved 2026-12-27 UTC | T1 | `562f9dd8922d88072e74a9d7e65c9419f7351d274fa8363a9cf9535878a2e94b` |
 | `CFE-IC12-067` | 2012-11-21 .. 2012-11-23 | <https://cdn.cboe.com/resources/regulation/circulars/general/CFE-IC-2012-067.pdf> | retrieved 2026-12-11 UTC | T1 | `93cd71de7cdfe75c2efeae2fff215eda14c674c8d1911774b42cbb343a134e40` |
 | `CFE-IC12-075` | 2012-12-24 .. 2013-01-01 | <https://cdn.cboe.com/resources/regulation/circulars/general/CFE-IC-2012-075.pdf> | retrieved 2026-12-11 UTC | T1 | `b92ef7fe2a603514d8bb389fd57aa1c676186a62a9223697fe9c2d485812a150` |
 | `CFE-IC13-023` | 2013-07-03 .. 2013-07-04 | <https://cdn.cboe.com/resources/regulation/circulars/general/CFE-IC-2013-023.pdf> | retrieved 2026-12-11 UTC | T1 | `0616c55a6e87625450400a4bac66d1028c127448c49fad7295fb1cc38712bba3` |
@@ -643,8 +665,17 @@ documents as the `cfe` exchange row; the full annotated list is in
 
 ## Gaps and residual risks
 
-- **No dated-history gap.** The key serves the same primary-supported
-  normal-week history as the exchange row, from the January-2010 floor.
+- **Historical order entry (#420).** IC12-59 of 2012-10-05 says orders
+  may first be submitted at `6:15 a.m. (CT)` each trading day. IC13-034
+  of 2013-09-12 repeats that boundary and warns that full pre-open can
+  follow the nominal start. Neither dates the introduction of the queue.
+  The standing profile omits that queue, including before the 2012-10-31
+  reopening. IC13-041 also specifies morning pre-opens of 06:15–07:00
+  and 01:15–02:00 CT in the two 2013 expansion phases. The normal-week
+  table currently models only the afternoon queue for those phases.
+  A dated onset and the corresponding historical order-entry rules,
+  including the admission of orders during overnight halts, would
+  complete this record. The matching hours are unaffected.
 - **Randomized queue starts are modelled conservatively.** The 2018-02-25 and
   2018-08-12 rows publish the latest acceptance edge rather than a per-contract
   instant; see [`cfe.md`](cfe.md#gaps-and-residual-risks).

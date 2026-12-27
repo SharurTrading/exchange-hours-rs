@@ -1,13 +1,13 @@
 // SPDX-License-Identifier: MIT-0
 
 //! National Stock Exchange of India holiday and special-session rows.
-//! Audited windows: 2010-01-01..2026-12-31.
+//! Audited windows: 2010-01-01..2027-12-31.
 //! Evidence: `docs/evidence/nse_india.md`.
 
 use crate::calendar::exceptions::ExceptionBlock;
 
 use super::EvidenceTier::{T1, T2};
-use super::HolidayKind::{Closed, ReplacementBlocks};
+use super::HolidayKind::{Closed, ReplacementBlocks, Unsourced};
 use super::{HolidayTable, holidays};
 
 /// Muhurat replacement phases for 2019, 2020, 2021, 2022 and 2023.
@@ -49,7 +49,7 @@ static MUHURAT_2025_BLOCKS: [ExceptionBlock; 5] = [
 static MUHURAT_2026_BLOCKS: [ExceptionBlock; 6] = [
     ExceptionBlock::extended(0, 13 * 3_600 + 50 * 60, 14 * 3_600 + 5 * 60),
     ExceptionBlock::order_entry(0, 14 * 3_600 + 5 * 60, 14 * 3_600 + 13 * 60),
-    ExceptionBlock::extended(0, 14 * 3_600 + 13 * 60, 14 * 3_600 + 20 * 60),
+    ExceptionBlock::extended(0, 14 * 3_600 + 13 * 60, 14 * 3_600 + 17 * 60),
     ExceptionBlock::regular(0, 14 * 3_600 + 20 * 60, 15 * 3_600 + 30 * 60),
     ExceptionBlock::extended(0, 15 * 3_600 + 30 * 60, 15 * 3_600 + 35 * 60),
     ExceptionBlock::extended(0, 15 * 3_600 + 50 * 60, 16 * 3_600),
@@ -189,11 +189,11 @@ static WEEKEND_2010_BLOCKS: [ExceptionBlock; 2] = [
     ExceptionBlock::extended(0, 12 * 3_600 + 50 * 60, 13 * 3_600),
 ];
 
-/// NSE trading holidays and complete Muhurat replacement sessions.
+/// NSE trading holidays and special sessions.
 // Evidence: docs/evidence/nse_india.md
 pub(crate) static TABLE: &HolidayTable = holidays! {
     coverage: [
-        (2010, 1, 1) ..= (2026, 12, 31),
+        (2010, 1, 1) ..= (2027, 12, 31),
     ],
     rows: [
         // 2010, from the operator's circular 061 ("Trading holidays for the
@@ -769,5 +769,25 @@ pub(crate) static TABLE: &HolidayTable = holidays! {
         (2026, 11, 24, Closed, T1, "NSE-HOL-2026"),
         // 2026-12-25 - T1 - NSE-HOL-2026 - Christmas, Friday.
         (2026, 12, 25, Closed, T1, "NSE-HOL-2026"),
+        // 2027-01-26 - T1 - NSE-CMTR-78111 - Republic Day.
+        (2027, 1, 26, Closed, T1, "NSE-CMTR-78111"),
+        // 2027-03-10 - T1 - NSE-CMTR-78111 - Id-Ul-Fitr.
+        (2027, 3, 10, Closed, T1, "NSE-CMTR-78111"),
+        // 2027-03-22 - T1 - NSE-CMTR-78111 - Holi.
+        (2027, 3, 22, Closed, T1, "NSE-CMTR-78111"),
+        // 2027-03-26 - T1 - NSE-CMTR-78111 - Good Friday.
+        (2027, 3, 26, Closed, T1, "NSE-CMTR-78111"),
+        // 2027-04-14 - T1 - NSE-CMTR-78111 - Ambedkar Jayanti.
+        (2027, 4, 14, Closed, T1, "NSE-CMTR-78111"),
+        // 2027-04-15 - T1 - NSE-CMTR-78111 - Ram Navami.
+        (2027, 4, 15, Closed, T1, "NSE-CMTR-78111"),
+        // 2027-04-19 - T1 - NSE-CMTR-78111 - Mahavir Jayanti.
+        (2027, 4, 19, Closed, T1, "NSE-CMTR-78111"),
+        // 2027-05-17 - T1 - NSE-CMTR-78111 - Bakri Id.
+        (2027, 5, 17, Closed, T1, "NSE-CMTR-78111"),
+        // 2027-06-16 - T1 - NSE-CMTR-78111 - Muharram.
+        (2027, 6, 16, Closed, T1, "NSE-CMTR-78111"),
+        // 2027-10-29 - T1 - NSE-CMTR-78111 - Muhurat hours pending.
+        (2027, 10, 29, Unsourced, T1, "NSE-CMTR-78111"),
     ],
 };

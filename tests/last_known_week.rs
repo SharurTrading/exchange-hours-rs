@@ -66,12 +66,12 @@ fn answers(calendar: ExchangeCalendar, at: Timestamp) -> [Result<String, Calenda
 
 #[test]
 fn the_default_calendar_keeps_refusing_above_the_last_window() {
-    let at = utc("2029-03-01T15:00:00Z");
+    let at = utc("2035-03-01T15:00:00Z");
     assert_eq!(
         nyse().is_open(at).map_err(|error| error.kind()),
         Err(CalendarQueryErrorKind::OutsideCoveredRange {
             source: nyse().source(),
-            date: date(2029, 3, 1),
+            date: date(2035, 3, 1),
         })
     );
 }
@@ -79,25 +79,25 @@ fn the_default_calendar_keeps_refusing_above_the_last_window() {
 #[test]
 fn a_date_above_the_last_window_answers_the_sourced_normal_week() {
     let view = nyse().with_last_known_week();
-    assert_eq!(view.is_open(utc("2029-03-01T15:00:00Z")), Ok(true));
+    assert_eq!(view.is_open(utc("2035-03-01T15:00:00Z")), Ok(true));
     assert_eq!(
-        view.session_bounds_with(utc("2029-03-01T15:00:00Z"), SessionKind::Regular),
+        view.session_bounds_with(utc("2035-03-01T15:00:00Z"), SessionKind::Regular),
         Ok(Some((
-            utc("2029-03-01T14:30:00Z"),
-            utc("2029-03-01T21:00:00Z")
+            utc("2035-03-01T14:30:00Z"),
+            utc("2035-03-01T21:00:00Z")
         )))
     );
-    assert_eq!(view.is_open_regular(utc("2029-03-03T15:00:00Z")), Ok(false));
+    assert_eq!(view.is_open_regular(utc("2035-03-03T15:00:00Z")), Ok(false));
 }
 
 #[test]
 fn the_normal_week_follows_the_venue_clock_across_a_daylight_saving_change() {
     let view = nyse().with_last_known_week();
     assert_eq!(
-        view.session_bounds_with(utc("2029-07-02T15:00:00Z"), SessionKind::Regular),
+        view.session_bounds_with(utc("2035-07-02T15:00:00Z"), SessionKind::Regular),
         Ok(Some((
-            utc("2029-07-02T13:30:00Z"),
-            utc("2029-07-02T20:00:00Z")
+            utc("2035-07-02T13:30:00Z"),
+            utc("2035-07-02T20:00:00Z")
         )))
     );
 }
@@ -106,11 +106,11 @@ fn the_normal_week_follows_the_venue_clock_across_a_daylight_saving_change() {
 fn a_trade_date_above_the_last_window_classifies_from_the_normal_week() {
     let view = nyse().with_last_known_week();
     assert_eq!(
-        view.is_closed_trade_date(date(2029, 3, 5), SessionKind::Both),
+        view.is_closed_trade_date(date(2035, 3, 5), SessionKind::Both),
         Ok(false)
     );
     assert_eq!(
-        view.is_closed_trade_date(date(2029, 3, 4), SessionKind::Both),
+        view.is_closed_trade_date(date(2035, 3, 4), SessionKind::Both),
         Ok(true)
     );
 }
@@ -133,15 +133,15 @@ fn audited_rows_keep_their_arrangement() {
 fn a_search_crossing_the_last_window_answers_from_the_week_beyond_it() {
     assert!(matches!(
         nyse()
-            .next_session_open_after(utc("2028-12-29T20:30:00Z"))
+            .next_session_open_after(utc("2029-12-31T20:30:00Z"))
             .map_err(|error| error.kind()),
         Err(CalendarQueryErrorKind::OutsideCoveredRange { .. })
     ));
     assert_eq!(
         nyse()
             .with_last_known_week()
-            .next_session_open_after(utc("2028-12-29T20:30:00Z")),
-        Ok(Some(utc("2029-01-01T12:00:00Z")))
+            .next_session_open_after(utc("2029-12-31T20:30:00Z")),
+        Ok(Some(utc("2030-01-01T12:00:00Z")))
     );
 }
 
@@ -204,22 +204,76 @@ fn well_above_the_last_window_the_view_answers_exactly_the_normal_week() {
 
 #[test]
 fn an_identity_with_no_table_answers_its_normal_week() {
-    let iex = ExchangeCalendar::new(Exchange::Iex);
+    let byx = ExchangeCalendar::new(Exchange::CboeByx);
     let at = utc("2026-11-02T15:00:00Z");
     assert_eq!(
-        iex.is_open(at).map_err(|error| error.kind()),
+        byx.is_open(at).map_err(|error| error.kind()),
         Err(CalendarQueryErrorKind::OutsideCoveredRange {
-            source: iex.source(),
+            source: byx.source(),
             date: date(2026, 11, 2),
         })
     );
-    let view = iex.with_last_known_week();
+    let view = byx.with_last_known_week();
     assert_eq!(view.is_open(at), Ok(true));
     assert_eq!(
         view.session_state(at),
-        Ok(iex.hours_at(at).session_state(at))
+        Ok(byx.hours_at(at).session_state(at))
     );
     assert_eq!(view.coverage().holiday_contract(), HolidayContract::NoTable);
+    assert_eq!(
+        view.coverage().coverage_on(date(2026, 11, 2)),
+        DateCoverage::NormalWeekOnly
+    );
+}
+
+#[test]
+fn historical_hours_remain_usable_without_claiming_holiday_evidence() {
+    let original = ExchangeCalendar::new(Exchange::BorsaIstanbul);
+    let view = original.with_last_known_week();
+    let day = date(2011, 6, 15);
+    let at = utc("2011-06-15T08:00:00Z");
+    assert!(!original.coverage().is_complete_on(day));
+    assert_eq!(original.is_open(at), Ok(true));
+    assert_eq!(view.is_open(at), Ok(true));
+    assert_eq!(
+        view.coverage().coverage_on(day),
+        DateCoverage::NormalWeekOnly
+    );
+    assert!(!view.coverage().is_complete_on(day));
+}
+
+#[test]
+fn equity_views_preserve_audited_dates_and_special_closures() {
+    for exchange in [
+        Exchange::CboeBzx,
+        Exchange::Iex,
+        Exchange::NyseAmerican,
+        Exchange::NyseArca,
+        Exchange::Nyse,
+        Exchange::Nasdaq,
+    ] {
+        let view = ExchangeCalendar::new(exchange).with_last_known_week();
+        assert_eq!(
+            view.coverage().coverage_on(date(2026, 11, 2)),
+            DateCoverage::Covered,
+            "{exchange}"
+        );
+        assert_eq!(
+            view.is_open(utc("2026-11-02T15:00:00Z")),
+            Ok(true),
+            "{exchange}"
+        );
+        assert_eq!(
+            view.is_open(utc("2018-12-05T15:00:00Z")),
+            Ok(false),
+            "{exchange}"
+        );
+        assert_eq!(
+            view.is_open(utc("2026-11-26T15:00:00Z")),
+            Ok(false),
+            "{exchange}"
+        );
+    }
 }
 
 #[test]
@@ -378,10 +432,10 @@ fn a_date_below_the_floor_stays_refused() {
 fn the_coverage_metadata_names_the_normal_week_contract_above_the_last_window() {
     let view = nyse().with_last_known_week().coverage();
     assert_eq!(
-        view.coverage_on(date(2029, 3, 1)),
+        view.coverage_on(date(2035, 3, 1)),
         DateCoverage::NormalWeekOnly
     );
-    assert!(!view.is_complete_on(date(2029, 3, 1)));
+    assert!(!view.is_complete_on(date(2035, 3, 1)));
     assert!(matches!(
         view.holiday_contract(),
         HolidayContract::Audited { .. }
@@ -394,14 +448,14 @@ fn the_coverage_metadata_names_the_normal_week_contract_above_the_last_window() 
 #[test]
 fn the_last_audited_dates_are_complete_because_their_neighbour_now_answers() {
     assert_eq!(
-        nyse().coverage().coverage_on(date(2028, 12, 31)),
+        nyse().coverage().coverage_on(date(2029, 12, 31)),
         DateCoverage::OutsideCoveredRange
     );
     assert_eq!(
         nyse()
             .with_last_known_week()
             .coverage()
-            .coverage_on(date(2028, 12, 31)),
+            .coverage_on(date(2029, 12, 31)),
         DateCoverage::Covered
     );
 }
@@ -422,12 +476,12 @@ fn the_views_are_distinct_and_detaching_wins_in_either_order() {
 
 #[test]
 fn a_caller_policy_still_applies_above_the_last_window() {
-    let overrides = [DayOverride::closed(date(2029, 3, 1))];
+    let overrides = [DayOverride::closed(date(2035, 3, 1))];
     let policy = StaticDayPolicy::new(&overrides).expect("one valid override");
     let view = nyse().with_last_known_week();
     let overlaid = view.with_day_policy(&policy);
-    assert_eq!(overlaid.is_open(utc("2029-03-01T15:00:00Z")), Ok(false));
-    assert_eq!(overlaid.is_open(utc("2029-03-02T15:00:00Z")), Ok(true));
+    assert_eq!(overlaid.is_open(utc("2035-03-01T15:00:00Z")), Ok(false));
+    assert_eq!(overlaid.is_open(utc("2035-03-02T15:00:00Z")), Ok(true));
 }
 
 #[test]
@@ -435,16 +489,16 @@ fn a_caller_exception_still_applies_above_the_last_window() {
     let view = nyse().with_last_known_week();
     let blocks = [ExceptionBlock::regular(0, 36_000, 43_200)];
     let records = [SessionExceptionRecord::replace_sessions(
-        date(2029, 3, 1),
+        date(2035, 3, 1),
         &blocks,
     )];
     let table =
-        StaticSessionExceptions::new(view.source(), date(2029, 3, 1), date(2029, 3, 1), &records)
+        StaticSessionExceptions::new(view.source(), date(2035, 3, 1), date(2035, 3, 1), &records)
             .expect("one valid record");
     let overlaid = view.with_session_exceptions(&table).expect("same identity");
-    assert_eq!(overlaid.is_open(utc("2029-03-01T15:30:00Z")), Ok(true));
-    assert_eq!(overlaid.is_open(utc("2029-03-01T19:00:00Z")), Ok(false));
-    assert_eq!(overlaid.is_open(utc("2029-03-02T19:00:00Z")), Ok(true));
+    assert_eq!(overlaid.is_open(utc("2035-03-01T15:30:00Z")), Ok(true));
+    assert_eq!(overlaid.is_open(utc("2035-03-01T19:00:00Z")), Ok(false));
+    assert_eq!(overlaid.is_open(utc("2035-03-02T19:00:00Z")), Ok(true));
 }
 
 #[test]

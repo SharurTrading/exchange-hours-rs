@@ -63,44 +63,20 @@ fn assert_2026_opening_cutover(exchange: Exchange) {
     );
 }
 
-fn assert_unconfirmed_overnight_is_not_encoded(exchange: Exchange) {
-    let sunday_night = et((2026, 12, 6), (21, 0, 0));
-    let future = hours_for_exchange(exchange, et((2026, 12, 7), (12, 0, 0)));
-
-    // The claim is "no overnight session is encoded", and the fixed snapshot
-    // states it. The calendar cannot confirm it on this date: the TRFs claim no
-    // holiday coverage, so 2026-12-06 is `OutsideCoveredRange` and the query is
-    // refused rather than answered `false`.
-    assert!(!future.is_open(sunday_night));
-    let calendar = calendar_for_exchange(exchange);
-    assert_refused(
-        calendar.is_open(sunday_night),
-        DateCoverage::OutsideCoveredRange,
-        calendar,
-        sunday_night,
-    );
-}
-
 // FINRA Regulatory Notice 25-15 states that Carteret, Chicago, and the NYSE
 // TRF moved from 08:00 to 04:00 ET on 2026-03-30. It identifies 09:30–16:00 as
 // regular hours and the 04:00–09:30 / 16:00–20:00 windows as outside RTH.
 // https://www.finra.org/rules-guidance/notices/25-15
-// SR-FINRA-2026-015 announces a Sunday-through-Friday regime, but its date is
-// conditional on the SIP rollout. These contracts fence that it remains held.
-// https://www.finra.org/sites/default/files/2026-07/SR-FINRA-2026-015.pdf
-
 #[test]
 fn finra_trf_carteret_baseline_cutover_and_session_kinds() {
     assert_current_baseline_and_session_kinds(Exchange::FinraTrfCarteret);
     assert_2026_opening_cutover(Exchange::FinraTrfCarteret);
-    assert_unconfirmed_overnight_is_not_encoded(Exchange::FinraTrfCarteret);
 }
 
 #[test]
 fn finra_trf_chicago_baseline_cutover_and_session_kinds() {
     assert_current_baseline_and_session_kinds(Exchange::FinraTrfChicago);
     assert_2026_opening_cutover(Exchange::FinraTrfChicago);
-    assert_unconfirmed_overnight_is_not_encoded(Exchange::FinraTrfChicago);
 }
 
 #[test]
@@ -140,5 +116,4 @@ fn finra_trf_chicago_is_closed_before_its_sourced_launch() {
 fn finra_trf_nyse_baseline_cutover_and_session_kinds() {
     assert_current_baseline_and_session_kinds(Exchange::FinraTrfNyse);
     assert_2026_opening_cutover(Exchange::FinraTrfNyse);
-    assert_unconfirmed_overnight_is_not_encoded(Exchange::FinraTrfNyse);
 }

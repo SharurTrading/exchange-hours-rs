@@ -13,8 +13,10 @@ mod commodities;
 mod equity_corrections;
 mod eurex_ice;
 mod finra_trfs;
+mod holidays_bzx_iex;
 mod holidays_nasdaq;
 mod holidays_nyse;
+mod holidays_nyse_arca_american;
 mod international_products;
 mod intraday_and_monthly_candles;
 mod kind_aware_candles;
@@ -27,6 +29,7 @@ mod sgx_cfe;
 mod sunday_wraps;
 mod us_equity_history;
 mod us_independent_exchanges;
+mod us_overnight;
 mod verified_corrections;
 
 mod prelude;

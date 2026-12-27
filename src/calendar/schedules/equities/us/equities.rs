@@ -31,6 +31,17 @@ pub(crate) static US_EQUITY_EXTENDED: &[SessionRule] = &[
     },
 ];
 
+/// Continuous overnight extension for venues with a 04:00 ET handoff.
+pub(super) static US_EQUITY_OVERNIGHT: &[SessionRule] = &[
+    US_EQUITY_EXTENDED[0],
+    US_EQUITY_EXTENDED[1],
+    SessionRule {
+        days: SUN_PLUS_MON_THU,
+        open_ssm: 21 * 3600,
+        close_ssm: 4 * 3600,
+    },
+];
+
 // Evidence: docs/evidence/nasdaq.md
 static NASDAQ_EXTENDED: &[SessionRule] = &[
     US_EQUITY_EXTENDED[0],
@@ -48,7 +59,9 @@ pub(super) static NASDAQ_PROFILE_PRE_2013_03_18: StaticHoursProfile =
     equity_profile(EXTENDED_0700_2000);
 
 // Evidence: docs/evidence/memx_eq.md and docs/evidence/miax_pearl_eq.md
-pub(crate) static MEMX_EQ_PROFILE: StaticHoursProfile = equity_profile(US_EQUITY_EXTENDED);
+pub(crate) static MEMX_EQ_PROFILE: StaticHoursProfile = equity_profile(US_EQUITY_OVERNIGHT);
+pub(super) static MEMX_EQ_PROFILE_PRE_2026_12_06: StaticHoursProfile =
+    equity_profile(US_EQUITY_EXTENDED);
 pub(crate) static MIAX_PEARL_EQ_PROFILE: StaticHoursProfile = equity_profile(US_EQUITY_EXTENDED);
 
 // Evidence: docs/evidence/nasdaq_bx.md

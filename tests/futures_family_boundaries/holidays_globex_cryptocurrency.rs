@@ -2263,6 +2263,27 @@ fn era_2019_2021_rows_are_the_audited_date_kind_and_tier_set() {
     assert_eq!(index, ERA_2019_2021_ROWS.len(), "every recorded row ships");
 }
 
+/// The January 23 multicast migration (#446) uses the ordinary Saturday break.
+#[test]
+fn january_2027_market_data_migration_preserves_saturdays_cryptocurrency_session() {
+    let calendar = crypto();
+    let monday = day(2027, 1, 25);
+    let pause = ct(2027, 1, 23, 2, 0);
+    let queue = ct(2027, 1, 23, 3, 45);
+    let open = ct(2027, 1, 23, 4, 0);
+    let second = SignedDuration::from_secs(1);
+
+    assert_eq!(calendar.holiday_on(monday), None);
+    assert_eq!(calendar.trade_date(pause - second), Ok(Some(monday)));
+    assert_eq!(calendar.is_open(pause - second), Ok(true));
+    assert_eq!(calendar.session_state(pause), Ok(SessionState::Maintenance));
+    assert_eq!(calendar.is_accepting_orders(queue - second), Ok(false));
+    assert_eq!(calendar.is_order_entry_only(queue), Ok(true));
+    assert_eq!(calendar.is_open(open - second), Ok(false));
+    assert_eq!(calendar.is_open(open), Ok(true));
+    assert_eq!(calendar.trade_date(open), Ok(Some(monday)));
+}
+
 /// CME's complete service windows assign extended-maintenance Saturdays to
 /// the following Monday and state the last fifteen minutes as Pre-Open.
 #[test]

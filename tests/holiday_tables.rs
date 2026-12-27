@@ -964,7 +964,7 @@ fn every_shipped_session_occurrence_is_dated_by_its_own_open_or_the_next_day() {
                     cursor = next;
                     continue;
                 }
-                // Before the 2025 floor the identity refuses the cursor instead
+                // Before the support floor the identity refuses the cursor instead
                 // of naming the next session, so the enumeration cannot start
                 // there. The refusal is asserted — a coverage error is never
                 // read as "no session" — and the cursor steps over the unsourced
@@ -1130,8 +1130,11 @@ fn every_shipped_session_occurrence_is_dated_by_its_own_open_or_the_next_day() {
         occurrences > 250_000,
         "the sweep must cover every occurrence the identities source, saw {occurrences}"
     );
+    // The 2026-12-27 audit extends the NYSE American normal week to 2010.
+    // Recovered weeks replace refused cursors with sourced occurrences.
+    // Keep an independent floor on the number of exercised refusals.
     assert!(
-        refused_cursors > 78_000,
+        refused_cursors > 76_000,
         "the sweep must step over the carried-era and unsourced spans rather than \
          stopping at them, saw {refused_cursors} refused cursors"
     );

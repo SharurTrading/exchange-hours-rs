@@ -9,7 +9,11 @@
 
 ## Ledger basis (moved from docs/schedules/verification.md on 2026-09-12 UTC)
 
-Venue envelope includes 2026 CAS-eligible and non-CAS states.
+The cash-equity envelope includes the ordinary opening auction, block
+deals, continuous trading, both CAS-eligible and non-CAS states and
+post-close trading. [Special pre-open](https://www.nseindia.com/static/products-services/equity-market-special-pre-open-session)
+for individual IPOs, relistings and corporate actions depends on a security's
+listing event. It supplies no unconditional venue-wide phase.
 
 ## Revision rows
 
@@ -18,6 +22,7 @@ Venue envelope includes 2026 CAS-eligible and non-CAS states.
 - 2011-10-03 — T1 — NSE circular NSE/CMTR/19013 — post-close start moves 15:50 → 15:40.
 - 2018-01-01 — T1 — NSE-CIRC-2017-77 — the new morning block-deal trading window is 08:45–09:00 IST.
 - 2026-08-03 — T1 — SEBI circular 99122 — Closing Auction Session: CAS-eligible stocks enter CAS at 15:15 and it ends 15:35, transition runs to 15:50, post-close ends 16:00.
+- 2026-09-07 — T1 — NSE-CMTR-74969 — first possible pre-open match moves from 09:07 to 09:08 IST.
 - 2026-12-07 — T1 — NSE-CAS-2-FAQ — revised Closing Auction Session, with order entry 15:31–15:38 and the matching envelope 15:38–15:45 IST.
 
 The NSE Capital Market circular CMTR36573 sets its revised block-deal
@@ -26,6 +31,39 @@ executes trades, so it adds an extended phase before the 09:00 order-entry
 queue. The 14:05–14:20 IST window falls inside regular trading. NSE's
 [current market timings](https://www.nseindia.com/static/market-data/market-timings)
 continue to list the morning window after the 2026 CAS change.
+
+### Opening auction and transition, checked 2026-12-27 UTC
+
+The [NSE 2011 annual report](https://nsearchives.nseindia.com/global/content/about_us/NSEIL_Annual_Report_2011.pdf#page=15)
+describes the October 2010 launch under “Launch of Call Auction in Pre -
+Open Session”. It allocates eight minutes to orders, four to matching and
+confirmation, and three to the buffer. SEBI circular CIR/MRD/DP/21/2010,
+paragraphs 2–4, limits the initial pilot to Sensex and Nifty constituents,
+sets the start at 09:00 IST and gives random closure between the seventh
+and eighth minutes. The venue envelope captures the availability of the
+Nifty auction without assigning it to every stock. From 2010-10-18 the ordinary week therefore has order entry
+09:00–09:07 and possible matching 09:07–09:12. The buffer from 09:12 to
+09:15 admits neither new orders nor trades in this auction.
+
+NSE/CMTR/74969 (91/2026, July 1), Table A and the attached FAQ version
+1.0, question 2, compare the previous grid with the one effective
+2026-09-07. The published [exchange archive](https://nsearchives.nseindia.com/content/circulars/CMTR74969.zip)
+is a ZIP. The direct requests failed, so the saved HTML preserves the
+exchange's FAQ in the **Document text** section and the circular text in
+the page data. Search for `Download Ref No: NSE/CMTR/74969` and
+`effective from September 07, 2026`. The digest covers that public mirror,
+not a downloaded exchange PDF (#445). SEBI's January 16 circular, clauses
+5.1 and 6.2, independently confirms the schedule and effective day.
+
+From that Monday onward, order collection starts at 09:00, continues for
+limits only from 09:05 and closes randomly from 09:08 to 09:10.
+NSE specifies “Order matching period will start immediately after completion
+of order entry period.” Thus the venue envelope classifies 09:00–09:08
+as order entry only and 09:08–09:12 as possible matching. 09:10 is the
+latest handoff. Both columns print the same 09:12–09:15 transition.
+The 09:15 regular open and the December closing-auction change remain
+independent. These ordinary weeks do not determine the phases on a date
+with its own complete replacement timetable.
 
 ### Revised closing auction from 2026-12-07
 
@@ -50,13 +88,13 @@ orders carry from continuous trading into CAS and has no clock effect.
 
 The official SEBI circular and NSE FAQ were rechecked on 2026-11-27 UTC,
 before the 2026-12-06 confirm-by date. The captured bytes are under
-`holidays/raw/equities/nse_india/cas-december-2026-11-27/`. The current
-fixed snapshot as of 2026-11-27 still uses the August profile. The dated
-selector switches on the December effective day.
+`holidays/raw/equities/nse_india/cas-december-2026-11-27/`. The dated
+selector switches on the December effective day and retains the revised
+morning auction.
 
 ## Holidays
 
-**Coverage:** 2010-01-01..2026-12-31 (inclusive trade dates; T1 except the holiday-master feed years, which are T2)
+**Coverage:** 2010-01-01..2027-12-31 (inclusive trade dates; T1 except the holiday-master feed years, which are T2)
 
 The 2010–2024 holiday rows use the operator's annual Capital Market circulars, archived trading-holiday pages and holiday-master feed. The 2023 and 2024 annual lists use that feed at T2. NSE's annual banners supply the 2025 and 2026 lists.
 
@@ -64,9 +102,9 @@ The 2010–2024 holiday rows use the operator's annual Capital Market circulars,
 
 The annual lists separate weekday holidays from Saturday and Sunday holidays. Ordinary weekend closures need no exception row. Muhurat schedules are separate T1 circulars and can replace weekday or weekend sessions. The 2012 list was recovered on 2026-10-06 UTC. The direct 2018 list and its Muhurat circular were recovered on 2026-11-27 UTC, joining the audited windows.
 
-The operator's Capital Market circulars supply the exact Muhurat phases for all seventeen dates in the audited years. For random pre-open closure, the order-entry block ends at the first possible closure and the auction tail is extended trading until the Normal Market opens. Block-deal and call-auction windows inside the Normal Market create no additional venue-level boundaries. Earlier standalone block deals and the Closing Session are extended trading.
+The operator's Capital Market circulars supply seventeen Muhurat sessions from 2010 through 2026. For random pre-open closure, the order-entry block ends at the first possible closure. The auction tail runs to the printed buffer in 2026. The earlier replacement schedules retain their published auction envelopes to the Normal Market open where a separate buffer is unspecified. Block-deal and call-auction windows inside the Normal Market create no additional venue-level boundaries. Earlier standalone block deals and the Closing Session are extended trading.
 
-**The previous recovery supplied nine Muhurat replacements** (2010-11-05, 2015-11-11 and 2016-10-30 on the 2026-10-06 UTC second pass; 2020-11-14, 2022-10-24, 2023-11-12, 2024-11-01 and 2025-10-21 in the same day's first pass). The ninth date, 2026-11-08, is stated by circular 149/2026 (NSE/CMTR/76941, issued 2026-10-19), retrieved live on 2026-10-31 UTC. The operator's own capital-market Muhurat circulars state each day's complete special-session schedule in session language, and each row restates its printed schedule as one replacement day: Block deal (a trade prints, `extended`), Pre Open split at the earliest second the footnote's random closure can fire (order entry to it, the tradeable tail to the Normal Market open `extended`, exactly as the normal-week profile splits its 09:00 pre-open at 09:07), Normal Market (`regular`), and the Closing Session (`extended`, the fixed-price post-close the family already models). The Trade Modification cut-off is a modification window, not a session; the Special Pre-open Session for IPO and relisted scrips and the Call Auction Illiquid window are sub-segment phases inside the stated envelope, and neither states an edge the envelope lacks. The printed schedules: 2010 — pre-open order entry 18:00-18:08 (`with random closure in last one minute`), Normal / RDM / Odd Lot Market 18:15-19:00, Closing Session 19:20-19:30, no block-deal session in 2010; 2015 and 2016 identical in shape — block deal 17:45-18:20 (2015) / 18:30-19:05 (2016) inside the Normal Market window, Pre Open 17:30-17:38 (2015) / 18:15-18:23 (2016) with the random closure `* Random closure in last one minute`, Normal Market/LPM 17:45-18:45 (2015) / 18:30-19:30 (2016), Call Auction Illiquid 17:50-18:35 (2015) / 18:35-19:20 (2016), Closing Session 18:55-19:05 (2015) / 19:40-19:50 (2016); 2020, 2022 and 2023 identical — block deal 17:45-18:00, Pre Open 18:00-18:08 (`* Random closure in last one minute`), Normal Market 18:15-19:15, Closing 19:25-19:35; 2024 — block deal 17:30-17:45, Pre Open 17:45-18:00 with the order-entry period bounded `17:45 to 17:53 hours` (random closure in its last minute), Normal Market 18:00-19:00, Closing 19:10-19:20; 2025 — block deal 13:15-13:30, Pre Open 13:30-13:45 with the random closure `i.e. 13:37 to 13:38 hours`, Normal Market 13:45-14:45, Closing 14:55-15:05. The 2020 rows' instants are corroborated date-for-time by the operator's own `Muhurat Trading Session` page as served 2020-11-20 (`NSE-MUHURAT-PAGE-2020`, printed `Updated on: 12/11/2020`, which prints the same five CM windows and names the four segment circulars of the 46230-46233 block).
+**The previous recovery supplied nine Muhurat replacements** (2010-11-05, 2015-11-11 and 2016-10-30 on the 2026-10-06 UTC second pass; 2020-11-14, 2022-10-24, 2023-11-12, 2024-11-01 and 2025-10-21 in the same day's first pass). The ninth date, 2026-11-08, is stated by circular 149/2026 (NSE/CMTR/76941, issued 2026-10-19), retrieved live on 2026-10-31 UTC. The operator's own capital-market Muhurat circulars state each day's complete special-session schedule in session language, and each row restates its printed schedule as one replacement day: Block deal (a trade prints, `extended`), Pre Open split at the earliest second the footnote's random closure can fire (order entry to it, the tradeable tail to the Normal Market open `extended`, with the separate 2026 buffer below), Normal Market (`regular`), and the Closing Session (`extended`, the fixed-price post-close the family already models). The Trade Modification cut-off is a modification window, not a session; the Special Pre-open Session for IPO and relisted scrips and the Call Auction Illiquid window are sub-segment phases inside the stated envelope, and neither states an edge the envelope lacks. The printed schedules: 2010 — pre-open order entry 18:00-18:08 (`with random closure in last one minute`), Normal / RDM / Odd Lot Market 18:15-19:00, Closing Session 19:20-19:30, no block-deal session in 2010; 2015 and 2016 identical in shape — block deal 17:45-18:20 (2015) / 18:30-19:05 (2016) inside the Normal Market window, Pre Open 17:30-17:38 (2015) / 18:15-18:23 (2016) with the random closure `* Random closure in last one minute`, Normal Market/LPM 17:45-18:45 (2015) / 18:30-19:30 (2016), Call Auction Illiquid 17:50-18:35 (2015) / 18:35-19:20 (2016), Closing Session 18:55-19:05 (2015) / 19:40-19:50 (2016); 2020, 2022 and 2023 identical — block deal 17:45-18:00, Pre Open 18:00-18:08 (`* Random closure in last one minute`), Normal Market 18:15-19:15, Closing 19:25-19:35; 2024 — block deal 17:30-17:45, Pre Open 17:45-18:00 with the order-entry period bounded `17:45 to 17:53 hours` (random closure in its last minute), Normal Market 18:00-19:00, Closing 19:10-19:20; 2025 — block deal 13:15-13:30, Pre Open 13:30-13:45 with the random closure `i.e. 13:37 to 13:38 hours`, Normal Market 13:45-14:45, Closing 14:55-15:05. The 2020 rows' instants are corroborated date-for-time by the operator's own `Muhurat Trading Session` page as served 2020-11-20 (`NSE-MUHURAT-PAGE-2020`, printed `Updated on: 12/11/2020`, which prints the same five CM windows and names the four segment circulars of the 46230-46233 block).
 
 ### 2010
 
@@ -422,7 +460,7 @@ NSE's [2017–18 annual report](https://nsearchives.nseindia.com/global/content/
 | 2026-09-14 | closed | `14th SEP MONDAY Ganesh Chaturthi` | `NSE-HOL-2026` | T1 | Printed date 2026-09-14, a Monday |
 | 2026-10-02 | closed | `02nd OCT FRIDAY Mahatma Gandhi Jayanti` | `NSE-HOL-2026` | T1 | Printed date 2026-10-02, a Friday |
 | 2026-10-20 | closed | `20th OCT TUESDAY Dussehra` | `NSE-HOL-2026` | T1 | Printed date 2026-10-20, a Tuesday |
-| 2026-11-08 | replacement blocks | Derived venue blocks: block deals 13:50–14:05; order-entry-only pre-open 14:05–14:13; executable pre-open envelope 14:13–14:20; regular union 14:20–15:30; CAS matching tail 15:30–15:35; post-close 15:50–16:00 (raw phase times and random-closure derivation below) | `NSE-CIRC-2026-149` | T1 | circular 149/2026 (2026-10-19) names Sunday, November 08, 2026; order entry ends at the earliest random closure, 14:13; venue union preserves non-CAS continuous trading through CAS collection |
+| 2026-11-08 | replacement blocks | Derived venue blocks: block deals 13:50–14:05; order-entry-only pre-open 14:05–14:13; executable pre-open envelope 14:13–14:17, buffer 14:17–14:20; regular union 14:20–15:30; CAS matching tail 15:30–15:35; post-close 15:50–16:00 (raw phase times and random-closure derivation below) | `NSE-CIRC-2026-149` | T1 | circular 149/2026 (2026-10-19) names Sunday, November 08, 2026; order entry ends at the earliest random closure, 14:13; venue union preserves non-CAS continuous trading through CAS collection |
 | 2026-11-10 | closed | `10th NOV TUESDAY Diwali-Balipratipada` | `NSE-HOL-2026` | T1 | Printed date 2026-11-10, a Tuesday |
 | 2026-11-24 | closed | `24th NOV TUESDAY Prakash Gurpurab Sri Guru Nanak Dev` | `NSE-HOL-2026` | T1 | Printed date 2026-11-24, a Tuesday |
 | 2026-12-25 | closed | `25th DEC FRIDAY Christmas` | `NSE-HOL-2026` | T1 | Printed date 2026-12-25, a Friday |
@@ -434,9 +472,9 @@ Circular 149/2026 states a special live capital-market session on Sunday
 deals trade 13:50–14:05. Pre-open order entry begins 14:05 and randomly closes
 within the last two minutes of its 14:10–14:15 limit-order period: the fixed
 collection leg therefore ends at 14:13, the earliest possible matching onset.
-The executable pre-open envelope runs 14:13–14:20, retaining the same nominal
-phase-envelope convention as the ordinary NSE pre-open; the circular prints
-matching 14:15–14:17 and buffer 14:17–14:20.
+The 2026-12-27 UTC review of the saved PDF confirms nominal matching
+14:15–14:17 and the separate 14:17–14:20 buffer. The possible matching
+envelope ends at 14:17. The buffer is closed until regular trading opens.
 
 Continuous trading starts 14:20. CAS securities leave continuous trading at
 15:15, while non-CAS securities continue to 15:30. The venue-wide regular
@@ -444,7 +482,8 @@ phase therefore runs to 15:30; CAS matching continues the executable extended
 phase through 15:35. CAS order collection is inside the non-CAS executable
 window, so it creates no venue-wide order-entry-only gap. The 15:35–15:50
 transition is closed, and the fixed-price post-close trades 15:50–16:00. The
-IPO/relisting and illiquid-call subsegments lie inside this envelope. Trade
+IPO/relisting auction depends on listing events and the illiquid call
+falls inside regular trading. Trade
 modification until 16:15 accepts no new trade and extends no session.
 
 The six replacement blocks retain each executable, order-entry and closed
@@ -453,8 +492,7 @@ fully specified. **Confirmed 2026-10-31 UTC under LAW-WATCH (#374), before the
 2026-11-07 deadline:** the live PDF was retrieved again at
 2026-10-31T23:19:09.653909Z and reproduces SHA-256
 `ce94ee1c54d98eccdf3c30fa0673ae2b6a49ea4ed4a72fb83d826f4359f71d58`.
-All six merged blocks agree with its published phases and the venue-envelope
-derivations above. The operator's live circular API, queried for
+The operator's live circular API, queried for
 2026-10-19..2026-10-31 at 23:19:15.913908 UTC, returned 275 records: the
 original and six distinct later CMTR circulars were checked, and none amends
 this session. The later investor-services circular ISC77098 explicitly
@@ -503,10 +541,45 @@ IPO and relisted-security pre-open, illiquid call auctions and the second
 block deal create no further edges. The trade-modification cutoff does not
 extend trading.
 
+### 2027
+
+NSE/CMTR/78111, circular 173/2026 of 2026-12-22, gives the Capital Market
+segment's [trading holidays](https://nsearchives.nseindia.com/content/circulars/CMTR78111.pdf).
+On 2026-12-27 UTC both tables and the footnote were checked against the
+operator's PDF through the web reader. The saved artifact is the public
+mirror's HTML. Its **Document text** reproduces the exchange's dates, days
+and announced session, independently of the site's summary. Nine dates
+in the second table already fall on ordinary weekends. No replacement
+session is announced for them. The first table supplies the rows below.
+
+| Trade date | Kind | Printed holiday | Document | Tier | Derived from |
+|---|---|---|---|---|---|
+| 2027-01-26 | closed | Republic Day | `NSE-CMTR-78111` | T1 | Tuesday, row 1 |
+| 2027-03-10 | closed | Id-Ul-Fitr (Ramadan Eid) | `NSE-CMTR-78111` | T1 | Wednesday, row 2 |
+| 2027-03-22 | closed | Holi | `NSE-CMTR-78111` | T1 | Monday, row 3 |
+| 2027-03-26 | closed | Good Friday | `NSE-CMTR-78111` | T1 | Friday, row 4 |
+| 2027-04-14 | closed | Dr. Baba Saheb Ambedkar Jayanti | `NSE-CMTR-78111` | T1 | Wednesday, row 5 |
+| 2027-04-15 | closed | Shri Ram Navami | `NSE-CMTR-78111` | T1 | Thursday, row 6 |
+| 2027-04-19 | closed | Shri Mahavir Jayanti | `NSE-CMTR-78111` | T1 | Monday, row 7 |
+| 2027-05-17 | closed | Bakri Id | `NSE-CMTR-78111` | T1 | Monday, row 8 |
+| 2027-06-16 | closed | Muharram | `NSE-CMTR-78111` | T1 | Wednesday, row 9 |
+| 2027-10-29 | unsourced | Diwali Laxmi Pujan* | `NSE-CMTR-78111` | T1 | Friday, row 10 and footnote |
+
+The footnote states “Timings of Muhurat Trading shall be notified
+subsequently.” The exchange has announced a session on October 29 but
+has supplied no boundaries. The date refuses with `UnresolvedGap` until
+its Capital Market timetable can replace the marker (#454). Check monthly
+for amendments and confirm each date by the preceding day, starting
+2027-01-25 and including the Muhurat check by 2027-10-28.
+
 ### Documents
 
 | Document | Window | Replay or service URL | Capture or retrieval, UTC | Tier | sha256 |
 |---|---|---|---|---|---|
+| `SEBI-2010-21` | Opening auction from 2010-10-18 | <https://www.sebi.gov.in/sebi_data/attachdocs/1287811646071.pdf> | retrieved 2026-12-27 UTC | T1 | `39291bdf65100436278789cf6e0049c59c31e3208e689b5b9a98c71077d361fc` |
+| `SEBI-99122` | Opening auction from 2026-09-07 | <https://www.sebi.gov.in/sebi_data/attachdocs/jan-2026/1768576287344.pdf> | retrieved 2026-12-27 UTC | T1 | `cdd882291c3e788e1f8dcf478b4284604e9d939e12adf1b103e6a50a9d618571` |
+| `NSE-CMTR-74969` | Opening auction from 2026-09-07 | <https://www.compliedai.com/updates/nse/modifications-in-the-pre-open-call-auction-framework-2pavbo> | exchange text on public mirror, retrieved 2026-12-27 UTC | T1 | `2f6e12f856bc8346bef0e491ad2f20fa27aa215ca6c67802c9032f893830b547` |
+| `NSE-CMTR-78111` | 2027-01-01..2027-12-31 | <https://www.compliedai.com/updates/nse/trading-holidays-for-the-calendar-year-2027-3yx6kq> | exchange text on public mirror, retrieved 2026-12-27 UTC | T1 | `aa10ca126fe598378fd00bcd757c6bf36a041d376ee75eb69e5c0e561f3345d6` |
 | `SEBI-CAS-23843-2026` | 2026-12-07 | <https://www.sebi.gov.in/sebi_data/attachdocs/oct-2026/1792079571420.pdf> | published 2026-10-15, retrieved 2026-11-27 UTC | T1 | `b2bd9c92fdc8bd0b0076792a64cc087dd921037085ff402065acafbe3590f244` |
 | `NSE-CAS-2-FAQ` | 2026-12-07 | <https://nsearchives.nseindia.com/web/mediaattachment/2026-11/FAQs_for_CM_and_FO_FOR_CAS_2.0_20261109152618.pdf> | version 1, updated 2026-11-06, retrieved 2026-11-27 UTC | T1 | `b0f9ac15a0c1f0f0f7550e90203d140f276bfd63ee383f4406bb3dd608329aad` |
 | `NSE-CAS-CASH-TIMINGS` | Current equity cash CAS and non-CAS phases | <https://www.nseindia.in/static/products-services/closing-auction-session> | Direct, 2026-11-27 UTC | T1 | `a27caf462376d6a93bc473af3d852526b16869592b7a06572b7b5c54b28aedaf` |
@@ -588,7 +661,10 @@ The direct circular bytes retrieved on 2026-11-27 UTC are saved under `holidays/
 
 The earlier 2010-2024 rows were keyed on 2026-09-29 UTC from the fifteen artifacts in `holidays/raw/equities/nse_india/2010-2024/` (one Wayback `id_` replay per year, plus one corroborating circular), each directory with an `INDEX.md` carrying the same digests; all nineteen artifacts of the block live in the research store under the `2010-2024/` and `2025-2027/` directories. The circular PDFs' text layer spaces every glyph, so quotations from them below are extracted with the spacing normalized; the HTML pages quote directly. The four current artifacts are saved under `holidays/raw/equities/nse_india/2025-2027/` with an `INDEX.md` carrying the same digests. The two `NSE-TIMINGS` captures are the operator's own machine channel stating the market-timings grid, not the holiday dates; they corroborate that the session grid inside this window is the one the normal-week profile already models (pre-open 09:00, continuous 09:15–15:30, post-close to 16:00, with the CAS phases from the 2026 capture) and key no holiday row. Both are stored gzip-compressed exactly as replayed. The 2020-2025 Muhurat circulars and the corroboration page of 2026-10-06 UTC are saved under `holidays/raw/equities/nse_india/domain-lineage-2026-10-06/`, whose `INDEX.md` and `SHA256SUMS.txt` carry the same digests; the 2022, 2023, 2024 and 2025 PDFs are byte-identical to the working copies a 2026-10-05/06 session had already gathered under the store's `nse-muhurat/` directory, and their `id_`-replay digests above are the citable provenance. The 2010, 2015 and 2016 Muhurat circulars and the 2012 annual list — the second pass the same UTC day — are saved under `holidays/raw/equities/nse_india/muhurat-recovery-2026-10-06/` (`pdf/` subdirectory), whose `INDEX.md` and `SHA256SUMS.txt` carry the same digests, re-verified against the saved bytes on 2026-10-06 UTC; that `INDEX.md` also records the sweep method and the issuance-window negatives it closed.
 
-**Why the window stops at 2026-12-31 is the operator's horizon, not a withholding.** NSE publishes the next year's list each December (the 2026 banner's file name is dated 2025-12-18); no "Trading Holiday List — Calendar Year 2027" exists as of the 2026-09-28 retrieval, and web search found none. Re-checked 2026-09-29 UTC on the operator's own pages: the live `Market Timings & Holidays` page (`holidays/raw/equities/nse_india/forward-2027/`, sha256 `f100e16e…`) carries no 2027 date, and the `holiday-master` API again answered an empty body, the standing refusal the rows' capture-based sourcing records below. Web search for the 2027 list returns only third-party projections, which key no row (LAW-PRIMARY-SOURCES). Re-checked again 2026-10-02 UTC (artifacts `nse_holidays_page.live-20261002T235833Z.html` and `nse_holiday_master.live-20261002T235833Z.json` and `INDEX-recheck-2026-10-03.md` under `holidays/raw/equities/nse_india/forward-2027/`): the live holidays page again carries zero `2027` mentions and the `holiday-master?type=CM` API again answered an empty body — the standing refusal. **Closing condition:** NSE's 2027 list publication, which extends the window to 2027-12-31. Re-checked monthly per LAW-WATCH.
+The 2026-12-27 UTC captures are under `reviews/2026-12-27-sweep/nse/` as
+`SEBI-2010-21.pdf`, `SEBI-99122.pdf`, `NSE-74969-mirror.html` and
+`NSE-78111-mirror.html`. The annual circular supersedes the earlier
+negative publication checks in `holidays/raw/equities/nse_india/forward-2027/`.
 
 ## Sources
 
@@ -598,7 +674,7 @@ migration; where a later targeted review, capture or document date is recorded
 beside a source below, that date governs for that source, and dates are added
 as each source is re-verified.
 
-- <https://www.nseindia.com/static/products-services/equity-market-pre-open> — NSE pre-open page. The session "is comprised of Order collection period and order matching period"; "the order collection period of 8* minutes shall be provided for order entry, modification and cancellation (* - System driven random closure between 7th and 8th minute)"; "order matching period starts immediately after completion of order collection period".
+- <https://www.nseindia.com/static/products-services/equity-market-pre-open> — NSE's current table, checked 2026-12-27 UTC, confirms random closure in the last two minutes of 09:05–09:10, immediate matching until 09:12 and the 09:12–09:15 transition.
 - <https://www.bseindia.com/markets/MarketInfo/DispNewNoticesCirculars?page=20101014-8> — BSE's operating notice for the same 2010-10-18 launch, printing the grid outright: Order Entry Period 9:00am–9:07/08am with "No trades are executed", Order Matching & Confirmation Period 9:08am–9:12am, Buffer Period 9:12am–9:15am.
 - <https://www.nseindia.com/static/products-services/closing-auction-session> — NSE Closing Auction Session page.
 - <https://www.sebi.gov.in/legal/circulars/jan-2026/introduction-of-closing-auction-session-cas-in-the-equity-cash-segment-and-certain-modifications-in-the-pre-open-auction-session_99122.html> — SEBI circular 99122, introducing CAS effective 2026-08-03.
@@ -626,35 +702,14 @@ as each source is re-verified.
 - **The Muhurat instants recovered in the October pass are the circulars' own schedules.** The 2010, 2015, 2016, 2020, 2022, 2023, 2024 and 2025 sources that keyed the old withholding still stand for their closure dates, but the special-session instants now come from the operator's circulars (`NSE-CIRC-2010-121`, `NSE-CIRC-2015-65`, `NSE-CIRC-2016-56`, `NSE-CIRC-2020-98`, `NSE-CIRC-2022-124`, `NSE-CIRC-2023-139`, `NSE-CIRC-2024-147`, `NSE-CIRC-2025-124`), each a Wayback `id_` replay at T1 (LAW-PRIMARY-SOURCES). Circular `NSE-CIRC-2026-149`, retrieved live at T1, adds the 2026 session.
 - **2021 list lineage.** The archived holiday HTML omitted November 4 from the trading list. The underlying Capital Market circular CMTR46623 gives the day explicitly, and CMTR50050 gives its replacement session.
 - **Retrieval channels.** The live `nseindia.com` channel refused both its HTML pages (HTTP 403) and the `holiday-master` API (empty bodies) twice on 2026-09-28; the citations above are Wayback `id_` replays of the operator's own artifacts, and the `archives.nseindia.com` host no longer serves the legacy holiday pages (404). A future review with browser-grade retrieval should prefer the live pages and re-verify the digests there.
-- **The 2025 banner's scope sentence differs from the 2026 one.** The 2026 banner is headed "Trading Holiday List for Equity & Equity Derivatives"; the 2025 banner is headed "NSE Holiday List 2025" without the segment line. Both are the exchange's single published trading-holiday list for the year and no date in either is stated to differ between the cash and derivatives segments; if NSE resumes publishing separate per-segment lists, the cash list replaces this table's basis.
-- **NSE closing-auction scope.** The operator’s current cash-market page (`NSE-CAS-CASH-TIMINGS`) confirms continuous trading for non-CAS securities with “Session timings are 9:15 am to 3:30 pm.” Its matching row covers 15:30–15:35 for CAS securities. Together they support the executable venue envelope through 15:35. This resolves the source-scope question recorded in #87.
+- **The 2025 banner's scope sentence differs from the 2026 one.** The 2026 banner is headed "Trading Holiday List for Equity & Equity Derivatives"; the 2025 banner is headed "NSE Holiday List 2025" without the segment line. Both are the exchange's single published trading-holiday list for the year and no date in either is stated to differ between the cash and derivatives segments; the 2027 rows use the new Capital Market circular directly.
+- **NSE closing-auction scope.** The August timetable in the archived cash-market page (`NSE-CAS-CASH-TIMINGS`) confirms continuous trading for non-CAS securities with “Session timings are 9:15 am to 3:30 pm.” Its matching row covers 15:30–15:35 for CAS securities. Together they support the executable venue envelope through 15:35. This resolves the source-scope question recorded in #87.
 - The 2026-08-03 CAS row is keyed to a SEBI circular, the regulator's own binding instrument, rather than to an NSE circular. The NSE Closing Auction Session page restates it. Recorded here because the tier of a regulator instrument is not the venue's own statement in the strict reading of LAW-PRIMARY-SOURCES.
-- The pre-open order-entry boundary is set at 09:07, the earliest second a trade could print under the random closure between the 7th and 8th minute, never later; 09:07–09:15 stays `extended` so the auction match, its trade confirmations and the transition buffer remain tradeable.
-- CAS 15:15–15:35 contains order-entry-only sub-phases for CAS-eligible stocks. Ordinary matching for non-CAS securities through 15:30 and CAS matching through 15:35 make this span executable at venue scope.
+- The ordinary pre-open matching period starts at the earliest possible random closure. Exact per-security uncross times are outside the envelope.
+- From 2026-08-03 through 2026-12-06, CAS 15:15–15:35 contains order-entry-only sub-phases for CAS-eligible stocks. Ordinary matching for non-CAS securities through 15:30 and CAS matching through 15:35 make this span executable at venue scope.
 - The 09:55 grid below 2010-01-04 is sourced by the December-2009 artifacts; nothing below the January-2010 floor is reviewed.
 
 ## Module narrative (moved from src/calendar/schedules/equities/apac/nse.rs on 2026-10-02 UTC)
-
-NSE's own pre-open page
-states the session "is comprised of Order collection period and order
-matching period", that "the order collection period of 8* minutes shall be
-provided for order entry, modification and cancellation (* - System driven
-random closure between 7th and 8th minute)", and that "order matching period
-starts immediately after completion of order collection period". BSE's
-operating notice for the same 2010-10-18 launch prints the grid outright:
-Order Entry Period 9:00am–9:07/08am with "No trades are executed", Order
-Matching & Confirmation Period 9:08am–9:12am, Buffer Period 9:12am–9:15am.
-
-Only the collection phase is `order_entry`. Because the collection phase is
-cut by a random stoppage anywhere in the 7th–8th minute, the boundary is set
-at the earliest second a trade could print (09:07), never later; 09:07–09:15
-stays `extended` so the auction match, its trade confirmations, and the
-transition buffer remain tradeable. The same grid is still current after the
-2026-08-03 CAS cutover, so every post-2010-10-18 profile shares it.
-https://www.nseindia.com/static/products-services/equity-market-pre-open
-https://www.bseindia.com/markets/MarketInfo/DispNewNoticesCirculars?page=20101014-8
-
----
 
 Effective 2026-08-03, derivative-eligible
 cash stocks enter CAS at 15:15 while non-CAS stocks continue normally to

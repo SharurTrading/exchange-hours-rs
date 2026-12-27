@@ -10,9 +10,9 @@
 ## Ledger basis (moved from docs/schedules/verification.md on 2026-10-14 UTC)
 
 ICE Futures Europe gilt futures share one London clock — Monday–Friday
-08:00–18:00 with a 06:03–08:00 pre-open — until circular 26/063 extends Long
-and Medium Gilt alone to a 00:45 pre-open and 01:00–21:00 trading on
-2026-07-06; the holiday layer is audited over six operator-era windows after
+08:00–18:00 with a 06:03–08:00 pre-open — until circulars 26/063 and 26/087
+move Long and Medium Gilt to a 00:35 pre-open and 01:00–21:00 trading on
+2026-07-06. The holiday layer is audited over six operator-era windows after
 the 2010 full-year notice (the 2009 zip) and the IFEU schedule editions
 2015–2017 and 2019–2020 closed as data on 2026-10-14 UTC, leaving 2018, the
 2022/2023 interior months and the family layers of 2019–2020 recorded gaps.
@@ -26,11 +26,10 @@ the 2010 full-year notice (the 2009 zip) and the IFEU schedule editions
 The shared gilt grid through 2026-07-05 is the operator's own Long Gilt
 product page. The Wayback capture of 2026-03-11 (`ICE-GILT-PAGE-20260311`)
 and the capture of 2026-05-09 (`ICE-GILT-PAGE-20260509`) both print
-"LONDON | 8:00 AM - 6:00 PM | 08:00 - 18:00" with Pre-Open 06:03, and the
-live page (`ICE-GILT-PAGE-LIVE`, retrieved 2026-10-11 UTC) prints the same
-pre-change grid for the Short, Medium and Ultra Long Gilt products that
-circular 26/063 left unchanged. The page names all four gilt futures as this
-contract's related products, so the family trades one clock in this era. The
+"LONDON | 8:00 AM - 6:00 PM | 08:00 - 18:00" with Pre-Open 06:03.
+The later Long Gilt page (`ICE-GILT-PAGE-LIVE`, retrieved 2026-10-11 UTC)
+shows 00:35 pre-open and 01:00–21:00 trading in London. It links to the
+Short, Medium and Ultra Long Gilt products. The
 operator's temporary-trading-times document for 25–30 October 2026
 (`ICE-EU-DST-2026`) reprints the split in its own table: "Medium and Long
 Gilt Futures … 01:00-21:00 GMT" against "Short, Ultra Long Gilt Futures and
@@ -57,7 +56,8 @@ time for all Contracts listed below will change from 00:45 to 00:35 (UK Time)."*
 The live Long Gilt product page (`4a07bab024f0bbaef7549b72f9d0433e10bf1b916f1a42aa2345b05074b9f9fc`,
 retrieved 2026-12-19 UTC) agrees (`"preOpen":"00:35"`). The 2027 rows in
 `Excel_Trading_Schedule_2026-12-03.xlsx` (`3d50f760…`) are expressly marked
-preliminary beyond PDF schedules (Information tab row 27) and are not encoded.
+preliminary beyond PDF schedules (Information tab row 27). The December 2026
+Fixed Income PDF now confirms the 2027 closures, as recorded below.
 
 **LAW-SESSION-NOT-EXPIRY.** The circular's unchanged "settlement windows" and
 the Last-Trading-Day cessation are fixing and expiry instants, never session
@@ -76,7 +76,7 @@ below 2026-03-11 is therefore the carried baseline declared in
 
 ## Holidays
 
-**Coverage:** 2010-01-01..2014-12-31, 2015-01-01..2017-12-31, 2019-01-01..2020-12-31, 2021-01-01..2021-12-31, 2022-12-23..2023-01-02, 2023-12-22..2027-01-01 (gilt trade dates, Europe/London; sterling-based-product closures under NYSE Liffe, the IFEU Migrated-Liffe Fixed Income editions, the exchange-wide Trading Schedule editions where the Migrated companion is unwitnessed, and the Fixed Income editions and Christmas documents thereafter).
+**Coverage:** 2010-01-01..2014-12-31, 2015-01-01..2017-12-31, 2019-01-01..2020-12-31, 2021-01-01..2021-12-31, 2022-12-23..2023-01-02, 2023-12-22..2027-12-31 (gilt trade dates, Europe/London; sterling-based-product closures under NYSE Liffe, the IFEU Migrated-Liffe Fixed Income editions, the exchange-wide Trading Schedule editions where the Migrated companion is unwitnessed, and the Fixed Income editions and Christmas documents thereafter).
 
 The pattern is stable across every audited era: the exchange closes 1
 January, Good Friday and Christmas Day outright; the gilt row additionally
@@ -492,13 +492,35 @@ The four files are `ice-gilt-2021.pdf`, `ice-gilt-2021-21213.pdf`,
 
 The November 2026 Christmas document extends the family's audit past the
 year boundary: its Friday 01 January 2027 page prints "The Exchange will be
-CLOSED.", an exchange closure that includes every IFEU contract. The rest
-of 2027 is unpublished — the 2027 Fixed Income edition has not been
-captured — and sits outside the window.
+CLOSED.", an exchange closure that includes every IFEU contract.
+The December 2026 edition of the Fixed Income schedule (`IFEU-FI-2027`,
+retrieved 2026-12-27 UTC) repeats that closure on page 14 and adds Good
+Friday. The fixed-income table starts on page 15. Its six date columns
+continue onto page 16, where the `Short, Medium, Long and Ultra Long
+Gilt Futures` row prints `Closed` in every column. These local session
+dates map directly to the London trade dates.
+
+Page 14 says Christmas and New Year hours “will be confirmed via an
+Exchange circular”. The supplementary workbook (`ICE-EU-EXCEL-2026-12-03`,
+unchanged on 2026-12-27 UTC) identifies the two candidate partial days
+for Long and Medium Gilt in Bonds rows 260 and 284. Both suggest 12:15 GMT
+closes. The schedule specifically defers those hours, so both dates remain
+`Unsourced`. The 13:00 closes on the PDF's London Stock Exchange and
+FTSE schedules belong to different products. The workbook's 2028-01-03
+entry lies beyond the annual PDF and remains preliminary.
 
 | Trade date | Kind | Instant as printed | Document | Tier | Derived from |
 |---|---|---|---|---|---|
 | 2027-01-01 | closed | − "The Exchange will be CLOSED." | `IFEU-XMAS-2026` | T1 | The Christmas document's Friday 01 January 2027 page; same local civil trade date |
+| 2027-03-26 | closed | `Friday 26 March 2027 (Good Friday)` | `IFEU-FI-2027` | T1 | Exchange closure, p. 14 |
+| 2027-03-29 | closed | `Closed` | `IFEU-FI-2027` | T1 | Gilt futures, 29 Mar column |
+| 2027-05-03 | closed | `Closed` | `IFEU-FI-2027` | T1 | Gilt futures, 3 May column |
+| 2027-05-31 | closed | `Closed` | `IFEU-FI-2027` | T1 | Gilt futures, 31 May column |
+| 2027-08-30 | closed | `Closed` | `IFEU-FI-2027` | T1 | Gilt futures, 30 Aug column |
+| 2027-12-24 | unsourced | Christmas hours deferred | `IFEU-FI-2027` | T1 | Page 14 and supplementary Bonds row 260 |
+| 2027-12-27 | closed | `Closed` | `IFEU-FI-2027` | T1 | Gilt futures, 27 Dec column |
+| 2027-12-28 | closed | `Closed` | `IFEU-FI-2027` | T1 | Gilt futures, 28 Dec column |
+| 2027-12-31 | unsourced | New Year hours deferred | `IFEU-FI-2027` | T1 | Page 14 and supplementary Bonds row 284 |
 
 ### Documents
 
@@ -537,6 +559,7 @@ PDFs inside the named zip.
 | `IFEU-FI-2024` | 2024-01-01..2024-12-31 | <https://web.archive.org/web/20241203121313id_/https://www.ice.com/publicdocs/futures/Trading_Schedule_Migrated_Liffe_Contracts.pdf> | Wayback `id_` replay of capture `20241203121313`, retrieved 2026-10-11 UTC | T1 | `9fc431d63fed0b3d4b037b411b6ce5c1f26d616942f2b33de650c25860408894` |
 | `IFEU-FI-2025` | 2025-01-01..2025-12-31 | <https://web.archive.org/web/20260728113518id_/https://www.ice.com/publicdocs/futures/Trading_Schedule_Migrated_Liffe_Contracts.pdf> | Wayback `id_` replay of capture `20260728113518`, retrieved 2026-10-11 UTC | T1 | `45d51a2c389a5d634f2c9404b930573e84b1c5c601eeaf98c7444f28d040377e` |
 | `IFEU-XMAS-2025` | 2025-12-24..2025-12-31 | <https://www.ice.com/publicdocs/futures/IFEu_Christmas_New_Year_Trading_Hours_2025.pdf> | retrieved 2026-10-11 UTC | T1 | `ec7a173ea733a17c4e3fd12006bd0ea703bfce95b3f5c7e6cd8192f6a85c6cd0` |
+| `IFEU-FI-2027` | 2027-01-01..2027-12-31 | <https://www.ice.com/publicdocs/futures/Trading_Schedule_Migrated_Liffe_Contracts.pdf> | retrieved 2026-12-27 UTC (`reviews/2026-12-27-sweep/ice/ICE-FI.pdf`) | T1 | `88881d7c642095940969494876ce908b23dab6e1ed87dd79285c7b18c1813ef8` |
 | `IFEU-XMAS-2026` | 2026-12-24..2027-01-01 | <https://www.ice.com/publicdocs/futures/IFEu_Christmas_New_Year_Trading_Hours_2026.pdf> | retrieved 2026-11-18 UTC | T1 | `09adfc0b9977f96bfd8b3f7d31bc232932b1dc0b0584d7cd274de7b9066a16eb` |
 | `IFEU-FI-2026` | 2026-01-01..2026-12-31 | <https://www.ice.com/publicdocs/futures/Trading_Schedule_Migrated_Liffe_Contracts.pdf> | retrieved 2026-10-11 UTC | T1 | `8947f6eb6659cbe3ecb8ed909562a1013c6ca788e9167c74811d4d52f5865ff6` |
 | `ICE-CIRC-26-063` | the 2026-07-06 cutover | <https://www.ice.com/publicdocs/circulars/26063.pdf> | retrieved 2026-10-11 UTC | T1 | `385479b77d7c78467006909dafb69d8691edd507e94eb1c305c5b0f909d1c6f7` |
@@ -589,12 +612,8 @@ PDFs inside the named zip.
 - **Announced eves with unpublished instants** (2014-12-24, 2014-12-31,
   2015-12-24 and 2015-12-31) are `Unsourced` rows. Closing condition per
   year: the operator's Christmas circular.
-- **2027 beyond 1 January** is unpublished (the 2027 Fixed Income edition
-  has not been captured; the Christmas-2026 circular itself 404'd live when
-  checked 2026-10-11 UTC and was captured from the operator's site on
-  2026-11-18 UTC once published). The audited window ends at 2027-01-01;
-  no later 2027 date is asserted normal. Closing condition: the 2027
-  edition.
+- **2027-12-24 and 2027-12-31** remain `Unsourced` until the ICE Futures
+  Europe Christmas circular confirms Long and Medium Gilt trading hours (#453).
 - The live product page names Medium, Short and Ultra Long Gilt as related
   products of the Long Gilt page and the shared-grid claim rests on that page
   family plus the DST document's split table; the Short/Ultra product pages

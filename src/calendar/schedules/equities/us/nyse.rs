@@ -5,16 +5,14 @@
 use crate::calendar::time_zones::{America, SelectionInstant};
 
 use super::StaticHoursProfile;
-use super::equities::{US_EQUITY_EXTENDED, equity_profile, equity_profile_with_entry};
+use super::equities::{
+    US_EQUITY_EXTENDED, US_EQUITY_OVERNIGHT, equity_profile, equity_profile_with_entry,
+};
 use crate::calendar::SessionRule;
-use crate::calendar::rule::MON_FRI;
+use crate::calendar::rule::{MON_FRI, SUN_PLUS_MON_THU};
 use crate::calendar::schedules::CLOSED_NEW_YORK;
 use crate::calendar::schedules::timeline::{Revision, local_date, revisions, select_revision};
 
-// Pillar order-entry edges. Nothing can print inside these windows: they exist
-// so orders can be entered, amended and cancelled ahead of the first matching
-// session, so they are `order_entry`, not `extended`.
-// See docs/evidence/nyse.md and docs/evidence/nyse_arca.md.
 static ENTRY_0630_0700: &[SessionRule] = &[SessionRule {
     days: MON_FRI,
     open_ssm: 6 * 3600 + 30 * 60,
@@ -106,10 +104,6 @@ static NYSE_CHICAGO_EXTENDED_PRE_PILLAR: &[SessionRule] = &[
     },
 ];
 
-// The 06:30–07:00 acceptance leg matches nothing and is `order_entry`;
-// 07:00–09:30 stays `extended` because Tape B/C trades execute there. Before
-// 2018-04-09 the modelled grid stays the 09:30–16:00 core session.
-// See docs/evidence/nyse.md.
 static NYSE_HISTORICAL_PROFILE: StaticHoursProfile = equity_profile(&[]);
 pub(crate) static NYSE_PROFILE: StaticHoursProfile =
     equity_profile_with_entry(EXTENDED_0700_0930, ENTRY_0630_0700);
@@ -133,14 +127,16 @@ pub(crate) fn nyse_profile_at(as_of: SelectionInstant<'_>) -> &'static StaticHou
     )
 }
 
-// NYSE Arca's 02:30 queue matches nothing, so it is `order_entry`; the
-// 04:00–20:00 execution grid stays `extended` and predates the audit floor.
-// The 30-minute acceptance edge is rulebook text on both sides of the
-// January-2010 floor, so 03:30 is carried back with no revision row asserted.
-// See docs/evidence/nyse_arca.md.
 static NYSE_ARCA_PRE_2021_09_13: StaticHoursProfile =
     equity_profile_with_entry(US_EQUITY_EXTENDED, ENTRY_0330_0400);
+static NYSE_ARCA_ENTRY: &[SessionRule] = &[SessionRule {
+    days: SUN_PLUS_MON_THU,
+    open_ssm: 20 * 3600 + 59 * 60,
+    close_ssm: 21 * 3600,
+}];
 pub(crate) static NYSE_ARCA_PROFILE: StaticHoursProfile =
+    equity_profile_with_entry(US_EQUITY_OVERNIGHT, NYSE_ARCA_ENTRY);
+static NYSE_ARCA_DAYTIME: StaticHoursProfile =
     equity_profile_with_entry(US_EQUITY_EXTENDED, ENTRY_0230_0400);
 
 // 2021-09-13 — T1 — NYSE Trader Update 2021-08-11 — order entry moves from
@@ -150,11 +146,18 @@ static NYSE_ARCA_REVISIONS: &[Revision] = revisions![(
     2021,
     9,
     13,
-    &NYSE_ARCA_PROFILE,
+    &NYSE_ARCA_DAYTIME,
     "NYSE Trader Update 2021-08-11"
 ),];
 
+// 2026-12-06 — T1 — NYSE-TU-2026-12-19-P1 (110000962209) — 20:59 ET first availability.
+// Dated boundary 2026-12-06: docs/evidence/nyse_arca.md
+const NYSE_ARCA_OVERNIGHT_START: i64 = 1_796_608_740;
+
 pub(crate) fn nyse_arca_profile_at(as_of: SelectionInstant<'_>) -> &'static StaticHoursProfile {
+    if as_of.instant.as_second() >= NYSE_ARCA_OVERNIGHT_START {
+        return &NYSE_ARCA_PROFILE;
+    }
     select_revision(
         local_date(as_of, America::New_York),
         &NYSE_ARCA_PRE_2021_09_13,
@@ -162,10 +165,6 @@ pub(crate) fn nyse_arca_profile_at(as_of: SelectionInstant<'_>) -> &'static Stat
     )
 }
 
-// NYSE American's 06:30–07:00 acceptance edge is `order_entry` and the
-// 07:00–20:00 execution grid is `extended`. Before Pillar the sourced
-// continuous session was 09:30–16:00; legacy off-hours crosses are not
-// backfilled. See docs/evidence/nyse_american.md.
 static NYSE_AMERICAN_PRE_PILLAR: StaticHoursProfile = equity_profile(&[]);
 pub(crate) static NYSE_AMERICAN_PROFILE: StaticHoursProfile =
     equity_profile_with_entry(EXTENDED_0700_2000, ENTRY_0630_0700);
@@ -194,11 +193,6 @@ static NATIONAL_2010_08_02: StaticHoursProfile = equity_profile(NATIONAL_0800_20
 static NATIONAL_2015_12_22: StaticHoursProfile = equity_profile(NATIONAL_0800_1700);
 pub(crate) static NYSE_NATIONAL_PROFILE: StaticHoursProfile =
     equity_profile_with_entry(EXTENDED_0700_2000, ENTRY_0630_0700);
-
-// The 06:30–07:00 acceptance edge is `order_entry` because no trade prints
-// before the 07:00 Early Trading Session. The pre-2018 NSX grid is rulebook
-// text (NSX Rule 11.1) and no NSX order-acceptance phase is modelled.
-// See docs/evidence/nyse_national.md.
 
 // Evidence: docs/evidence/nyse_national.md
 static NATIONAL_REVISIONS: &[Revision] = revisions![
@@ -230,11 +224,6 @@ pub(crate) fn nyse_national_profile_at(as_of: SelectionInstant<'_>) -> &'static 
     )
 }
 
-// NYSE Texas is the same registered exchange formerly called NYSE Chicago and
-// CHX; the 2025 conversion and rename were non-substantive. The 06:30–07:00
-// edge is `order_entry`; the pre-Pillar CHX slice stays wholly `extended`
-// because its early, late and cross-only late crossing sessions all print
-// trades. See docs/evidence/nyse_texas.md.
 pub(crate) static NYSE_TEXAS_PROFILE: StaticHoursProfile =
     equity_profile_with_entry(EXTENDED_0700_2000, ENTRY_0630_0700);
 static NYSE_CHICAGO_PROFILE_PRE_PILLAR: StaticHoursProfile =

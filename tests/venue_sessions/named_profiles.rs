@@ -78,6 +78,10 @@ const EXPECTED_MARKET_HOURS_KEYS: &[(MarketHoursKey, &str)] = &[
     (MarketHoursKey::OandaTryFx, "oanda_try_fx"),
     (MarketHoursKey::OandaMetals, "oanda_metals"),
     (MarketHoursKey::OandaMetalCrosses, "oanda_metal_crosses"),
+    (
+        MarketHoursKey::OandaPlatinumPalladium,
+        "oanda_platinum_palladium",
+    ),
     (MarketHoursKey::OandaUsIndexCfd, "oanda_us_index_cfd"),
     (MarketHoursKey::OandaUsBondCfd, "oanda_us_bond_cfd"),
     (

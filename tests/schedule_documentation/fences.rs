@@ -397,21 +397,31 @@ fn conditional_future_revisions_remain_unencoded_pending_confirmation() {
         UPDATING.contains("keep it\nout of runtime selectors"),
         "conditional-date policy must prohibit provisional runtime selectors"
     );
-    let (_, pending) = UPDATING
+    let (reviewed, pending) = UPDATING
         .split_once("### Pending effective-date confirmations")
         .expect("updating guide must retain a pending-confirmations section");
     let (pending, _) = pending
         .split_once("\n## ")
         .expect("pending confirmations must end before the next guide section");
 
+    let (_, confirmed) = reviewed
+        .split_once("### Confirmed production changes")
+        .expect("record which conditional launches entered production");
+    for name in [
+        "Cboe EDGX",
+        "NYSE Arca",
+        "MEMX",
+        "24X",
+        "FINRA TRFs",
+        "IEX Options",
+        "MX2 Options",
+    ] {
+        assert!(confirmed.contains(name), "missing confirmation for {name}");
+        assert!(!pending.contains(name), "stale pending launch for {name}");
+    }
     for revision in [
-        "**Cboe EDGX — 2026-12-06:**",
-        "**FINRA TRFs — 2026-12-06:**",
-        "**NYSE Arca — target 2026-12-06:**",
-        "**MEMX — target 2026-12-06:**",
-        "**24X overnight phase — no unconditional day:**",
-        "**MX2 Options — target 2026-09-14:**",
-        "**IEX Options — target 2026-10-02:**",
+        "**HKFE after-hours extensions**",
+        "**2027 special sessions**",
         "**Green Impact Exchange — no unconditional day:**",
         "**Nasdaq MRX Options 3C — awaiting operative alert:**",
     ] {

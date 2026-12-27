@@ -55,15 +55,7 @@ fn broker_day_night_boundaries_and_friday_wrap_are_exact() {
             assert_eq!(c.is_open(close), Ok(false));
         }
         let friday_open = utc(night_open) + elapsed_days(4);
-        // Singapore 30 switches from 05:14 SGT (21:14Z) on Monday 2026-10-12 to
-        // the 04:44 SGT (20:44Z) sourced intersection starting opening day
-        // 2026-10-13, so Friday 2026-10-16 wraps to 20:44Z Saturday.
-        let friday_close = if key == K::OandaSingapore30Cfd {
-            utc("2026-10-12T20:44:00Z")
-        } else {
-            utc(night_close)
-        };
-        let saturday_close = friday_close + elapsed_days(4);
+        let saturday_close = utc(night_close) + elapsed_days(4);
         assert_eq!(c.is_open(friday_open), Ok(true));
         assert_eq!(
             c.trade_date(friday_open),

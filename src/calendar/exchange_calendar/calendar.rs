@@ -160,7 +160,7 @@ impl<'z> ZonedExchangeCalendar<'z> {
     /// use jiff::Timestamp;
     /// use exchange_hours::{CalendarQueryErrorKind, DateCoverage, Exchange, ExchangeCalendar};
     ///
-    /// let thursday: Timestamp = "2029-03-01T15:00:00Z".parse().unwrap();
+    /// let thursday: Timestamp = "2035-03-01T15:00:00Z".parse().unwrap();
     /// let nyse = ExchangeCalendar::new(Exchange::Nyse);
     /// assert!(matches!(
     ///     nyse.is_open(thursday).map_err(|e| e.kind()),
@@ -170,7 +170,7 @@ impl<'z> ZonedExchangeCalendar<'z> {
     /// let view = nyse.with_last_known_week();
     /// assert_eq!(view.is_open(thursday), Ok(true));
     /// assert_eq!(
-    ///     view.coverage().coverage_on(jiff::civil::date(2029, 3, 1)),
+    ///     view.coverage().coverage_on(jiff::civil::date(2035, 3, 1)),
     ///     DateCoverage::NormalWeekOnly
     /// );
     /// ```

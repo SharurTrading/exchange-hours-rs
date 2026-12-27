@@ -8,12 +8,12 @@
 //! spelled out here independently, so a mutation of any shipped row fails on
 //! the row it moves rather than on a count that copied the module.
 //!
-//! The three tables contain closures and NSE's Muhurat replacement sessions.
+//! NSE also publishes special sessions. The October 2027 Muhurat hours are pending.
 //! The fences pin the published phase boundaries and end-exclusive closes.
 //!
 //! Coverage horizons are the operators' own: JPX publishes the current and
-//! next year (2025-2027 audited), SSE its annual December notice (2025-2026),
-//! and NSE its annual list (2025-2026). The fences hold each table to its
+//! next year (2025-2027 audited), SSE its annual December notice (2025-2027),
+//! and NSE its annual list (2025-2027). The fences hold each table to its
 //! window: a date outside it with only one window flank refuses, while a
 //! span **between** two windows is the charter's bridged residual (#296) —
 //! the session layer answers from the sourced normal week, the holiday layer
@@ -946,6 +946,91 @@ fn sse_printed_closures_2025_2026_ship_a_row_per_year() {
         ((2026, 10, 7), "SSE-NOTICE-2025-45", "National Day"),
     ] {
         assert_closure(sse, date, document, &format!("SSE {label}"));
+    }
+}
+
+#[test]
+fn sse_2027_closes_on_the_announced_weekdays_and_reopens_as_printed() {
+    let sse = calendar_for_exchange(Exchange::Sse);
+    // 上证函〔2026〕4229号 lists seven intervals and the first trading day after each.
+    for (month, weekdays, resume) in [
+        (1, &[1][..], 4),
+        (2, &[5, 8, 9, 10, 11, 12], 15),
+        (4, &[5], 6),
+        (5, &[3, 4, 5], 6),
+        (6, &[9], 10),
+        (9, &[15], 16),
+        (10, &[1, 4, 5, 6, 7], 8),
+    ] {
+        for &date in weekdays {
+            assert_closure(sse, (2027, month, date), "SSE-NOTICE-2026-4229", "SSE");
+        }
+        assert_ordinary_weekday(sse, (2027, month, resume), (15, 30), "SSE reopening");
+    }
+    // The civil calendar designates these working days. SSE keeps the weekend.
+    for (month, date) in [(1, 31), (2, 14), (5, 8), (9, 26), (10, 9)] {
+        let weekend = day(2027, month, date);
+        assert!(sse.holiday_on(weekend).is_none());
+        assert_eq!(
+            sse.is_closed_trade_date(weekend, SessionKind::Both),
+            Ok(true)
+        );
+    }
+}
+
+#[test]
+fn nse_2027_capital_market_circular_withholds_only_the_unpublished_muhurat_hours() {
+    let nse = calendar_for_exchange(Exchange::NseIndia);
+    // Circular 173/2026, capital market segment, first table except the starred row.
+    for (month, date) in [
+        (1, 26),
+        (3, 10),
+        (3, 22),
+        (3, 26),
+        (4, 14),
+        (4, 15),
+        (4, 19),
+        (5, 17),
+        (6, 16),
+    ] {
+        assert_closure(nse, (2027, month, date), "NSE-CMTR-78111", "NSE");
+    }
+    let muhurat = day(2027, 10, 29);
+    let row = nse.holiday_on(muhurat).expect("starred Diwali row");
+    assert_eq!(row.document_id(), "NSE-CMTR-78111");
+    assert_eq!(row.tier(), EvidenceTier::T1);
+    assert_eq!(row.kind(), HolidayKind::Unsourced);
+    assert!(!nse.coverage().is_complete_on(muhurat));
+    for result in [
+        nse.is_open(zoned(&KOLKATA, (2027, 10, 29), (10, 0, 0))),
+        nse.is_closed_trade_date(muhurat, SessionKind::Both),
+    ] {
+        assert!(matches!(
+            result.expect_err("the special session lacks hours").kind(),
+            CalendarQueryErrorKind::UnresolvedGap { date, .. } if date == muhurat
+        ));
+    }
+    // These are ordinary trading days even though the settlement calendar differs.
+    for date in [(2027, 2, 19), (2027, 4, 1), (2027, 5, 20)] {
+        assert_ordinary_weekday(nse, date, (16, 0), "NSE capital market");
+    }
+    for (month, date) in [
+        (3, 6),
+        (5, 1),
+        (8, 15),
+        (9, 4),
+        (10, 2),
+        (10, 9),
+        (10, 30),
+        (11, 14),
+        (12, 25),
+    ] {
+        let weekend = day(2027, month, date);
+        assert!(nse.holiday_on(weekend).is_none());
+        assert_eq!(
+            nse.is_open(zoned(&KOLKATA, (2027, month, date), (10, 0, 0))),
+            Ok(false)
+        );
     }
 }
 
@@ -1892,7 +1977,9 @@ fn nse_muhurat_2026_preserves_published_phases_and_weekend_trade_date() {
         ((14, 5, 0), (false, false, true)),
         ((14, 12, 59), (false, false, true)),
         ((14, 13, 0), (true, false, false)),
-        ((14, 19, 59), (true, false, false)),
+        ((14, 16, 59), (true, false, false)),
+        ((14, 17, 0), (false, false, false)),
+        ((14, 19, 59), (false, false, false)),
         ((14, 20, 0), (true, true, false)),
         ((15, 15, 0), (true, true, false)),
         ((15, 29, 59), (true, true, false)),
@@ -2056,17 +2143,8 @@ fn the_recovered_2015_and_2016_muhurat_schedule_probes(nse: ExchangeCalendar) {
     );
 }
 
-/// The counts per year, read back from the shipped tables by walking them:
-/// 16+15+13+16+17+17+16+13+16+20+19+16+16+14+17 TSE closures across 2010-2024
-/// plus 18 + 19 + 17 over 2025-2027, 16+18+23+16+15+17+16+18+15+19+18+18+18+20
-/// SSE closures across 2011-2024 plus 18 + 19 over 2025-2026, and the NSE rows
-/// of 10+13+14+13+16+14+15+12+16+13+13+12+15+13 closures across 2010-2024
-/// except 2018 (2018 unrecovered, shipping none) plus 13 + 1 and 15 + 1 over
-/// 2025-2026 (the one per year being the withheld Muhurat date; 2012's own
-/// withheld date came with its recovered list). NSE's eight published Muhurat
-/// days ship `ReplacementBlocks` rows — 2010, 2015, 2016, 2020, 2022, 2023,
-/// 2024 and 2025 carry one each in the last column. A row added, moved across
-/// a year or dropped breaks the count; the per-row fence above pins where.
+/// Count closure, withheld and replacement rows separately. These annual
+/// totals catch extra rows alongside the date and provenance checks above.
 #[test]
 fn the_window_counts_are_the_printed_lists_counts() {
     fn count_by_year(calendar: ExchangeCalendar) -> Vec<(i16, usize, usize, usize)> {
@@ -2148,9 +2226,9 @@ fn the_window_counts_are_the_printed_lists_counts() {
             (2024, 20, 0, 0),
             (2025, 18, 0, 0),
             (2026, 19, 0, 0),
-            (2027, 1, 0, 0),
+            (2027, 18, 0, 0),
         ],
-        "SSE closures per year from the annual notices and standing rule"
+        "SSE closures per year from the annual notices"
     );
     assert_eq!(
         count_by_year(calendar_for_exchange(Exchange::NseIndia)),
@@ -2173,8 +2251,9 @@ fn the_window_counts_are_the_printed_lists_counts() {
             (2024, 14, 0, 4),
             (2025, 13, 0, 2),
             (2026, 16, 0, 2),
+            (2027, 9, 1, 0),
         ],
-        "NSE closures, withheld Muhurat dates and replacement-block Muhurat days per year, from the operator's lists"
+        "NSE closures, withheld Muhurat dates and replacement sessions per year, from the operator's lists"
     );
 }
 
@@ -2250,11 +2329,11 @@ fn coverage_runs_exactly_over_each_operators_published_window() {
         "a 2028 weekday is past the published schedule and must be refused"
     );
 
-    // SSE coverage ends after the statutory New Year closure and weekend.
+    // SSE annual notice 上证函〔2026〕4229号 covers all of 2027.
     let sse = calendar_for_exchange(Exchange::Sse);
     let sse_coverage = sse.holiday_coverage().expect("SSE ships a table");
     assert_eq!(sse_coverage.first(), day(2010, 1, 1));
-    assert_eq!(sse_coverage.last(), day(2027, 1, 3));
+    assert_eq!(sse_coverage.last(), day(2027, 12, 31));
     assert_eq!(
         sse.holiday_on(day(2027, 1, 1)).map(Holiday::kind),
         Some(HolidayKind::Closed)
@@ -2264,15 +2343,15 @@ fn coverage_runs_exactly_over_each_operators_published_window() {
     }
     assert!(
         matches!(
-            sse.is_open(zoned(&SHANGHAI, (2027, 1, 4), (10, 0, 0)))
+            sse.is_open(zoned(&SHANGHAI, (2028, 1, 3), (10, 0, 0)))
                 .map_err(|error| error.kind()),
             Err(CalendarQueryErrorKind::OutsideCoveredRange { .. })
         ),
-        "the first weekday after the audited New Year weekend must be refused"
+        "the first weekday after the 2027 notice must be refused"
     );
     // 2010 is backfilled from `SSE-NOTICE-2010` (retrieved 2026-12-19 UTC),
     // so 2010-12-31 is audited normal (Friday, open) inside the unbroken
-    // 2010-01-01..2027-01-03 window.
+    // 2010-01-01..2027-12-31 window.
     assert_eq!(
         sse.is_open(zoned(&SHANGHAI, (2010, 12, 31), (10, 0, 0))),
         Ok(true),
@@ -2284,23 +2363,23 @@ fn coverage_runs_exactly_over_each_operators_published_window() {
         "2010-12-31 is audited normal inside the backfilled 2010 window"
     );
 
-    // NSE has one audited window from 2010 through 2026.
+    // NSE has one audited window from 2010 through 2027.
     let nse = calendar_for_exchange(Exchange::NseIndia);
     let nse_coverage = nse.holiday_coverage().expect("NSE ships a table");
     assert_eq!(nse_coverage.first(), day(2010, 1, 1));
-    assert_eq!(nse_coverage.last(), day(2026, 12, 31));
+    assert_eq!(nse_coverage.last(), day(2027, 12, 31));
     assert_eq!(
         nse_coverage.windows(),
-        vec![(day(2010, 1, 1), day(2026, 12, 31))],
+        vec![(day(2010, 1, 1), day(2027, 12, 31))],
         "the annual circular closes the 2018 window gap"
     );
     assert!(
         matches!(
-            nse.is_open(zoned(&KOLKATA, (2027, 1, 4), (10, 0, 0)))
+            nse.is_open(zoned(&KOLKATA, (2028, 1, 3), (10, 0, 0)))
                 .map_err(|error| error.kind()),
             Err(CalendarQueryErrorKind::OutsideCoveredRange { .. })
         ),
-        "2027 is unpublished by NSE and the identity must refuse it outright"
+        "the first weekday after the NSE annual list must be refused"
     );
     // Pre-floor instants refuse naming their venue-local pre-2010 day, on all
     // three, whatever the window does.

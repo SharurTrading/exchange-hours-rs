@@ -166,6 +166,7 @@ fn the_mourning_day_is_sourced_from_the_operators_own_alert() {
     // 2025-1 (the Wayback replay of capture 20250122151135, retrieved
     // 2026-10-09 UTC) states the closure in the operator's own session
     // language, so the row is a sourced closure.
+    assert_closed((2018, 12, 5), "2018 National Day of Mourning");
     assert_closed((2025, 1, 9), "2025 National Day of Mourning");
     assert_eq!(
         row_of((2025, 1, 20)),
@@ -203,9 +204,9 @@ fn every_scalar_early_close_is_the_printed_one_oclock() {
             .checked_add(elapsed_days(1))
             .expect("the walk stays representable");
     }
-    assert_eq!(closed + early + unsourced + replacements, 205);
+    assert_eq!(closed + early + unsourced + replacements, 207);
     assert_eq!(unsourced, 0);
-    assert_eq!(replacements, 35);
+    assert_eq!(replacements, 36);
 }
 
 #[test]
@@ -271,6 +272,7 @@ fn dated_early_closes_keep_extended_matching_until_1700() {
         (2020, 11, 27),
         (2020, 12, 24),
         (2022, 11, 25),
+        (2023, 7, 3),
         (2023, 11, 24),
         (2024, 11, 29),
         (2024, 12, 24),

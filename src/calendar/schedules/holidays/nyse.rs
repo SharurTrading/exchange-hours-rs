@@ -1,48 +1,15 @@
 // SPDX-License-Identifier: MIT-0
 
-//! New York Stock Exchange holiday rows, 2010-2028.
-//!
-//! Keyed by the venue-local trade date in `America/New_York`; every session
-//! the exchange publishes inside one civil day, so an event date is its own
-//! trade date and no conversion applies.
-//!
-//! The whole block is **T1**: the operator's own holiday calendar pages, read
-//! live (2026-2028) or as Wayback `id_` replays of the operator's own pages
-//! (2010-2025), plus the operator's own press releases for the two Hurricane
-//! Sandy closures and the ICE release naming the New York Stock Exchange for
-//! the 2025 National Day of Mourning. Every artifact is saved under
-//! `holidays/raw/nyse-nasdaq/` in the research store with its sha256, and the
-//! per-row derivation is recorded in
-//! [`docs/evidence/nyse.md`](../../../../../docs/evidence/nyse.md).
-//!
-//! Every scalar row is either `Closed` or `early_close(13:00)`: the operator's
-//! sheet states, per early-close date, that "each market will close early at
-//! 1:00 p.m.", and states nothing else for those dates, so the whole envelope
-//! clips. The same footnotes add that Crossing Session orders are accepted
-//! 1:00-1:30 p.m. and that the NYSE American/Arca/Chicago/National *late
-//! trading sessions* close at 5:00 p.m.; neither concerns this identity — the
-//! crossing facility is the `nyse` row's recorded executable gap (modelled
-//! nowhere, so it errs toward closed), and the other venues are separate
-//! identities — so neither clause moves a row.
-//!
-//! Coverage is 2010-01-01..2028-12-31 with no `Unsourced` dates: each year's
-//! holidays and early closes are printed in full by at least one operator
-//! artifact, and the live page's 2028 column ships from the same artifact as
-//! the 2026-2027 columns.
+//! New York Stock Exchange holidays, 2010-01-01..2029-12-31.
+//! Evidence: `docs/evidence/nyse.md`.
 
 use super::EvidenceTier::T1;
 use super::fences::early_close;
 use super::{HolidayKind::Closed, HolidayTable, holidays};
 
-/// The New York Stock Exchange's built-in holiday rows and the window they
-/// were audited over.
-///
-/// Every row's date, kind and instant is one line of an NYSE holiday page or
-/// closure press release; the document ids resolve through the evidence file's
-/// `### Documents` table.
 // Evidence: docs/evidence/nyse.md
 pub(crate) static TABLE: &HolidayTable = holidays! {
-    coverage: [(2010, 1, 1) ..= (2028, 12, 31)],
+    coverage: [(2010, 1, 1) ..= (2029, 12, 31)],
     rows: [
         // 2010 - NYSE-HOL-2010 / NYSE-HOL-2010LATE - operator holiday pages.
         (2010, 1, 1, Closed, T1, "NYSE-HOL-2010"),
@@ -53,8 +20,6 @@ pub(crate) static TABLE: &HolidayTable = holidays! {
         (2010, 7, 5, Closed, T1, "NYSE-HOL-2010"),
         (2010, 9, 6, Closed, T1, "NYSE-HOL-2010"),
         (2010, 11, 25, Closed, T1, "NYSE-HOL-2010"),
-        // Early close as printed: "close at 1:00 p.m. on Friday, November
-        // 26, 2010 (the day after Thanksgiving)".
         (2010, 11, 26, early_close(13 * 3_600), T1, "NYSE-HOL-2010LATE"),
         (2010, 12, 24, Closed, T1, "NYSE-HOL-2010LATE"),
         // 2011 - NYSE-HOL-2011.
@@ -109,8 +74,7 @@ pub(crate) static TABLE: &HolidayTable = holidays! {
         (2014, 11, 28, early_close(13 * 3_600), T1, "NYSE-HOL-2014"),
         (2014, 12, 24, early_close(13 * 3_600), T1, "NYSE-HOL-2014"),
         (2014, 12, 25, Closed, T1, "NYSE-HOL-2014"),
-        // 2015 - NYSE-HOL-2015: Independence Day observed Friday July 3,
-        // so the holiday itself deletes that Thursday-opened trade date.
+        // 2015 - NYSE-HOL-2015.
         (2015, 1, 1, Closed, T1, "NYSE-HOL-2015"),
         (2015, 1, 19, Closed, T1, "NYSE-HOL-2015"),
         (2015, 2, 16, Closed, T1, "NYSE-HOL-2015"),
@@ -145,7 +109,7 @@ pub(crate) static TABLE: &HolidayTable = holidays! {
         (2017, 11, 23, Closed, T1, "NYSE-HOL-2017"),
         (2017, 11, 24, early_close(13 * 3_600), T1, "NYSE-HOL-2017"),
         (2017, 12, 25, Closed, T1, "NYSE-HOL-2017"),
-        // 2018 - NYSE-HOL-2018.
+        // 2018 - NYSE-HOL-2018 and NYSE-BUSH-2018.
         (2018, 1, 1, Closed, T1, "NYSE-HOL-2018"),
         (2018, 1, 15, Closed, T1, "NYSE-HOL-2018"),
         (2018, 2, 19, Closed, T1, "NYSE-HOL-2018"),
@@ -156,6 +120,7 @@ pub(crate) static TABLE: &HolidayTable = holidays! {
         (2018, 9, 3, Closed, T1, "NYSE-HOL-2018"),
         (2018, 11, 22, Closed, T1, "NYSE-HOL-2018"),
         (2018, 11, 23, early_close(13 * 3_600), T1, "NYSE-HOL-2018"),
+        (2018, 12, 5, Closed, T1, "NYSE-BUSH-2018"),
         (2018, 12, 24, early_close(13 * 3_600), T1, "NYSE-HOL-2018"),
         (2018, 12, 25, Closed, T1, "NYSE-HOL-2018"),
         // 2019 - NYSE-HOL-2019.
@@ -273,24 +238,31 @@ pub(crate) static TABLE: &HolidayTable = holidays! {
         (2027, 11, 25, Closed, T1, "NYSE-HOL-2026"),
         (2027, 11, 26, early_close(13 * 3_600), T1, "NYSE-HOL-2026"),
         (2027, 12, 24, Closed, T1, "NYSE-HOL-2026"),
-        // 2028 - NYSE-HOL-2026 (live operator page, 2028 column). New
-        // Year's Day falls on Saturday, January 1, 2028, and the sheet's
-        // footnote states no New Year's Day holiday is observed, so Friday
-        // 2027-12-31 carries no row and is audited normal.
+        // 2028 - NYSE-HOL-2026 (2028 column).
         (2028, 1, 17, Closed, T1, "NYSE-HOL-2026"),
         (2028, 2, 21, Closed, T1, "NYSE-HOL-2026"),
         (2028, 4, 14, Closed, T1, "NYSE-HOL-2026"),
         (2028, 5, 29, Closed, T1, "NYSE-HOL-2026"),
         (2028, 6, 19, Closed, T1, "NYSE-HOL-2026"),
-        // Early close as printed: "close early at 1:00 p.m. ... on Monday,
-        // July 3, 2028".
         (2028, 7, 3, early_close(13 * 3_600), T1, "NYSE-HOL-2026"),
         (2028, 7, 4, Closed, T1, "NYSE-HOL-2026"),
         (2028, 9, 4, Closed, T1, "NYSE-HOL-2026"),
         (2028, 11, 23, Closed, T1, "NYSE-HOL-2026"),
-        // Early close as printed: "close early at 1:00 p.m. ... on ...
-        // Friday, November 24, 2028 (the day after Thanksgiving)".
         (2028, 11, 24, early_close(13 * 3_600), T1, "NYSE-HOL-2026"),
         (2028, 12, 25, Closed, T1, "NYSE-HOL-2026"),
+        // 2029 - NYSE-GROUP-2029, calendar and notes 5, 6 and 8.
+        (2029, 1, 1, Closed, T1, "NYSE-GROUP-2029"),
+        (2029, 1, 15, Closed, T1, "NYSE-GROUP-2029"),
+        (2029, 2, 19, Closed, T1, "NYSE-GROUP-2029"),
+        (2029, 3, 30, Closed, T1, "NYSE-GROUP-2029"),
+        (2029, 5, 28, Closed, T1, "NYSE-GROUP-2029"),
+        (2029, 6, 19, Closed, T1, "NYSE-GROUP-2029"),
+        (2029, 7, 3, early_close(13 * 3_600), T1, "NYSE-GROUP-2029"),
+        (2029, 7, 4, Closed, T1, "NYSE-GROUP-2029"),
+        (2029, 9, 3, Closed, T1, "NYSE-GROUP-2029"),
+        (2029, 11, 22, Closed, T1, "NYSE-GROUP-2029"),
+        (2029, 11, 23, early_close(13 * 3_600), T1, "NYSE-GROUP-2029"),
+        (2029, 12, 24, early_close(13 * 3_600), T1, "NYSE-GROUP-2029"),
+        (2029, 12, 25, Closed, T1, "NYSE-GROUP-2029"),
     ],
 };

@@ -144,7 +144,7 @@ fn a_carried_era_reads_the_next_known_week() {
 #[test]
 fn the_view_changes_nothing_after_coverage() {
     let view = nyse().with_next_known_week();
-    let at = utc("2029-03-01T15:00:00Z");
+    let at = utc("2035-03-01T15:00:00Z");
     assert_eq!(view.is_open(at), nyse().is_open(at));
     assert!(view.is_open(at).is_err());
     let paris = ExchangeCalendar::new(Exchange::EuronextParis);

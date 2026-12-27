@@ -45,9 +45,8 @@ https://www.sec.gov/rules/sro/ltse/2020/34-89766.pdf
 https://www.sec.gov/rules/sro/ltse/2020/34-88515.pdf
 
 The SEC's 2026 order confirms that 24X commenced trading on 2025-10-14 and
-that its current sessions are 04:00–09:30, 09:30–16:00, and 16:00–20:00 ET.
-The condition-dependent 21:00–04:00 overnight session is not operative and
-therefore has no runtime revision here.
+that its initial sessions were 04:00–09:30, 09:30–16:00 and 16:00–20:00 ET.
+[24X](24x.md) records the December 2026 overnight launch under Rule 11.16.
 https://www.sec.gov/files/rules/exorders/2026/34-106061.pdf
 https://equities.24exchange.com/api/media/download/68e43b4830a49c75a17a8134
 

@@ -3215,7 +3215,7 @@ fn the_dated_constant_fence_reads_every_shipped_constant() {
         .collect::<std::collections::BTreeSet<_>>();
     assert_eq!(
         constants.len(),
-        23,
+        24,
         "the fence collects every dated constant the crate ships; found {} in {modules:?}. \
          A drop means the matcher stopped seeing a spelling, not that a constant was removed",
         constants.len()
@@ -3349,7 +3349,7 @@ fn the_dated_boundary_fence_reads_every_shipped_instant_constant() {
     }
     assert_eq!(
         boundaries.len(),
-        5,
+        12,
         "the fence reads every declared dated boundary the crate ships; found {}. \
          A drop means a declaration was removed, not that a boundary was",
         boundaries.len()

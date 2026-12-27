@@ -192,7 +192,8 @@ const fn for_exchange(exchange: Exchange) -> DeclaredSourcing {
         // statements in the 2014-2017 SEC filings — see docs/evidence/nyse.md.
         Exchange::Nyse => DeclaredSourcing::carried_below(horizon!(2010, 1, 1)),
         Exchange::NyseArca => DeclaredSourcing::carried_below(horizon!(2010, 1, 1)),
-        Exchange::NyseAmerican => DeclaredSourcing::carried_below(horizon!(2017, 7, 24)),
+        // NYSE Amex Rule 51, 2009 and 2010 filings. See docs/evidence/nyse_american.md.
+        Exchange::NyseAmerican => DeclaredSourcing::carried_below(horizon!(2010, 1, 1)),
         Exchange::NyseNational => DeclaredSourcing::carried_below(horizon!(2010, 8, 2)),
         Exchange::NyseTexas => DeclaredSourcing::carried_below(horizon!(2010, 1, 1)),
         // `—`: closed before the operator-dated 2020-09-21 live launch.
@@ -487,7 +488,8 @@ const fn for_market_hours_key(key: MarketHoursKey) -> DeclaredSourcing {
         }
         MarketHoursKey::OandaUsIndexCfd => DeclaredSourcing::carried_below(horizon!(2021, 8, 4)),
         MarketHoursKey::OandaUsBondCfd => DeclaredSourcing::carried_below(horizon!(2021, 3, 3)),
-        MarketHoursKey::OandaUsCommodityCfd => {
+        // The same 2021 witness prints XPT and XPD. See docs/evidence/oanda_platinum_palladium.md.
+        MarketHoursKey::OandaUsCommodityCfd | MarketHoursKey::OandaPlatinumPalladium => {
             DeclaredSourcing::carried_below(horizon!(2021, 3, 3))
         }
         MarketHoursKey::OandaBrent => DeclaredSourcing::carried_below(horizon!(2024, 2, 21)),

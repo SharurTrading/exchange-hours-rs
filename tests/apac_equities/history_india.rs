@@ -56,3 +56,44 @@ fn nse_weekday_morning_block_deal_begins_on_the_published_cutover() {
         assert_eq!(calendar.is_order_entry_only(close), Ok(true));
     }
 }
+
+#[test]
+fn nse_preopen_moves_the_earliest_match_and_keeps_the_transition_closed() {
+    let venue = Exchange::NseIndia;
+    let tz = KOLKATA;
+    let effective = (2026, 9, 7);
+    let (pre, post) = cutover_sides(venue, &tz, effective);
+    let at_0907 = local(&tz, effective, (9, 7, 0));
+    assert!(pre.is_open_extended(at_0907));
+    assert!(post.is_order_entry_only(at_0907));
+
+    let calendar = calendar_for_exchange(venue);
+    for (date, minute) in [
+        ((2010, 10, 18), 7),
+        ((2026, 9, 4), 7),
+        (effective, 8),
+        ((2026, 12, 7), 8),
+        ((2027, 1, 4), 8),
+    ] {
+        for (time, state) in [
+            ((9, 0, 0), SessionState::OrderEntry),
+            ((9, minute - 1, 59), SessionState::OrderEntry),
+            ((9, minute, 0), SessionState::OpenExtended),
+            ((9, 11, 59), SessionState::OpenExtended),
+            ((9, 12, 0), SessionState::Closed),
+            ((9, 14, 59), SessionState::Closed),
+            ((9, 15, 0), SessionState::OpenRegular),
+        ] {
+            let instant = local(&tz, date, time);
+            assert_eq!(
+                calendar.session_state(instant),
+                Ok(state),
+                "{date:?} {time:?}"
+            );
+            assert_eq!(
+                calendar.is_accepting_orders(instant),
+                Ok(state != SessionState::Closed)
+            );
+        }
+    }
+}

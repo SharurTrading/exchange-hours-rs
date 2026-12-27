@@ -8,7 +8,7 @@
 use crate::support::zones::LONDON;
 use crate::support::{date_opt, local_opt};
 use exchange_hours::{
-    CalendarQueryErrorKind, HolidayKind, MarketHoursKey, SessionKind, SessionState,
+    CalendarQueryErrorKind, EvidenceTier, HolidayKind, MarketHoursKey, SessionKind, SessionState,
     calendar_for_market_hours_key, hours_for_market_hours_key,
 };
 
@@ -96,7 +96,7 @@ fn the_holiday_rows_answer_closures_half_days_and_unsourced_eves() {
         .holiday_coverage()
         .expect("ice_europe_gilts ships a built-in table");
     assert_eq!(coverage.first(), day((2010, 1, 1)));
-    assert_eq!(coverage.last(), day((2027, 1, 1)));
+    assert_eq!(coverage.last(), day((2027, 12, 31)));
     assert_eq!(coverage.windows().len(), 6);
 
     // The 2010-2014, 2015-2017, 2019-2020 and 2021 rows sit below the carried
@@ -324,6 +324,59 @@ fn the_sourced_span_answers_closures_half_days_and_normal_dates() {
     );
 }
 
+#[test]
+fn the_2027_fixed_income_schedule_closes_gilts_and_withholds_untimed_eves() {
+    let calendar = calendar_for_market_hours_key(GILTS);
+
+    // ICE's December edition, p. 14 (Good Friday) and pp. 15–16 (gilt row).
+    for (month, date) in [
+        (3, 26),
+        (3, 29),
+        (5, 3),
+        (5, 31),
+        (8, 30),
+        (12, 27),
+        (12, 28),
+    ] {
+        let civil = (2027, month, date);
+        let row = calendar.holiday_on(day(civil)).expect("published closure");
+        assert_eq!(row.tier(), EvidenceTier::T1);
+        assert_eq!(row.document_id(), "IFEU-FI-2027");
+        assert_eq!(row.kind(), HolidayKind::Closed);
+        assert_eq!(
+            calendar.is_closed_trade_date(day(civil), SessionKind::Both),
+            Ok(true)
+        );
+        assert_eq!(
+            calendar.is_accepting_orders(london(civil, (0, 35, 0))),
+            Ok(false)
+        );
+        assert_eq!(calendar.is_open(london(civil, (10, 0, 0))), Ok(false));
+    }
+
+    // Ordinary Monday after New Year, Tuesday after Easter and Wednesday after Boxing Day.
+    for civil in [(2027, 1, 4), (2027, 3, 30), (2027, 12, 29)] {
+        assert_eq!(calendar.holiday_on(day(civil)), None);
+        assert_eq!(
+            calendar.is_order_entry_only(london(civil, (0, 35, 0))),
+            Ok(true)
+        );
+        let open = london(civil, (1, 0, 0));
+        let close = london(civil, (21, 0, 0));
+        assert_eq!(calendar.session_bounds(open), Ok(Some((open, close))));
+    }
+
+    for civil in [(2027, 12, 24), (2027, 12, 31)] {
+        let row = calendar.holiday_on(day(civil)).expect("timing withheld");
+        assert_eq!(row.document_id(), "IFEU-FI-2027");
+        assert_eq!(row.kind(), HolidayKind::Unsourced);
+        assert!(matches!(
+            calendar.is_open(london(civil, (10, 0, 0))).map_err(|error| error.kind()),
+            Err(CalendarQueryErrorKind::UnresolvedGap { date, .. }) if date == day(civil)
+        ));
+    }
+}
+
 /// The windowed history: the unwitnessed 2018 year and 2023 span, and every
 /// pre-horizon date — including dates the shipped holiday rows and windows
 /// now sit under — refuse typed, because the normal week there is carried.
@@ -357,10 +410,10 @@ fn the_windowed_history_refuses_typed_and_bridges_the_gaps() {
         calendar.is_open(london((2009, 12, 31), (12, 0, 0))).map_err(|error| error.kind()),
         Err(CalendarQueryErrorKind::BeforeSupportFloor { date, .. }) if date == day((2009, 12, 31))
     ));
-    let above = london((2027, 1, 4), (10, 0, 0));
+    let above = london((2028, 1, 3), (10, 0, 0));
     assert!(matches!(
         calendar.is_open(above).map_err(|error| error.kind()),
-        Err(CalendarQueryErrorKind::OutsideCoveredRange { date, .. }) if date == day((2027, 1, 4))
+        Err(CalendarQueryErrorKind::OutsideCoveredRange { date, .. }) if date == day((2028, 1, 3))
     ));
     assert!(
         calendar

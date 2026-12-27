@@ -2,7 +2,7 @@
 
 //! ICE Futures Europe gilt-futures holiday and early-close table: audited
 //! windows 2010-01-01..2014-12-31, 2015-01-01..2017-12-31, 2019-01-01..2020-12-31,
-//! 2021, 2022-12-23..2023-01-02 and 2023-12-22..2027-01-01.
+//! 2021, 2022-12-23..2023-01-02 and 2023-12-22..2027-12-31.
 
 use super::EvidenceTier::T1;
 use super::HolidayKind::{Closed, EarlyClose, Unsourced};
@@ -21,7 +21,7 @@ pub(crate) static TABLE: &HolidayTable = holidays! {
         (2019, 1, 1) ..= (2020, 12, 31),
         (2021, 1, 1) ..= (2021, 12, 31),
         (2022, 12, 23) ..= (2023, 1, 2),
-        (2023, 12, 22) ..= (2027, 1, 1),
+        (2023, 12, 22) ..= (2027, 12, 31),
     ],
     rows: [
         (2010, 1, 1, Closed, T1, "LIFFE-ZIP-2009"),
@@ -170,5 +170,14 @@ pub(crate) static TABLE: &HolidayTable = holidays! {
         (2026, 12, 28, Closed, T1, "IFEU-FI-2026"),
         (2026, 12, 31, EarlyClose { close_ssm: CLOSE_1215_SSM }, T1, "IFEU-XMAS-2026"),
         (2027, 1, 1, Closed, T1, "IFEU-XMAS-2026"),
+        (2027, 3, 26, Closed, T1, "IFEU-FI-2027"),
+        (2027, 3, 29, Closed, T1, "IFEU-FI-2027"),
+        (2027, 5, 3, Closed, T1, "IFEU-FI-2027"),
+        (2027, 5, 31, Closed, T1, "IFEU-FI-2027"),
+        (2027, 8, 30, Closed, T1, "IFEU-FI-2027"),
+        (2027, 12, 24, Unsourced, T1, "IFEU-FI-2027"),
+        (2027, 12, 27, Closed, T1, "IFEU-FI-2027"),
+        (2027, 12, 28, Closed, T1, "IFEU-FI-2027"),
+        (2027, 12, 31, Unsourced, T1, "IFEU-FI-2027"),
     ],
 };

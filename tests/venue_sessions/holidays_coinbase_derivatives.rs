@@ -1,12 +1,12 @@
 // SPDX-License-Identifier: MIT-0
 
 //! Built-in holiday rows for Coinbase Derivatives, from the venue's first
-//! trade date 2021-06-28 through 2026-11-27.
+//! trade date 2021-06-28 through 2027-01-04.
 //!
 //! The venue profile is CDE's 23x5 grid, so every row states what the
 //! operator's Market Notice states for the product groups on that grid.
-//! Fifty-two rows are full closures, eight are early closes where the groups
-//! on the grid printed different instants and the row carries the earliest.
+//! Fifty-four rows are full closures. The nine early closes use the earliest
+//! closing time among those groups.
 //! The 2022 Thanksgiving pair is the flanking-intersection closure of
 //! 2026-10-05 (#296): Thursday closed and Friday early-closed at the
 //! narrowest sourced instant (Equity 12:15 CT, both flanking years), with the
@@ -27,7 +27,7 @@ use exchange_hours::{
 };
 use jiff::civil::Date;
 
-use super::prelude::{assert_refused_variant, assert_refuses_before_floor};
+use super::prelude::assert_refused_variant;
 
 fn cde() -> ExchangeCalendar {
     calendar_for_exchange(Exchange::CoinbaseDerivatives)
@@ -52,7 +52,7 @@ const P_13_45: u32 = 13 * 3_600 + 45 * 60;
 /// Read row by row off the operator's own Market Notices; the research store
 /// keeps the bytes and `docs/evidence/coinbase_derivatives.md` quotes them.
 #[rustfmt::skip]
-const ERA_ROWS: [(i16, i8, i8, HolidayKind); 62] = [
+const ERA_ROWS: [(i16, i8, i8, HolidayKind); 63] = [
     (2021,  7,  5, HolidayKind::Closed),
     (2021,  9,  6, HolidayKind::Closed),
     (2021, 11, 25, HolidayKind::Closed),
@@ -115,6 +115,7 @@ const ERA_ROWS: [(i16, i8, i8, HolidayKind); 62] = [
     (2026, 11, 27, HolidayKind::EarlyClose { close_ssm: P_12_00 }),
     (2026, 12, 24, HolidayKind::EarlyClose { close_ssm: P_12_00 }),
     (2026, 12, 25, HolidayKind::Closed),
+    (2027,  1,  1, HolidayKind::Closed),
 ];
 
 /// Every date in the audited window that carries a row, in ascending order.
@@ -159,10 +160,9 @@ fn coverage_runs_from_the_launch_day_to_the_last_notice() {
 
     // The venue's first trade date is FairX's launch Monday; the table starts
     // there because no earlier trade date exists to carry a holiday, and its
-    // end is the last trade date notice 26-44.1 (the updated 2026 Christmas
-    // schedule, posted 12/17/2026, retrieved 2026-12-19) publishes.
+    // end is the last trade date published by New Year's notice 26-45.
     assert_eq!(coverage.first(), day(2021, 6, 28));
-    assert_eq!(coverage.last(), day(2026, 12, 28));
+    assert_eq!(coverage.last(), day(2027, 1, 4));
     // 2021-06-27, the Sunday before the launch, sits one day below the window:
     // since the 2026-10-07 bridged-residual ruling (#296) it is a one-flank
     // bridged date whose session questions answer from the sourced normal
@@ -190,10 +190,8 @@ fn coverage_runs_from_the_launch_day_to_the_last_notice() {
         "the pre-launch classification refuses: nothing witnesses the holiday layer"
     );
     for (outside, instant) in [
-        (day(2026, 12, 29), ct((2026, 12, 29), (10, 0, 0))),
-        // New Year's Day 2027 has no published CDE notice yet (#388), so the
-        // table must not reach it.
-        (day(2027, 1, 1), ct((2027, 1, 1), (10, 0, 0))),
+        (day(2027, 1, 5), ct((2027, 1, 5), (10, 0, 0))),
+        (day(2027, 1, 18), ct((2027, 1, 18), (10, 0, 0))),
     ] {
         assert_eq!(
             calendar.holiday_on(outside),
@@ -228,21 +226,14 @@ fn an_early_close_ends_the_trading_day_at_the_earliest_printed_instant() {
     assert_eq!(row.kind(), HolidayKind::EarlyClose { close_ssm: P_12_15 });
     assert_eq!(row.document_id(), "CDE-MN-21-06");
 
-    // The session opens 2021-11-25 17:00 CT and closes at 12:15 CT. That whole
-    // era is pre-floor, so the calendar states none of it: each probe below is
-    // refused as `BeforeSupportFloor` rather than answered. What is no longer
-    // claimable is an `is_open` value on the half day; the printed instant
-    // itself is asserted from the row above, and the end-exclusive behaviour it
-    // implies is fenced on covered rows by
-    // `martin_luther_king_day_removes_the_whole_trading_day`.
-    for probe in [
-        ct((2021, 11, 25), (17, 0, 0)),
-        ct((2021, 11, 26), (12, 14, 59)),
-        ct((2021, 11, 26), (12, 15, 0)),
-        ct((2021, 11, 26), (17, 30, 0)),
-        ct((2021, 11, 28), (17, 0, 0)),
+    for (probe, expected) in [
+        (ct((2021, 11, 25), (17, 0, 0)), true),
+        (ct((2021, 11, 26), (12, 14, 59)), true),
+        (ct((2021, 11, 26), (12, 15, 0)), false),
+        (ct((2021, 11, 26), (17, 30, 0)), false),
+        (ct((2021, 11, 28), (17, 0, 0)), true),
     ] {
-        assert_refuses_before_floor(calendar.is_open(probe), calendar, probe);
+        assert_eq!(calendar.is_open(probe), Ok(expected), "{probe}");
     }
 }
 
@@ -270,24 +261,13 @@ fn a_later_closing_group_does_not_widen_the_venue_row() {
         "and still trading one second before it"
     );
 
-    // 2024-11-29 is the one half day every group printed at 13:45 CT. Its era is
-    // pre-floor, so the calendar refuses both sides rather than confirming the
-    // 13:45 edge; the printed instant is asserted from the row above, and the
-    // under-report the row carries is recorded in the evidence file.
+    // All three groups printed 13:45 CT on this half day.
     assert_eq!(
         calendar.holiday_on(day(2024, 11, 29)).map(Holiday::kind),
         Some(HolidayKind::EarlyClose { close_ssm: P_13_45 })
     );
-    assert_refuses_before_floor(
-        calendar.is_open(ct((2024, 11, 29), (13, 44, 59))),
-        calendar,
-        ct((2024, 11, 29), (13, 44, 59)),
-    );
-    assert_refuses_before_floor(
-        calendar.is_open(ct((2024, 11, 29), (13, 45, 0))),
-        calendar,
-        ct((2024, 11, 29), (13, 45, 0)),
-    );
+    assert_eq!(calendar.is_open(ct((2024, 11, 29), (13, 44, 59))), Ok(true));
+    assert_eq!(calendar.is_open(ct((2024, 11, 29), (13, 45, 0))), Ok(false));
 }
 
 #[test]
@@ -424,6 +404,59 @@ fn the_2026_thanksgiving_notice_rows_answer() {
 }
 
 #[test]
+fn new_year_2027_removes_fridays_queue_and_session_but_keeps_both_neighbors() {
+    let calendar = cde();
+    let holiday = day(2027, 1, 1);
+    let row = calendar.holiday_on(holiday).expect("notice 26-45");
+    assert_eq!(row.document_id(), "CDE-MN-26-45");
+    assert_eq!(row.kind(), HolidayKind::Closed);
+    assert_eq!(
+        calendar.is_closed_trade_date(holiday, SessionKind::Both),
+        Ok(true)
+    );
+
+    // Both 23x5 groups retain Thursday's full session. The 24x7 products'
+    // Thursday roll into Monday does not apply to the venue default.
+    let thursday_open = ct((2026, 12, 30), (17, 0, 0));
+    let thursday_close = ct((2026, 12, 31), (16, 0, 0));
+    assert_eq!(
+        calendar.session_bounds(thursday_open),
+        Ok(Some((thursday_open, thursday_close)))
+    );
+    assert_eq!(
+        calendar.trade_date(thursday_open),
+        Ok(Some(day(2026, 12, 31)))
+    );
+    for instant in [
+        thursday_close,
+        ct((2026, 12, 31), (16, 50, 0)),
+        ct((2026, 12, 31), (17, 0, 0)),
+        ct((2027, 1, 1), (10, 0, 0)),
+        ct((2027, 1, 3), (16, 49, 59)),
+    ] {
+        assert_eq!(
+            calendar.is_accepting_orders(instant),
+            Ok(false),
+            "{instant}"
+        );
+        assert_eq!(calendar.is_open(instant), Ok(false), "{instant}");
+    }
+
+    // Sunday 17:00 CT is the 23x5 open. The 19:00 CT open belongs to perpetuals.
+    let queue = ct((2027, 1, 3), (16, 50, 0));
+    let open = ct((2027, 1, 3), (17, 0, 0));
+    let close = ct((2027, 1, 4), (16, 0, 0));
+    assert_eq!(calendar.is_order_entry_only(queue), Ok(true));
+    assert_eq!(calendar.is_open(queue), Ok(false));
+    assert_eq!(calendar.is_open(open), Ok(true));
+    assert_eq!(calendar.trade_date(open), Ok(Some(day(2027, 1, 4))));
+    assert_eq!(
+        calendar.next_session_after(thursday_close),
+        Ok(Some((open, close)))
+    );
+}
+
+#[test]
 fn a_normal_trading_day_notice_ships_no_row() {
     let calendar = cde();
 
@@ -436,17 +469,9 @@ fn a_normal_trading_day_notice_ships_no_row() {
             .expect("the coverage contract must answer a covered date")
     );
 
-    // 2021-12-31 carries no notice: the operator's 2021 listing is complete and
-    // New Year's Day 2022 fell on a Saturday, so it is audited normal. The date
-    // is pre-floor, so the calendar refuses the probe rather than confirming
-    // the ordinary session; "audited normal" is stated by the row's absence
-    // above and by the fixed grid.
+    // New Year's Day 2022 fell on Saturday. The Friday session was ordinary.
     assert_eq!(calendar.holiday_on(day(2021, 12, 31)), None);
-    assert_refuses_before_floor(
-        calendar.is_open(ct((2021, 12, 31), (10, 0, 0))),
-        calendar,
-        ct((2021, 12, 31), (10, 0, 0)),
-    );
+    assert_eq!(calendar.is_open(ct((2021, 12, 31), (10, 0, 0))), Ok(true));
 }
 
 #[test]
@@ -485,23 +510,14 @@ fn martin_luther_king_day_removes_the_whole_trading_day() {
 fn the_earliest_row_in_the_window_removes_its_own_evening_leg() {
     let calendar = cde();
 
-    // 2021-07-05 is the first row the table carries, and the whole launch era
-    // is pre-floor: the calendar refuses every probe below as
-    // `BeforeSupportFloor` rather than confirming the removal. What is no
-    // longer claimable is a session observation on the era's dates; the row's
-    // own existence and the day-removal mechanism are fenced above and in
-    // `martin_luther_king_day_removes_the_whole_trading_day`.
-    for probe in [
-        ct((2021, 7, 4), (18, 0, 0)),
-        ct((2021, 7, 2), (10, 0, 0)),
-        ct((2021, 7, 5), (17, 30, 0)),
-    ] {
-        assert_refuses_before_floor(calendar.is_open(probe), calendar, probe);
-    }
-    assert_refuses_before_floor(
+    // FairX notice 21-03 closes the Monday trade date from Friday's close
+    // through Monday's 17:00 CT opening for Tuesday.
+    assert_eq!(calendar.is_open(ct((2021, 7, 2), (10, 0, 0))), Ok(true));
+    assert_eq!(calendar.is_open(ct((2021, 7, 4), (18, 0, 0))), Ok(false));
+    assert_eq!(calendar.is_open(ct((2021, 7, 5), (17, 30, 0))), Ok(true));
+    assert_eq!(
         calendar.is_closed_trade_date(day(2021, 7, 5), SessionKind::Both),
-        calendar,
-        ct((2021, 7, 5), (12, 0, 0)),
+        Ok(true)
     );
 }
 
@@ -544,11 +560,8 @@ fn detaching_the_table_restores_the_normal_week() {
     let calendar = cde();
     let labor_day = ct((2026, 9, 7), (10, 0, 0));
     let half_day = ct((2021, 11, 26), (13, 0, 0));
-    // The Saturday past the audited window (extended to 2026-12-28 by notice
-    // 26-44.1): the publication horizon governs there, so the whole date
-    // refuses as `OutsideCoveredRange`. The 2021 half day is pre-floor. Both
-    // refusals are the coverage contract, never a `false`.
-    let past_the_horizon = ct((2027, 1, 2), (10, 0, 0));
+    // The first Saturday beyond the published 23x5 window.
+    let past_the_horizon = ct((2027, 1, 9), (10, 0, 0));
 
     let mlk_day = ct((2026, 1, 19), (10, 0, 0));
     assert!(
@@ -559,9 +572,7 @@ fn detaching_the_table_restores_the_normal_week() {
     );
     // Labor Day 2026 sat at the old window's edge and refused there; the
     // extension moved it inside the answered span, where the holiday layer
-    // simply closes it. Thanksgiving Thursday, the window's last closure,
-    // answers now too (fenced in
-    // `the_2026_thanksgiving_notice_rows_answer`).
+    // simply closes it.
     assert!(
         !calendar
             .is_open(labor_day)
@@ -573,7 +584,8 @@ fn detaching_the_table_restores_the_normal_week() {
         DateCoverage::OutsideCoveredRange,
         "the Saturday past the audited window is outside it",
     );
-    assert_refuses_before_floor(calendar.is_open(half_day), calendar, half_day);
+    assert_eq!(calendar.is_open(half_day), Ok(false));
+    assert_eq!(calendar.without_holidays().is_open(half_day), Ok(true));
     // Detaching is what restores the normal week, and it is the only surface
     // that can state it on the refusing date: with the layer gone that
     // Saturday answers the ordinary closed weekend, and MLK Day is an

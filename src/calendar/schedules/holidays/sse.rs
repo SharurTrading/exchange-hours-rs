@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: MIT-0
 
-//! Shanghai Stock Exchange holidays, 2010-01-01..2027-01-03.
+//! Shanghai Stock Exchange holidays, 2010-01-01..2027-12-31.
 //! Evidence: [SSE](../../../../../docs/evidence/sse.md).
 
 use super::EvidenceTier::T1;
@@ -9,7 +9,7 @@ use super::{HolidayTable, holidays};
 
 // Evidence: docs/evidence/sse.md
 pub(crate) static TABLE: &HolidayTable = holidays! {
-    coverage: [(2010, 1, 1) ..= (2027, 1, 3)],
+    coverage: [(2010, 1, 1) ..= (2027, 12, 31)],
     rows: [
         // 2010-01-01 - T1 - SSE-NOTICE-2010 - 元旦: "1月1日（星期五）—1月3日（星期日）为节假日休市"; only weekday.
         (2010, 1, 1, Closed, T1, "SSE-NOTICE-2010"),
@@ -635,7 +635,41 @@ pub(crate) static TABLE: &HolidayTable = holidays! {
         (2026, 10, 6, Closed, T1, "SSE-NOTICE-2025-45"),
         // 2026-10-07 - T1 - SSE-NOTICE-2025-45 - 国庆节: the range's own last day.
         (2026, 10, 7, Closed, T1, "SSE-NOTICE-2025-45"),
-        // 2027-01-01 - T1 - SSE-RULES-2026 - statutory New Year's Day.
-        (2027, 1, 1, Closed, T1, "SSE-RULES-2026"),
+        // 2027-01-01 - T1 - SSE-NOTICE-2026-4229 - 元旦.
+        (2027, 1, 1, Closed, T1, "SSE-NOTICE-2026-4229"),
+        // 2027-02-05 - T1 - SSE-NOTICE-2026-4229 - 春节.
+        (2027, 2, 5, Closed, T1, "SSE-NOTICE-2026-4229"),
+        // 2027-02-08 - T1 - SSE-NOTICE-2026-4229 - 春节.
+        (2027, 2, 8, Closed, T1, "SSE-NOTICE-2026-4229"),
+        // 2027-02-09 - T1 - SSE-NOTICE-2026-4229 - 春节.
+        (2027, 2, 9, Closed, T1, "SSE-NOTICE-2026-4229"),
+        // 2027-02-10 - T1 - SSE-NOTICE-2026-4229 - 春节.
+        (2027, 2, 10, Closed, T1, "SSE-NOTICE-2026-4229"),
+        // 2027-02-11 - T1 - SSE-NOTICE-2026-4229 - 春节.
+        (2027, 2, 11, Closed, T1, "SSE-NOTICE-2026-4229"),
+        // 2027-02-12 - T1 - SSE-NOTICE-2026-4229 - 春节.
+        (2027, 2, 12, Closed, T1, "SSE-NOTICE-2026-4229"),
+        // 2027-04-05 - T1 - SSE-NOTICE-2026-4229 - 清明节.
+        (2027, 4, 5, Closed, T1, "SSE-NOTICE-2026-4229"),
+        // 2027-05-03 - T1 - SSE-NOTICE-2026-4229 - 劳动节.
+        (2027, 5, 3, Closed, T1, "SSE-NOTICE-2026-4229"),
+        // 2027-05-04 - T1 - SSE-NOTICE-2026-4229 - 劳动节.
+        (2027, 5, 4, Closed, T1, "SSE-NOTICE-2026-4229"),
+        // 2027-05-05 - T1 - SSE-NOTICE-2026-4229 - 劳动节.
+        (2027, 5, 5, Closed, T1, "SSE-NOTICE-2026-4229"),
+        // 2027-06-09 - T1 - SSE-NOTICE-2026-4229 - 端午节.
+        (2027, 6, 9, Closed, T1, "SSE-NOTICE-2026-4229"),
+        // 2027-09-15 - T1 - SSE-NOTICE-2026-4229 - 中秋节.
+        (2027, 9, 15, Closed, T1, "SSE-NOTICE-2026-4229"),
+        // 2027-10-01 - T1 - SSE-NOTICE-2026-4229 - 国庆节.
+        (2027, 10, 1, Closed, T1, "SSE-NOTICE-2026-4229"),
+        // 2027-10-04 - T1 - SSE-NOTICE-2026-4229 - 国庆节.
+        (2027, 10, 4, Closed, T1, "SSE-NOTICE-2026-4229"),
+        // 2027-10-05 - T1 - SSE-NOTICE-2026-4229 - 国庆节.
+        (2027, 10, 5, Closed, T1, "SSE-NOTICE-2026-4229"),
+        // 2027-10-06 - T1 - SSE-NOTICE-2026-4229 - 国庆节.
+        (2027, 10, 6, Closed, T1, "SSE-NOTICE-2026-4229"),
+        // 2027-10-07 - T1 - SSE-NOTICE-2026-4229 - 国庆节.
+        (2027, 10, 7, Closed, T1, "SSE-NOTICE-2026-4229"),
     ],
 };

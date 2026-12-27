@@ -142,33 +142,6 @@ fn edgx_exact_2021_queue_changes_are_date_aware() {
 }
 
 #[test]
-fn edgx_unconfirmed_overnight_session_is_not_encoded() {
-    // The SEC-approved EDGX rule still conditions commencement on data-plan
-    // readiness and a later EDGX filing, so future lookups retain current hours.
-    // https://www.cboe.com/document/tech-spec/document/technical-specifications/cboe-titanium-u.s.-equities-opening-process
-    // https://www.sec.gov/files/rules/sro/cboeedgx/2026/34-105587.pdf
-    let fixed = hours_for_exchange(Exchange::CboeEdgx, PROFILE_INSTANT);
-    let future = hours_for_exchange(Exchange::CboeEdgx, et((2026, 12, 7), (12, 0, 0)));
-    let sunday_night = et((2026, 12, 6), (21, 0, 0));
-
-    assert!(!fixed.is_open(sunday_night));
-    assert!(!future.is_open(sunday_night));
-
-    // `CboeEdgx` ships no holiday table and claims none, so the date-aware
-    // calendar has no complete range above the floor and refuses this probe as
-    // `OutsideCoveredRange` rather than answering it. The "no overnight session
-    // is encoded" claim stays asserted by the two fixed snapshots above, which
-    // hold the current 04:00-20:00 ET envelope for the same future date.
-    let calendar = calendar_for_exchange(Exchange::CboeEdgx);
-    assert_refused(
-        calendar.is_open(sunday_night),
-        DateCoverage::OutsideCoveredRange,
-        calendar,
-        sunday_night,
-    );
-}
-
-#[test]
 fn bzx_0230_queue_started_with_the_2025_early_session_expansion() {
     // https://www.cboe.com/insights/posts/early-birds-and-night-owls-how-extended-trading-hours-are-reshaping-u-s-equities-markets-
     let before = hours_for_exchange(Exchange::CboeBzx, et((2025, 4, 30), (12, 0, 0)));

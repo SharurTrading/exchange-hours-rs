@@ -141,7 +141,7 @@ statement).
 ## Holidays
 
 **Coverage:** 2010-01-01..2027-12-31 (inclusive trade dates). Tier: T1 throughout.
-Three early closes retain scalar boundaries pending historical phase evidence.
+The 2012 Christmas Eve early close retains a scalar boundary pending historical phase evidence.
 
 **Service tier.** SharurPlatform routes Nasdaq cash equities. The calendar is reviewed monthly under LAW-WATCH. On 2026-11-27 UTC, Nasdaq's own holiday page linked its 2027 trading calendar. The PDF gives ten full exchange holidays and one 13:00 ET core close. The rest of 2027 is audited against that calendar.
 
@@ -163,6 +163,11 @@ The captured notices are under
 `holidays/raw/nyse-nasdaq/nasdaq/christmas-eves-2026-12-11/`.
 The 2012-12-24 regular close remains a scalar; its extended session still
 needs contemporaneous confirmation in #418.
+
+The December 2026 review of `ETA2026-79` confirms the December 24
+13:00 ET regular and 17:00 ET extended closes and the December 27
+and January 3 Sunday resumptions at 21:00 ET. Its “Friday, January 1, 2026”
+has the wrong year. The 2027 calendar and Friday weekday establish 2027-01-01.
 
 The annual calendars designate 2026-12-24 and 2027-11-26 as scheduled
 13:00 ET early closes. Nasdaq’s explanatory statement in SR-NASDAQ-2022-069
@@ -322,6 +327,11 @@ review checks for the 2028 operator publication.
 
 ### 2018
 
+The annual sheet predates the National Day of Mourning. Nasdaq’s later alert
+states that “Nasdaq U.S. equities and options markets will be closed on
+Wednesday, December 5, 2018”. The capture is in
+`reviews/2026-12-27-sweep/us_equities/ETA2018-98.html`.
+
 | Trade date | Kind | Instant as printed | Document | Tier | Derived from |
 |---|---|---|---|---|---|
 | 2018-01-01 | closed | `Closed` | `NQ-HOL-2018` | T1 | event date 2018-01-01; the sheet prints no session for it |
@@ -334,6 +344,7 @@ review checks for the 2028 operator publication.
 | 2018-09-03 | closed | `Closed` | `NQ-HOL-2018` | T1 | event date 2018-09-03; the sheet prints no session for it |
 | 2018-11-22 | closed | `Closed` | `NQ-HOL-2018` | T1 | event date 2018-11-22; the sheet prints no session for it |
 | 2018-11-23 | replacement blocks | regular close 13:00 ET and extended close 17:00 ET | `NQ-ETA-2018-92` | T1 | Nasdaq day and extended session rows in the dated operator alert |
+| 2018-12-05 | closed | `Closed` | `NQ-ETA-2018-98` | T1 | National Day of Mourning |
 | 2018-12-24 | replacement blocks | regular close 13:00 ET and extended close 17:00 ET | `NQ-UTP-2018-17` | T1 | Nasdaq’s dated trading session schedule |
 | 2018-12-25 | closed | `Closed` | `NQ-HOL-2018` | T1 | event date 2018-12-25; the sheet prints no session for it |
 
@@ -402,6 +413,12 @@ review checks for the 2028 operator publication.
 
 ### 2023
 
+Nasdaq Equity Trader Alert 2023-26 confirms the Monday, July 3 early
+close. The trading session table in UTP 2023-11 specifies “9:30 a.m. to
+1:00 p.m.” and “1:00 p.m. to 5:00 p.m.” for regular and extended trading.
+The separate transmission schedule does not determine the session close.
+Both notices are archived in `reviews/2026-12-27-sweep/us_equities/`.
+
 | Trade date | Kind | Instant as printed | Document | Tier | Derived from |
 |---|---|---|---|---|---|
 | 2023-01-02 | closed | `Closed` | `NQ-HOL-2023` | T1 | event date 2023-01-02; the sheet prints no session for it |
@@ -410,6 +427,7 @@ review checks for the 2028 operator publication.
 | 2023-04-07 | closed | `Closed` | `NQ-HOL-2023` | T1 | event date 2023-04-07; the sheet prints no session for it |
 | 2023-05-29 | closed | `Closed` | `NQ-HOL-2023` | T1 | event date 2023-05-29; the sheet prints no session for it |
 | 2023-06-19 | closed | `Closed` | `NQ-HOL-2023` | T1 | event date 2023-06-19; the sheet prints no session for it |
+| 2023-07-03 | replacement blocks | regular close 13:00 ET and extended close 17:00 ET | `NQ-UTP-2023-11` | T1 | Nasdaq trading session table, confirmed by `NQ-ETA-2023-26` |
 | 2023-07-04 | closed | `Closed` | `NQ-HOL-2023` | T1 | event date 2023-07-04; the sheet prints no session for it |
 | 2023-09-04 | closed | `Closed` | `NQ-HOL-2023` | T1 | event date 2023-09-04; the sheet prints no session for it |
 | 2023-11-23 | closed | `Closed` | `NQ-HOL-2023` | T1 | event date 2023-11-23; the sheet prints no session for it |
@@ -492,6 +510,7 @@ The PDF uses filled orange circles for exchange holidays and an outlined orange 
 
 | Document | Window | Replay or service URL | Capture or retrieval, UTC | Tier | sha256 |
 |---|---|---|---|---|---|
+| `ETA2026-79` | 2026-12-24..2027-01-03 | <https://www.nasdaqtrader.com/TraderNews.aspx?id=ETA2026-79> | retrieved 2026-12-19 UTC (`reviews/2026-12-19-sweep/us_equities/ETA2026-79.html`) | T1 | `8ad96c276b05a6a2e09ad66472b50bff12d74c5519b48cb965de28dcb75e87b4` |
 | `NQ-HOL-2010` | 2010-01-01 .. 2010-12-31 | <https://web.archive.org/web/20101005102049id_/https://nasdaqtrader.com/Trader.aspx?id=Calendar> | captured 2010-10-05, retrieved 2026-09-27 | T1 | `1b2ff2f4bcc789aff160c74d1d0562bc2006e6feb3f303aa851c1a9ebdda064a` |
 | `NQ-HOL-2011` | 2011-01-01 .. 2012-12-31 | <https://web.archive.org/web/20111219004705id_/https://www.nasdaqtrader.com/Trader.aspx?id=Calendar> | captured 2011-12-19, retrieved 2026-09-27 | T1 | `4b09e9145e119ac20f3b81621035c9047f69951578811198ca9ffd0fde197864` |
 | `NQ-HOL-2012` | 2012-01-01 .. 2012-12-31 | <https://web.archive.org/web/20121224035751id_/https://www.nasdaqtrader.com/Trader.aspx?id=Calendar> | captured 2012-12-24, retrieved 2026-09-27 | T1 | `3e1c9fe3fa051591bcb88378aa456ca2a2a5597b80aa30d2e1bbb215579a6080` |
@@ -504,6 +523,8 @@ The PDF uses filled orange circles for exchange holidays and an outlined orange 
 | `NQ-HOL-2020` | 2020-01-01 .. 2020-12-31 | <https://web.archive.org/web/20200704055213id_/https://www.nasdaqtrader.com/trader.aspx?id=calendar> | captured 2020-07-04, retrieved 2026-09-27 | T1 | `92b78f1c9027361c652a6d9d8683a32a5f9d48f4afdffdda866a85a2c616f3e7` |
 | `NQ-HOL-2021` | 2020-12-24 .. 2021-12-31 | <https://web.archive.org/web/20201224000133id_/https://www.nasdaqtrader.com/Trader.aspx?id=Calendar> | captured 2020-12-24, retrieved 2026-09-27 | T1 | `2481d7f5acef0d8e19a92c80e4439e9cd4a69ae40312f97f8a4433f53bd49f22` |
 | `NQ-HOL-2022` | 2021-12-24 .. 2022-12-31 | <https://web.archive.org/web/20211230181846id_/https://www.nasdaqtrader.com/Trader.aspx?id=Calendar> | captured 2021-12-30, retrieved 2026-09-27 | T1 | `9c7620406827968ec7953aa095e8d042a60b8e5b6c5571aa571f06c103ed2656` |
+| `NQ-ETA-2023-26` | 2023-07-03..2023-07-04 | <https://www.nasdaqtrader.com/TraderNews.aspx?id=ETA2023-26> | retrieved 2026-12-27 UTC | T1 | `28776ddb31c8ffe37625c2d6138a3357a9c53d6056b8fe53e8a1b5aedf8b7d4b` |
+| `NQ-UTP-2023-11` | 2023-07-03..2023-07-04 | <https://www.nasdaqtrader.com/TraderNews.aspx?id=UTP2023-11> | retrieved 2026-12-27 UTC | T1 | `6d363df6f2f19fb2abf73038be18a92f78c573fd71ad4df1db3ffc23a0afdca6` |
 | `NQ-HOL-2023` | 2022-11-25 .. 2023-12-31 | <https://web.archive.org/web/20221231173848id_/https://www.nasdaqtrader.com/Trader.aspx?id=Calendar> | captured 2022-12-31, retrieved 2026-09-27 | T1 | `5c8d7a83c46515bdc8e4a9cda722917973ec4c5d5a728fcf8b406a5e89945c07` |
 | `NQ-HOL-2024` | 2023-12-25 .. 2024-12-31 | <https://web.archive.org/web/20231225031448id_/https://www.nasdaqtrader.com/Trader.aspx?id=Calendar> | captured 2023-12-25, retrieved 2026-09-27 | T1 | `0c82875d72990b681343f55a3ca594a648bc42332ad22e528838bd0c820d1bc0` |
 | `NQ-HOL-2025` | 2024-12-29 .. 2025-12-31 | <https://web.archive.org/web/20241229150248id_/https://www.nasdaqtrader.com/Trader.aspx?id=Calendar> | captured 2024-12-29, retrieved 2026-09-27 | T1 | `8b57f45eb7cc7e6aa373591d48be9b2e77ff3319500c107a0caebff9d2f32db9` |
@@ -562,6 +583,7 @@ The PDF uses filled orange circles for exchange holidays and an outlined orange 
 | `NQ-ETA-2016-292` | 2016-11-25 | <https://www.nasdaqtrader.com/TraderNews.aspx?id=ETA2016-292> | retrieved 2026-12-11 UTC | T1 | `d041468234a0a983630e3f5ea07c455c47ba968c19fa5c84b884babaa7535c98` |
 | `NQ-ETA-2017-140` | 2017-07-03 | <https://www.nasdaqtrader.com/TraderNews.aspx?id=ETA2017-140> | retrieved 2026-12-11 UTC | T1 | `1d9d678e27698ebccf2f462e11424549db0bcbff5a6864fe4230a850fbbb7174` |
 | `NQ-UTP-2017-13` | 2017-11-24 | <https://www.nasdaqtrader.com/TraderNews.aspx?id=UTP2017-13> | retrieved 2026-12-11 UTC | T1 | `ddce12960d1348949574b05615d2c7dfe09ddb87285d5d59ae49090f973cd4ee` |
+| `NQ-ETA-2018-98` | 2018-12-05 | <https://www.nasdaqtrader.com/TraderNews.aspx?id=ETA2018-98> | retrieved 2026-12-27 UTC | T1 | `47f30ec404a768056f5523abd518fd555e69538e87f27e05cd19c80aaa9d7d1e` |
 | `NQ-UTP-2018-17` | 2018-12-24 | <https://www.nasdaqtrader.com/TraderNews.aspx?id=UTP2018-17> | retrieved 2026-12-11 UTC | T1 | `6b542316016aec9a28c2aaaafc04b5889c37dc388f9580f91d348e255bc5fedc` |
 | `NQ-ETA-2019-50` | 2019-07-03 | <https://www.nasdaqtrader.com/TraderNews.aspx?id=2019-50> | retrieved 2026-12-11 UTC | T1 | `49307302e9d0ad1c759ccf9a2b66103e6feff726f931ceaba1bd42ec3719b87a` |
 | `NQ-UTP-2021-15` | 2021-11-26 | <https://www.nasdaqtrader.com/TraderNews.aspx?id=UTP2021-15> | retrieved 2026-12-11 UTC | T1 | `97a3425b847cb5ad2b3d122622681e9840cc353512a87568123c0e1df5204bff` |

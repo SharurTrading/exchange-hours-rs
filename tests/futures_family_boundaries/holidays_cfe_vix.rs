@@ -24,9 +24,9 @@
 use crate::support::zones::US_CENTRAL;
 use crate::support::{date_opt, elapsed_days, local_opt};
 use exchange_hours::{
-    CalendarQueryError, CalendarQueryErrorKind, CalendarResolution, ExceptionBlockKind, Exchange,
-    ExchangeCalendar, Holiday, HolidayKind, MarketHoursKey, SessionKind, calendar_for_exchange,
-    calendar_for_market_hours_key,
+    CalendarQueryError, CalendarQueryErrorKind, CalendarResolution, EvidenceTier,
+    ExceptionBlockKind, Exchange, ExchangeCalendar, Holiday, HolidayKind, MarketHoursKey,
+    SessionKind, calendar_for_exchange, calendar_for_market_hours_key,
 };
 use jiff::civil::Date;
 use jiff::{SignedDuration, Timestamp};
@@ -1120,6 +1120,46 @@ fn the_2014_window_rows_answer_from_the_recovered_release() {
 }
 
 #[test]
+fn rule_418_closures_skip_two_sessions_before_trading_resumes_on_october_31() {
+    for calendar in [calendar_for_exchange(Exchange::Cfe), cfe()] {
+        for (date, document) in [(29, "CFE-IC12-062"), (30, "CFE-IC12-063")] {
+            let civil = (2012, 10, date);
+            let closure = calendar
+                .holiday_on(date_of(civil))
+                .expect("Rule 418 notice");
+            assert_eq!(closure.kind(), HolidayKind::Closed);
+            assert_eq!(closure.tier(), EvidenceTier::T1);
+            assert_eq!(closure.document_id(), document);
+            assert_eq!(
+                calendar.is_closed_trade_date(date_of(civil), SessionKind::Both),
+                Ok(true)
+            );
+            assert_eq!(calendar.is_open_extended(ct(civil, (7, 0, 0))), Ok(false));
+            assert_eq!(calendar.is_open_regular(ct(civil, (8, 30, 0))), Ok(false));
+        }
+        // IC12-064 resumes Wednesday trading under the standing 2011 VX schedule.
+        let wednesday = (2012, 10, 31);
+        let open = ct(wednesday, (7, 0, 0));
+        assert_eq!(calendar.holiday_on(date_of(wednesday)), None);
+        assert_eq!(
+            calendar.next_session_open_after(ct((2012, 10, 29), (9, 0, 0))),
+            Ok(Some(open))
+        );
+        assert_eq!(
+            calendar.is_open(open - SignedDuration::from_secs(1)),
+            Ok(false)
+        );
+        assert_eq!(calendar.is_open_extended(open), Ok(true));
+        assert_eq!(
+            calendar.is_open_regular(ct(wednesday, (8, 30, 0))),
+            Ok(true)
+        );
+        assert_eq!(calendar.is_open(ct(wednesday, (15, 14, 59))), Ok(true));
+        assert_eq!(calendar.is_open(ct(wednesday, (15, 15, 0))), Ok(false));
+    }
+}
+
+#[test]
 fn earlier_circulars_keep_the_twelve_fifteen_vx_close() {
     for date in [
         (2011, 11, 25),
@@ -1702,6 +1742,7 @@ fn coverage_runs_over_the_audited_windows() {
         vec![
             (day(2011, 11, 23), day(2011, 11, 25)),
             (day(2012, 7, 3), day(2012, 7, 4)),
+            (day(2012, 10, 29), day(2012, 10, 31)),
             (day(2012, 11, 21), day(2012, 11, 23)),
             (day(2012, 12, 24), day(2012, 12, 25)),
             (day(2012, 12, 31), day(2013, 1, 1)),
@@ -2014,7 +2055,7 @@ fn the_window_ships_only_sourced_holiday_kinds() {
             replacements,
             unsourced
         ),
-        (139, 0, 19, 0, 0, 2, 0, 103, 0),
+        (141, 0, 19, 0, 0, 2, 0, 103, 0),
         "closures, 10:30/12:15/08:30/08:15 CT early closes, 17:00 late opens, combined \
          half-day rows, 103 replacements and zero withheld dates (2017-07-03 is \
          CFEIC17-022's own 12:15 row since 2026-10-10 UTC), across the audited windows"

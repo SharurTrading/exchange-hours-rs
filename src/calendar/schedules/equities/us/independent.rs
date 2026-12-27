@@ -5,15 +5,12 @@
 use crate::calendar::time_zones::{America, SelectionInstant};
 
 use super::StaticHoursProfile;
-use super::equities::equity_profile;
+use super::equities::{US_EQUITY_EXTENDED, US_EQUITY_OVERNIGHT, equity_profile};
 use crate::calendar::SessionRule;
 use crate::calendar::rule::MON_FRI;
 use crate::calendar::schedules::CLOSED_NEW_YORK;
 use crate::calendar::schedules::timeline::{Revision, local_date, revisions, select_revision};
 
-// LTSE's trading schedule defines an 08:00–09:30 Early Trading Session,
-// 09:30–16:00 Regular Market Session, and 16:00–17:00 Late Trading Session.
-// See docs/evidence/ltse.md.
 static LTSE_EXTENDED: &[SessionRule] = &[
     SessionRule {
         days: MON_FRI,
@@ -41,31 +38,22 @@ pub(crate) fn ltse_profile_at(as_of: SelectionInstant<'_>) -> &'static StaticHou
     )
 }
 
-// 24X's live sessions are 04:00–09:30, 09:30–16:00 and 16:00–20:00 ET. The
-// condition-dependent 21:00–04:00 overnight session is not operative and
-// therefore has no runtime revision here. See docs/evidence/24x.md.
-static TWENTY_FOUR_X_EXTENDED: &[SessionRule] = &[
-    SessionRule {
-        days: MON_FRI,
-        open_ssm: 4 * 3600,
-        close_ssm: 9 * 3600 + 30 * 60,
-    },
-    SessionRule {
-        days: MON_FRI,
-        open_ssm: 16 * 3600,
-        close_ssm: 20 * 3600,
-    },
-];
-
-pub(crate) static TWENTY_FOUR_X_PROFILE: StaticHoursProfile =
-    equity_profile(TWENTY_FOUR_X_EXTENDED);
+static TWENTY_FOUR_X_DAYTIME: StaticHoursProfile = equity_profile(US_EQUITY_EXTENDED);
+pub(crate) static TWENTY_FOUR_X_PROFILE: StaticHoursProfile = equity_profile(US_EQUITY_OVERNIGHT);
 
 // 2025-10-14 — T1 — SEC 34-106061 — 24X commences trading.
 // Evidence: docs/evidence/24x.md
 static TWENTY_FOUR_X_REVISIONS: &[Revision] =
-    revisions![(2025, 10, 14, &TWENTY_FOUR_X_PROFILE, "SEC 34-106061"),];
+    revisions![(2025, 10, 14, &TWENTY_FOUR_X_DAYTIME, "SEC 34-106061"),];
+
+// 2026-12-06 — T1 — 24X-RULE-11.16 — 21:00 ET first availability.
+// Dated boundary 2026-12-06: docs/evidence/24x.md
+const TWENTY_FOUR_X_OVERNIGHT_START: i64 = 1_796_608_800;
 
 pub(crate) fn twenty_four_x_profile_at(as_of: SelectionInstant<'_>) -> &'static StaticHoursProfile {
+    if as_of.instant.as_second() >= TWENTY_FOUR_X_OVERNIGHT_START {
+        return &TWENTY_FOUR_X_PROFILE;
+    }
     select_revision(
         local_date(as_of, America::New_York),
         &CLOSED_NEW_YORK,
@@ -73,10 +61,6 @@ pub(crate) fn twenty_four_x_profile_at(as_of: SelectionInstant<'_>) -> &'static 
     )
 }
 
-// TXSE accepts orders from 08:00 through its 17:00 late-session close. The
-// operator names 08:00–09:30 a Pre-Market session rather than an order-entry
-// phase and documents no separate unmatchable acceptance window, so both
-// off-core legs stay `extended`. See docs/evidence/txse.md.
 static TXSE_EXTENDED: &[SessionRule] = &[
     SessionRule {
         days: MON_FRI,

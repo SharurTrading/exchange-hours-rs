@@ -9,22 +9,21 @@
 
 ## Ledger basis (moved from docs/schedules/verification.md on 2026-10-10 UTC)
 
-OANDA's own Brent book, anchored to London by the page's own dagger note:
-opens Sunday 23:01 and closes Friday 21:59 London time, with the six-minute
-21:59-22:05 break and the two-hour 22:59-01:01 break Monday-Thursday.
+OANDA's Brent book opens Sunday 23:01 and closes Friday 21:59 London time.
+The current UK footnote specifies one 21:59–01:01 break Monday–Thursday.
+The earlier two-break schedule remains in force for the observations below.
 
 ## Revision rows
 
-None. The module selects between the two-break grid witnessed through
-2026-10-12 and the single-break sourced intersection / live grid from opening
-day 2026-10-13 onward (see Dated selectors); no unconditional changeover day
-is asserted. Historical completion remains tracked in #332 under the dated
-current OANDA scope exception.
+None. The selector uses the overlap of the two published grids from
+2026-12-09, the first London opening day after the last two-break
+observation. The operator supplies no unconditional changeover day.
+Historical completion remains tracked in #332.
 
 ## The normal week
 
-The page's timezone column names New York, but the dagger note states the
-real clock in London terms:
+The earlier page's timezone column names New York. Its dagger note states
+the clock in London terms.
 
 > `†Brent Crude Oil starts at 23:01 London time on Sunday and closes at 21:59 London time on Friday. There will be a six-minute break from 21:59 - 22:05 London time Mon-Thu, and two-hours break from 22:59 - 01:01 London time Mon-Thu.`
 
@@ -140,27 +139,25 @@ groups' rows and nothing for Brent **withholds** rather than affirms — six
 | 2027-01-01 | closed | `Closed` | `OANDA-UK-HOLIDAYS-CURRENT-2026-12-19` | T1 | New Year's Day |
 | 2027-01-18 | unsourced | — | `OANDA-UK-HOLIDAYS-CURRENT-2026-12-19` | T1 | Martin Luther King, Jr. Day: section names other books, omitting the `Regular trading hours` line printed in 2025–2026 (#332) |
 
-### Live hours update (2026-12-19 UTC)
+### Live hours update (2026-12-27 UTC)
 
-The live UK hours page (`OANDA-UK-HOURS-2026-12-19`, sha256
-`db1e20b8acea4599330744860e690b6835dde62585b5250da3c5674d5502c66d`, corroborated
-by `ca-en` and `sg-en`) now prints one daily Mon-Thu break instead of two:
-
-> `†Brent Crude Oil starts at 23:01 London time on Sunday and closes at 21:59 London time on Friday. There is a daily break from 21:59 to 01:01 London time Mon-Thu.`
-
-The 54-minute `22:05-22:59` London block is removed. Because the changeover is
-undated between the last committed two-break capture (`2026-10-12`) and the
-`2026-12-19` capture, `oanda_brent_profile_at` serves the two-rule sourced
-intersection from opening day `2026-10-13` onward (holding under both states).
+The [UK hours archive](oanda_platinum_palladium.md#documents) shows both
+London breaks on October 31 and again on 2026-12-08 at 12:21 UTC
+(`OANDA-UK-HOURS-2026-12-08`). That Tuesday's London trading day had
+already opened. The December 11 dagger note
+(`OANDA-UK-HOURS-2026-12-11`) specifies a single break from 21:59 to 01:01
+London time, even though the timezone column still names New York. By
+December 19 the column also says London (`OANDA-UK-HOURS-2026-12-19`).
+The [December 27 capture](oanda_us_commodity_cfd.md#documents) confirms
+the single break. Neither publication dates the change.
 
 ## Dated selectors
 
-Two sourced London grids; `sourcing.rs` declares the normal week witnessed from
-**2024-02-21**, the operator's archived page print whose footnote states the
-two-break London grid (corroborated through `2026-10-12`). From observation
-bound `2026-10-13` (`BRENT_INTERSECTION_FIRST_OPEN_DAY` in `oanda.rs`, **not**
-a cutover), the module serves the single-break sourced intersection matching
-the live `2026-12-19` hours page (`OANDA-UK-HOURS-2026-12-19`). The 2021-03-03
+The 2024-02-21 operator footnote establishes the two-break London
+grid. The 22:05–22:59 session is retained through the December 8 London
+opening day. From 2026-12-09, `BRENT_INTERSECTION_FIRST_OPEN_DAY`
+in `oanda.rs` selects the single-break grid shared by both states.
+The 2021-03-03
 through 2023-06-05 captures print the earlier `20:00 - 18:00` New-York regime
 with its Friday-early-close asterisk, so the changeover is undated and the span
 below the 2024 witness stays carried — see the residual below for why the

@@ -70,7 +70,7 @@ evidence, and therefore do not alter the historical selectors.
 | Equity options | NYSE American Options | `Exchange::NyseAmericanOptions` | `nyse_american_options` | Partial / order-entry |
 | Equity options | NYSE Arca Options | `Exchange::NyseArcaOptions` | `nyse_arca_options` | Partial / order-entry |
 | Futures and options on futures | CBOT | `Exchange::Cbot` | `cbot` | Partial / order-entry |
-| Futures and options on futures | CFE | `Exchange::Cfe` | `cfe` | Primary |
+| Futures and options on futures | CFE | `Exchange::Cfe` | `cfe` | Partial / order-entry |
 | Futures and options on futures | CME | `Exchange::Cme` | `cme` | Partial / order-entry |
 | Futures and options on futures | COMEX | `Exchange::Comex` | `comex` | Partial / order-entry |
 | Futures and options on futures | EEX | `Exchange::Eex` | `eex` | Primary |

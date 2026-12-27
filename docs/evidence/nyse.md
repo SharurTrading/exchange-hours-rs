@@ -69,33 +69,34 @@ as each source is re-verified.
 - <https://www.federalregister.gov/documents/full_text/text/2022/08/18/2022-17749.txt> — SR-NYSE-2022-37 (87 FR 50906), "Crossing Session II ... operates between 4:00 p.m. and 6:30 p.m."
 - <https://www.federalregister.gov/documents/full_text/text/2024/02/21/2024-03449.txt> — SR-NYSE-2024-06 (89 FR 13132), which deletes Rule 7.39 and states the facility was decommissioned effective 2024-01-31.
 - <https://www.federalregister.gov/documents/full_text/text/2025/03/04/2025-03432.txt> — the SEC's 2025 Section 36 order identifying NYSE Bonds as a facility of the Exchange (90 FR 11194).
-- <https://www.nyse.com/trade/hours-calendars> — the operator's holiday calendar and phase table (live, states 2026-2028); the 2014-2025 era lives at `nyse.com/markets/hours-calendars` and the 2007-2013 page at `nyse.com/about/newsevents/1176373643795.html` (Wayback replays, digests in the `### Documents` tables above).
+- <https://www.nyse.com/trade/hours-calendars> — the operator's holiday calendar and phase table (2027–2029, subject to the July transcription error documented under Holidays); the 2014-2025 era lives at `nyse.com/markets/hours-calendars` and the 2007-2013 page at `nyse.com/about/newsevents/1176373643795.html` (Wayback replays, digests in the `### Documents` tables above).
 - <https://ir.theice.com/press/news-details/2024/The-New-York-Stock-Exchange-Will-Close-Markets-on-January-9-to-Honor-the-Passing-of-Former-President-Jimmy-Carter-on-National-Day-of-Mourning/default.aspx> — the National Day of Mourning release naming the New York Stock Exchange (2024-12-30).
 - NYSE Euronext press releases `nyse.com/press/1351243418010.html` (2012-10-28) and `nyse.com/press/1351243421978.html` (2012-10-29) — the Hurricane Sandy closure statements, read through the web archive.
 
 ## Holidays
 
-**Coverage:** 2010-01-01..2028-12-31 (inclusive trade dates). Tier: T1 throughout.
+**Coverage:** 2010-01-01..2029-12-31 (inclusive trade dates). Tier: T1 throughout.
 
 **Service tier.** The identity is served: SharurPlatform routes NYSE cash equities (LAW-SERVICE-TIERS admission by consumer reach). The cadence is monthly per LAW-WATCH — holiday-bearing and the operator republishes the calendar yearly.
 
 **Corpus and retrieval story (2026-09-27 UTC).** Every artifact is the operator's own page or release, saved under `holidays/raw/nyse-nasdaq/nyse/` in the research store with its sha256 (`manifest.json` beside each directory). The operator's holiday page has had three homes: `nyse.com/about/newsevents/1176373643795.html` (captured 2010-02-08, 2010-12-03 and 2011-07-02; the 2011 capture states the 2011, 2012 **and** 2013 tables and footnotes), the JS-rendered `nyse.com/markets/hours-calendars` from 2014 (the 2014-11-24 capture carries the 2014/2015 tables server-side; monthly 200 captures run 2015-2026), and the current `nyse.com/trade/hours-calendars` (live retrieval, stating 2026, 2027 and 2028). The 2010-11-26 early close is printed only on the late-2010 capture (`NYSE-HOL-2010LATE`), whose footnote reads in full: "Each market will close at 1:00 p.m. on Friday, November 26, 2010 (the day after Thanksgiving). Crossing Session orders will be accepted beginning at 1:00 p.m. for continuous executions until 1:30 p.m. on this date." No channel refused for this venue: every year 2010-2028 is printed in full by at least one operator artifact, so the table ships zero `Unsourced` dates. The live page was re-read on 2026-09-29 UTC for the forward-2027 wave and answered byte-identical bytes (same sha256 `b7c8c2fa…` as `NYSE-HOL-2026`, re-saved under `holidays/raw/nyse-nasdaq/forward-2027/`); the 2028 column moved into the audited window on that date with rows read from the same artifact the 2026-2027 columns already keyed.
 
-**Early-close convention (set here for the equities programme).** The sheet's own wording decides. For every early-close date 2010-2028 the operator prints exactly one fact about this identity — "Each market will close early at 1:00 p.m. (1:15 p.m. for eligible options) on <date>" — and prints nothing after it: no continuing session, no extended hours. The row is therefore `EarlyClose{13:00}`: the trade date's final close moves to 13:00, which is everything the sheet states. Two clauses in the same footnotes are deliberately **not** encoded, and recording them is part of this convention:
+**Early-close convention (set here for the equities programme).** The sheet's own wording decides. For every early-close date 2010-2029 the operator prints exactly one fact about this identity — "Each market will close early at 1:00 p.m. (1:15 p.m. for eligible options) on <date>" — and prints nothing after it: no continuing session, no extended hours. The row is therefore `EarlyClose{13:00}`: the trade date's final close moves to 13:00, which is everything the sheet states. Two clauses in the same footnotes are deliberately **not** encoded, and recording them is part of this convention:
 
 - "Crossing Session orders will be accepted beginning at 1:00 p.m. for continuous executions until 1:30 p.m. on this date" — the Off-Hours Trading Facility's Crossing Session II, which the `nyse` envelope does not model at all (the row's recorded executable gap below, modelled nowhere, so the answer errs toward closed). Encoding it would widen the executable envelope from two endpoints of a facility whose complete amendment chain is unestablished.
 - "NYSE American Equities, NYSE Arca Equities, NYSE Chicago, NYSE National [and NYSE Texas] late trading sessions will close at 5:00 p.m." (worded without Chicago/Texas before 2020, at 4:00 p.m. on the 2018 page) — those venues are separate identities; nothing in the clause concerns the New York Stock Exchange's own book, and no `nyse` row moves for it.
 
 No `ReplacementBlocks` rows ship for this identity: the operator never prints a post-13:00 session for the exchange itself on any early-close date, so there is no topology to restate and inventing one would fabricate instants.
 
-**Unscheduled closures.** Two events interrupt the annual grids, each keyed from the operator's own release:
+**Unscheduled closures.** Three events interrupt the annual grids, each keyed from the operator's own release:
 
 - **Hurricane Sandy, 2012-10-29/30.** The 2012-10-28 release states "NYSE Euronext (NYX) will close its markets on Monday, Oct. 29, 2012 and pending confirmation on Tuesday, Oct. 30, 2012"; the 2012-10-29 release states the Tuesday closure unconditionally — "will close its markets in coordination with all U.S. equities, bonds, options and derivatives markets on Tuesday, Oct. 30, 2012. This follows the closure of U.S. markets on Monday, Oct. 29, 2012." The Monday row keys on the first release, the Tuesday row on the second: each row's own document states its date unconditionally, and the conditional first-release wording for 10-30 is superseded, never relied on.
+- **National Day of Mourning for President George H. W. Bush, 2018-12-05.** The 2018-12-01 release names the New York Stock Exchange among markets that “will be closed on Wednesday, December 5, 2018”. Its separate 2018-12-03 minute of silence describes a bell ceremony, with no announced trading halt. The later closure notice supersedes the annual calendar for December 5 alone. The capture is `reviews/2026-12-27-sweep/arca/bush.html`.
 - **National Day of Mourning for President Carter, 2025-01-09.** The ICE release of 2024-12-30 states The New York Stock Exchange "will close all NYSE Group equity and options markets on Thursday, January 9, 2025, in observance of the National Day of Mourning", naming the New York Stock Exchange among the closing markets. The closure never appears on the operator's holiday grid (the grids list scheduled holidays only), which is why the row keys on the release.
 
 **Observation rules.** Saturday holidays are observed Friday (Sunday holidays Monday) per the rulebook text the sheets print; the observed day, not the anniversary, carries the `Closed` row (2010-12-24, 2015-07-03, 2021-12-24, 2022-06-20, 2023-01-02, 2027-06-18, 2027-07-05 and siblings). The one sheet note that a Saturday holiday is *not* observed when the Friday ends a monthly or yearly accounting period (New Year 2010/2011 wording) never fired inside the window: 2010-01-01 and 2011 were handled by the operator as printed, and the rows follow the printed dates.
 
-**Gaps and residual risks.** The normal-week executable gap (Crossing Session II until 2024-01-31, NYSE Bonds, the pre-2018 Tape A acceptance edge) is unchanged by this table and is recorded in the ledger basis above; it is the reason the coverage verdict reads incomplete even though the holiday layer itself is complete across the window. The window ends at 2028-12-31 because that is the operator's own publication horizon: the live page states 2026-2028 and nothing later. Re-checked 2026-09-29 UTC (byte-identical live read, `holidays/raw/nyse-nasdaq/forward-2027/`); no 2029 column exists yet. **Closing condition:** the operator's page printing a 2029 column, at which point the window extends. Re-checked monthly per LAW-WATCH.
+**Gaps and residual risks.** The normal-week executable gap (Crossing Session II until 2024-01-31, NYSE Bonds, the pre-2018 Tape A acceptance edge) is unchanged by this table and is recorded in the ledger basis above; it is the reason the coverage verdict reads incomplete even though the holiday layer itself is complete across the window. The December 2026 publication extends the audited window through 2029-12-31. Check monthly under LAW-WATCH and confirm each 2029 exception by the preceding day, starting 2028-12-31. The weekly clock does not extend this publication horizon.
 
 ### 2010
 
@@ -240,6 +241,7 @@ No `ReplacementBlocks` rows ship for this identity: the operator never prints a 
 | 2018-09-03 | closed | `Closed` | `NYSE-HOL-2018` | T1 | event date 2018-09-03; the sheet prints no session for it |
 | 2018-11-22 | closed | `Closed` | `NYSE-HOL-2018` | T1 | event date 2018-11-22; the sheet prints no session for it |
 | 2018-11-23 | early close | `close early at 1:00 p.m.` | `NYSE-HOL-2018` | T1 | event date 2018-11-23; the year footnote prints the 1:00 p.m. close and nothing after it |
+| 2018-12-05 | closed | Wednesday, December 5 | `NYSE-BUSH-2018` | T1 | National Day of Mourning |
 | 2018-12-24 | early close | `close early at 1:00 p.m.` | `NYSE-HOL-2018` | T1 | event date 2018-12-24; the year footnote prints the 1:00 p.m. close and nothing after it |
 | 2018-12-25 | closed | `Closed` | `NYSE-HOL-2018` | T1 | event date 2018-12-25; the sheet prints no session for it |
 
@@ -411,6 +413,30 @@ The 2028 rows were read from the same live page as the 2026-2027 columns (`NYSE-
 | 2028-11-24 | early close | `close early at 1:00 p.m. ... on ... Friday, November 24, 2028 (the day after Thanksgiving)` (`***` footnote) | `NYSE-HOL-2026` | T1 | event date 2028-11-24; the `***` footnote prints the 1:00 p.m. close and nothing after it |
 | 2028-12-25 | closed | `Closed` — `Christmas Day: Monday, December 25` | `NYSE-HOL-2026` | T1 | event date 2028-12-25; the sheet prints no session for it |
 
+### 2029
+
+**Reviewed 2026-12-27 UTC.** The [NYSE Group announcement of 2026-12-22](https://ir.theice.com/press/news-details/2026/NYSE-Group-Announces-2027-2028-and-2029-Holiday-and-Early-Closings-Calendar/default.aspx) explicitly covers New York Stock Exchange cash equities. The original release (`NYSE-GROUP-2029`) and the undated exchange page (`NYSE-HOL-2029`) are saved under `reviews/2026-12-27-sweep/` as `arca/nyse-2029.html` and `nyse/NYSE-HOL-2029.html` respectively.
+
+**Independence Day.** The exchange page repeats July 5 and the observance label from 2027 under both 2028 and 2029. It keeps the announcement’s Tuesday and Wednesday respectively. Those weekdays fall on July 4, as the announcement states explicitly, and cannot be July 5. The page likewise repeats the 2027 Juneteenth observance label and note number in the two later columns. The identical three-year grid and note sequence identify a transcription error in the republication. Use the original dates, also confirmed for 2028 by `NYSE-HOL-2026`. Both 2028-07-05 and 2029-07-05 are ordinary sessions. Friday 2027-12-24 remains a full NYSE Christmas closure. Note 7 concerns other markets.
+
+**Scope.** Each date belongs to the local trading day in America/New_York. Notes 5, 6 and 8 specify a 13:00 ET cash close. The 06:30 queue, 07:00 early trading and 09:30 core open remain. The 13:15 options close, other venues’ 17:00 late closes and Arca’s overnight rules do not apply to NYSE cash.
+
+| Trade date | Kind | Instant as printed | Document | Tier | Derived from |
+|---|---|---|---|---|---|
+| 2029-01-01 | closed | Monday, January 1 | `NYSE-GROUP-2029` | T1 | New Year’s Day |
+| 2029-01-15 | closed | Monday, January 15 | `NYSE-GROUP-2029` | T1 | Martin Luther King, Jr. Day |
+| 2029-02-19 | closed | Monday, February 19 | `NYSE-GROUP-2029` | T1 | Washington’s Birthday |
+| 2029-03-30 | closed | Friday, March 30 | `NYSE-GROUP-2029` | T1 | Good Friday |
+| 2029-05-28 | closed | Monday, May 28 | `NYSE-GROUP-2029` | T1 | Memorial Day |
+| 2029-06-19 | closed | Tuesday, June 19 | `NYSE-GROUP-2029` | T1 | Juneteenth |
+| 2029-07-03 | early close | 1:00 p.m. ET | `NYSE-GROUP-2029` | T1 | note 5 |
+| 2029-07-04 | closed | Wednesday, July 4 | `NYSE-GROUP-2029` | T1 | Independence Day |
+| 2029-09-03 | closed | Monday, September 3 | `NYSE-GROUP-2029` | T1 | Labor Day |
+| 2029-11-22 | closed | Thursday, November 22 | `NYSE-GROUP-2029` | T1 | Thanksgiving Day |
+| 2029-11-23 | early close | 1:00 p.m. ET | `NYSE-GROUP-2029` | T1 | note 6 |
+| 2029-12-24 | early close | 1:00 p.m. ET | `NYSE-GROUP-2029` | T1 | note 8 |
+| 2029-12-25 | closed | Tuesday, December 25 | `NYSE-GROUP-2029` | T1 | Christmas Day |
+
 ### Documents
 
 | Document | Window | Replay or service URL | Capture or retrieval, UTC | Tier | sha256 |
@@ -431,8 +457,11 @@ The 2028 rows were read from the same live page as the 2026-2027 columns (`NYSE-
 | `NYSE-HOL-2024` | 2024-01-01 .. 2026-12-31 | <https://web.archive.org/web/20240901130644id_/https://www.nyse.com/markets/hours-calendars> | captured 2024-09-01, retrieved 2026-09-27 | T1 | `408f99c7809dd412e00903a98ae5029cb9b74607b9d1773c6a94b1314f22ceea` |
 | `NYSE-HOL-2025` | 2025-01-01 .. 2027-12-31 | <https://web.archive.org/web/20250901035035id_/https://www.nyse.com/markets/hours-calendars> | captured 2025-09-01, retrieved 2026-09-27 | T1 | `f5d72690309f62db4ae40a04048dbf5d69ac63095490a9a24efcf3cf7264a7ff` |
 | `NYSE-HOL-2026` | 2026-01-01 .. 2028-12-31 | <https://www.nyse.com/trade/hours-calendars> | retrieved 2026-09-27 | T1 | `b7c8c2fa1923de735a0bc29a4697b94957a6cc6ad7e219739282fea871d2de6f` |
+| `NYSE-GROUP-2029` | 2027-01-01 .. 2029-12-31 | <https://ir.theice.com/press/news-details/2026/NYSE-Group-Announces-2027-2028-and-2029-Holiday-and-Early-Closings-Calendar/default.aspx> | retrieved 2026-12-27 | T1 | `5d807e9538be4fb70d53cdd78b26588abbb2f6b2b6cfe06a68cc302afb225053` |
+| `NYSE-HOL-2029` | 2027-01-01 .. 2029-12-31, republication | <https://www.nyse.com/trade/hours-calendars> | retrieved 2026-12-27 | T1 | `a0ea02181fedc83d39064e4f91350afe36ac7a220944a186d0a3d3951a5fa40e` |
 | `NYSE-SANDY-2012A` | 2012-10-29 | <https://www.nyse.com/press/1351243418010.html> | captured 2012-11-01, retrieved 2026-09-27 | T1 | `01e6ac79aaa6feaf26273ff2e5b31826b01907243de18aed4d4f6cc67d215751` |
 | `NYSE-SANDY-2012B` | 2012-10-30 | <https://www.nyse.com/press/1351243421978.html> | captured 2012-11-02, retrieved 2026-09-27 | T1 | `33e019250494c1935c0ac9a0f900fdadd6c09c7f76d7f55163c763e1205073f4` |
+| `NYSE-BUSH-2018` | 2018-12-05 | <https://ir.theice.com/press/news-details/2018/New-York-Stock-Exchange-to-Honor-President-George-H-W-Bush/default.aspx> | retrieved 2026-12-27 | T1 | `8100ef251cb4f5bbd528efdb2992dcf495db43e23c38c25075079b1d110dd242` |
 | `NYSE-CARTER-2025` | 2025-01-09 | <https://ir.theice.com/press/news-details/2024/The-New-York-Stock-Exchange-Will-Close-Markets-on-January-9-to-Honor-the-Passing-of-Former-President-Jimmy-Carter-on-National-Day-of-Mourning/default.aspx> | captured 2024-12-30, retrieved 2026-09-27 | T1 | `ea4d74e47babed59481977b0ff5950a189015a099901702cadd72582d667501e` |
 | `NYSE-ARCH-NOTE` | 2010-01-01 .. 2018-04-08 (the trading-hours timeline; Normal-week rows) | <https://web.archive.org/web/20120812235441id_/http://www.nyse.com/pdfs/historical_trading_hours.pdf> | Wayback `id_` replay of capture `20120812235441`, retrieved 2026-09-30 04:41 UTC | T1 | `a6a2c630a28f57b89bb3063d85ac82108fe8c2c92c906bd1c2cae31e339ff4e5` |
 | `FR-2014-10288` | 2014-05-06 .. 2018-04-08 (Rule 51 statement; Normal-week rows) | <https://www.federalregister.gov/documents/full_text/text/2014/05/06/2014-10288.txt> | retrieved 2026-09-30 04:41 UTC | T1 | `e13f9c062ebdbdc3450df45c166f839ca44a3b06e7c5ded1ffaf501f7d4841fd` |
@@ -476,7 +505,7 @@ The 2028 rows were read from the same live page as the 2026-2027 columns (`NYSE-
 ## Module narrative (moved from src/calendar/schedules/equities/us/nyse.rs on 2026-09-12 UTC)
 
 Pillar order-entry edges. NYSE's hours table lists "Order Entry" starting at
-06:30 (02:30 on Arca) with the first executable phase — the Early Trading
+06:30 (02:30 on Arca before its overnight launch) with the first executable phase — the Early Trading
 Session — beginning only at 07:00 (04:00 on Arca). Nothing can print inside
 these windows: they exist so orders can be entered, amended and cancelled
 ahead of the first matching session, so they are `order_entry`, not
@@ -497,10 +526,10 @@ pre-Pillar phases (Crossing Session II, the pre-2018 Tape A acceptance edge)
 remain unmodelled and are recorded as the row's residual gaps in
 `docs/schedules/verification.md`.
 
-The announced 23-hour Overnight Session (from Sunday 2026-12-06) is a future
-change tracked in `docs/schedules/updating.md`, not encoded here. The
+The December 6, 2026 overnight launch applied only to [NYSE Arca](nyse_arca.md).
+Trader Update 110000962209 leaves the other group markets unchanged. The
 normal-week sources below are unchanged by the holiday table; the holiday
 corpus lives under `## Holidays` above.
-- <https://www.nyse.com/trade/hours-calendars> — the operator's holiday calendar and phase table (live, states 2026-2028); the 2014-2025 era lives at `nyse.com/markets/hours-calendars` and the 2007-2013 page at `nyse.com/about/newsevents/1176373643795.html` (Wayback replays, digests in the `### Documents` tables).
+- <https://www.nyse.com/trade/hours-calendars> — the operator's holiday calendar and phase table (2027–2029, subject to the July transcription error documented under Holidays); the 2014-2025 era lives at `nyse.com/markets/hours-calendars` and the 2007-2013 page at `nyse.com/about/newsevents/1176373643795.html` (Wayback replays, digests in the `### Documents` tables).
 - <https://ir.theice.com/press/news-details/2024/The-New-York-Stock-Exchange-Will-Close-Markets-on-January-9-to-Honor-the-Passing-of-Former-President-Jimmy-Carter-on-National-Day-of-Mourning/default.aspx> — the National Day of Mourning release naming the New York Stock Exchange (2024-12-30).
 - NYSE Euronext press releases 1351243418010 (2012-10-28) and 1351243421978 (2012-10-29) — the Hurricane Sandy closure statements, read through the web archive.

@@ -736,6 +736,8 @@ research store.
 
 | Document | Window | Replay or service URL | Capture or retrieval, UTC | Tier | sha256 |
 |---|---|---|---|---|---|
+| `CME-WIKI-1553563649` | Standard Saturday maintenance | <https://cmegroupclientsite.atlassian.net/wiki/spaces/EPICSANDBOX/pages/1553563649> | retrieved 2026-12-27 UTC (`reviews/2026-12-27-sweep/cme/CME-wiki-1553563649.html`) | T1 | `476488e6239dfc661ef4fd24570fce5a0eb3bcda88742ac370ee60d8d542e040` |
+| `CME-WIKI-2051538948` | 2027-01-23 market data migration | <https://cmegroupclientsite.atlassian.net/wiki/spaces/EPICSANDBOX/pages/2051538948> | retrieved 2026-12-27 UTC (`reviews/2026-12-27-sweep/cme/CME-wiki-2051538948.html`) | T1 | `f9141920c13b8f70307076097a53f82c54f9ca4dcf26e6fca168d9d9b2084950` |
 | `CME-SVC-SATURDAY-2026-09-19` | 2026-09-18 .. 2026-09-22; 07:45 CT Saturday Pre-Open | <https://www.cmegroup.com/services/trading-hours-by-product?id=316,133,425,300,58,437,22,8478,5201,10191&pageNumber=1&pageSize=999&sortAsc=true&fromEventDate=2026-09-18&toEventDate=2026-09-22> | retrieved 2026-09-27; bytes re-verified 2026-10-17 UTC | T2 | `c8800cd5a5c191f281702b670c466a6ed0aa163d1157952449166d36640edef3` |
 | `CME-SVC-SATURDAY-2026-10-03` | 2026-10-03 .. 2026-10-05; 04:45 CT Saturday Pre-Open | <https://www.cmegroup.com/services/trading-hours-by-product?id=316,133,425,300,58,437,22,8478,5201,10191&pageNumber=1&pageSize=999&sortAsc=true&fromEventDate=2026-10-03&toEventDate=2026-10-05> | retrieved 2026-10-16; bytes re-verified 2026-10-17 UTC | T2 | `630ce89e78cf2debc8641d6d4b6572ef9029c24be7c1ac38564d0b8b01f5e291` |
 | `CME-GLOBEX-NOTICE-20260921` | the 2026-10-03 and 2026-10-24 Saturday maintenance-window extensions | <https://www.cmegroup.com/notices/electronic-trading/2026/09/20260921.html> read through the public reader `r.jina.ai` | retrieved 2026-09-27T19:31Z | T1 | `47387659655a80d7aac49b84ba98a860a7d5ca402a9d4d85c90f2fb570e7596c` |
@@ -917,6 +919,23 @@ The three additions take the complete table from 98 to 101 rows with the same fo
 ## December 2026 maintenance review
 
 The [November 23 Globex notice](https://www.cmegroup.com/notices/electronic-trading/2026/11/20261123.html) states that the 24/7 maintenance window is 02:00–08:00 CT on Saturday 2026-12-12 and then returns to the usual schedule. The 2026-11-27 UTC capture `CME-SVC-2026-12-11` supplies the 07:45–08:00 CT order-entry interval and Monday 2026-12-14 trade-date label. Before the queue, the gap is `Closed` under the crate's four-hour maintenance classification. Friday's roll and Monday's final close retain their normal edges.
+
+**January 23, 2027 maintenance check (#446), 2026-12-27 UTC.** The
+[December 7](https://www.cmegroup.com/notices/electronic-trading/2026/12/20261207.html),
+[December 14](https://www.cmegroup.com/notices/electronic-trading/2026/12/20261214.html)
+and [December 21](https://www.cmegroup.com/notices/electronic-trading/2026/12/20261221.html)
+Globex notices link the January 23 migration to the standing Saturday
+schedule. The weekly notices were read through public text extraction
+(direct downloads returned HTTP 403). Both linked operator documents
+were retrieved directly. In `CME-WIKI-1553563649`, the Saturday row of
+the example schedule calls the usual break an `Extended Maintenance Window`.
+It closes matching at 02:00 CT, starts pre-open at 03:45 and resumes
+matching at 04:00. The migration timeline in `CME-WIKI-2051538948`
+moves market data for 1-Ounce Gold and 100-Ounce Silver from channel
+329 to 328 during that break. The December 14 and 21 notices also
+describe subscription testing on January 23. Neither change states
+different cryptocurrency session hours. The standard Saturday break
+therefore applies within the Monday 2027-01-25 trade date.
 
 ## Holiday module narrative relocated on 2026-10-31 UTC
 

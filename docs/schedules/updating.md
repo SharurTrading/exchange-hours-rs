@@ -327,48 +327,28 @@ resolve to the conservative dated grid; instants on or after it resolve to the
 verified-current grid. The row makes no onset claim: its date never moves
 forward, and only a sourced onset day replaces it.
 
+### Confirmed production changes reviewed 2026-12-27 UTC
+
+- **US overnight hours** began Sunday 2026-12-06. Cboe EDGX accepted
+  orders at 20:55 ET and NYSE Arca at 20:59. Matching began at 21:00 on
+  those venues, MEMX and 24X. The three FINRA TRFs began reporting at
+  21:00. The [source list](sources.md#us-finra-trf) and owner evidence
+  record the applicable trading and reporting clocks (#448).
+- **Options facilities** are distinct from these equity books.
+  [IEX Options](https://www.govinfo.gov/content/pkg/FR-2026-12-14/pdf/2026-25304.pdf)
+  started on October 2 and the
+  [December MEMX report](https://memx.com/insights/extended-hours-activity-climbs-on-ai-volatility-mx2-options-reaches-1-7-share)
+  confirms live MX2 Options trading. Neither has a separate consumer route.
+
 ### Pending effective-date confirmations
 
-- **Cboe EDGX — 2026-12-06:** the [opening-process specification](https://www.cboe.com/document/tech-spec/document/technical-specifications/cboe-titanium-u.s.-equities-opening-process)
-  announces the first overnight opening for the 2026-12-07 business date. The
-  [SEC approval order](https://www.sec.gov/files/rules/sro/cboeedgx/2026/34-105587.pdf)
-  confirms that commencement still requires Equity Data Plan
-  readiness and a later EDGX readiness filing. Add the revision only after
-  those remaining conditions confirm the day.
-- **FINRA TRFs — 2026-12-06:** recheck the Securities Information Processor
-  (SIP) Amendment launch against [SR-FINRA-2026-015](https://www.finra.org/sites/default/files/2026-07/SR-FINRA-2026-015.pdf)
-  before this date. The announced Sunday-through-Friday reporting regime is not
-  modeled while its day remains conditional; add all three TRF revisions only
-  when the SIP implementation day is confirmed. Sweep update 2026-11-14 (UTC):
-  [UTP2026-33](https://www.nasdaqtrader.com/TraderNews.aspx?id=UTP2026-33) and
-  [ETA2026-39](https://www.nasdaqtrader.com/TraderNews.aspx?id=ETA2026-39) both
-  state the 2026-12-06 SIP/TRF operating-hours extension; the NYSE-side notice
-  calls the CTA and UTP plan amendments "recently approved" (SEC releases
-  34-105269/34-105268 cited there). These are reporting-facility hours, not a
-  matching venue's sessions — the dormant TRF rows are unaffected.
-- **NYSE Arca — target 2026-12-06:** the operator's
-  [extended-hours program](https://www.nyse.com/trade/equities/extended-hours-trading)
-  remains conditional on SIP, DTCC, and exchange-readiness milestones. Do not
-  extend the Arca runtime profile until the operator confirms production
-  readiness and the actual opening day.
-- **MEMX — target 2026-12-06:** the operator's
-  [23×5 FAQ](https://info.memxtrading.com/equities-trading-resources/23-5-faq/)
-  conditions launch on SEC, DTCC, SIP, and primary-listing-market readiness.
-  Keep the existing 04:00–20:00 profile until every condition and the live day
-  are confirmed.
-- **24X overnight phase — no unconditional day:** the
-  [SEC order](https://www.sec.gov/files/rules/exorders/2026/34-106061.pdf)
-  records the proposed 21:00–04:00 phase and its remaining conditions. The
-  existing live daytime venue is modeled separately; do not infer an overnight
-  cutover from the approval or an announced target.
-- **MX2 Options — target 2026-09-14:** monitor the operator's
-  [phased go-live announcement](https://memx.com/insights/september-2026-go-live-date-for-mx2-options).
-  Add an `mx2_options` identity only after the first production tranche is
-  confirmed live and its ordinary-product order phases are sourced.
-- **IEX Options — target 2026-10-02:** monitor the
-  [IEX Options resources](https://www.iex.io/options/resources). Add an
-  `iex_options` identity only after the phased production launch and supported
-  order envelope are confirmed.
+- **HKFE after-hours extensions** remain subject to readiness and approval
+  under [MO/DT/255/26](https://www.hkex.com.hk/-/media/HKEX-Market/Services/Circulars-and-Notices/Participant-and-Members-Circulars/HKFE/2026/MO_DT_255_26_E.pdf).
+  Check the February 19, 2027 readiness deadline and any final circular
+  before March 15. The possible 04:15 and later 05:15 HKT closes remain
+  outside the runtime schedule (#456).
+- **2027 special sessions** require final times for the NSE India Muhurat
+  session (#454) and ICE Long and Medium Gilt December eves (#453).
 - **Green Impact Exchange — no unconditional day:** monitor the
   [GIX operator site](https://www.tradegix.com/). Registration or an H2 target
   is not a live-session boundary; add a `gix` identity only after a sourced

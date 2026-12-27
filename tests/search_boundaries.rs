@@ -193,7 +193,7 @@ fn a_proven_midnight_open_does_not_read_the_following_unaudited_opening_day() {
         .last()
         .tomorrow()
         .unwrap();
-    assert_eq!(unaudited, date(2029, 1, 1));
+    assert_eq!(unaudited, date(2030, 1, 1));
     let blocks = [ExceptionBlock::regular(
         -1,
         21 * 3_600,
@@ -208,9 +208,9 @@ fn a_proven_midnight_open_does_not_read_the_following_unaudited_opening_day() {
         .with_session_exceptions(&exceptions)
         .unwrap()
         .with_day_policy(&policy);
-    let open = at("2029-01-01T05:00Z");
-    let close = at("2029-01-01T19:20Z");
-    let earlier = at("2029-01-01T04:59:59.999999999Z");
+    let open = at("2030-01-01T05:00Z");
+    let close = at("2030-01-01T19:20Z");
+    let earlier = at("2030-01-01T04:59:59.999999999Z");
     assert_eq!(
         calendar.next_session_after(earlier),
         Ok(Some((open, close)))

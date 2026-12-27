@@ -27,7 +27,8 @@ completion remains tracked in #332 under the dated current OANDA scope exception
 
 ## The normal week
 
-The page prints the identical pair across the group:
+The last UK page to list all four Treasury contracts prints the same
+Chicago clock as these index rows.
 
 > `US SPX 500 | USD | Chicago | 1 | Sun - Fri 17:01 - 15:59`
 > `US 10Y T-Note | USD | Chicago | 1 | Sun - Fri 17:01 - 15:59`
@@ -130,6 +131,23 @@ The 2026-12-24 section and later holiday sections do not give bond hours.
 The earlier sources give independent bond rows at Christmas and New Year,
 so the later index-only statements leave the bond arrangement unverified
 starting on Christmas Eve (#332).
+
+### UK publication check (2026-12-27 UTC)
+
+The [UK hours archive](oanda_platinum_palladium.md#documents) still lists
+US 2Y, 5Y and 10Y T-Notes and US T-Bond on the same Chicago hours on
+2026-10-31. The December 8 and 11 captures omit the bond table. A general
+FAQ reference to bonds on December 8 gives no product hours.
+
+The [December 27 UK captures](oanda_us_commodity_cfd.md#documents)
+again omit the bond table. The last joint US indices and bonds exceptions
+cover November 26 and 27. The index entries for Christmas, New Year and
+Martin Luther King Jr. Day do not specify a Treasury session. No recovered
+notice supplies an unconditional withdrawal date. The October schedule
+therefore remains the last witnessed week. The default calendar refuses
+beyond 2026-12-23. A UK operator timetable or dated discontinuation notice
+would resolve the current scope (#332). Neither another OANDA division's
+hours nor the underlying futures contract establishes this broker's hours.
 
 ## Dated selectors
 

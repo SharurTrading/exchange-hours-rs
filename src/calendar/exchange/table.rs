@@ -54,13 +54,12 @@ exchanges! {
         /// Cboe EDGA Equities — accepts orders from 06:00 ET for its 07:00
         /// active early session.
         CboeEdga => "cboe_edga",
-        /// Cboe EDGX Equities — accepts orders from 02:30 ET for its 04:00
-        /// active early session.
+        /// Cboe EDGX Equities — 20:55 ET queue and 21:00 ET overnight open.
         CboeEdgx => "cboe_edgx",
         /// New York Stock Exchange — accepts orders from 06:30 ET before its
         /// 09:30 core session.
         Nyse => "nyse",
-        /// NYSE Arca — accepts orders from 02:30 ET for its 04:00 early session.
+        /// NYSE Arca — 20:59 ET queue and 21:00 ET overnight open.
         NyseArca => "nyse_arca",
         /// NYSE American, formerly the American Stock Exchange — accepts
         /// orders from 06:30 ET for its 07:00 early session.
@@ -71,8 +70,7 @@ exchanges! {
         /// NYSE Texas, formerly NYSE Chicago/CHX — accepts orders from 06:30
         /// ET for its 07:00 early session.
         NyseTexas => "nyse_texas",
-        /// MEMX, the Members Exchange — early session from 04:00 ET since
-        /// 2025-05-19.
+        /// MEMX, the Members Exchange — 21:00 ET overnight open.
         MemxEq => "memx_eq",
         /// MIAX Pearl Equities — early and late sessions since 2025-02-20.
         MiaxPearlEq => "miax_pearl_eq",
@@ -81,7 +79,7 @@ exchanges! {
         Iex => "iex",
         /// Long-Term Stock Exchange (LTSE) — System Hours 08:00–17:00 ET.
         Ltse => "ltse",
-        /// 24X National Exchange — current sessions span 04:00–20:00 ET.
+        /// 24X National Exchange — 21:00 ET overnight open.
         TwentyFourX => "24x",
         /// Texas Stock Exchange (TXSE) — sessions span 08:00–17:00 ET.
         Txse => "txse",

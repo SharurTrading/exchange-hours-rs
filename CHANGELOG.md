@@ -4,10 +4,23 @@
 
 ## [Unreleased]
 
-## [2.1.0] - 2026-12-22
+## [2.1.0] - 2026-12-27
 
 ### Added
 
+- Add `MarketHoursKey::OandaPlatinumPalladium` for XPT/USD and XPD/USD.
+  Route both instruments here from `OandaUsCommodityCfd` to pick up the
+  later 18:05 New York open and 48 dated exceptions from February 2024
+  through January 2027. The December 8 and 9, 2026 openings use the
+  overlap of the old and new hours (#332).
+- Add holiday and abbreviated sessions for Cboe BZX (2010–2027), NYSE
+  Arca and American (2010–2029), and IEX equities (August 2016–2028).
+  The BZX November 26, 2027 timetable remains withheld (#455).
+- Extend NYSE through 2029, Shanghai and Borsa İstanbul through 2027,
+  and the Coinbase Derivatives 23x5 calendar through January 4, 2027.
+  Add 2027 dates for NSE India and ICE Long and Medium Gilts. The Muhurat
+  timetable and the two gilt year-end early close times remain unresolved
+  (#454, #453).
 - `MarketHoursKey::OandaMetalCrosses` (`oanda_metal_crosses`): OANDA's gold and
   silver against any currency but USD, and `XAU/XAG`. It answers as
   `oanda_metals` does from opening day 2024-02-11 and starts at 2021-12-14, the
@@ -15,6 +28,18 @@
 
 ### Fixed
 
+- Preserve the earlier Singapore 30 night close and Brent evening
+  session through opening day December 8, 2026. The UK operator archive
+  confirms both were still in effect then (#332).
+- Apply the December 6, 2026 overnight starts on EDGX, NYSE Arca, MEMX,
+  24X and the three FINRA reporting facilities. Preserve the entry-only
+  phases before 21:00 ET on EDGX and Arca (#448).
+- Restore Nasdaq’s July 3, 2023 early close and December 5, 2018 closure.
+  Close NYSE on December 5, 2018 and CFE VIX on October 29–30,
+  2012. Disclose the remaining CFE historical queue gap (#420).
+- Apply historical Borsa İstanbul half-day trading and auction phases.
+  Correct the NSE India auction and transition to continuous trading,
+  including the September 7, 2026 change and the 2026 Muhurat buffer (#445).
 - Serve the 18:10 New York open OANDA's gold and silver crosses had through
   opening day 2024-02-08; only the USD pairs opened at 18:03. The change to the
   current grid is dated to opening day 2024-02-11 from the operator's own

@@ -21,9 +21,9 @@ module's era bounds are the archived page-print observations listed under
 ## The normal week
 
 OANDA Europe Limited's UK hours page listed `Singapore 30`, timezone `Singapore`,
-with `Mon - Fri 08:31 - 17:19; 17:51 - 05:14` through the 2026-10-12 capture
+with `Mon - Fri 08:31 - 17:19; 17:51 - 05:14` through the 2026-12-08 capture
 (`OANDA-UK-HOURS-2024-WAYBACK`, `OANDA-UK-HOURS-HTML`, `OANDA-UK-HOURS-PDF`,
-`OANDA-UK-HOURS-CURRENT-2026-10-12`); the live 2026-12-19 capture prints
+`OANDA-UK-HOURS-CURRENT-2026-10-12`, `OANDA-UK-HOURS-2026-12-08`). The 2026-12-19 capture prints
 `Mon - Fri 08:31 - 17:19; 17:51 - 04:44` (`OANDA-UK-HOURS-2026-12-19`, see
 Holidays below). Singapore is UTC+08:00 with no seasonal offset.
 The first block is daytime and the second opens on each Monday–Friday and
@@ -43,14 +43,25 @@ maintenance time is copied into the broker profile.
 
 **Coverage:** 2026-10-10..2027-01-26 (inclusive trade dates).
 
-Reviewed 2026-12-19 UTC. The live UK hours page (`OANDA-UK-HOURS-2026-12-19`,
-sha256 `db1e20b8acea4599330744860e690b6835dde62585b5250da3c5674d5502c66d`,
-corroborated by `ca-en` and `sg-en`) now prints
-`Mon - Fri 08:31 - 17:19; 17:51 - 04:44` (night close moved from `05:14` to
-`04:44` SGT). Because the changeover is undated between the committed
-`2026-10-12` capture (`05:14`) and `2026-12-19` (`04:44`),
-`oanda_singapore30_profile_at` serves the `04:44` sourced intersection from
-opening day `2026-10-13` onward. On `2026-12-24` and `2026-12-31`, the holiday
+Reviewed 2026-12-27 UTC. The [UK hours captures](oanda_platinum_palladium.md#documents)
+of 2026-10-31 and 2026-12-08 both still give the 05:14 SGT close.
+`OANDA-UK-HOURS-2026-12-08` was captured at 12:21 UTC, 20:21 in Singapore,
+during the Tuesday night session. That session keeps its Wednesday
+05:14 close. From opening day 2026-12-09 the calendar uses only hours
+common to this grid and the 2026-12-19 publication.
+
+`OANDA-UK-HOURS-2026-12-11` anomalously lists 00:31–09:19 and 09:51–20:44
+under a local-time heading. Every boundary is exactly eight hours earlier
+than the unambiguous Singapore times in `OANDA-UK-HOURS-2026-12-19` and
+[the December 27 capture](oanda_us_commodity_cfd.md#documents).
+The four values correspond to the UTC display of that same grid. No
+dated operator notice supports a separate eight-hour move and reversal.
+The selector uses the two consistent local-time publications on either
+side of this anomalous print. The exact date of the shorter night
+session remains unknown (#332).
+
+The December 27 UK holiday page still conflicts with the weekly hours.
+On `2026-12-24` and `2026-12-31`, the holiday
 page (`OANDA-UK-HOLIDAYS-CURRENT-2026-12-19`) prints
 `SG30: Early close at 16:14` ET (= `05:14` SGT next day, matching the *prior*
 night close), and `CN50, SG30: Closed` on `2026-12-25` and `2027-01-01`. Both
@@ -85,7 +96,7 @@ keyed observations, not effective days — LAW-NO-FABRICATED-DATES):
 
 - 2023-06-06 — T1 — the 2023-06-05 05:35 UTC page print (`OANDA-UK-HOURS-2023-JUN-WAYBACK`) is the last earlier-grid observation, taken 13:35 Singapore inside that day's day session; the era-bound constant keys the following opening day.
 - 2024-02-21 — T1 — the 2024-02-21 00:55 UTC page print (`OANDA-UK-HOURS-2024-WAYBACK`) is the first current-grid observation, taken 08:55 Singapore inside that day's day session; the era-bound constant keys this opening day.
-- 2026-10-13 — T1 — `OANDA-UK-HOURS-2026-12-19` — observation bound, **not** a cutover (`SINGAPORE30_INTERSECTION_2026_FIRST_OPEN_DAY` in `oanda_asia.rs`): the first opening day after the last committed `05:14` SGT capture (`2026-10-12`), from which the module serves the `04:44` SGT night-close sourced intersection.
+- 2026-12-09 — T1 — `OANDA-UK-HOURS-2026-12-08` and `OANDA-UK-HOURS-2026-12-19` — `SINGAPORE30_INTERSECTION_2026_FIRST_OPEN_DAY` in `oanda_asia.rs` bounds the first opening day after the last 05:14 SGT observation.
 - **Opening days 2021-03-03 through 2023-06-05 — the earlier grid
   `Mon - Fri 08:30 - 17:20; 17:50 - 04:45`.** The 2021-03-03 capture prints
   it (`OANDA-UK-HOURS-2021-WAYBACK`); the 2023-06-05 capture — taken 13:35
@@ -102,11 +113,11 @@ keyed observations, not effective days — LAW-NO-FABRICATED-DATES):
   witnessing includes an earlier-day-grid observation in
   the retained February 9 day-close sample but cannot date the current
   day state; the night leg has its own record below.
-- **Opening days 2024-02-21 through 2026-10-12 — the prior grid
+- **Opening days 2024-02-21 through 2026-12-08 — the prior grid
   `08:31 - 17:19; 17:51 - 05:14`** (the 2024-02-21 capture,
-  `OANDA-UK-HOURS-2024-WAYBACK`; the 2026-10-10 and 2026-10-12 captures
+  `OANDA-UK-HOURS-2024-WAYBACK`; the 2026-10-10, 2026-10-12, 2026-10-31 and 2026-12-08 captures
   corroborate).
-- **Opening days from 2026-10-13 — the `04:44` night-close sourced intersection**
+- **Opening days from 2026-12-09 — the `04:44` night-close sourced intersection**
   (`08:31 - 17:19; 17:51 - 04:44`, matching the live 2026-12-19 hours page
   `OANDA-UK-HOURS-2026-12-19`; the holiday page's `16:14 ET = 05:14 SGT`
   conflict is disclosed above and in #332).

@@ -611,7 +611,11 @@ fn the_ice_us_module_shape_prose_derives_from_the_shipped_tables() {
 fn multi_block_bindings() -> &'static [(&'static str, &'static str)] {
     &[
         ("nasdaq", "NASDAQ_REVISIONS"),
+        ("cboe_bzx", "BZX_REVISIONS"),
         ("nyse", "NYSE_REVISIONS"),
+        ("nyse_arca", "NYSE_ARCA_REVISIONS"),
+        ("nyse_american", "AMERICAN_REVISIONS"),
+        ("iex", "IEX_REVISIONS"),
         ("euronext_paris", "PARIS_REVISIONS"),
         ("euronext_amsterdam", "AMSTERDAM_REVISIONS"),
         ("euronext_brussels", "BRUSSELS_REVISIONS"),
@@ -873,6 +877,8 @@ fn date_level_incompleteness() -> &'static [(&'static str, usize)] {
         // resolved the 2026-12-28 `open1` withholding onto family rows and
         // shipped 2026-12-24 as one new disagreement date to the intersection.
         ("iceus", 70),
+        ("nse_india", 1),
+        ("cboe_bzx", 1),
         // 3 since the 2026-11-14 wave: the 2028/2029 Eid windows the operator
         // page already printed key the extension to the witnessed resume day,
         // and the three dates its 2028/2029 tabs leave unworked (2028-02-22,
@@ -1017,8 +1023,8 @@ fn inventory_completeness_verdicts_match_the_metadata() {
     }
     assert_eq!(
         (complete, incomplete, no_coverage),
-        (39, 11, 8),
-        "the inventory's verdict shapes: thirty-nine complete, eleven incomplete, eight with no 2025 \
+        (42, 13, 8),
+        "the inventory's verdict shapes: forty-two complete, thirteen incomplete, eight with no 2025 \
          coverage (cme and cbot joined the complete group on 2026-10-15 UTC, when the market-data \
          confirmation of 2023-01-16 closed their last date-level gaps - their verdicts keep the \
          incomplete word for #116/#223's tracked programmes and the disclosed quarter-hour and \
@@ -1507,7 +1513,11 @@ fn the_sunday_quarter_hour_intersection_is_served_where_the_residual_is_disclose
         closed_at_both,
         [
             "nasdaq",
+            "cboe_bzx",
             "nyse",
+            "nyse_arca",
+            "nyse_american",
+            "iex",
             "coinbase_derivatives",
             "eurex",
             "iceus",
@@ -1544,6 +1554,7 @@ fn the_sunday_quarter_hour_intersection_is_served_where_the_residual_is_disclose
             "euronext_index_futures",
             "oanda_try_fx",
             "oanda_metals",
+            "oanda_metal_crosses",
             "oanda_us_index_cfd",
             "oanda_us_bond_cfd",
             "oanda_us_commodity_cfd",
@@ -1626,8 +1637,8 @@ fn inventory_sample_date_is_inside_every_scopes_audit() {
         "every later-window exception is checked"
     );
     assert_eq!(
-        checked, 58,
-        "the inventory carries one row per served scope, and all fifty-eight are checked"
+        checked, 63,
+        "the inventory carries one row per served scope, and all sixty-three are checked"
     );
 }
 

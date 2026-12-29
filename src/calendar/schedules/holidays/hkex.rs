@@ -14,19 +14,22 @@ const ERA_HALF_DAY_CLOSE_SSM: u32 = 12 * 3_600 + 30 * 60;
 const PHASE2_HALF_DAY_CLOSE_SSM: u32 = 12 * 3_600;
 
 // 2016-07-25 — T1 — HKEX-CAS-MECHANISM — securities half days. See docs/evidence/hkex.md.
-static CAS_HALF_DAY_2016: [ExceptionBlock; 5] = cas_half_day(9 * 3_600 + 28 * 60);
-// 2020-10-19 — T1 — HKEX-POS-2020 — updated opening match. See docs/evidence/hkex.md.
-static CAS_HALF_DAY: [ExceptionBlock; 5] = cas_half_day(9 * 3_600 + 22 * 60);
+static CAS_HALF_DAY_2016: [ExceptionBlock; 5] = [
+    ExceptionBlock::order_entry(0, 9 * 3_600, 9 * 3_600 + 20 * 60),
+    ExceptionBlock::extended(0, 9 * 3_600 + 20 * 60, 9 * 3_600 + 28 * 60),
+    ExceptionBlock::regular(0, 9 * 3_600 + 30 * 60, 12 * 3_600),
+    ExceptionBlock::order_entry(0, 12 * 3_600 + 60, 12 * 3_600 + 8 * 60),
+    ExceptionBlock::extended(0, 12 * 3_600 + 8 * 60, 12 * 3_600 + 10 * 60),
+];
 
-const fn cas_half_day(opening_match_end: u32) -> [ExceptionBlock; 5] {
-    [
-        ExceptionBlock::order_entry(0, 9 * 3_600, 9 * 3_600 + 20 * 60),
-        ExceptionBlock::extended(0, 9 * 3_600 + 20 * 60, opening_match_end),
-        ExceptionBlock::regular(0, 9 * 3_600 + 30 * 60, 12 * 3_600),
-        ExceptionBlock::order_entry(0, 12 * 3_600 + 60, 12 * 3_600 + 8 * 60),
-        ExceptionBlock::extended(0, 12 * 3_600 + 8 * 60, 12 * 3_600 + 10 * 60),
-    ]
-}
+// 2020-10-19 — T1 — HKEX-POS-2020 — updated opening match. See docs/evidence/hkex.md.
+static CAS_HALF_DAY: [ExceptionBlock; 5] = [
+    ExceptionBlock::order_entry(0, 9 * 3_600, 9 * 3_600 + 20 * 60),
+    ExceptionBlock::extended(0, 9 * 3_600 + 20 * 60, 9 * 3_600 + 22 * 60),
+    ExceptionBlock::regular(0, 9 * 3_600 + 30 * 60, 12 * 3_600),
+    ExceptionBlock::order_entry(0, 12 * 3_600 + 60, 12 * 3_600 + 8 * 60),
+    ExceptionBlock::extended(0, 12 * 3_600 + 8 * 60, 12 * 3_600 + 10 * 60),
+];
 
 // Evidence: docs/evidence/hkex.md
 pub(crate) static TABLE: &HolidayTable = holidays! {

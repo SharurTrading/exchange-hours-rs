@@ -6,18 +6,17 @@ use super::prelude::*;
 use crate::support::zones::{HONG_KONG, SHANGHAI};
 
 #[test]
-fn hkex_pre_2011_grid_is_the_hours_page_print() {
-    // The operator's Trading Hours page (footer-updated 2009-03-23, captured
-    // 2010-05-24) prints Pre-opening 9:30-10:00 against Morning 10:00-12:30,
-    // Extended Morning 12:30-2:30 and Afternoon 2:30-4:00 — one continuous
-    // 10:00-16:00 envelope with the whole POS tradeable extended, and the same
-    // grid stands on the last pre-change day (docs/evidence/hkex.md, Normal
-    // week).
+fn hkex_pre_2011_grid_matches_the_phase_one_current_column() {
+    // HKEX-NEWS-PHASE1 gives all four periods of the old opening auction.
     for probe in [(2010, 5, 25), (2011, 3, 4)] {
         let h = hours_for_exchange(Exchange::Hkex, local(&HONG_KONG, probe, (12, 0, 0)));
         assert!(!h.is_open(local(&HONG_KONG, probe, (9, 15, 0))));
-        assert!(h.is_open_extended(local(&HONG_KONG, probe, (9, 35, 0))));
-        assert!(!h.is_open_regular(local(&HONG_KONG, probe, (9, 35, 0))));
+        assert!(h.is_order_entry_only(local(&HONG_KONG, probe, (9, 30, 0))));
+        assert!(h.is_order_entry_only(local(&HONG_KONG, probe, (9, 49, 59))));
+        assert!(h.is_open_extended(local(&HONG_KONG, probe, (9, 50, 0))));
+        assert!(h.is_open_extended(local(&HONG_KONG, probe, (9, 57, 59))));
+        assert!(!h.is_accepting_orders(local(&HONG_KONG, probe, (9, 58, 0))));
+        assert!(!h.is_open(local(&HONG_KONG, probe, (9, 59, 59))));
         assert!(h.is_open_regular(local(&HONG_KONG, probe, (10, 0, 0))));
         assert!(h.is_open_regular(local(&HONG_KONG, probe, (13, 30, 0))));
         assert!(h.is_open_regular(local(&HONG_KONG, probe, (15, 59, 0))));
@@ -31,6 +30,10 @@ fn hong_kong_cutovers() {
     let tz = HONG_KONG;
     let probe = (2026, 8, 19);
     let (pre, post) = cutover_sides(Exchange::Hkex, &tz, (2011, 3, 7));
+    assert!(!pre.is_open(local(&tz, probe, (9, 20, 0))));
+    assert!(post.is_open_extended(local(&tz, probe, (9, 20, 0))));
+    assert!(post.is_open_extended(local(&tz, probe, (9, 27, 59))));
+    assert!(!post.is_accepting_orders(local(&tz, probe, (9, 28, 0))));
     let at_0945 = local(&tz, probe, (9, 45, 0));
     assert!(!pre.is_open_regular(at_0945));
     assert!(post.is_open_regular(at_0945));
@@ -41,7 +44,18 @@ fn hong_kong_cutovers() {
     let (pre, post) = cutover_sides(Exchange::Hkex, &tz, (2016, 7, 25));
     let at_1605 = local(&tz, probe, (16, 5, 0));
     assert!(!pre.is_open(at_1605));
-    assert!(post.is_open_extended(at_1605));
+    assert!(post.is_order_entry_only(at_1605));
+    let at_1608 = local(&tz, probe, (16, 8, 0));
+    assert!(!pre.is_open(at_1608));
+    assert!(post.is_open_extended(at_1608));
+
+    let (pre, post) = cutover_sides(Exchange::Hkex, &tz, (2020, 10, 19));
+    let at_0922 = local(&tz, probe, (9, 22, 0));
+    assert!(pre.is_open_extended(at_0922));
+    assert!(!pre.is_accepting_orders(local(&tz, probe, (9, 28, 0))));
+    assert!(post.is_open_extended(local(&tz, probe, (9, 21, 59))));
+    assert!(!post.is_accepting_orders(at_0922));
+    assert!(post.is_open_regular(local(&tz, probe, (9, 30, 0))));
 }
 
 #[test]

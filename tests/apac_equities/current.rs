@@ -101,10 +101,15 @@ fn hong_kong_current_baseline() {
     assert!(!h.is_open(local(&tz, (2026, 8, 19), (8, 59, 0))));
     // HKEX pre-opening order-input period; the auction match follows.
     assert!(h.is_order_entry_only(local(&tz, (2026, 8, 19), (9, 0, 0))));
+    assert!(h.is_open_extended(local(&tz, (2026, 8, 19), (9, 20, 0))));
+    assert!(!h.is_accepting_orders(local(&tz, (2026, 8, 19), (9, 22, 0))));
+    assert!(!h.is_open(local(&tz, (2026, 8, 19), (9, 29, 59))));
     assert!(h.is_open_regular(local(&tz, (2026, 8, 19), (9, 30, 0))));
     assert!(h.is_open_regular(local(&tz, (2026, 8, 19), (12, 30, 0))));
     assert!(h.is_open_regular(local(&tz, (2026, 8, 19), (13, 0, 0))));
-    assert!(h.is_open_extended(local(&tz, (2026, 8, 19), (16, 0, 0))));
+    assert!(!h.is_accepting_orders(local(&tz, (2026, 8, 19), (16, 0, 0))));
+    assert!(h.is_order_entry_only(local(&tz, (2026, 8, 19), (16, 1, 0))));
+    assert!(h.is_open_extended(local(&tz, (2026, 8, 19), (16, 8, 0))));
     assert!(!h.is_open(local(&tz, (2026, 8, 19), (16, 10, 0))));
     assert_weekend_closed(Exchange::Hkex, &tz);
 }

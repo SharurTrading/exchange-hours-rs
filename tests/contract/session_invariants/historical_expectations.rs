@@ -185,6 +185,7 @@ pub(super) const HISTORICAL_CUTOVERS: &[(Exchange, Ymd, TimeZone)] = &[
     (Exchange::BseIndia, (2026, 8, 3), KOLKATA),
     (Exchange::Hkex, (2011, 3, 7), HONG_KONG),
     (Exchange::Hkex, (2016, 7, 25), HONG_KONG),
+    (Exchange::Hkex, (2020, 10, 19), HONG_KONG),
     (Exchange::SgxSecurities, (2011, 8, 1), SINGAPORE),
     (Exchange::SgxSecurities, (2017, 11, 13), SINGAPORE),
     (Exchange::SgxSecurities, (2019, 6, 3), SINGAPORE),

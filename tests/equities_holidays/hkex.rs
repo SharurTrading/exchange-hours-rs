@@ -1,12 +1,12 @@
 // SPDX-License-Identifier: MIT-0
 
 //! HKEX holiday rows, 2010-2027: the operator's own holiday schedule, with the
-//! Lunar New Year, Christmas and New Year eves as early closes (12:30 in the
-//! 2010-2011 era, 12:00 in the 2012-2015 Phase-Two era, 12:10 in the CAS era).
+//! shortened eves and their closing auctions from the 2016 launch onward.
 
 use super::prelude::*;
 use crate::support::date_opt;
 use crate::support::zones::HONG_KONG;
+use exchange_hours::SessionState;
 use jiff::Timestamp;
 use jiff::civil::Date;
 
@@ -20,6 +20,106 @@ fn day(year: i16, month: i8, day: i8) -> Date {
 
 fn calendar() -> ExchangeCalendar {
     calendar_for_exchange(Exchange::Hkex)
+}
+
+// HKEX-CAS-MECHANISM and HKEX-CAS-FAQ give the same offsets on both grids.
+fn assert_closing_auction(date: (i16, i8, i8), hour: u32) {
+    let calendar = calendar();
+    let at = |minute, second| hk(date, (hour, minute, second));
+    assert_eq!(
+        calendar.is_open_regular(hk(date, (hour - 1, 59, 59))),
+        Ok(true)
+    );
+    for instant in [at(0, 0), at(0, 59)] {
+        assert_eq!(
+            calendar.is_accepting_orders(instant),
+            Ok(false),
+            "{instant}"
+        );
+        assert_eq!(calendar.is_open(instant), Ok(false), "{instant}");
+    }
+    for instant in [at(1, 0), at(5, 59), at(6, 0), at(7, 59)] {
+        assert_eq!(
+            calendar.session_state(instant),
+            Ok(SessionState::OrderEntry),
+            "{instant}"
+        );
+        assert_eq!(calendar.is_open(instant), Ok(false), "{instant}");
+    }
+    let window = Some((at(8, 0), at(10, 0)));
+    assert_eq!(calendar.session_bounds(at(1, 0)), Ok(window));
+    for instant in [at(8, 0), at(9, 59)] {
+        assert_eq!(
+            calendar.session_state(instant),
+            Ok(SessionState::OpenExtended),
+            "{instant}"
+        );
+        assert_eq!(
+            calendar.trade_date(instant),
+            Ok(Some(day(date.0, date.1, date.2)))
+        );
+        assert_eq!(calendar.session_bounds(instant), Ok(window));
+    }
+    assert_eq!(calendar.is_open(at(10, 0)), Ok(false));
+    assert_eq!(calendar.is_accepting_orders(at(10, 0)), Ok(false));
+}
+
+fn assert_half_day(date: (i16, i8, i8), document: &str) {
+    let calendar = calendar();
+    let row = calendar
+        .holiday_on(day(date.0, date.1, date.2))
+        .expect("published half day");
+    assert_eq!(row.tier(), EvidenceTier::T1);
+    assert_eq!(row.document_id(), document);
+    let at = |hour, minute, second| hk(date, (hour, minute, second));
+    assert_eq!(calendar.is_accepting_orders(at(8, 59, 59)), Ok(false));
+    for instant in [at(9, 0, 0), at(9, 19, 59)] {
+        assert_eq!(
+            calendar.session_state(instant),
+            Ok(SessionState::OrderEntry)
+        );
+    }
+    // HKEX-NEWS-PHASE1 and Rule 501G in LSD/95/2020.
+    let end = if date < (2020, 10, 19) { 28 } else { 22 };
+    for instant in [at(9, 20, 0), at(9, end - 1, 59)] {
+        assert_eq!(
+            calendar.session_state(instant),
+            Ok(SessionState::OpenExtended)
+        );
+    }
+    assert_eq!(
+        calendar.session_bounds(at(9, 20, 0)),
+        Ok(Some((at(9, 20, 0), at(9, end, 0))))
+    );
+    for instant in [at(9, end, 0), at(9, 29, 59)] {
+        assert_eq!(calendar.is_open(instant), Ok(false), "{instant}");
+        assert_eq!(
+            calendar.is_accepting_orders(instant),
+            Ok(false),
+            "{instant}"
+        );
+    }
+    assert_eq!(
+        calendar.session_bounds_with(at(9, 30, 0), SessionKind::Regular),
+        Ok(Some((at(9, 30, 0), at(12, 0, 0))))
+    );
+    assert_closing_auction(date, 12);
+    assert!(matches!(row.kind(), HolidayKind::ReplacementBlocks(_)));
+    assert_eq!(calendar.is_accepting_orders(at(16, 1, 0)), Ok(false));
+    assert_eq!(calendar.is_open(at(16, 8, 0)), Ok(false));
+}
+
+#[test]
+fn closing_auction_begins_on_the_launch_day() {
+    let calendar = calendar();
+    for minute in [1, 8] {
+        assert_eq!(
+            calendar.is_accepting_orders(hk((2016, 7, 22), (16, minute, 0))),
+            Ok(false)
+        );
+    }
+    assert_closing_auction((2016, 7, 25), 16);
+    assert_closing_auction((2026, 12, 28), 16);
 }
 
 #[test]
@@ -71,14 +171,7 @@ fn every_printed_2025_row_ships() {
     );
     // The three eves are early closes at the printed half-day CAS edge.
     for eve in [(2025, 1, 28), (2025, 12, 24), (2025, 12, 31)] {
-        assert_early_close(
-            "hkex",
-            calendar,
-            &HONG_KONG,
-            eve,
-            12 * 3_600 + 10 * 60,
-            "HKEX-TC-2025",
-        );
+        assert_half_day(eve, "HKEX-TC-2025");
     }
     // Every other date the schedule leaves alone is audited normal.
     assert_eq!(calendar.holiday_on(day(2025, 6, 2)), None);
@@ -109,14 +202,7 @@ fn every_printed_2026_row_ships() {
         ],
     );
     for eve in [(2026, 2, 16), (2026, 12, 24), (2026, 12, 31)] {
-        assert_early_close(
-            "hkex",
-            calendar,
-            &HONG_KONG,
-            eve,
-            12 * 3_600 + 10 * 60,
-            "HKEX-TC-2026-2027",
-        );
+        assert_half_day(eve, "HKEX-TC-2026-2027");
     }
     // The operator's three editions print no 2026-12-28 holiday, so the day
     // answers as an ordinary Monday: verified against the general-holiday
@@ -154,14 +240,7 @@ fn every_printed_2027_row_ships() {
         ],
     );
     for eve in [(2027, 2, 5), (2027, 12, 24), (2027, 12, 31)] {
-        assert_early_close(
-            "hkex",
-            calendar,
-            &HONG_KONG,
-            eve,
-            12 * 3_600 + 10 * 60,
-            "HKEX-TC-2026-2027",
-        );
+        assert_half_day(eve, "HKEX-TC-2026-2027");
     }
     assert_eq!(calendar.holiday_on(day(2027, 12, 28)), None);
 }
@@ -197,14 +276,14 @@ fn an_ordinary_weekday_trades_to_the_end_exclusive_cas_edge() {
 fn the_lunar_new_year_block_reopens_on_the_first_open_day() {
     let calendar = calendar();
     // 2026-02-16 is a half day, 17-19 closed, so the next full session opens
-    // on Friday 2026-02-20 at the 09:00 pre-opening edge.
+    // on Friday 2026-02-20 at the 09:20 opening match.
     let next = calendar
         .next_session_after(hk((2026, 2, 16), (12, 30, 0)))
         .expect("the coverage contract must answer a covered date")
         .expect("a reopening must exist inside the bounded search");
     assert_eq!(
-        next.0.to_zoned_datetime(HONG_KONG).date(),
-        day(2026, 2, 20),
+        next.0,
+        hk((2026, 2, 20), (9, 20, 0)),
         "hkex must reopen on 20 February 2026"
     );
 }
@@ -446,14 +525,7 @@ fn every_printed_2017_row_ships_with_the_cas_era_half_day() {
     );
     // 27 January 2017, the Lunar New Year eve, closes at the CAS-era 12:10
     // edge.
-    assert_early_close(
-        "hkex",
-        calendar,
-        &HONG_KONG,
-        (2017, 1, 27),
-        12 * 3_600 + 10 * 60,
-        "HKEX-TC-2017",
-    );
+    assert_half_day((2017, 1, 27), "HKEX-TC-2017");
 }
 
 #[test]
@@ -477,30 +549,22 @@ fn the_2018_2024_page_editions_ship_their_rows() {
         assert_eq!(holiday.tier(), EvidenceTier::T1, "{date}");
         assert_eq!(holiday.document_id(), document, "{date}");
     }
-    // The CAS-era eves across the page era close at 12:10 end-exclusive.
-    for eve in [
-        (2018, 12, 24),
-        (2019, 2, 4),
-        (2020, 1, 24),
-        (2021, 12, 31),
-        (2022, 1, 31),
-        (2024, 12, 31),
+    // Securities eves in the annual schedule notes, excluding derivative-only dates.
+    for (year, document, eves) in [
+        (
+            2018,
+            "HKEX-TC-PAGE-2018",
+            &[(2, 15), (12, 24), (12, 31)][..],
+        ),
+        (2019, "HKEX-TC-PAGE-2019", &[(2, 4), (12, 24), (12, 31)]),
+        (2020, "HKEX-TC-PAGE-2020", &[(1, 24), (12, 24), (12, 31)]),
+        (2021, "HKEX-TC-PAGE-2021", &[(2, 11), (12, 24), (12, 31)]),
+        (2022, "HKEX-TC-PAGE-2022", &[(1, 31)]),
+        (2024, "HKEX-TC-PAGE-2024", &[(2, 9), (12, 24), (12, 31)]),
     ] {
-        assert_early_close(
-            "hkex",
-            calendar,
-            &HONG_KONG,
-            eve,
-            12 * 3_600 + 10 * 60,
-            match eve.0 {
-                2018 => "HKEX-TC-PAGE-2018",
-                2019 => "HKEX-TC-PAGE-2019",
-                2020 => "HKEX-TC-PAGE-2020",
-                2021 => "HKEX-TC-PAGE-2021",
-                2022 => "HKEX-TC-PAGE-2022",
-                _ => "HKEX-TC-PAGE-2024",
-            },
-        );
+        for &(month, day) in eves {
+            assert_half_day((year, month, day), document);
+        }
     }
     // 2023 names no securities eve at all: the Lunar New Year, Christmas and
     // New Year eves fell on weekends.
@@ -543,11 +607,6 @@ fn a_pre_2025_ordinary_weekday_trades_to_the_end_exclusive_close() {
 
 #[test]
 fn mutating_a_shipped_row_fails_a_test() {
-    // The two row kinds are fenced value by value: an `Closed` flipped to an
-    // `EarlyClose` fails `assert_closed`'s kind check, an `EarlyClose` with a
-    // moved instant fails `assert_early_close`'s end-exclusive probes. This
-    // test fences the third leg a row carries — its document id — so a row
-    // whose id stops resolving to the cited edition fails too.
     let calendar = calendar();
     let closed = calendar
         .holiday_on(day(2026, 4, 3))
@@ -558,16 +617,6 @@ fn mutating_a_shipped_row_fails_a_test() {
         "mutation check: the closure kind is what the module ships"
     );
     assert_eq!(closed.document_id(), "HKEX-TC-2026-2027");
-    let eve = calendar
-        .holiday_on(day(2026, 12, 24))
-        .expect("2026-12-24 ships a row");
-    assert_eq!(
-        eve.kind(),
-        HolidayKind::EarlyClose {
-            close_ssm: 12 * 3_600 + 10 * 60
-        },
-        "mutation check: the half-day close is the printed 12:10 edge"
-    );
     // The half-day morning is untouched and the afternoon is gone.
     assert!(
         calendar

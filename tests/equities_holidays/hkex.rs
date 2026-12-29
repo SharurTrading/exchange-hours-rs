@@ -79,10 +79,24 @@ fn assert_half_day(date: (i16, i8, i8), document: &str) {
             Ok(SessionState::OrderEntry)
         );
     }
-    for instant in [at(9, 20, 0), at(9, 29, 59)] {
+    // HKEX-NEWS-PHASE1 and Rule 501G in LSD/95/2020.
+    let end = if date < (2020, 10, 19) { 28 } else { 22 };
+    for instant in [at(9, 20, 0), at(9, end - 1, 59)] {
         assert_eq!(
             calendar.session_state(instant),
             Ok(SessionState::OpenExtended)
+        );
+    }
+    assert_eq!(
+        calendar.session_bounds(at(9, 20, 0)),
+        Ok(Some((at(9, 20, 0), at(9, end, 0))))
+    );
+    for instant in [at(9, end, 0), at(9, 29, 59)] {
+        assert_eq!(calendar.is_open(instant), Ok(false), "{instant}");
+        assert_eq!(
+            calendar.is_accepting_orders(instant),
+            Ok(false),
+            "{instant}"
         );
     }
     assert_eq!(

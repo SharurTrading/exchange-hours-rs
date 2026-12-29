@@ -14,13 +14,19 @@ const ERA_HALF_DAY_CLOSE_SSM: u32 = 12 * 3_600 + 30 * 60;
 const PHASE2_HALF_DAY_CLOSE_SSM: u32 = 12 * 3_600;
 
 // 2016-07-25 — T1 — HKEX-CAS-MECHANISM — securities half days. See docs/evidence/hkex.md.
-static CAS_HALF_DAY: [ExceptionBlock; 5] = [
-    ExceptionBlock::order_entry(0, 9 * 3_600, 9 * 3_600 + 20 * 60),
-    ExceptionBlock::extended(0, 9 * 3_600 + 20 * 60, 9 * 3_600 + 30 * 60),
-    ExceptionBlock::regular(0, 9 * 3_600 + 30 * 60, 12 * 3_600),
-    ExceptionBlock::order_entry(0, 12 * 3_600 + 60, 12 * 3_600 + 8 * 60),
-    ExceptionBlock::extended(0, 12 * 3_600 + 8 * 60, 12 * 3_600 + 10 * 60),
-];
+static CAS_HALF_DAY_2016: [ExceptionBlock; 5] = cas_half_day(9 * 3_600 + 28 * 60);
+// 2020-10-19 — T1 — HKEX-POS-2020 — updated opening match. See docs/evidence/hkex.md.
+static CAS_HALF_DAY: [ExceptionBlock; 5] = cas_half_day(9 * 3_600 + 22 * 60);
+
+const fn cas_half_day(opening_match_end: u32) -> [ExceptionBlock; 5] {
+    [
+        ExceptionBlock::order_entry(0, 9 * 3_600, 9 * 3_600 + 20 * 60),
+        ExceptionBlock::extended(0, 9 * 3_600 + 20 * 60, opening_match_end),
+        ExceptionBlock::regular(0, 9 * 3_600 + 30 * 60, 12 * 3_600),
+        ExceptionBlock::order_entry(0, 12 * 3_600 + 60, 12 * 3_600 + 8 * 60),
+        ExceptionBlock::extended(0, 12 * 3_600 + 8 * 60, 12 * 3_600 + 10 * 60),
+    ]
+}
 
 // Evidence: docs/evidence/hkex.md
 pub(crate) static TABLE: &HolidayTable = holidays! {
@@ -255,7 +261,7 @@ pub(crate) static TABLE: &HolidayTable = holidays! {
         // 2017-01-02 - T1 - HKEX-TC-2017 - The day following the first day of January.
         (2017, 1, 2, Closed, T1, "HKEX-TC-2017"),
         // 2017-01-27 - T1 - HKEX-TC-2017 - Eve of Lunar New Year, half-day auction.
-        (2017, 1, 27, ReplacementBlocks(&CAS_HALF_DAY), T1, "HKEX-TC-2017"),
+        (2017, 1, 27, ReplacementBlocks(&CAS_HALF_DAY_2016), T1, "HKEX-TC-2017"),
         // 2017-01-30 - T1 - HKEX-TC-2017 - The third day of Lunar New Year.
         (2017, 1, 30, Closed, T1, "HKEX-TC-2017"),
         // 2017-01-31 - T1 - HKEX-TC-2017 - The fourth day of Lunar New Year.
@@ -284,7 +290,7 @@ pub(crate) static TABLE: &HolidayTable = holidays! {
         // 2018-01-01 - T1 - HKEX-TC-PAGE-2018 - The first day of January.
         (2018, 1, 1, Closed, T1, "HKEX-TC-PAGE-2018"),
         // 2018-02-15 - T1 - HKEX-TC-PAGE-2018 - Eve of Lunar New Year, half-day auction.
-        (2018, 2, 15, ReplacementBlocks(&CAS_HALF_DAY), T1, "HKEX-TC-PAGE-2018"),
+        (2018, 2, 15, ReplacementBlocks(&CAS_HALF_DAY_2016), T1, "HKEX-TC-PAGE-2018"),
         // 2018-02-16 - T1 - HKEX-TC-PAGE-2018 - Lunar New Year's Day.
         (2018, 2, 16, Closed, T1, "HKEX-TC-PAGE-2018"),
         // 2018-02-19 - T1 - HKEX-TC-PAGE-2018 - The fourth day of Lunar New Year.
@@ -310,18 +316,18 @@ pub(crate) static TABLE: &HolidayTable = holidays! {
         // 2018-10-17 - T1 - HKEX-TC-PAGE-2018 - Chung Yeung Festival.
         (2018, 10, 17, Closed, T1, "HKEX-TC-PAGE-2018"),
         // 2018-12-24 - T1 - HKEX-TC-PAGE-2018 - Eve of Christmas Day, half-day auction.
-        (2018, 12, 24, ReplacementBlocks(&CAS_HALF_DAY), T1, "HKEX-TC-PAGE-2018"),
+        (2018, 12, 24, ReplacementBlocks(&CAS_HALF_DAY_2016), T1, "HKEX-TC-PAGE-2018"),
         // 2018-12-25 - T1 - HKEX-TC-PAGE-2018 - Christmas Day.
         (2018, 12, 25, Closed, T1, "HKEX-TC-PAGE-2018"),
         // 2018-12-26 - T1 - HKEX-TC-PAGE-2018 - The first weekday after Christmas Day.
         (2018, 12, 26, Closed, T1, "HKEX-TC-PAGE-2018"),
         // 2018-12-31 - T1 - HKEX-TC-PAGE-2018 - Eve of New Year, half-day auction.
-        (2018, 12, 31, ReplacementBlocks(&CAS_HALF_DAY), T1, "HKEX-TC-PAGE-2018"),
+        (2018, 12, 31, ReplacementBlocks(&CAS_HALF_DAY_2016), T1, "HKEX-TC-PAGE-2018"),
         // HKEX-TC-PAGE-2019: the operator's own holiday schedule
         // 2019-01-01 - T1 - HKEX-TC-PAGE-2019 - The first day of January.
         (2019, 1, 1, Closed, T1, "HKEX-TC-PAGE-2019"),
         // 2019-02-04 - T1 - HKEX-TC-PAGE-2019 - Eve of Lunar New Year, half-day auction.
-        (2019, 2, 4, ReplacementBlocks(&CAS_HALF_DAY), T1, "HKEX-TC-PAGE-2019"),
+        (2019, 2, 4, ReplacementBlocks(&CAS_HALF_DAY_2016), T1, "HKEX-TC-PAGE-2019"),
         // 2019-02-05 - T1 - HKEX-TC-PAGE-2019 - Lunar New Year's Day.
         (2019, 2, 5, Closed, T1, "HKEX-TC-PAGE-2019"),
         // 2019-02-06 - T1 - HKEX-TC-PAGE-2019 - The second day of Lunar New Year.
@@ -347,18 +353,18 @@ pub(crate) static TABLE: &HolidayTable = holidays! {
         // 2019-10-07 - T1 - HKEX-TC-PAGE-2019 - Chung Yeung Festival.
         (2019, 10, 7, Closed, T1, "HKEX-TC-PAGE-2019"),
         // 2019-12-24 - T1 - HKEX-TC-PAGE-2019 - Eve of Christmas Day, half-day auction.
-        (2019, 12, 24, ReplacementBlocks(&CAS_HALF_DAY), T1, "HKEX-TC-PAGE-2019"),
+        (2019, 12, 24, ReplacementBlocks(&CAS_HALF_DAY_2016), T1, "HKEX-TC-PAGE-2019"),
         // 2019-12-25 - T1 - HKEX-TC-PAGE-2019 - Christmas Day.
         (2019, 12, 25, Closed, T1, "HKEX-TC-PAGE-2019"),
         // 2019-12-26 - T1 - HKEX-TC-PAGE-2019 - The first weekday after Christmas Day.
         (2019, 12, 26, Closed, T1, "HKEX-TC-PAGE-2019"),
         // 2019-12-31 - T1 - HKEX-TC-PAGE-2019 - Eve of New Year, half-day auction.
-        (2019, 12, 31, ReplacementBlocks(&CAS_HALF_DAY), T1, "HKEX-TC-PAGE-2019"),
+        (2019, 12, 31, ReplacementBlocks(&CAS_HALF_DAY_2016), T1, "HKEX-TC-PAGE-2019"),
         // HKEX-TC-PAGE-2020: the operator's own holiday schedule
         // 2020-01-01 - T1 - HKEX-TC-PAGE-2020 - The first day of January.
         (2020, 1, 1, Closed, T1, "HKEX-TC-PAGE-2020"),
         // 2020-01-24 - T1 - HKEX-TC-PAGE-2020 - Eve of Lunar New Year, half-day auction.
-        (2020, 1, 24, ReplacementBlocks(&CAS_HALF_DAY), T1, "HKEX-TC-PAGE-2020"),
+        (2020, 1, 24, ReplacementBlocks(&CAS_HALF_DAY_2016), T1, "HKEX-TC-PAGE-2020"),
         // 2020-01-27 - T1 - HKEX-TC-PAGE-2020 - The third day of Lunar New Year.
         (2020, 1, 27, Closed, T1, "HKEX-TC-PAGE-2020"),
         // 2020-01-28 - T1 - HKEX-TC-PAGE-2020 - The fourth day of Lunar New Year.

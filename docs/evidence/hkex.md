@@ -15,38 +15,43 @@ Securities venue union: the executable Extended Morning Session is Regular under
 
 - 2011-03-07 — T1 — HKEX-NEWS-PHASE1 — Phase One introduced the morning session 09:30–12:00, Extended Morning Session 12:00–13:30, afternoon session 13:30–16:00, with the Pre-opening Session moved to 09:00–09:30.
 - 2016-07-25 — T1 — HKEX-CAS-START — the first eligible securities enter the closing auction. See the phase times in `HKEX-CAS-MECHANISM`.
+- 2020-10-19 — T1 — HKEX-POS-2020 — Rule 501G introduces the random opening match between 09:20 and 09:22.
 
 ## Normal week
 
-**The pre-2011 grid is the operator's own Trading Hours page, and the page's
-own lifetime spans the whole carried region.** The old site's
-`eng/market/sec_tradinfo/tradcal/tradcal_1.htm` page — footer
-`Updated: 23/03/2009` — states: "Trading is conducted on Monday to Friday
-(excluding public holidays) at the following times: Auction Session
-Pre-opening Session 9:30 a.m. to 10:00 a.m.; Continuous Trading Session Morning
-Session 10:00 a.m. to 12:30 p.m.; Extended Morning Session 12:30 p.m. to 2:30
-p.m.; Afternoon Session 2:30 p.m. to 4:00 p.m." That is exactly the baseline
-profile the module encodes: `regular` 10:00-16:00 (the three back-to-back
-sessions are one continuous envelope — the Extended Morning Session bridges the
-former lunch), and the whole 09:30-10:00 Pre-opening Session in `extended`, with
-no order-entry split because the page names no period boundaries inside it. The
-grid is attested at capture `20100524085427` and unchanged at
-`20101219233021` (the last pre-change observation; the page's other pre-change
-captures, `20100628233229`, `20100818073934` and `20110119131654`, carry the
-same session-table text), and the first post-change capture (`20110309232522`)
-prints the Phase One grid — the page updated at the operator's own dated
-changeover, which the 2011-03-07 revision row already keys. The ledger horizon
-is therefore the January-2010 floor: the carried region is empty.
+The archived Trading Hours pages `HKEX-TH-2010-05-24` and
+`HKEX-TH-2010-12-19` have different digests but give the same schedule.
+The Pre-opening Session runs from 09:30 to 10:00. Morning (10:00–12:30),
+Extended Morning (12:30–14:30) and Afternoon (14:30–16:00) together give
+the venue its continuous `regular` interval. The Current column of
+`HKEX-NEWS-PHASE1` confirms the old schedule and separates the four
+opening periods. The notice dates the change to 2011-03-07.
+`HKEX-TH-2011-03-09` confirms the new schedule.
 
-**Residual.** The 2010-01-01..2010-05-23 span rests on the page's own footer
-date (the operator's statement that this content was last updated 2009-03-23)
-plus the byte-identity of every observed capture through 2011-01-19, not on a
-capture inside that span; the Wayback holds none. A capture of the page dated
-inside January-May 2010 would tighten the record without moving the horizon.
+**Residual.** The baseline from 2010-01-01 through 2010-05-23 rests on
+the Trading Hours page's update date of 2009-03-23 and the later matching
+session text. The earliest archived copy of that page cited here is from
+2010-05-24. The support floor does not mark a schedule change.
 
-**Pre-opening period before 2011-03-07.** The available operator text does
-not separate order input from matching for this period. The calendar keeps
-the whole 09:30–10:00 window in `extended`.
+### Opening auction on full and half days
+
+The Current and Phase 1 columns in `HKEX-NEWS-PHASE1` give the four
+periods on either side of 2011-03-07. Phase 2 retains the Phase 1 opening
+periods. HKEX circular LSD/95/2020 (`HKEX-POS-2020`) gives the effective
+date 2020-10-19. Rule 501G(1), (3B), (4) and (5) specifies the new periods
+and the transition to continuous trading. `HKEX-POS-FAQ` confirms the
+current timetable. All times are Hong Kong time.
+
+| First applicable day in coverage | Order input | Pre-order matching or no cancellation | Matching window | Blocked until continuous trading |
+|---|---|---|---|---|
+| 2010-01-01 (baseline) | 09:30–09:45 | 09:45–09:50 | 09:50–09:58 | 09:58–10:00 |
+| 2011-03-07 | 09:00–09:15 | 09:15–09:20 | 09:20–09:28 | 09:28–09:30 |
+| 2020-10-19 | 09:00–09:15 | 09:15–09:20 | 09:20–09:22 | 09:22–09:30 at minimum |
+
+The first two periods accept orders without matching. The calendar
+treats the matching window as `extended` and excludes the blocking period.
+From 2020-10-19 the block begins as soon as the random match occurs.
+The venue envelope uses the latest possible end, 09:22, exclusively.
 
 ### Closing auction on full and half days
 
@@ -83,9 +88,10 @@ The half-day instant is era-bound, and every instant is the operator's own state
 Severe-weather arrangements (typhoon signals, black-rain warnings) are conditional and key no row (LAW-NO-FABRICATED-DATES) — the many typhoon and black-rain halts of 2010-2024 are halts, not closures. The `#` footnotes on `25/5/2026` and `25/12/2025` suspend only the after-hours sessions of derivatives Holiday Trading Products (MSCI) and name no securities session; from 2022 the page's `Holiday Trading Exchange Contracts` column states a derivatives arrangement only, and the securities market's own statement that trading is "Monday to Friday (excluding public holidays)" makes each printed holiday a full closure of the venue envelope. Holidays that fall on a weekend are subsumed by the same Saturday/Sunday statement and key no weekday row: 2010-02-13, 2010-04-03, 2010-05-01, 2010-10-16, 2010-12-25, 2011-01-01, 2011-02-05, 2011-04-23, 2011-10-01, 2012-04-07, 2012-04-28, 2012-06-23, 2013-03-30, 2014-02-01, 2014-04-05, 2014-04-19, 2015-02-21, 2015-04-04, 2015-06-20, 2015-12-26, 2016-03-26, 2016-05-14, 2016-10-01, 2017-01-28, 2017-04-15, 2017-07-01, 2017-10-28 are those cases, as is every weekend date each edition's own table marks.
 
 The 26 securities half days after the launch use replacement blocks. The
-calendar cited on each row identifies the date. The pre-opening rules below
-and the half-day table in `HKEX-CAS-MECHANISM` give order entry 09:00–09:20,
-opening auction 09:20–09:30 and regular trading 09:30–12:00. The closing
+calendar cited on each row identifies the date. The opening auction ends at
+09:28 on the eight half days through 2020-01-24 and by 09:22 on the 18
+from 2020-12-24, following the opening schedules above. Section 11 of
+`HKEX-CAS-MECHANISM` gives regular trading 09:30–12:00. The closing
 auction then follows the half-day column above. An early close alone would
 leave the full day's continuous trading in force past noon.
 
@@ -476,13 +482,16 @@ leave the full day's continuous trading in force past noon.
 
 ### Documents
 
-The 2026-12-29 UTC captures are in `holidays/raw/equities/hkex/cas-2026-12-29/`.
-The index maps the three closing auction documents to their original files.
+The 2026-12-29 UTC captures are in `holidays/raw/equities/hkex/pos-2026-12-29/`
+and `holidays/raw/equities/hkex/cas-2026-12-29/`. Each index maps the
+documents to their original files.
 
 The 2025-2027 artifacts were retrieved on 2026-09-28 UTC and saved under `holidays/raw/equities/hkex/2025-2027/` in the research store; the 2010-2024 artifacts below were retrieved on 2026-09-29 UTC and saved under `holidays/raw/equities/hkex/2010-2024/`; the 2026-09-29 forward-horizon re-check artifact lives under `holidays/raw/equities/hkex/forward-2027/`; the 2026-09-30 Phase-Two half-day captures live under `holidays/raw/equities/hkex/2012-2015-halfday/`. Each directory's `INDEX.md` carries the same digests.
 
 | Document | Window | Replay or service URL | Capture or retrieval, UTC | Tier | sha256 |
 |---|---|---|---|---|---|
+| `HKEX-POS-2020` | 2020-10-19 onward | <https://www.hkex.com.hk/-/media/HKEX-Market/Services/Circulars-and-Notices/Participant-and-Members-Circulars/SEHK/2020/95_20_SEHK_Enhancement-of-POS_e.pdf> | retrieved 2026-12-29 02:31 UTC | T1 | `b0c798e9e503d1f20d40b521c19dc832078a0d89ac7c8c0bf4dd25e497a414bc` |
+| `HKEX-POS-FAQ` | 2020-10-19 onward | <https://www.hkex.com.hk/Global/Exchange/FAQ/Securities-Market/Trading/Pre_opening-Session?sc_lang=en> | retrieved 2026-12-29 02:31 UTC | T1 | `fc6be9dabd11a33bf2521c48a6efba31d0a032f31c8406ce332f4a5e363df0e6` |
 | `HKEX-CAS-MECHANISM` | 2016-07-25 onward | <https://www.hkex.com.hk/-/media/HKEX-Market/News/News-Release/2016/160720news/Trading-Mechanism-of-the-CAS-in-the-Securities-Market.pdf?la=en> | retrieved 2026-12-29 02:08 UTC | T1 | `6e84ee1e93e2370c0a7ae34694b4fbfe291181e90b2b3c4f8fce44eefa41801d` |
 | `HKEX-CAS-START` | 2016-07-25 onward | <https://www.hkex.com.hk/News/Market-Communications/2016/160725news?sc_lang=en> | retrieved 2026-12-29 02:08 UTC | T1 | `529e4e98d95db98ff818d550f56c94486fcae3d20d369ef198834cd4ec34579f` |
 | `HKEX-CAS-FAQ` | 2016-07-25 onward | <https://www.hkex.com.hk/Global/Exchange/FAQ/Securities-Market/Trading/CAS?sc_lang=en> | retrieved 2026-12-29 02:07 UTC | T1 | `ac096edc3078350755fca11be22bbc4a129d604ac1412e11324c2917f71f7601` |
@@ -507,20 +516,20 @@ The 2025-2027 artifacts were retrieved on 2026-09-28 UTC and saved under `holida
 | `HKEX-TC-PAGE-2024` | 2024-01-01 .. 2025-12-31 | <https://web.archive.org/web/20240615174828id_/https://www.hkex.com.hk/Services/Trading/Derivatives/Overview/Trading-Calendar-and-Holiday-Schedule?sc_lang=en> (capture `20240615174828`, page footer "Updated 24 May 2024") | Wayback `id_` replay of capture `20240615174828`, retrieved 2026-09-29 UTC | T1 | `02a21b406ffad3c77fa4485392417acca030f49d941561fdd5bb9ec847092169` |
 | `HKEX-TN-2010` | 2010-01-01 .. 2011-03-04 | <https://web.archive.org/web/20101226014449id_/http://www.hkex.com.hk/eng/market/sec_tradinfo/tradnews/prvtrad_day/ehalf1.htm> (capture `20101226014449`, page updated 24/12/2010) | Wayback `id_` replay of capture `20101226014449`, retrieved 2026-09-29 03:02 UTC | T1 | `a6eb8d9e0f59b4088d68d267708ee1fb8c469b02feba2e596c1a45f066b5b500` |
 | `HKEX-TH-2010-05-24` | 2010-01-01 .. 2011-03-06 (the pre-change Trading Hours page; Normal-week rows) | <https://web.archive.org/web/20100524085427id_/http://www.hkex.com.hk/eng/market/sec_tradinfo/tradcal/tradcal_1.htm> | Wayback `id_` replay of capture `20100524085427`, retrieved 2026-09-30 04:12 UTC | T1 | `5b5c556465d3c9b8db07a074709db03964a0190478fbc5c5b544a82ff153edf5` |
-| `HKEX-TH-2010-12-19` | 2010-01-01 .. 2011-03-06 (the last pre-change page state; Normal-week corroboration) | <https://web.archive.org/web/20101219233021id_/http://www.hkex.com.hk/eng/market/sec_tradinfo/tradcal/tradcal_1.htm> | Wayback `id_` replay of capture `20101219233021`, retrieved 2026-09-30 04:12 UTC | T1 | `14772b65160765b7aaaceaf0fd006daacf205de3090446a3f06f3d5cbf3f6239` |
+| `HKEX-TH-2010-12-19` | 2010-01-01 .. 2011-03-06 (pre-change Trading Hours page, normal-week corroboration) | <https://web.archive.org/web/20101219233021id_/http://www.hkex.com.hk/eng/market/sec_tradinfo/tradcal/tradcal_1.htm> | Wayback `id_` replay of capture `20101219233021`, retrieved 2026-09-30 04:12 UTC | T1 | `14772b65160765b7aaaceaf0fd006daacf205de3090446a3f06f3d5cbf3f6239` |
 | `HKEX-TH-2011-03-09` | no rows keyed (the first post-Phase-One page state; Normal-week bracket) | <https://web.archive.org/web/20110309232522id_/http://www.hkex.com.hk/eng/market/sec_tradinfo/tradcal/tradcal_1.htm> | Wayback `id_` replay of capture `20110309232522`, retrieved 2026-09-30 04:14 UTC | T1 | `a281b6810551fdaf5000a53e562a2d69fc0ec636997e7c9e434cfbe48e3cdd4e` |
-| `HKEX-NEWS-PHASE1` | 2010-01-01 .. 2012-03-04 | <https://www.hkex.com.hk/News/News-Release/2011/110303news?sc_lang=en> (HKEX news release of 2011-03-03, with the session table for the pre-change, Phase 1 and Phase 2 grids) | retrieved 2026-09-29 03:02:28 UTC | T1 | `7544ebf7c125f82c4e714f1d94a0c408991615214037ce622ea7a1f325dc5141` |
+| `HKEX-NEWS-PHASE1` | 2010-01-01 .. 2020-10-18 (opening periods) | <https://www.hkex.com.hk/News/News-Release/2011/110303news?sc_lang=en> (HKEX news release of 2011-03-03, with the session table for the pre-change, Phase 1 and Phase 2 grids) | retrieved 2026-09-29 03:02:28 UTC | T1 | `7544ebf7c125f82c4e714f1d94a0c408991615214037ce622ea7a1f325dc5141` |
 | `HKEX-TH-PHASE2` | 2012-03-05 .. 2016-07-24 (the Phase-Two Trading Hours page; the ten 2012-2015 half-day instants) | <https://web.archive.org/web/20121213083938id_/http://www.hkex.com.hk/eng/market/sec_tradinfo/tradcal/tradcal_1.htm> — the same bytes at captures `20130218094843`, `20131204062020`, `20140204043814`, `20141130110157`, `20150201145531`, `20151102025014` and `20160120022906`, all bracketing the ten eves; the Phase-1 edition (`HKEX-TH-2011-03-09`'s page at capture `20110721125749`) already carries the same eve sentence | Wayback `id_` replay of capture `20121213083938`, retrieved 2026-09-30 UTC; the bytes are identical at the bracket captures `20130218094843`, `20131204062020`, `20140204043814`, `20141130110157`, `20150201145531`, `20151102025014` and `20160120022906`, all listed with digests in the store's `2012-2015-halfday/INDEX.md` (the sha256 below is their shared digest) | T1 | `31ef5478c08af90b26f8571d772867458e95fcff66b8438632d75512c326bf26` |
 
 ## Sources
 
-The 2026-12-29 UTC review covered the closing auction on full and half
-days. The 2026-08-22 UTC review predates the 2026-09-12 migration to
+The 2026-12-29 UTC review covered the opening and closing auctions on full
+and half days. The 2026-08-22 UTC review predates the 2026-09-12 migration to
 per-source retrieval dates. See the Documents table for individual captures.
 
 - <https://www.hkex.com.hk/Services/Trading-hours-and-Severe-Weather-Arrangements/Trading-Hours/Securities-Market?sc_lang=en> — HKEX securities-market trading hours: POS 09:00–09:30, continuous trading 09:30–16:00, then CAS with a randomized 16:08–16:10 close.
 - <https://www.hkex.com.hk/Global/Exchange/FAQ/Securities-Market/Trading/Pre_opening-Session?sc_lang=en> — HKEX Pre-opening Session FAQ. Orders "will be accumulated and updated but no matching will occur" during the order input and pre-order matching periods, so 09:00–09:20 is order entry.
-- <https://www.hkex.com.hk/-/media/HKEX-Market/Services/Rules-and-Forms-and-Fees/Rules/SEHK/Securities/Rule-Update_Rules-of-the-Exchange/05-11-SEHK-StampDuty-TradingHour_e.pdf> — SEHK rule update. Rule 501G divides the 09:00–09:30 POS into four named periods: order input 09:00–09:15, pre-order matching (renamed no-cancellation in 2020) 09:15–09:20, order matching from 09:20, then a blocking period to 09:30.
+- <https://www.hkex.com.hk/-/media/HKEX-Market/Services/Rules-and-Forms-and-Fees/Rules/SEHK/Securities/Rule-Update_Rules-of-the-Exchange/05-11-SEHK-StampDuty-TradingHour_e.pdf> — SEHK rule update. The 2011 Rule 501G sets the matching period at 09:20–09:28 and the blocking period at 09:28–09:30. See `HKEX-POS-2020` for the amendment.
 - <https://www.hkex.com.hk/News/News-Release/2011/110303news?sc_lang=en> — HKEX news release of 2011-03-03, announcing Phase One effective 2011-03-07 and stating the pre-change 10:00 morning open.
 - <https://www.hkex.com.hk/News/Regulatory-Announcements/2012/120301news?sc_lang=en> — HKEX announcement of the 2012-03-05 Phase Two, which moved the internal Extended Morning/afternoon handoff to 13:00 without changing the envelope.
 - <https://www.hkex.com.hk/News/Market-Communications/2016/160725news?sc_lang=en> — HKEX market communication, the 2016-07-25 CAS launch.
@@ -528,25 +537,11 @@ per-source retrieval dates. See the Documents table for individual captures.
 
 ## Gaps and residual risks
 
-- **horizon sourced from the floor** — the pre-2011 profile (10:00 open, POS 09:30–10:00) is the operator's own Trading Hours page (`eng/market/sec_tradinfo/tradcal/tradcal_1.htm`, footer `Updated: 23/03/2009`), attested at captures 2010-05-24 through 2011-01-19 and superseded at the dated 2011-03-07 change (see the Normal week section); the carried region below the floor is empty. The residual — no capture inside 2010-01-01..2010-05-23 — is recorded there.
-- No primary SEHK text for the pre-2011-03-07 POS period boundaries was located, so the whole 09:30–10:00 window is left `extended` rather than guessing where its matching period began.
+- **horizon sourced from the floor** — the pre-2011 profile (10:00 open, POS 09:30–10:00) is the operator's own Trading Hours page (`eng/market/sec_tradinfo/tradcal/tradcal_1.htm`, footer `Updated: 23/03/2009`), attested at captures 2010-05-24 and 2010-12-19 and superseded at the dated 2011-03-07 change (see the Normal week section); the carried region below the floor is empty. The residual — no capture inside 2010-01-01..2010-05-23 — is recorded there.
 - The 2012-03-05 Phase Two is deliberately not a revision row: it rearranged internal phases without changing the venue-level open or close (LAW-HOLIDAY-SCOPE's companion rule on topology, and the ledger's own statement that it is not an observable envelope cutover).
 - Later CAS eligibility expansions do not create new exchange-level open/close cutovers; the static profile uses the maximum scheduled CAS edge and not every security is eligible for every phase.
 
 ## Module narrative (moved from src/calendar/schedules/equities/apac/hkex.rs on 2026-10-02 UTC)
-
-SEHK Rule 501G divides the 09:00–09:30 POS into
-four named periods: order input 09:00–09:15, pre-order matching (renamed
-no-cancellation in 2020) 09:15–09:20, order matching from 09:20, then a
-blocking period to 09:30. HKEX states that orders "will be accumulated and
-updated but no matching will occur" during the first two periods, so
-09:00–09:20 is order entry. Matching begins at 09:20 and prints the opening
-trades at the final IEP, so 09:20–09:30 stays extended (the blocking tail is
-kept with the match because the 2020 enhancement randomised the match end).
-https://www.hkex.com.hk/Global/Exchange/FAQ/Securities-Market/Trading/Pre_opening-Session?sc_lang=en
-https://www.hkex.com.hk/-/media/HKEX-Market/Services/Rules-and-Forms-and-Fees/Rules/SEHK/Securities/Rule-Update_Rules-of-the-Exchange/05-11-SEHK-StampDuty-TradingHour_e.pdf
-
----
 
 The Extended Morning Session keeps eligible securities continuously tradable
 through the ordinary-board lunch, so the venue-level regular envelope has no

@@ -313,9 +313,9 @@ bse_india | extended | MoTuWeThFr---- | 09:07:00-09:15:00
 bse_india | extended | MoTuWeThFr---- | 15:15:00-15:35:00
 bse_india | extended | MoTuWeThFr---- | 15:50:00-16:00:00
 bse_india | order-en | MoTuWeThFr---- | 09:00:00-09:07:00
-hkex | tz Asia/Hong_Kong | week_open_seconds 120600
+hkex | tz Asia/Hong_Kong | week_open_seconds 118200
 hkex | regular  | MoTuWeThFr---- | 09:30:00-16:00:00
-hkex | extended | MoTuWeThFr---- | 09:20:00-09:30:00
+hkex | extended | MoTuWeThFr---- | 09:20:00-09:22:00
 hkex | extended | MoTuWeThFr---- | 16:08:00-16:10:00
 hkex | order-en | MoTuWeThFr---- | 09:00:00-09:20:00
 hkex | order-en | MoTuWeThFr---- | 16:01:00-16:08:00

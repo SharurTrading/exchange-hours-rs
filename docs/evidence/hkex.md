@@ -13,8 +13,8 @@ Securities venue union: the executable Extended Morning Session is Regular under
 
 ## Revision rows
 
-- 2011-03-07 — T1 — HKEX news release 110303news — Phase One: morning session 09:30–12:00, Extended Morning Session 12:00–13:30, afternoon session 13:30–16:00, with the Pre-opening Session moved to 09:00–09:30.
-- 2016-07-25 — T1 — HKEX market communication 160725news — the Closing Auction Session adds the 16:00–16:10 tail for its first eligible securities.
+- 2011-03-07 — T1 — HKEX-NEWS-PHASE1 — Phase One introduced the morning session 09:30–12:00, Extended Morning Session 12:00–13:30, afternoon session 13:30–16:00, with the Pre-opening Session moved to 09:00–09:30.
+- 2016-07-25 — T1 — HKEX-CAS-START — the first eligible securities enter the closing auction. See the phase times in `HKEX-CAS-MECHANISM`.
 
 ## Normal week
 
@@ -44,10 +44,33 @@ plus the byte-identity of every observed capture through 2011-01-19, not on a
 capture inside that span; the Wayback holds none. A capture of the page dated
 inside January-May 2010 would tighten the record without moving the horizon.
 
-**What the page does not state.** The pre-2011 POS's internal period boundaries
-(order input vs matching) are stated by no operator text of that era, so the
-whole 09:30-10:00 window stays `extended` — the module's existing disclosure,
-unchanged by the sourcing move.
+**Pre-opening period before 2011-03-07.** The available operator text does
+not separate order input from matching for this period. The calendar keeps
+the whole 09:30–10:00 window in `extended`.
+
+### Closing auction on full and half days
+
+On 2016-07-25 HKEX reported the first closing auction and trades in 282 stocks
+(`HKEX-CAS-START`). The paper linked from the July 2016 release is the
+2017-05-26 edition of `HKEX-CAS-MECHANISM`. Its change history dates the
+Phase 1 version to 2016-05-11. The Phase 2 update changes eligibility and
+short selling, and the hours change in section 11 concerns derivatives.
+Sections 3, 6, 8 and 11 document the equity timetable from launch. The
+operator's current `HKEX-CAS-FAQ` gives the same periods. Both sources and
+the launch notice were checked on 2026-12-29 UTC.
+
+| HKEX period | Full day, HKT | Half day, HKT | Calendar treatment |
+|---|---|---|---|
+| Reference Price Fixing Period | 16:00–16:01 | 12:00–12:01 | Gap while existing orders carry forward |
+| Order Input Period | 16:01–16:06 | 12:01–12:06 | Order entry only |
+| No Cancellation Period | 16:06–16:08 | 12:06–12:08 | Order entry only |
+| Random Closing Period | 16:08–16:10 | 12:08–12:10 | Extended auction window |
+
+Section 6 limits new orders to the start of order input and later. New
+orders remain possible during the no-cancellation period. Section 8 places
+the match at the random close. The venue envelope starts at the earliest
+possible uncross and excludes the latest close. An individual security
+can finish earlier. Neither price fixing nor the queue permits matching.
 
 ## Holidays
 
@@ -55,9 +78,16 @@ unchanged by the sourcing move.
 
 The rows key on the operator's own holiday schedule, retrieved per era. For 2010-2017 the operator published one bilingual `Trading Calendar` PDF per year under `eng/market/sec_tradinfo/tradcal/` (2016 and 2017 add a Mainland-holidays column for Stock Connect; only the `Hong Kong's Public Holidays` column is read); each PDF's holiday list plus its footer sentence `Markets are closed on Saturdays, Sundays and Public Holidays` states the year's closures, and its footer names the year's half-day trading days. For 2018-2024 the `Trading Calendar and Holiday Schedule` page's `Holiday Schedule` table names every day the markets are closed (`Holiday (no trading)`) and its `Notes` block names every shortened eve (`no afternoon and after-hours trading session`); each year's rows cite the edition that prints the year. For 2025-2027 three editions were retrieved: the 2025-10-07 capture (`HKEX-TC-2025`, page footer "Updated 21 Aug 2025") governs 2025; the live edition (`HKEX-TC-2026-2027`, "Updated 31 Jul 2026") governs 2026 and 2027; the 2026-02-13 capture (`HKEX-TC-2026`, "Updated 16 Jan 2026") corroborates 2026 unchanged between editions.
 
-The half-day instant is era-bound, and every instant is the operator's own statement. For 2017-2024 it is the securities-market half-day schedule (`HKEX-HOURS-SEC`): on the eves of Christmas, New Year and Lunar New Year there is no Extended Morning Session and no Afternoon Session, and the Closing Auction Session runs `12:00 noon to a random closing between 12:08 p.m. and 12:10 p.m.`, so the row states the latest scheduled close edge 12:10 exactly as an ordinary day states 16:10; that arrangement has been in force since the 2016-07-25 CAS launch. For 2010-2011 the operator's own trading-news page (`HKEX-TN-2010`, updated 24/12/2010) states the era's half-day shape directly: 2010-12-24 was `a half trading day from 9:30am to 12:30pm` with `no afternoon trading session`, so those rows close at 12:30; the same session grid (Morning Session 10:00-12:30) was in force through 4 March 2011 per the `Current` column of the Phase One news release (`HKEX-NEWS-PHASE1`). For 2012-2015 the operator's own Trading Hours page (`HKEX-TH-PHASE2`) states the era's half-day shape in session language — `There is no Extended Morning Session and Afternoon Session on the eves of Christmas, New Year and Lunar New Year` — and the same page prints the Phase-Two grid whose Morning Session runs `9:30 a.m. to 12:00 noon`, so each calendar-named half day closes at the end of that session, 12:00 noon; the page is byte-identical at every Wayback capture from 2012-12-13 through 2016-01-20 (sha256 `31ef5478…`), brackets every one of the ten eves, and its Phase-1 edition of 2011-07-21 already carries the same eve sentence, so the arrangement spans the whole Phase-Two era (2012-03-05 Phase Two through the 2016-07-25 CAS launch, both dated operator changes the ledger already keys).
+The half-day instant is era-bound, and every instant is the operator's own statement. For 2017-2027 it is the securities-market half-day schedule (`HKEX-HOURS-SEC`): on the eves of Christmas, New Year and Lunar New Year there is no Extended Morning Session and no Afternoon Session, and the Closing Auction Session runs `12:00 noon to a random closing between 12:08 p.m. and 12:10 p.m.`, so the row states the latest scheduled close edge 12:10 exactly as an ordinary day states 16:10; that arrangement has been in force since the 2016-07-25 CAS launch. For 2010-2011 the operator's own trading-news page (`HKEX-TN-2010`, updated 24/12/2010) states the era's half-day shape directly: 2010-12-24 was `a half trading day from 9:30am to 12:30pm` with `no afternoon trading session`, so those rows close at 12:30; the same session grid (Morning Session 10:00-12:30) was in force through 4 March 2011 per the `Current` column of the Phase One news release (`HKEX-NEWS-PHASE1`). For 2012-2015 the operator's own Trading Hours page (`HKEX-TH-PHASE2`) states the era's half-day shape in session language — `There is no Extended Morning Session and Afternoon Session on the eves of Christmas, New Year and Lunar New Year` — and the same page prints the Phase-Two grid whose Morning Session runs `9:30 a.m. to 12:00 noon`, so each calendar-named half day closes at the end of that session, 12:00 noon; the page is byte-identical at every Wayback capture from 2012-12-13 through 2016-01-20 (sha256 `31ef5478…`), brackets every one of the ten eves, and its Phase-1 edition of 2011-07-21 already carries the same eve sentence, so the arrangement spans the whole Phase-Two era (2012-03-05 Phase Two through the 2016-07-25 CAS launch, both dated operator changes the ledger already keys).
 
 Severe-weather arrangements (typhoon signals, black-rain warnings) are conditional and key no row (LAW-NO-FABRICATED-DATES) — the many typhoon and black-rain halts of 2010-2024 are halts, not closures. The `#` footnotes on `25/5/2026` and `25/12/2025` suspend only the after-hours sessions of derivatives Holiday Trading Products (MSCI) and name no securities session; from 2022 the page's `Holiday Trading Exchange Contracts` column states a derivatives arrangement only, and the securities market's own statement that trading is "Monday to Friday (excluding public holidays)" makes each printed holiday a full closure of the venue envelope. Holidays that fall on a weekend are subsumed by the same Saturday/Sunday statement and key no weekday row: 2010-02-13, 2010-04-03, 2010-05-01, 2010-10-16, 2010-12-25, 2011-01-01, 2011-02-05, 2011-04-23, 2011-10-01, 2012-04-07, 2012-04-28, 2012-06-23, 2013-03-30, 2014-02-01, 2014-04-05, 2014-04-19, 2015-02-21, 2015-04-04, 2015-06-20, 2015-12-26, 2016-03-26, 2016-05-14, 2016-10-01, 2017-01-28, 2017-04-15, 2017-07-01, 2017-10-28 are those cases, as is every weekend date each edition's own table marks.
+
+The 26 securities half days after the launch use replacement blocks. The
+calendar cited on each row identifies the date. The pre-opening rules below
+and the half-day table in `HKEX-CAS-MECHANISM` give order entry 09:00–09:20,
+opening auction 09:20–09:30 and regular trading 09:30–12:00. The closing
+auction then follows the half-day column above. An early close alone would
+leave the full day's continuous trading in force past noon.
 
 ### 2010
 
@@ -208,7 +238,7 @@ Severe-weather arrangements (typhoon signals, black-rain warnings) are condition
 | Trade date | Kind | Instant as printed | Document | Tier | Derived from |
 |---|---|---|---|---|---|
 | 2017-01-02 | closed | `2/1/2017` — The day following the first day of January — the calendar's holiday list | `HKEX-TC-2017` | T1 | HKEX event date 2017-01-02; the calendar's "Markets are closed on Saturdays, Sundays and Public Holidays" deletes the day |
-| 2017-01-27 | early close | `27/1/2017` — Eve of Lunar New Year — "no afternoon and after-hours trading session" | `HKEX-TC-2017` | T1 | the eve names a trading day whose afternoon is deleted; the 12:10 close is ``HKEX-HOURS-SEC``'s half-day CAS edge, the arrangement in force since the 2016-07-25 CAS launch |
+| 2017-01-27 | replacement blocks | `27 Jan 2017 is half-day trading day` · regular to 12:00, order entry 12:01–12:08, auction 12:08–12:10 | `HKEX-TC-2017` | T1 | half-day schedule in `HKEX-CAS-MECHANISM` §11 |
 | 2017-01-30 | closed | `30/1/2017` — The third day of Lunar New Year — the calendar's holiday list | `HKEX-TC-2017` | T1 | HKEX event date 2017-01-30; the calendar's "Markets are closed on Saturdays, Sundays and Public Holidays" deletes the day |
 | 2017-01-31 | closed | `31/1/2017` — The fourth day of Lunar New Year — the calendar's holiday list | `HKEX-TC-2017` | T1 | HKEX event date 2017-01-31; the calendar's "Markets are closed on Saturdays, Sundays and Public Holidays" deletes the day |
 | 2017-04-04 | closed | `4/4/2017` — Ching Ming Festival — the calendar's holiday list | `HKEX-TC-2017` | T1 | HKEX event date 2017-04-04; the calendar's "Markets are closed on Saturdays, Sundays and Public Holidays" deletes the day |
@@ -227,7 +257,7 @@ Severe-weather arrangements (typhoon signals, black-rain warnings) are condition
 | Trade date | Kind | Instant as printed | Document | Tier | Derived from |
 |---|---|---|---|---|---|
 | 2018-01-01 | closed | `1/1/2018` — The first day of January — the calendar's holiday list | `HKEX-TC-PAGE-2018` | T1 | HKEX event date 2018-01-01; the calendar's "Markets are closed on Saturdays, Sundays and Public Holidays" deletes the day |
-| 2018-02-15 | early close | `15/2/2018` — Eve of Lunar New Year — "no afternoon and after-hours trading session" | `HKEX-TC-PAGE-2018` | T1 | the eve names a trading day whose afternoon is deleted; the 12:10 close is ``HKEX-HOURS-SEC``'s half-day CAS edge, the arrangement in force since the 2016-07-25 CAS launch |
+| 2018-02-15 | replacement blocks | `15 February 2018 (Thursday) – Eve of Lunar New Year’s Day` · regular to 12:00, order entry 12:01–12:08, auction 12:08–12:10 | `HKEX-TC-PAGE-2018` | T1 | half-day schedule in `HKEX-CAS-MECHANISM` §11 |
 | 2018-02-16 | closed | `16/2/2018` — Lunar New Year's Day — the calendar's holiday list | `HKEX-TC-PAGE-2018` | T1 | HKEX event date 2018-02-16; the calendar's "Markets are closed on Saturdays, Sundays and Public Holidays" deletes the day |
 | 2018-02-19 | closed | `19/2/2018` — The fourth day of Lunar New Year — the calendar's holiday list | `HKEX-TC-PAGE-2018` | T1 | HKEX event date 2018-02-19; the calendar's "Markets are closed on Saturdays, Sundays and Public Holidays" deletes the day |
 | 2018-03-30 | closed | `30/3/2018` — Good Friday — the calendar's holiday list | `HKEX-TC-PAGE-2018` | T1 | HKEX event date 2018-03-30; the calendar's "Markets are closed on Saturdays, Sundays and Public Holidays" deletes the day |
@@ -240,17 +270,17 @@ Severe-weather arrangements (typhoon signals, black-rain warnings) are condition
 | 2018-09-25 | closed | `25/9/2018` — The day following the Chinese Mid-Autumn Festival — the calendar's holiday list | `HKEX-TC-PAGE-2018` | T1 | HKEX event date 2018-09-25; the calendar's "Markets are closed on Saturdays, Sundays and Public Holidays" deletes the day |
 | 2018-10-01 | closed | `1/10/2018` — National Day — the calendar's holiday list | `HKEX-TC-PAGE-2018` | T1 | HKEX event date 2018-10-01; the calendar's "Markets are closed on Saturdays, Sundays and Public Holidays" deletes the day |
 | 2018-10-17 | closed | `17/10/2018` — Chung Yeung Festival — the calendar's holiday list | `HKEX-TC-PAGE-2018` | T1 | HKEX event date 2018-10-17; the calendar's "Markets are closed on Saturdays, Sundays and Public Holidays" deletes the day |
-| 2018-12-24 | early close | `24/12/2018` — Eve of Christmas Day — "no afternoon and after-hours trading session" | `HKEX-TC-PAGE-2018` | T1 | the eve names a trading day whose afternoon is deleted; the 12:10 close is ``HKEX-HOURS-SEC``'s half-day CAS edge, the arrangement in force since the 2016-07-25 CAS launch |
+| 2018-12-24 | replacement blocks | `24 December 2018 (Monday) – Eve of Christmas Day` · regular to 12:00, order entry 12:01–12:08, auction 12:08–12:10 | `HKEX-TC-PAGE-2018` | T1 | half-day schedule in `HKEX-CAS-MECHANISM` §11 |
 | 2018-12-25 | closed | `25/12/2018` — Christmas Day — the calendar's holiday list | `HKEX-TC-PAGE-2018` | T1 | HKEX event date 2018-12-25; the calendar's "Markets are closed on Saturdays, Sundays and Public Holidays" deletes the day |
 | 2018-12-26 | closed | `26/12/2018` — The first weekday after Christmas Day — the calendar's holiday list | `HKEX-TC-PAGE-2018` | T1 | HKEX event date 2018-12-26; the calendar's "Markets are closed on Saturdays, Sundays and Public Holidays" deletes the day |
-| 2018-12-31 | early close | `31/12/2018` — Eve of New Year — "no afternoon and after-hours trading session" | `HKEX-TC-PAGE-2018` | T1 | the eve names a trading day whose afternoon is deleted; the 12:10 close is ``HKEX-HOURS-SEC``'s half-day CAS edge, the arrangement in force since the 2016-07-25 CAS launch |
+| 2018-12-31 | replacement blocks | `31 December 2018 (Monday) – Eve of New Year` · regular to 12:00, order entry 12:01–12:08, auction 12:08–12:10 | `HKEX-TC-PAGE-2018` | T1 | half-day schedule in `HKEX-CAS-MECHANISM` §11 |
 
 ### 2019
 
 | Trade date | Kind | Instant as printed | Document | Tier | Derived from |
 |---|---|---|---|---|---|
 | 2019-01-01 | closed | `1/1/2019` — The first day of January — the calendar's holiday list | `HKEX-TC-PAGE-2019` | T1 | HKEX event date 2019-01-01; the calendar's "Markets are closed on Saturdays, Sundays and Public Holidays" deletes the day |
-| 2019-02-04 | early close | `4/2/2019` — Eve of Lunar New Year — "no afternoon and after-hours trading session" | `HKEX-TC-PAGE-2019` | T1 | the eve names a trading day whose afternoon is deleted; the 12:10 close is ``HKEX-HOURS-SEC``'s half-day CAS edge, the arrangement in force since the 2016-07-25 CAS launch |
+| 2019-02-04 | replacement blocks | `4 February 2019 (Monday) – Eve of Lunar New Year` · regular to 12:00, order entry 12:01–12:08, auction 12:08–12:10 | `HKEX-TC-PAGE-2019` | T1 | half-day schedule in `HKEX-CAS-MECHANISM` §11 |
 | 2019-02-05 | closed | `5/2/2019` — Lunar New Year's Day — the calendar's holiday list | `HKEX-TC-PAGE-2019` | T1 | HKEX event date 2019-02-05; the calendar's "Markets are closed on Saturdays, Sundays and Public Holidays" deletes the day |
 | 2019-02-06 | closed | `6/2/2019` — The second day of Lunar New Year — the calendar's holiday list | `HKEX-TC-PAGE-2019` | T1 | HKEX event date 2019-02-06; the calendar's "Markets are closed on Saturdays, Sundays and Public Holidays" deletes the day |
 | 2019-02-07 | closed | `7/2/2019` — The third day of Lunar New Year — the calendar's holiday list | `HKEX-TC-PAGE-2019` | T1 | HKEX event date 2019-02-07; the calendar's "Markets are closed on Saturdays, Sundays and Public Holidays" deletes the day |
@@ -263,17 +293,17 @@ Severe-weather arrangements (typhoon signals, black-rain warnings) are condition
 | 2019-07-01 | closed | `1/7/2019` — Hong Kong Special Administrative Region Establishment Day — the calendar's holiday list | `HKEX-TC-PAGE-2019` | T1 | HKEX event date 2019-07-01; the calendar's "Markets are closed on Saturdays, Sundays and Public Holidays" deletes the day |
 | 2019-10-01 | closed | `1/10/2019` — National Day — the calendar's holiday list | `HKEX-TC-PAGE-2019` | T1 | HKEX event date 2019-10-01; the calendar's "Markets are closed on Saturdays, Sundays and Public Holidays" deletes the day |
 | 2019-10-07 | closed | `7/10/2019` — Chung Yeung Festival — the calendar's holiday list | `HKEX-TC-PAGE-2019` | T1 | HKEX event date 2019-10-07; the calendar's "Markets are closed on Saturdays, Sundays and Public Holidays" deletes the day |
-| 2019-12-24 | early close | `24/12/2019` — Eve of Christmas Day — "no afternoon and after-hours trading session" | `HKEX-TC-PAGE-2019` | T1 | the eve names a trading day whose afternoon is deleted; the 12:10 close is ``HKEX-HOURS-SEC``'s half-day CAS edge, the arrangement in force since the 2016-07-25 CAS launch |
+| 2019-12-24 | replacement blocks | `24 December 2019 (Tuesday) – Eve of Christmas Day` · regular to 12:00, order entry 12:01–12:08, auction 12:08–12:10 | `HKEX-TC-PAGE-2019` | T1 | half-day schedule in `HKEX-CAS-MECHANISM` §11 |
 | 2019-12-25 | closed | `25/12/2019` — Christmas Day — the calendar's holiday list | `HKEX-TC-PAGE-2019` | T1 | HKEX event date 2019-12-25; the calendar's "Markets are closed on Saturdays, Sundays and Public Holidays" deletes the day |
 | 2019-12-26 | closed | `26/12/2019` — The first weekday after Christmas Day — the calendar's holiday list | `HKEX-TC-PAGE-2019` | T1 | HKEX event date 2019-12-26; the calendar's "Markets are closed on Saturdays, Sundays and Public Holidays" deletes the day |
-| 2019-12-31 | early close | `31/12/2019` — Eve of New Year — "no afternoon and after-hours trading session" | `HKEX-TC-PAGE-2019` | T1 | the eve names a trading day whose afternoon is deleted; the 12:10 close is ``HKEX-HOURS-SEC``'s half-day CAS edge, the arrangement in force since the 2016-07-25 CAS launch |
+| 2019-12-31 | replacement blocks | `31 December 2019 (Tuesday) – Eve of New Year` · regular to 12:00, order entry 12:01–12:08, auction 12:08–12:10 | `HKEX-TC-PAGE-2019` | T1 | half-day schedule in `HKEX-CAS-MECHANISM` §11 |
 
 ### 2020
 
 | Trade date | Kind | Instant as printed | Document | Tier | Derived from |
 |---|---|---|---|---|---|
 | 2020-01-01 | closed | `1/1/2020` — The first day of January — the calendar's holiday list | `HKEX-TC-PAGE-2020` | T1 | HKEX event date 2020-01-01; the calendar's "Markets are closed on Saturdays, Sundays and Public Holidays" deletes the day |
-| 2020-01-24 | early close | `24/1/2020` — Eve of Lunar New Year — "no afternoon and after-hours trading session" | `HKEX-TC-PAGE-2020` | T1 | the eve names a trading day whose afternoon is deleted; the 12:10 close is ``HKEX-HOURS-SEC``'s half-day CAS edge, the arrangement in force since the 2016-07-25 CAS launch |
+| 2020-01-24 | replacement blocks | `24 January 2020 (Friday) – Eve of Lunar New Year` · regular to 12:00, order entry 12:01–12:08, auction 12:08–12:10 | `HKEX-TC-PAGE-2020` | T1 | half-day schedule in `HKEX-CAS-MECHANISM` §11 |
 | 2020-01-27 | closed | `27/1/2020` — The third day of Lunar New Year — the calendar's holiday list | `HKEX-TC-PAGE-2020` | T1 | HKEX event date 2020-01-27; the calendar's "Markets are closed on Saturdays, Sundays and Public Holidays" deletes the day |
 | 2020-01-28 | closed | `28/1/2020` — The fourth day of Lunar New Year — the calendar's holiday list | `HKEX-TC-PAGE-2020` | T1 | HKEX event date 2020-01-28; the calendar's "Markets are closed on Saturdays, Sundays and Public Holidays" deletes the day |
 | 2020-04-10 | closed | `10/4/2020` — Good Friday — the calendar's holiday list | `HKEX-TC-PAGE-2020` | T1 | HKEX event date 2020-04-10; the calendar's "Markets are closed on Saturdays, Sundays and Public Holidays" deletes the day |
@@ -285,16 +315,16 @@ Severe-weather arrangements (typhoon signals, black-rain warnings) are condition
 | 2020-10-01 | closed | `1/10/2020` — National Day — the calendar's holiday list | `HKEX-TC-PAGE-2020` | T1 | HKEX event date 2020-10-01; the calendar's "Markets are closed on Saturdays, Sundays and Public Holidays" deletes the day |
 | 2020-10-02 | closed | `2/10/2020` — The day following the Chinese Mid-Autumn Festival — the calendar's holiday list | `HKEX-TC-PAGE-2020` | T1 | HKEX event date 2020-10-02; the calendar's "Markets are closed on Saturdays, Sundays and Public Holidays" deletes the day |
 | 2020-10-26 | closed | `26/10/2020` — The day following Chung Yeung Festival — the calendar's holiday list | `HKEX-TC-PAGE-2020` | T1 | HKEX event date 2020-10-26; the calendar's "Markets are closed on Saturdays, Sundays and Public Holidays" deletes the day |
-| 2020-12-24 | early close | `24/12/2020` — Eve of Christmas Day — "no afternoon and after-hours trading session" | `HKEX-TC-PAGE-2020` | T1 | the eve names a trading day whose afternoon is deleted; the 12:10 close is ``HKEX-HOURS-SEC``'s half-day CAS edge, the arrangement in force since the 2016-07-25 CAS launch |
+| 2020-12-24 | replacement blocks | `24 December 2020 (Thursday) – Eve of Christmas Day` · regular to 12:00, order entry 12:01–12:08, auction 12:08–12:10 | `HKEX-TC-PAGE-2020` | T1 | half-day schedule in `HKEX-CAS-MECHANISM` §11 |
 | 2020-12-25 | closed | `25/12/2020` — Christmas Day — the calendar's holiday list | `HKEX-TC-PAGE-2020` | T1 | HKEX event date 2020-12-25; the calendar's "Markets are closed on Saturdays, Sundays and Public Holidays" deletes the day |
-| 2020-12-31 | early close | `31/12/2020` — Eve of New Year — "no afternoon and after-hours trading session" | `HKEX-TC-PAGE-2020` | T1 | the eve names a trading day whose afternoon is deleted; the 12:10 close is ``HKEX-HOURS-SEC``'s half-day CAS edge, the arrangement in force since the 2016-07-25 CAS launch |
+| 2020-12-31 | replacement blocks | `31 December 2020 (Thursday) – Eve of New Year` · regular to 12:00, order entry 12:01–12:08, auction 12:08–12:10 | `HKEX-TC-PAGE-2020` | T1 | half-day schedule in `HKEX-CAS-MECHANISM` §11 |
 
 ### 2021
 
 | Trade date | Kind | Instant as printed | Document | Tier | Derived from |
 |---|---|---|---|---|---|
 | 2021-01-01 | closed | `1/1/2021` — The first day of January — the calendar's holiday list | `HKEX-TC-PAGE-2021` | T1 | HKEX event date 2021-01-01; the calendar's "Markets are closed on Saturdays, Sundays and Public Holidays" deletes the day |
-| 2021-02-11 | early close | `11/2/2021` — Eve of Lunar New Year — "no afternoon and after-hours trading session" | `HKEX-TC-PAGE-2021` | T1 | the eve names a trading day whose afternoon is deleted; the 12:10 close is ``HKEX-HOURS-SEC``'s half-day CAS edge, the arrangement in force since the 2016-07-25 CAS launch |
+| 2021-02-11 | replacement blocks | `11 February 2021 (Thursday) – Eve of Lunar New Year` · regular to 12:00, order entry 12:01–12:08, auction 12:08–12:10 | `HKEX-TC-PAGE-2021` | T1 | half-day schedule in `HKEX-CAS-MECHANISM` §11 |
 | 2021-02-12 | closed | `12/2/2021` — Lunar New Year's Day — the calendar's holiday list | `HKEX-TC-PAGE-2021` | T1 | HKEX event date 2021-02-12; the calendar's "Markets are closed on Saturdays, Sundays and Public Holidays" deletes the day |
 | 2021-02-15 | closed | `15/2/2021` — The fourth day of Lunar New Year — the calendar's holiday list | `HKEX-TC-PAGE-2021` | T1 | HKEX event date 2021-02-15; the calendar's "Markets are closed on Saturdays, Sundays and Public Holidays" deletes the day |
 | 2021-04-02 | closed | `2/4/2021` — Good Friday — the calendar's holiday list | `HKEX-TC-PAGE-2021` | T1 | HKEX event date 2021-04-02; the calendar's "Markets are closed on Saturdays, Sundays and Public Holidays" deletes the day |
@@ -306,15 +336,15 @@ Severe-weather arrangements (typhoon signals, black-rain warnings) are condition
 | 2021-09-22 | closed | `22/9/2021` — The day following the Chinese Mid-Autumn Festival — the calendar's holiday list | `HKEX-TC-PAGE-2021` | T1 | HKEX event date 2021-09-22; the calendar's "Markets are closed on Saturdays, Sundays and Public Holidays" deletes the day |
 | 2021-10-01 | closed | `1/10/2021` — National Day — the calendar's holiday list | `HKEX-TC-PAGE-2021` | T1 | HKEX event date 2021-10-01; the calendar's "Markets are closed on Saturdays, Sundays and Public Holidays" deletes the day |
 | 2021-10-14 | closed | `14/10/2021` — Chung Yeung Festival — the calendar's holiday list | `HKEX-TC-PAGE-2021` | T1 | HKEX event date 2021-10-14; the calendar's "Markets are closed on Saturdays, Sundays and Public Holidays" deletes the day |
-| 2021-12-24 | early close | `24/12/2021` — Eve of Christmas Day — "no afternoon and after-hours trading session" | `HKEX-TC-PAGE-2021` | T1 | the eve names a trading day whose afternoon is deleted; the 12:10 close is ``HKEX-HOURS-SEC``'s half-day CAS edge, the arrangement in force since the 2016-07-25 CAS launch |
+| 2021-12-24 | replacement blocks | `24 December 2021 (Friday) – Eve of Christmas Day` · regular to 12:00, order entry 12:01–12:08, auction 12:08–12:10 | `HKEX-TC-PAGE-2021` | T1 | half-day schedule in `HKEX-CAS-MECHANISM` §11 |
 | 2021-12-27 | closed | `27/12/2021` — The first weekday after Christmas Day — the calendar's holiday list | `HKEX-TC-PAGE-2021` | T1 | HKEX event date 2021-12-27; the calendar's "Markets are closed on Saturdays, Sundays and Public Holidays" deletes the day |
-| 2021-12-31 | early close | `31/12/2021` — Eve of New Year — "no afternoon and after-hours trading session" | `HKEX-TC-PAGE-2021` | T1 | the eve names a trading day whose afternoon is deleted; the 12:10 close is ``HKEX-HOURS-SEC``'s half-day CAS edge, the arrangement in force since the 2016-07-25 CAS launch |
+| 2021-12-31 | replacement blocks | `31 December 2021 (Friday) – Eve of New Year` · regular to 12:00, order entry 12:01–12:08, auction 12:08–12:10 | `HKEX-TC-PAGE-2021` | T1 | half-day schedule in `HKEX-CAS-MECHANISM` §11 |
 
 ### 2022
 
 | Trade date | Kind | Instant as printed | Document | Tier | Derived from |
 |---|---|---|---|---|---|
-| 2022-01-31 | early close | `31/1/2022` — Eve of Lunar New Year — "no afternoon and after-hours trading session" | `HKEX-TC-PAGE-2022` | T1 | the eve names a trading day whose afternoon is deleted; the 12:10 close is ``HKEX-HOURS-SEC``'s half-day CAS edge, the arrangement in force since the 2016-07-25 CAS launch |
+| 2022-01-31 | replacement blocks | `31 January 2022 (Monday) – Eve of Lunar New Year` · regular to 12:00, order entry 12:01–12:08, auction 12:08–12:10 | `HKEX-TC-PAGE-2022` | T1 | half-day schedule in `HKEX-CAS-MECHANISM` §11 |
 | 2022-02-01 | closed | `1/2/2022` — Lunar New Year's Day — the calendar's holiday list | `HKEX-TC-PAGE-2022` | T1 | HKEX event date 2022-02-01; the calendar's "Markets are closed on Saturdays, Sundays and Public Holidays" deletes the day |
 | 2022-02-02 | closed | `2/2/2022` — The Second day of Lunar New Year — the calendar's holiday list | `HKEX-TC-PAGE-2022` | T1 | HKEX event date 2022-02-02; the calendar's "Markets are closed on Saturdays, Sundays and Public Holidays" deletes the day |
 | 2022-02-03 | closed | `3/2/2022` — The Third day of Lunar New Year — the calendar's holiday list | `HKEX-TC-PAGE-2022` | T1 | HKEX event date 2022-02-03; the calendar's "Markets are closed on Saturdays, Sundays and Public Holidays" deletes the day |
@@ -354,7 +384,7 @@ Severe-weather arrangements (typhoon signals, black-rain warnings) are condition
 | Trade date | Kind | Instant as printed | Document | Tier | Derived from |
 |---|---|---|---|---|---|
 | 2024-01-01 | closed | `1/1/2024` — The first day of January — the calendar's holiday list | `HKEX-TC-PAGE-2024` | T1 | HKEX event date 2024-01-01; the calendar's "Markets are closed on Saturdays, Sundays and Public Holidays" deletes the day |
-| 2024-02-09 | early close | `9/2/2024` — Eve of Lunar New Year — "no afternoon and after-hours trading session" | `HKEX-TC-PAGE-2024` | T1 | the eve names a trading day whose afternoon is deleted; the 12:10 close is ``HKEX-HOURS-SEC``'s half-day CAS edge, the arrangement in force since the 2016-07-25 CAS launch |
+| 2024-02-09 | replacement blocks | `9 February 2024 (Friday) – Eve of Lunar New Year` · regular to 12:00, order entry 12:01–12:08, auction 12:08–12:10 | `HKEX-TC-PAGE-2024` | T1 | half-day schedule in `HKEX-CAS-MECHANISM` §11 |
 | 2024-02-12 | closed | `12/2/2024` — The third day of Lunar New Year — the calendar's holiday list | `HKEX-TC-PAGE-2024` | T1 | HKEX event date 2024-02-12; the calendar's "Markets are closed on Saturdays, Sundays and Public Holidays" deletes the day |
 | 2024-02-13 | closed | `13/2/2024` — The fourth day of Lunar New Year — the calendar's holiday list | `HKEX-TC-PAGE-2024` | T1 | HKEX event date 2024-02-13; the calendar's "Markets are closed on Saturdays, Sundays and Public Holidays" deletes the day |
 | 2024-03-29 | closed | `29/3/2024` — Good Friday — the calendar's holiday list | `HKEX-TC-PAGE-2024` | T1 | HKEX event date 2024-03-29; the calendar's "Markets are closed on Saturdays, Sundays and Public Holidays" deletes the day |
@@ -367,17 +397,17 @@ Severe-weather arrangements (typhoon signals, black-rain warnings) are condition
 | 2024-09-18 | closed | `18/9/2024` — The day following the Chinese Mid-Autumn Festival — the calendar's holiday list | `HKEX-TC-PAGE-2024` | T1 | HKEX event date 2024-09-18; the calendar's "Markets are closed on Saturdays, Sundays and Public Holidays" deletes the day |
 | 2024-10-01 | closed | `1/10/2024` — National Day — the calendar's holiday list | `HKEX-TC-PAGE-2024` | T1 | HKEX event date 2024-10-01; the calendar's "Markets are closed on Saturdays, Sundays and Public Holidays" deletes the day |
 | 2024-10-11 | closed | `11/10/2024` — Chung Yeung Festival — the calendar's holiday list | `HKEX-TC-PAGE-2024` | T1 | HKEX event date 2024-10-11; the calendar's "Markets are closed on Saturdays, Sundays and Public Holidays" deletes the day |
-| 2024-12-24 | early close | `24/12/2024` — Eve of Christmas Day — "no afternoon and after-hours trading session" | `HKEX-TC-PAGE-2024` | T1 | the eve names a trading day whose afternoon is deleted; the 12:10 close is ``HKEX-HOURS-SEC``'s half-day CAS edge, the arrangement in force since the 2016-07-25 CAS launch |
+| 2024-12-24 | replacement blocks | `24 December 2024 (Tuesday) – Eve of Christmas Day` · regular to 12:00, order entry 12:01–12:08, auction 12:08–12:10 | `HKEX-TC-PAGE-2024` | T1 | half-day schedule in `HKEX-CAS-MECHANISM` §11 |
 | 2024-12-25 | closed | `25/12/2024` — Christmas Day — the calendar's holiday list | `HKEX-TC-PAGE-2024` | T1 | HKEX event date 2024-12-25; the calendar's "Markets are closed on Saturdays, Sundays and Public Holidays" deletes the day |
 | 2024-12-26 | closed | `26/12/2024` — The first weekday after Christmas Day — the calendar's holiday list | `HKEX-TC-PAGE-2024` | T1 | HKEX event date 2024-12-26; the calendar's "Markets are closed on Saturdays, Sundays and Public Holidays" deletes the day |
-| 2024-12-31 | early close | `31/12/2024` — Eve of New Year — "no afternoon and after-hours trading session" | `HKEX-TC-PAGE-2024` | T1 | the eve names a trading day whose afternoon is deleted; the 12:10 close is ``HKEX-HOURS-SEC``'s half-day CAS edge, the arrangement in force since the 2016-07-25 CAS launch |
+| 2024-12-31 | replacement blocks | `31 December 2024 (Tuesday) – Eve of New Year` · regular to 12:00, order entry 12:01–12:08, auction 12:08–12:10 | `HKEX-TC-PAGE-2024` | T1 | half-day schedule in `HKEX-CAS-MECHANISM` §11 |
 
 ### 2025
 
 | Trade date | Kind | Instant as printed | Document | Tier | Derived from |
 |---|---|---|---|---|---|
 | 2025-01-01 | closed | `1/1/2025 (Wednesday) — The first day of January — Holiday (no trading)` | `HKEX-TC-2025` | T1 | HKEX event date 2025-01-01; the schedule deletes the day |
-| 2025-01-28 | early close | `28 January 2025 (Tuesday) – Eve of Lunar New Year` — "no afternoon and after-hours trading session"; half-day CAS `12:00 noon to a random closing between 12:08 p.m. and 12:10 p.m.` | `HKEX-TC-2025` | T1 | the eve names a trading day whose afternoon is deleted; the 12:10 close is `HKEX-HOURS-SEC`'s half-day CAS edge |
+| 2025-01-28 | replacement blocks | `28 January 2025 (Tuesday) – Eve of Lunar New Year` · regular to 12:00, order entry 12:01–12:08, auction 12:08–12:10 | `HKEX-TC-2025` | T1 | half-day schedule in `HKEX-CAS-MECHANISM` §11 |
 | 2025-01-29 | closed | `29/1/2025 (Wednesday) — Lunar New Year's Day — Holiday (no trading)` | `HKEX-TC-2025` | T1 | HKEX event date 2025-01-29 |
 | 2025-01-30 | closed | `30/1/2025 (Thursday) — The second day of Lunar New Year — Holiday (no trading)` | `HKEX-TC-2025` | T1 | HKEX event date 2025-01-30 |
 | 2025-01-31 | closed | `31/1/2025 (Friday) — The third day of Lunar New Year — Holiday (no trading)` | `HKEX-TC-2025` | T1 | HKEX event date 2025-01-31 |
@@ -390,17 +420,17 @@ Severe-weather arrangements (typhoon signals, black-rain warnings) are condition
 | 2025-10-01 | closed | `1/10/2025 (Wednesday) — National Day — Holiday (no trading)` | `HKEX-TC-2025` | T1 | HKEX event date 2025-10-01 |
 | 2025-10-07 | closed | `7/10/2025 (Tuesday) — The day following the Chinese Mid-Autumn Festival — Holiday (no trading)` | `HKEX-TC-2025` | T1 | HKEX event date 2025-10-07 |
 | 2025-10-29 | closed | `29/10/2025 (Wednesday) — Chung Yeung Festival — Holiday (no trading)` | `HKEX-TC-2025` | T1 | HKEX event date 2025-10-29 |
-| 2025-12-24 | early close | `24 December 2025 (Wednesday) – Eve of Christmas Day` — "no afternoon and after-hours trading session"; half-day CAS to between 12:08 p.m. and 12:10 p.m. | `HKEX-TC-2025` | T1 | the eve names a trading day whose afternoon is deleted; the 12:10 close is `HKEX-HOURS-SEC`'s half-day CAS edge |
+| 2025-12-24 | replacement blocks | `24 December 2025 (Wednesday) – Eve of Christmas Day` · regular to 12:00, order entry 12:01–12:08, auction 12:08–12:10 | `HKEX-TC-2025` | T1 | half-day schedule in `HKEX-CAS-MECHANISM` §11 |
 | 2025-12-25 | closed | `25/12/2025 (Thursday) — Christmas Day — Holiday (no trading)` | `HKEX-TC-2025` | T1 | HKEX event date 2025-12-25 |
 | 2025-12-26 | closed | `26/12/2025 (Friday) — The first weekday after Christmas Day — Holiday (no trading)` | `HKEX-TC-2025` | T1 | HKEX event date 2025-12-26 |
-| 2025-12-31 | early close | `31 December 2025 (Wednesday) – Eve of New Year` — "no afternoon and after-hours trading session"; half-day CAS to between 12:08 p.m. and 12:10 p.m. | `HKEX-TC-2025` | T1 | the eve names a trading day whose afternoon is deleted; the 12:10 close is `HKEX-HOURS-SEC`'s half-day CAS edge |
+| 2025-12-31 | replacement blocks | `31 December 2025 (Wednesday) – Eve of New Year` · regular to 12:00, order entry 12:01–12:08, auction 12:08–12:10 | `HKEX-TC-2025` | T1 | half-day schedule in `HKEX-CAS-MECHANISM` §11 |
 
 ### 2026
 
 | Trade date | Kind | Instant as printed | Document | Tier | Derived from |
 |---|---|---|---|---|---|
 | 2026-01-01 | closed | `1/1/2026 (Thursday) — The first day of January — Holiday (no trading)` | `HKEX-TC-2026-2027` | T1 | HKEX event date 2026-01-01 |
-| 2026-02-16 | early close | `16 February 2026 (Monday) – Eve of Lunar New Year` — "no afternoon and after-hours trading session"; half-day CAS to between 12:08 p.m. and 12:10 p.m. | `HKEX-TC-2026-2027` | T1 | the eve names a trading day whose afternoon is deleted; the 12:10 close is `HKEX-HOURS-SEC`'s half-day CAS edge |
+| 2026-02-16 | replacement blocks | `16 February 2026 (Monday) – Eve of Lunar New Year` · regular to 12:00, order entry 12:01–12:08, auction 12:08–12:10 | `HKEX-TC-2026-2027` | T1 | half-day schedule in `HKEX-CAS-MECHANISM` §11 |
 | 2026-02-17 | closed | `17/2/2026 (Tuesday) — Lunar New Year's Day — Holiday (no trading)` | `HKEX-TC-2026-2027` | T1 | HKEX event date 2026-02-17 |
 | 2026-02-18 | closed | `18/2/2026 (Wednesday) — The second day of Lunar New Year — Holiday (no trading)` | `HKEX-TC-2026-2027` | T1 | HKEX event date 2026-02-18 |
 | 2026-02-19 | closed | `19/2/2026 (Thursday) — The third day of Lunar New Year — Holiday (no trading)` | `HKEX-TC-2026-2027` | T1 | HKEX event date 2026-02-19 |
@@ -413,16 +443,16 @@ Severe-weather arrangements (typhoon signals, black-rain warnings) are condition
 | 2026-07-01 | closed | `1/7/2026 (Wednesday) — Hong Kong Special Administrative Region Establishment Day — Holiday (no trading)` | `HKEX-TC-2026-2027` | T1 | HKEX event date 2026-07-01 |
 | 2026-10-01 | closed | `1/10/2026 (Thursday) — National Day — Holiday (no trading)` | `HKEX-TC-2026-2027` | T1 | HKEX event date 2026-10-01 |
 | 2026-10-19 | closed | `19/10/2026 (Monday) — The day following Chung Yeung Festival — Holiday (no trading)` | `HKEX-TC-2026-2027` | T1 | HKEX event date 2026-10-19 |
-| 2026-12-24 | early close | `24 December 2026 (Thursday) – Eve of Christmas Day` — "no afternoon and after-hours trading session"; half-day CAS to between 12:08 p.m. and 12:10 p.m. | `HKEX-TC-2026-2027` | T1 | the eve names a trading day whose afternoon is deleted; the 12:10 close is `HKEX-HOURS-SEC`'s half-day CAS edge |
+| 2026-12-24 | replacement blocks | `24 December 2026 (Thursday) – Eve of Christmas Day` · regular to 12:00, order entry 12:01–12:08, auction 12:08–12:10 | `HKEX-TC-2026-2027` | T1 | half-day schedule in `HKEX-CAS-MECHANISM` §11 |
 | 2026-12-25 | closed | `25/12/2026 (Friday) — Christmas Day — Holiday (no trading)` | `HKEX-TC-2026-2027` | T1 | HKEX event date 2026-12-25 |
-| 2026-12-31 | early close | `31 December 2026 (Thursday) – Eve of New Year` — "no afternoon and after-hours trading session"; half-day CAS to between 12:08 p.m. and 12:10 p.m. | `HKEX-TC-2026-2027` | T1 | the eve names a trading day whose afternoon is deleted; the 12:10 close is `HKEX-HOURS-SEC`'s half-day CAS edge |
+| 2026-12-31 | replacement blocks | `31 December 2026 (Thursday) – Eve of New Year` · regular to 12:00, order entry 12:01–12:08, auction 12:08–12:10 | `HKEX-TC-2026-2027` | T1 | half-day schedule in `HKEX-CAS-MECHANISM` §11 |
 
 ### 2027
 
 | Trade date | Kind | Instant as printed | Document | Tier | Derived from |
 |---|---|---|---|---|---|
 | 2027-01-01 | closed | `1/1/2027 (Friday) — The first day of January — Holiday (no trading)` | `HKEX-TC-2026-2027` | T1 | HKEX event date 2027-01-01 |
-| 2027-02-05 | early close | `05 February 2027 (Friday) – Eve of Lunar New Year` — "no afternoon and after-hours trading session"; half-day CAS to between 12:08 p.m. and 12:10 p.m. | `HKEX-TC-2026-2027` | T1 | the eve names a trading day whose afternoon is deleted; the 12:10 close is `HKEX-HOURS-SEC`'s half-day CAS edge |
+| 2027-02-05 | replacement blocks | `05 February 2027 (Friday) – Eve of Lunar New Year` · regular to 12:00, order entry 12:01–12:08, auction 12:08–12:10 | `HKEX-TC-2026-2027` | T1 | half-day schedule in `HKEX-CAS-MECHANISM` §11 |
 | 2027-02-08 | closed | `8/2/2027 (Monday) — The third day of Lunar New Year — Holiday (no trading)` | `HKEX-TC-2026-2027` | T1 | HKEX event date 2027-02-08; Lunar New Year's Day 2027-02-06 falls on Saturday and names no weekday closure |
 | 2027-02-09 | closed | `9/2/2027 (Tuesday) — The fourth day of Lunar New Year — Holiday (no trading)` | `HKEX-TC-2026-2027` | T1 | HKEX event date 2027-02-09 |
 | 2027-03-26 | closed | `26/3/2027 (Friday) — Good Friday — Holiday (no trading)` | `HKEX-TC-2026-2027` | T1 | HKEX event date 2027-03-26 |
@@ -434,9 +464,9 @@ Severe-weather arrangements (typhoon signals, black-rain warnings) are condition
 | 2027-09-16 | closed | `16/9/2027 (Thursday) — The day following the Chinese Mid-Autumn Festival — Holiday (no trading)` | `HKEX-TC-2026-2027` | T1 | HKEX event date 2027-09-16 |
 | 2027-10-01 | closed | `1/10/2027 (Friday) — National Day — Holiday (no trading)` | `HKEX-TC-2026-2027` | T1 | HKEX event date 2027-10-01 |
 | 2027-10-08 | closed | `8/10/2027 (Friday) — Chung Yeung Festival — Holiday (no trading)` | `HKEX-TC-2026-2027` | T1 | HKEX event date 2027-10-08 |
-| 2027-12-24 | early close | `24 December 2027 (Friday) – Eve of Christmas Day` — "no afternoon and after-hours trading session"; half-day CAS to between 12:08 p.m. and 12:10 p.m. | `HKEX-TC-2026-2027` | T1 | the eve names a trading day whose afternoon is deleted; the 12:10 close is `HKEX-HOURS-SEC`'s half-day CAS edge |
+| 2027-12-24 | replacement blocks | `24 December 2027 (Friday) – Eve of Christmas Day` · regular to 12:00, order entry 12:01–12:08, auction 12:08–12:10 | `HKEX-TC-2026-2027` | T1 | half-day schedule in `HKEX-CAS-MECHANISM` §11 |
 | 2027-12-27 | closed | `27/12/2027 (Monday) — The first weekday after Christmas Day — Holiday (no trading)` | `HKEX-TC-2026-2027` | T1 | HKEX event date 2027-12-27; Christmas Day 2027-12-25 falls on Saturday and names no weekday closure of its own |
-| 2027-12-31 | early close | `31 December 2027 (Friday) – Eve of New Year` — "no afternoon and after-hours trading session"; half-day CAS to between 12:08 p.m. and 12:10 p.m. | `HKEX-TC-2026-2027` | T1 | the eve names a trading day whose afternoon is deleted; the 12:10 close is `HKEX-HOURS-SEC`'s half-day CAS edge |
+| 2027-12-31 | replacement blocks | `31 December 2027 (Friday) – Eve of New Year` · regular to 12:00, order entry 12:01–12:08, auction 12:08–12:10 | `HKEX-TC-2026-2027` | T1 | half-day schedule in `HKEX-CAS-MECHANISM` §11 |
 
 **Gaps.** None in 2010-2024 or 2025-2027. The window's former ten `Unsourced` dates — 2012-12-24, 2012-12-31, 2013-12-24, 2013-12-31, 2014-01-30, 2014-12-24, 2014-12-31, 2015-02-18, 2015-12-24 and 2015-12-31 — closed on 2026-09-30 UTC: the operator's own Trading Hours page (`HKEX-TH-PHASE2`, found by a Wayback sweep of the `eng/market/sec_tradinfo/tradcal/` page family once the archive service returned) states the era's half-day arrangement in session language and prints the Phase-Two grid, so each calendar-named eve closes at the Morning Session edge 12:00 noon (see Holidays above). The window is complete: every closure and eve the operator's own schedules print ships a row, and every other weekday in the window is audited normal. In 2025-2027 the operator's three editions print no 2026-12-28 holiday, so no row ships there and the crate answers it as an ordinary trading day (see the recorded check below).
 
@@ -446,10 +476,16 @@ Severe-weather arrangements (typhoon signals, black-rain warnings) are condition
 
 ### Documents
 
+The 2026-12-29 UTC captures are in `holidays/raw/equities/hkex/cas-2026-12-29/`.
+The index maps the three closing auction documents to their original files.
+
 The 2025-2027 artifacts were retrieved on 2026-09-28 UTC and saved under `holidays/raw/equities/hkex/2025-2027/` in the research store; the 2010-2024 artifacts below were retrieved on 2026-09-29 UTC and saved under `holidays/raw/equities/hkex/2010-2024/`; the 2026-09-29 forward-horizon re-check artifact lives under `holidays/raw/equities/hkex/forward-2027/`; the 2026-09-30 Phase-Two half-day captures live under `holidays/raw/equities/hkex/2012-2015-halfday/`. Each directory's `INDEX.md` carries the same digests.
 
 | Document | Window | Replay or service URL | Capture or retrieval, UTC | Tier | sha256 |
 |---|---|---|---|---|---|
+| `HKEX-CAS-MECHANISM` | 2016-07-25 onward | <https://www.hkex.com.hk/-/media/HKEX-Market/News/News-Release/2016/160720news/Trading-Mechanism-of-the-CAS-in-the-Securities-Market.pdf?la=en> | retrieved 2026-12-29 02:08 UTC | T1 | `6e84ee1e93e2370c0a7ae34694b4fbfe291181e90b2b3c4f8fce44eefa41801d` |
+| `HKEX-CAS-START` | 2016-07-25 onward | <https://www.hkex.com.hk/News/Market-Communications/2016/160725news?sc_lang=en> | retrieved 2026-12-29 02:08 UTC | T1 | `529e4e98d95db98ff818d550f56c94486fcae3d20d369ef198834cd4ec34579f` |
+| `HKEX-CAS-FAQ` | 2016-07-25 onward | <https://www.hkex.com.hk/Global/Exchange/FAQ/Securities-Market/Trading/CAS?sc_lang=en> | retrieved 2026-12-29 02:07 UTC | T1 | `ac096edc3078350755fca11be22bbc4a129d604ac1412e11324c2917f71f7601` |
 | `HKEX-TC-2025` | 2025-01-01 .. 2026-12-31 | <https://web.archive.org/web/20251007115724id_/https://www.hkex.com.hk/Services/Trading/Derivatives/Overview/Trading-Calendar-and-Holiday-Schedule?sc_lang=en> (capture `20251007115724`, page footer "Updated 21 Aug 2025") | Wayback `id_` replay of capture `20251007115724`, retrieved 2026-09-28 UTC | T1 | `9914f794f9df82e35b83d0d4b2abd120e5cb524655e9ff16857b6319828a2390` |
 | `HKEX-TC-2026` | 2026-01-01 .. 2027-12-31 | <https://web.archive.org/web/20260213065549id_/https://www.hkex.com.hk/Services/Trading/Derivatives/Overview/Trading-Calendar-and-Holiday-Schedule?sc_lang=en> (capture `20260213065549`, page footer "Updated 16 Jan 2026") | Wayback `id_` replay of capture `20260213065549`, retrieved 2026-09-28 UTC | T1 | `a88c8d316588eab88f1597dbb018e3d6cbc0e5b0e471edd1036936b3dd2b0b68` |
 | `HKEX-TC-2026-2027` | 2025-01-01 .. 2027-12-31 | <https://www.hkex.com.hk/Services/Trading/Derivatives/Overview/Trading-Calendar-and-Holiday-Schedule?sc_lang=en> (page footer "Updated 31 Jul 2026") | retrieved 2026-09-28 01:28 UTC | T1 | `c460176b89fa6bbcfc77393e0013cc27bf03de9cb660367a1e2990b657d87f47` |
@@ -478,11 +514,9 @@ The 2025-2027 artifacts were retrieved on 2026-09-28 UTC and saved under `holida
 
 ## Sources
 
-Row review: 2026-08-22 (UTC) is the date the ledger row was last reviewed as a
-whole. Per-source retrieval dates were not recorded before the 2026-09-12
-migration; where a later targeted review, capture or document date is recorded
-beside a source below, that date governs for that source, and dates are added
-as each source is re-verified.
+The 2026-12-29 UTC review covered the closing auction on full and half
+days. The 2026-08-22 UTC review predates the 2026-09-12 migration to
+per-source retrieval dates. See the Documents table for individual captures.
 
 - <https://www.hkex.com.hk/Services/Trading-hours-and-Severe-Weather-Arrangements/Trading-Hours/Securities-Market?sc_lang=en> — HKEX securities-market trading hours: POS 09:00–09:30, continuous trading 09:30–16:00, then CAS with a randomized 16:08–16:10 close.
 - <https://www.hkex.com.hk/Global/Exchange/FAQ/Securities-Market/Trading/Pre_opening-Session?sc_lang=en> — HKEX Pre-opening Session FAQ. Orders "will be accumulated and updated but no matching will occur" during the order input and pre-order matching periods, so 09:00–09:20 is order entry.
@@ -498,7 +532,6 @@ as each source is re-verified.
 - No primary SEHK text for the pre-2011-03-07 POS period boundaries was located, so the whole 09:30–10:00 window is left `extended` rather than guessing where its matching period began.
 - The 2012-03-05 Phase Two is deliberately not a revision row: it rearranged internal phases without changing the venue-level open or close (LAW-HOLIDAY-SCOPE's companion rule on topology, and the ledger's own statement that it is not an observable envelope cutover).
 - Later CAS eligibility expansions do not create new exchange-level open/close cutovers; the static profile uses the maximum scheduled CAS edge and not every security is eligible for every phase.
-- The CAS 16:00–16:10 window ends in a randomised uncrossing that prints the closing trades, so the whole auction stays `extended`.
 
 ## Module narrative (moved from src/calendar/schedules/equities/apac/hkex.rs on 2026-10-02 UTC)
 

@@ -41,7 +41,10 @@ fn hong_kong_cutovers() {
     let (pre, post) = cutover_sides(Exchange::Hkex, &tz, (2016, 7, 25));
     let at_1605 = local(&tz, probe, (16, 5, 0));
     assert!(!pre.is_open(at_1605));
-    assert!(post.is_open_extended(at_1605));
+    assert!(post.is_order_entry_only(at_1605));
+    let at_1608 = local(&tz, probe, (16, 8, 0));
+    assert!(!pre.is_open(at_1608));
+    assert!(post.is_open_extended(at_1608));
 }
 
 #[test]

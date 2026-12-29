@@ -4,6 +4,14 @@
 
 ## [Unreleased]
 
+### Fixed
+
+- Correct HKEX securities closing auctions from July 25, 2016. Price fixing
+  and order entry no longer count as matching. The auction can match from
+  16:08 to 16:10 Hong Kong time on full days. The 26 half days in 2017–2027
+  now use `ReplacementBlocks` with regular trading ending at noon and an
+  auction window from 12:08 to 12:10.
+
 ## [2.1.0] - 2026-12-27
 
 ### Added
